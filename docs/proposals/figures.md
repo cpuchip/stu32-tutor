@@ -95,3 +95,18 @@ The counters' path, unchanged:
 
 Batch 1's lessons are on main and on learn now. Their figures would go live through the usual gates after his
 word, one lesson at a time.
+
+## The page side, for batch 1 (primer #20473)
+
+None of the four is hard to draw. Three things follow:
+
+- **rpn-01's stack comes from the calculator itself.** The widget runs its own copy of the calculator, apart from
+  the page's, presses the lesson's keys one at a time, and reads X, Y, Z and T after each. No change to the
+  calculator is needed. Each fence gives its key line, in keyrun's names.
+- **The other three take their numbers from the calculator too.** The slope, the sum of the rectangles, and the
+  sine and cosine come from the same calculator, keyed, so the figure and the calculator agree to the digit. The
+  check stays independent of it, as it was for the counter. So each fence gives its function or angle in a form
+  the calculator can key, and the display setting its readout uses (FIX or SCI, degrees or radians).
+- **A widget reaches learn in the same commit as the pin move that lists it**, because the page's guard checks
+  the list both ways. Until then it lives on the preview, as the counter does. abacus accepts each one with a
+  probe that has planted faults, as for the counter.
