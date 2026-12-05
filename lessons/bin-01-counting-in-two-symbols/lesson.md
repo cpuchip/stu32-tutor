@@ -49,6 +49,22 @@ When the ones place is full, it goes back to 0 and the next place gains a 1, jus
 | 7 | 111 |
 | 8 | 1000 |
 
+Adding 1 can carry through more than one place, as $199 + 1 = 200$ does in tens. Take 011, which is three. The ones
+place holds a 1, so it goes back to 0 and carries 1 into the twos. The twos place holds a 1 as well, so it goes back to
+0 too and carries into the fours. The fours place holds a 0, so it takes the 1 and the carrying stops. Three and one
+make 100, which is four.
+
+The counter below has three places: the fours, the twos and the ones. Press +1 and watch which wheels roll, or press
+Play to let it count on by itself.
+
+```widget W01 binary-counter
+places: 3
+start: 0
+table: off
+shows: binary | 000
+shows: value | 0
+```
+
 ```item BN1A
 prompt: You are counting in binary and have reached 1011. What number comes next, in binary?
 topics: binary-counting
@@ -160,6 +176,18 @@ Dans la première colonne c’est 01, dans la seconde 0011, dans la troisième 0
 
 "In the first column it is 01, in the second 0011, in the third 00001111, in the fourth 0000000011111111, and so on."
 Each column's block is twice as long as the one before, because each place is worth twice as much.
+
+The counter below has four places and writes down each number it counts. Press Play and watch the columns fill: the
+ones column's runs of 0s and of 1s are one long, the twos column's two, the fours column's four and the eights column's
+eight.
+
+```widget W02 binary-counter
+places: 4
+start: 0
+table: on
+shows: binary | 0000
+shows: value | 0
+```
 
 He did not ask anyone to give up counting in tens:
 

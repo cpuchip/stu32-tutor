@@ -9,7 +9,8 @@ Such a lesson has no setup, no modes or entries, no keys blocks and no quoted di
 - docs/evidence/<id>.py, a recomputation of every expectation that never calls judge.c, whose printed lines must be
   vectors.txt's exactly;
 - ```quote``` blocks, each a passage from a source in sources/SOURCES.tsv, whose words must be in that source's
-  cached text (scripts/fetch-sources.py), on the page the block names when the text marks its pages.
+  cached text (scripts/fetch-sources.py), on the page the block names when the text marks its pages;
+- ```widget``` blocks the page draws (T249), checked by tools/widgets.py as in any lesson, with no quotes from them.
 """
 import hashlib
 import os
@@ -25,7 +26,7 @@ FIELDS = ("prompt", "topics", "answer", "calculator", "table", "row", "slip")
 FORM = re.compile(r"^(TEXT|BASE|GRID)=(\S+)$")
 BASE_CELL = re.compile(r"^(2|8|10|16):([0-9A-Za-z]+)$")
 REFUSED_META = ("setup", "modes", "modes_reason", "entries", "display", "voices")
-REFUSED_BODY = (("```keys", "a keys block"), ("<disp", "a <disp> quote"), ("```widget", "a widget"), ("```why", "a why block"),
+REFUSED_BODY = (("```keys", "a keys block"), ("<disp", "a <disp> quote"), ("```why", "a why block"),
                 ("<mode", "a <mode> span"), ("<entry", "an <entry> span"), ("<voice", "a <voice> span"))
 
 
@@ -280,7 +281,9 @@ def problems(lesson_dir, meta, body, vectors, judge_bin):
                 continue
             # The page shows a slip's hint when the learner's answer is judged right against the slip's expectation:
             # the slip's own value must be, and the item's answer must not take it. Nor may the slip take the item's
-            # answer: a right answer would then show a slip's hint as well (abacus #20228, T250).
+            # answer (abacus #20228, T250). Today's page says "Right." on the answer before it looks at slips, so a
+            # right answer shows no hint; this guards a reader that consults the slips first, where a slip taking
+            # the answer would give a right answer the wrong hint (abacus #20304).
             pairs.append((ans, canonical(vec[vid])))
             why.append((0, f"item {iid}: slip {vid} ({name}) gives the answer itself"))
             pairs.append((vec[vid], canonical(ans)))
@@ -296,6 +299,14 @@ def problems(lesson_dir, meta, body, vectors, judge_bin):
     out += evidence_problems(meta.get("id", os.path.basename(lesson_dir)), vectors)
     quotes = len(QUOTE_BLOCK.findall(body))
     out += quote_problems(body)
+    # Widget blocks (T249): drawn by the page, checked as in any lesson by tools/widgets.py. Their IDs are the
+    # lesson's own, so none may be an item's. A no-device lesson quotes no display, so it has no widget quotes.
+    nwidgets = body.count("```widget")
+    if nwidgets:
+        import widgets
+        out += widgets.problems(body, widgets.load_widgets(os.path.join(HERE, "WIDGETS")),
+                                widgets.load_stars(os.path.join(ROOT, "data", "stars.tsv")),
+                                other_ids={iid for iid, *_ in items})
     notes.append(f"no device: {len(items)} items judged by judge.c, {len(vectors)} expectations recomputed, "
-                 f"{quotes} quotes found in their sources")
+                 f"{quotes} quotes found in their sources" + (f", {nwidgets} widgets" if nwidgets else ""))
     return out, notes

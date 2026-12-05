@@ -52,7 +52,9 @@ variants, and is neither tried nor an item.
   widget's parameters (a number in a range, one of a few words, or a star), the epochs it takes and the keys its
   readout prints. primer's gate checks the page's widgets against the same file, both ways.
 - Every parameter the widget takes is given once, as `key: value`; `epoch:` is J2000 for a widget that takes a sidereal
-  time, or a date for one that precesses. A `star:` is an HR number in data/stars.tsv (the Yale Bright Star Catalogue's
+  time, or a date for one that precesses, and a widget that lists no epoch in tools/WIDGETS (binary-counter, T249)
+  takes none. A widget whose parameters limit each other has a rule in widgets.py's RULES (a binary-counter's start
+  fits in its places). A `star:` is an HR number in data/stars.tsv (the Yale Bright Star Catalogue's
   rows for the stars lessons name).
 - `shows: <key> | <text>` gives a figure the lesson may quote, as the readout prints it at the starting state the
   parameters set; the page's "Back to the lesson's view" returns a learner to that state.
@@ -478,7 +480,8 @@ forms with no device, and each must turn that check red (scripts/judge-controls.
 A lesson whose problems are not the calculator's (T65, the computer science course; the shape agreed with primer,
 #15625 to #15628) says `device: none` in its front matter, and tools/nodevice.py checks it in place of everything
 above that presses keys. It has no setup, no `modes:`, `entries:`, `display:` or `voices:`, no keys blocks, no `<disp>`
-quotes, no widgets and no why blocks; check.py refuses each. `lesson_pairs` gives it no (mode, entry) pair, so it has no
+quotes (so none from a widget) and no why blocks; check.py refuses each. It may have widget blocks (T249: bin-01's
+binary counters), checked by tools/widgets.py as in any lesson; a widget's ID may not be an item's. `lesson_pairs` gives it no (mode, entry) pair, so it has no
 student run. What it has:
 
 ````

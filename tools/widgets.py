@@ -60,6 +60,22 @@ def load_stars(path):
     return out
 
 
+def counter_rule(params):
+    """binary-counter (T249): places and start are whole numbers, and start fits in that many places."""
+    out = []
+    try:
+        places, start = int(params.get("places", "")), int(params.get("start", ""))
+    except ValueError:
+        return ["places and start are whole numbers"]
+    if not 0 <= start < 2 ** places:
+        out.append(f"start {start} does not fit in {places} places (0 to {2 ** places - 1})")
+    return out
+
+
+# A widget whose parameters limit each other: its rule, given the block's parameters, names what is wrong.
+RULES = {"binary-counter": counter_rule}
+
+
 def problems(text, widgets, stars, other_ids=()):
     """The problems with a lesson's widget blocks and its widget quotes. other_ids: the keys blocks' IDs."""
     bad, blocks = [], {}
@@ -99,10 +115,16 @@ def problems(text, widgets, stars, other_ids=()):
                 params[key] = val
             else:
                 bad.append(f"widget {wid}: {name} takes no parameter '{key}'")
-        if "epoch" not in params:
+        # An epoch only for a widget that lists one (the sky's); a widget with none takes none (T249).
+        if not spec["epochs"]:
+            if "epoch" in params:
+                bad.append(f"widget {wid}: {name} takes no epoch")
+        elif "epoch" not in params:
             bad.append(f"widget {wid}: no epoch: line (J2000, or a date for a widget that precesses)")
         elif not (params["epoch"] in spec["epochs"] or ("date" in spec["epochs"] and DATE.match(params["epoch"]))):
             bad.append(f"widget {wid}: {name} takes epoch {' or '.join(sorted(spec['epochs']))}, not '{params['epoch']}'")
+        if name in RULES:
+            bad += [f"widget {wid}: {p}" for p in RULES[name](params)]
         for key, (typ, args) in spec["params"].items():
             if key not in params:
                 bad.append(f"widget {wid}: no {key}: line")
@@ -158,9 +180,19 @@ def selftest():
         ("a missing parameter", good.replace("lst: 18.6\n", ""), "no lst: line"),
         ("a widget ID shared with a keys block", good, "used twice"),
     ]
-    clean = problems(good, widgets, stars)
+    # binary-counter (T249): no epoch, and a start that fits its places
+    counter = "```widget W02 binary-counter\nplaces: 3\nstart: 0\ntable: off\nshows: binary | 000\nshows: value | 0\n```\n"
+    plants += [
+        ("an epoch given to a widget that takes none", counter.replace("table: off\n", "table: off\nepoch: J2000\n"),
+         "binary-counter takes no epoch"),
+        ("a counter start that does not fit its places", counter.replace("start: 0", "start: 8"),
+         "start 8 does not fit in 3 places"),
+        ("a counter with a fraction of a place", counter.replace("places: 3", "places: 2.5"),
+         "places and start are whole numbers"),
+    ]
+    clean = problems(good, widgets, stars) + problems(counter, widgets, stars)
     ok = not clean
-    print(f"{'ok  ' if ok else 'FAIL'} the clean widget passes" + ("" if ok else f": {clean}"))
+    print(f"{'ok  ' if ok else 'FAIL'} the clean widgets pass" + ("" if ok else f": {clean}"))
     red = 0
     for name, text, why in plants:
         got = problems(text, widgets, stars, other_ids=("W01",) if "keys block" in name else ())
