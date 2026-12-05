@@ -20,6 +20,13 @@ hand-ruler | epoch | J2000
 hand-ruler | shows | sep | degrees to two decimals, as 5.37°
 hand-ruler | shows | spans | the chosen hand's widths to one decimal, as 1.1
 hand-ruler | shows | off | the separation minus one of the chosen hand, signed, degrees to two decimals, as +0.37°
+# binary-counter (T249, bin-01 first; shape agreed with abacus #20307 and primer #20310, #20312): wheels for the places,
+# +1 and -1 that roll the carries, Play; no epoch. widgets.py's rule: start fits in the places (0 to 2^places - 1).
+binary-counter | param | places | number 1 8 | how many places it has; 4 counts 0 to 15
+binary-counter | param | start | number 0 255 | the number it starts at, below 2 to the power places
+binary-counter | param | table | one-of off on | on: the count from start as rows, each column's runs shaded in turn
+binary-counter | shows | binary | every place's digit, zeros in front, as 0110
+binary-counter | shows | value | the number in tens, as 6
 # T249 batch 1 (Michael's "Yes, batch 1", A173; shape agreed with abacus #20484, #20486, #20488 and primer #20485,
 # #20487). Two more parameter types: block, a keys block of the same lesson the widget replays; expr, a function of x
 # in tools/exprs.py's grammar, which check.py keys on keyrun in rpn and alg against Python. Readouts are the
