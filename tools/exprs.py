@@ -16,6 +16,7 @@ oracle; keys() gives the keys that work it out on the calculator, in RPN or alge
 dac4d78, tutor #20494: ALG functions open their argument and ▶ closes it; +/− before a term negates it after any ^;
 yˣ is right-associative in ALG). check.py keys them on keyrun and requires the calculator and Python to agree.
 """
+import decimal
 import math
 import re
 import sys
@@ -175,8 +176,9 @@ def number_keys(v):
     """A number as typed: its digits, then +/− if negative."""
     s = f"{abs(v):.12g}"
     if "e" in s and 1e-12 <= abs(v) < 1:
-        # a small number in plain digits, as the page types it (primer #20518: hmin 0.000001)
-        s = f"{abs(v):.15f}".rstrip("0")
+        # a small number in plain digits, every %.12g mantissa digit kept, as the page types it (primer #20518: hmin
+        # 0.000001; abacus #20557: 1.23456789012e-5 is 0.0000123456789012, not cut at the 15th decimal)
+        s = format(decimal.Decimal(s), "f")
     if "e" in s:
         raise ExprError(f"{v} is too large or small to type as plain digits")
     return s + (" +/−" if v < 0 else "")
@@ -300,7 +302,8 @@ def selftest():
         hit = agrees(printed, v, 4) == want
         print(f"{'ok  ' if hit else 'FAIL'} '{printed}' {'agrees' if want else 'does not agree'} with {v:.6g} at FIX 4")
         ok &= hit
-    for v, want in [(0.000001, "0.000001"), (0.001, "0.001"), (-2.5, "2.5 +/−"), (1234.5, "1234.5")]:
+    for v, want in [(0.000001, "0.000001"), (0.001, "0.001"), (-2.5, "2.5 +/−"), (1234.5, "1234.5"),
+                    (1.23456789012e-5, "0.0000123456789012"), (5e-12, "0.000000000005")]:
         got = number_keys(v)
         hit = got == want
         print(f"{'ok  ' if hit else 'FAIL'} {v} is typed as {want}" + ("" if hit else f", got {got}"))
