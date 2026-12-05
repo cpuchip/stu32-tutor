@@ -16,6 +16,8 @@ rows = [
     ("BN1A", f"BASE=2:{b(two('1011') + 1)}"),
     ("BN1AA", "TEXT=1012"),                                   # slip: the last digit counted on as in tens
     ("BN1AB", f"BASE=2:{b(two('1011') - 1)}"),                # slip: counted down, not up
+    ("BN1AC", f"BASE=10:{two('1011')}"),                      # slip: what 1011 is worth, written in tens
+    ("BN1AD", f"BASE=10:{two('1011') + 1}"),                  # slip: the next number, written in tens
     # BN1B: 11010 in our ten symbols.
     ("BN1B", f"BASE=10:{two('11010')}"),
     ("BN1BA", f"BASE=10:{two('11010'[::-1])}"),               # slip: the places read from the left, 01011

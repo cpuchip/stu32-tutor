@@ -4,6 +4,8 @@
 BN1A | after 1011 (eleven) comes twelve | - | BASE=2:1100
 BN1AA | slip: the last digit counted on as in tens | - | TEXT=1012
 BN1AB | slip: counted down, not up | - | BASE=2:1010
+BN1AC | slip: what 1011 is worth, eleven, written in tens | - | BASE=10:11
+BN1AD | slip: the next number, twelve, written in tens | - | BASE=10:12
 BN1B | 11010 is 16 + 8 + 2 | - | BASE=10:26
 BN1BA | slip: the places read from the left, 01011 | - | BASE=10:11
 BN1BB | slip: the binary digits typed again as a number in tens | - | BASE=10:11010

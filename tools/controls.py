@@ -751,6 +751,13 @@ CONTROLS_FOR["bin-01-counting-in-two-symbols"] = [
      "BN1DA | slip: every column added with no carry | - | BASE=2:1100\n",
      "BN1DA | slip: every column added with no carry | - | BASE=2:10010\n", {},
      "slip BN1DA (no carries) gives the answer itself"),
+    # a slip whose value the answer does not take, but which takes the answer: BN1E's 00001111 read in base 2 is 15
+    # (abacus #20228, T250); of the slip checks only the answer judged against each slip sees it (the recomputation
+    # in docs/evidence/bin-01.py objects too, with its own words)
+    ("a slip that takes the item's own answer", "vectors.txt",
+     "BN1EA | slip: the twos column down the same count | - | TEXT=00110011\n",
+     "BN1EA | slip: the twos column down the same count | - | BASE=2:1111\n", {},
+     "item BN1E: its own answer, 00001111, would take slip BN1EA's hint"),
     ("a slip with no vector", "lesson.md", "slip: BN1EA |", "slip: BN1EZ |", {}, "no vector BN1EZ for its slip"),
     ("a vector no item or slip uses", "vectors.txt", "BN1EA | slip: the twos", "BN1EZ | slip: the twos", {},
      "vector BN1EZ is no item's answer and no slip's"),

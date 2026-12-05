@@ -56,6 +56,8 @@ answer: text
 calculator: no
 slip: BN1AA | the last digit counted on as in tens | There is no 2 in binary. Adding 1 fills the ones place, so it goes back to 0 and carries 1 into the twos place, as $9 + 1$ does in tens. The twos place is full too, so it carries on into the fours.
 slip: BN1AB | counted down, not up | That is the number before 1011. Add 1 to go up.
+slip: BN1AC | 1011's worth written in tens | 11 is what 1011 is worth, written in tens. The question asks for the number after it, written in binary.
+slip: BN1AD | the next number written in tens | 12 is the right number, twelve, but written in tens. Which places add up to twelve?
 ```
 
 ## Reading a binary number

@@ -279,9 +279,12 @@ def problems(lesson_dir, meta, body, vectors, judge_bin):
                 out.append(f"item {iid}: slip {vid} is not the answer's kind ({skind}= beside {kind}=)")
                 continue
             # The page shows a slip's hint when the learner's answer is judged right against the slip's expectation:
-            # the slip's own value must be, and the item's answer must not take it.
+            # the slip's own value must be, and the item's answer must not take it. Nor may the slip take the item's
+            # answer: a right answer would then show a slip's hint as well (abacus #20228, T250).
             pairs.append((ans, canonical(vec[vid])))
             why.append((0, f"item {iid}: slip {vid} ({name}) gives the answer itself"))
+            pairs.append((vec[vid], canonical(ans)))
+            why.append((0, f"item {iid}: its own answer, {canonical(ans)}, would take slip {vid}'s hint ({name})"))
             pairs.append((vec[vid], canonical(vec[vid])))
             why.append((1, f"item {iid}: slip {vid} ({name}): its own value, {canonical(vec[vid])}, is not judged its"))
     for vid in sorted(set(vec) - used):
