@@ -147,6 +147,19 @@ close in on, $d'(a)$. No line through two points ever is the tangent, since $h$ 
 their limit. So the derivative is two things at once: the rate of change at a moment, and the slope of
 the curve at a point.
 
+The curve below is $d$, with $t$ along the bottom, and the point at $t = 1$. Slide $h$ toward 0 and watch the line
+through the two points turn into the tangent. Its slope starts at <disp v="W01" kind="widget" k="slope">6.0000</disp>,
+the average speed from 1 to 2, and closes in on 4. The button sends $h$ to the other side of 1, where the slopes
+close in on 4 from below.
+
+```widget W01 secant-tangent
+f: 2*x^2
+a: 1
+h: 1
+hmin: 0.001
+shows: slope | 6.0000
+```
+
 ## The derivative on the calculator
 
 <mode m="33s,35s">The 33s and 35s modes have no key that finds a derivative as a rule. In these

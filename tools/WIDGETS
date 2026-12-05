@@ -20,3 +20,25 @@ hand-ruler | epoch | J2000
 hand-ruler | shows | sep | degrees to two decimals, as 5.37°
 hand-ruler | shows | spans | the chosen hand's widths to one decimal, as 1.1
 hand-ruler | shows | off | the separation minus one of the chosen hand, signed, degrees to two decimals, as +0.37°
+# T249 batch 1 (Michael's "Yes, batch 1", A173; shape agreed with abacus #20484, #20486, #20488 and primer #20485,
+# #20487). Two more parameter types: block, a keys block of the same lesson the widget replays; expr, a function of x
+# in tools/exprs.py's grammar, which check.py keys on keyrun in rpn and alg against Python. Readouts are the
+# calculator's own text at the lesson's FIX display. None takes an epoch.
+stack | param | keys | block | the keys block it replays, one press per tap; RPN entry only
+stack | shows | x | the X row after the last press, as the calculator prints it
+secant-tangent | param | f | expr | the function of x drawn
+secant-tangent | param | a | number -1000 1000 | the point the tangent touches
+secant-tangent | param | h | number -1000 1000 | the start h, either side of a; the slider runs |h| down to hmin
+secant-tangent | param | hmin | number 0.000001 1 | the smallest |h| the slider reaches
+secant-tangent | shows | slope | the secant's slope at the start h, (f(a + h) - f(a)) / h
+riemann | param | f | expr | the function of x under which the rectangles stand
+riemann | param | a | number -1000 1000 | where the strip starts
+riemann | param | b | number -1000 1000 | where it ends, above a
+riemann | param | n | number 1 999 | the start number of rectangles, a whole number
+riemann | param | side | one-of right left mid | where each rectangle meets the curve
+riemann | shows | total | the rectangles' total at the start n
+riemann | shows | integral | the integral from a to b, the calculator's own
+unit-circle | param | angle | number -720 720 | the start angle; in radians -12.5664 to 12.5664
+unit-circle | param | unit | one-of deg rad | the angle's unit, fixed for the widget (no toggle)
+unit-circle | shows | cos | cos of the angle, P's across
+unit-circle | shows | sin | sin of the angle, P's up

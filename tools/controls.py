@@ -1134,6 +1134,51 @@ GREENS_FOR = {
 }
 
 
+# T249 batch 1: the widgets (tools/widgets.py, tools/exprs.py and check.py's widget_keyrun; abacus #20484, #20488).
+SECANT_W01 = "```widget W01 secant-tangent\nf: 2*x^2\na: 1\nh: 1\nhmin: 0.001\nshows: slope | 6.0000\n```\n"
+CIRCLE_W01 = "```widget W01 unit-circle\nangle: 30\nunit: deg\nshows: cos | 0.8660\nshows: sin | 0.5000\n```\n"
+CONTROLS_FOR["der-01-the-derivative"] += [
+    ("a widget function with implicit multiplication", "lesson.md", "f: 2*x^2\n", "f: 2x^2\n", {},
+     "widget W01: f: no implicit multiplication"),
+    ("a secant slope that is not the slope", "lesson.md", "shows: slope | 6.0000\n", "shows: slope | 6.0001\n", {},
+     "widget W01: shows slope '6.0001', but it works out to 6.0000"),
+]
+CONTROLS_FOR["trig-03-the-unit-circle"] += [
+    # the calculator prints cos 90° and sin 180° as 0.0000, never -0.0000 (tutor #20494); Python cannot tell them apart
+    ("a cos readout of -0.0000 at 90 degrees", "lesson.md", CIRCLE_W01,
+     CIRCLE_W01 + "\n" + CIRCLE_W01.replace("W01", "W09").replace("angle: 30", "angle: 90")
+     .replace("cos | 0.8660", "cos | -0.0000").replace("sin | 0.5000", "sin | 1.0000"), {},
+     "widget W09: shows cos '-0.0000', but the calculator prints '0.0000'"),
+    ("a sin readout of -0.0000 at 180 degrees", "lesson.md", CIRCLE_W01,
+     CIRCLE_W01 + "\n" + CIRCLE_W01.replace("W01", "W09").replace("angle: 30", "angle: 180")
+     .replace("cos | 0.8660", "cos | -1.0000").replace("sin | 0.5000", "sin | -0.0000"), {},
+     "widget W09: shows sin '-0.0000', but the calculator prints '0.0000'"),
+    # near pi/2 in radians the calculator prints a tiny cosine in SCI, where Python's 4 places read 0.0000
+    ("a radian cos readout the calculator prints in SCI", "lesson.md", CIRCLE_W01,
+     CIRCLE_W01 + "\n" + CIRCLE_W01.replace("W01", "W09").replace("angle: 30\nunit: deg", "angle: 1.5707963268\nunit: rad")
+     .replace("cos | 0.8660", "cos | 0.0000").replace("sin | 0.5000", "sin | 1.0000"), {},
+     "widget W09: shows cos '0.0000', but the calculator prints"),
+]
+CONTROLS_FOR["int-01-area-under-a-curve"] += [
+    ("left rectangles with the right ones' total", "lesson.md", "side: right\n", "side: left\n", {},
+     "widget W01: shows total '14.0000', but it works out to 5.0000"),
+    ("a riemann integral that is not the integral", "lesson.md", "shows: integral | 9.0000\n",
+     "shows: integral | 9.0001\n", {}, "widget W01: shows integral '9.0001', but it works out to 9.0000"),
+]
+CONTROLS += [                                   # rpn-01's own list (main() reads CONTROLS for it)
+    ("a stack replaying a block that is not there", "lesson.md", "keys: S01\n```", "keys: S99\n```", {},
+     "widget W01: keys 'S99' is not a keys block in the lesson"),
+]
+# -x^2 is -(x^2) and ^ is right-associative on the calculator in both entries as in Python: a second secant that leans
+# on each stays green (abacus #20488)
+GREENS_FOR.setdefault("der-01-the-derivative", []).extend([
+    ("a function read as -(x^2), in rpn and alg", "lesson.md", SECANT_W01,
+     SECANT_W01 + "\n" + SECANT_W01.replace("W01", "W09").replace("f: 2*x^2", "f: -x^2").replace("slope | 6.0000", "slope | -3.0000")),
+    ("a power read right to left, in rpn and alg", "lesson.md", SECANT_W01,
+     SECANT_W01 + "\n" + SECANT_W01.replace("W01", "W09").replace("f: 2*x^2", "f: 2^x^2").replace("slope | 6.0000", "slope | 14.0000")),
+])
+
+
 def run_check(core, lesson, env):
     e = dict(os.environ)
     e.update(env)

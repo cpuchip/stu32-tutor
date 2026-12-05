@@ -61,6 +61,13 @@ X shows <disp v="S01">12.0000</disp>, the sum of 7 and 5.
 ENTER copies the 7 up into Y. The 5 you type next replaces the copy left in X, so Y holds 7 and X
 holds 5. The + key then adds Y and X and puts the sum in X.
 
+The stack below presses the same keys, one at a time. Step through them and watch the four rows, X at the bottom:
+ENTER copies X up into Y, and + adds Y and X into X.
+
+```widget W01 stack
+keys: S01
+```
+
 If you type a wrong digit, the ← key (backspace) takes it back. Here 56 was typed in place of 5,
 and ← removes the 6 before the +:
 

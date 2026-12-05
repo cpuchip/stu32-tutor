@@ -53,6 +53,8 @@ DISP = re.compile(r'<disp v="([^"]+)"(?: kind="(view|prompt|message|entry|status
 DISP_ANY = re.compile(r'<disp((?:\s+[a-z]+="[^"]*")*)\s*>(.*?)</disp>', re.S)
 # A widget's quote, in the form mode_view writes it: kept in the view for the page, checked by tools/widgets.py.
 WIDGET_DISP = re.compile(r'<disp v="[^"]*" kind="widget" k="[^"]*">.*?</disp>', re.S)
+# A widget block, fence to fence: its shows: lines are readouts widget_keyrun keys on the calculator (T249 batch 1).
+WIDGET_FENCE_BLOCK = re.compile(r"^[ \t]*```widget[ \t][^\n]*\n.*?^[ \t]*```[ \t]*$", re.M | re.S)
 ATTR = re.compile(r'([a-z]+)="([^"]*)"')
 MODE_SPAN = re.compile(r'<mode m="([^"]*)">(.*?)</mode>', re.S)
 ENTRY_SPAN = re.compile(r'<entry e="([^"]*)">(.*?)</entry>', re.S)
@@ -1199,6 +1201,96 @@ class Lesson:
         e.update(env or {})
         return subprocess.run(cmd, capture_output=True, text=True, env=e, encoding="utf-8")
 
+    def keyed_x(self, setup, keys):
+        """The X line keyrun prints after keys, from a fresh calculator given the setup: (kind, text)."""
+        with tempfile.NamedTemporaryFile("w", suffix=".seq", delete=False, encoding="utf-8") as t:
+            t.write(f"setup\t{setup}\nW\t{keys}\n")
+        try:
+            r = self.run(f"{self.core}/build/keyrun", "--sequence", t.name)
+        finally:
+            os.unlink(t.name)
+        for line in r.stdout.splitlines():
+            p = line.split("\t")
+            if p[0] == "X" and len(p) == 4 and p[1] == "W":
+                return p[2], p[3]
+        return "none", (r.stdout + r.stderr).strip()[-200:]
+
+    def widget_keyrun(self, body, meta, setup_t, digits):
+        """T249 batch 1: each widget's function and readouts keyed on the calculator, in RPN and in algebraic entry,
+        each from a fresh calculator (a message carries over to the next line, tutor #20494). The calculator's printed
+        X must agree with Python within half a unit in the display's last place, and a shows: line must be that printed
+        text exactly (abacus #20484, #20488). A stack widget replays a block in RPN only."""
+        import math
+        import exprs
+        import widgets
+        found = list(widgets.WIDGET.finditer(body))
+        if not found or digits is None:
+            return
+        offers_alg = "alg" in lesson_entries(meta, meta.get("modes", "33s 35s STU").split())[0]
+        st = " ".join(setup_t.split())
+        keyed = 0
+        for m in found:
+            wid, name, text = m.group(1), m.group(2), m.group(3)
+            params, shows = {}, {}
+            for line in text.splitlines():
+                k, _, v = line.strip().partition(":")
+                if k.strip() == "shows":
+                    sk, _, sv = v.partition("|")
+                    shows[sk.strip()] = sv.strip()
+                elif k.strip():
+                    params[k.strip()] = v.strip()
+            if name == "stack":
+                if offers_alg:
+                    self.bad(f"widget {wid}: a stack replays RPN only, and this lesson offers algebraic entry")
+                continue
+            unit = params.get("unit")
+            checks = []                                     # (what, tree, shows key or None)
+            if name in ("secant-tangent", "riemann"):
+                f = exprs.parse(params["f"])
+                if name == "secant-tangent":
+                    a, h = float(params["a"]), float(params["h"])
+                    lo, hi = a - abs(h), a + abs(h)
+                    fa, fh = exprs.substitute(f, a), exprs.substitute(f, a + h)
+                    checks.append(("the slope at the start h", ("/", ("-", fh, fa), ("num", h, exprs.number_keys(h))), "slope"))
+                else:
+                    lo, hi = float(params["a"]), float(params["b"])
+                    n = int(float(params["n"]))
+                    if n <= 60:                             # the total as one keyed sum; past 60 the page keys it
+                        w = (hi - lo) / n
+                        at = {"right": 1.0, "left": 0.0, "mid": 0.5}[params.get("side", "right")]
+                        terms = [exprs.substitute(f, lo + (k + at) * w) for k in range(n)]
+                        tot = terms[0]
+                        for t in terms[1:]:
+                            tot = ("+", tot, t)
+                        checks.append(("the total at the start n", ("*", tot, ("num", w, exprs.number_keys(w))), "total"))
+                for j in range(5):
+                    x = round(lo + (hi - lo) * j / 4, 6)
+                    checks.append((f"f at x = {x:g}", exprs.substitute(f, x), None))
+            elif name == "unit-circle":
+                ang = float(params["angle"])
+                arg = ("num", ang, exprs.number_keys(ang)) if ang >= 0 else ("neg", ("num", -ang, exprs.number_keys(-ang)))
+                checks += [("cos", ("fn", "cos", arg), "cos"), ("sin", ("fn", "sin", arg), "sin")]
+            else:
+                continue
+            for entry in ("rpn", "alg"):
+                if "{entry}" in st:
+                    setup = st.replace("{mode}", "STU").replace("{entry}", ENTRIES[entry])
+                else:
+                    setup = st.replace("{mode}", f"STU BLUE MODE {ENTRIES[entry]}")
+                if unit:
+                    setup += f" BLUE ∡MODE {'RAD' if unit == 'rad' else 'DEG'}"
+                for what, tree, sk in checks:
+                    want = exprs.value(tree, 0.0) if name != "unit-circle" else \
+                        getattr(math, tree[1])(math.radians(float(params["angle"])) if unit != "rad" else float(params["angle"]))
+                    kind, got = self.keyed_x(setup, exprs.keys(tree, entry))
+                    keyed += 1
+                    if kind != "value" or not exprs.agrees(got, want, digits):
+                        self.bad(f"widget {wid}: {what} keyed in {entry} gives '{got}' ({kind}), Python {exprs.show(want, digits)}")
+                    elif sk and sk in shows and shows[sk] != got:
+                        self.bad(f"widget {wid}: shows {sk} '{shows[sk]}', but the calculator prints '{got}' ({entry})")
+        if keyed:
+            self.notes.append(f"widgets: {keyed} readouts keyed on the calculator, rpn and alg, agreeing with Python")
+
     def run_vectors(self, lines, env=None):
         with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8") as t:
             t.write("\n".join(lines) + "\n")
@@ -1310,10 +1402,15 @@ class Lesson:
         if "```widget" in body or 'kind="widget"' in body:
             import widgets
             here = os.path.dirname(os.path.abspath(__file__))
-            for p in widgets.problems(body, widgets.load_widgets(os.path.join(here, "WIDGETS")),
-                                      widgets.load_stars(os.path.join(here, "..", "data", "stars.tsv")),
-                                      other_ids={k.group(2) for k in KEYS_ANY.finditer(body)}):
+            keys_ids = {k.group(2) for k in KEYS_ANY.finditer(body)}
+            fix = re.match(r"FIX\s*(\d+)$", " ".join(meta.get("display", "").split()))
+            wbad = widgets.problems(body, widgets.load_widgets(os.path.join(here, "WIDGETS")),
+                                    widgets.load_stars(os.path.join(here, "..", "data", "stars.tsv")),
+                                    other_ids=keys_ids, keys_ids=keys_ids, digits=int(fix.group(1)) if fix else None)
+            for p in wbad:
                 self.bad(p)
+            if not wbad:
+                self.widget_keyrun(body, meta, setup_t, int(fix.group(1)) if fix else None)
         problems = []
         for mode, entry in lesson_pairs(meta):
             mode_view(body, mode, problems, entry)
@@ -1650,7 +1747,8 @@ class Lesson:
         # input ("a 7.25 item") is not a claim about the screen, so only such sentences count.
         m = SETTING.match(sorted(settings)[0]) if settings else None
         if m and m.group(1) == "FIX" and int(m.group(2)) > 0:
-            prose = WIDGET_DISP.sub("", DISP.sub("", KEYS_BLOCK.sub("", view)))
+            # a widget fence's shows: lines are its readouts, keyed on the calculator by widget_keyrun (T249)
+            prose = WIDGET_DISP.sub("", DISP.sub("", KEYS_BLOCK.sub("", WIDGET_FENCE_BLOCK.sub("", view))))
             fixed = re.compile(r"(?<![\d.])-?\d+\.\d{%d}(?!\d|\.\d)" % int(m.group(2)))
             for sentence in re.split(r"(?<=[.!?:])\s+", prose):
                 if SHOWS.search(sentence):

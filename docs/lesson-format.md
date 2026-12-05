@@ -52,8 +52,19 @@ variants, and is neither tried nor an item.
   widget's parameters (a number in a range, one of a few words, or a star), the epochs it takes and the keys its
   readout prints. primer's gate checks the page's widgets against the same file, both ways.
 - Every parameter the widget takes is given once, as `key: value`; `epoch:` is J2000 for a widget that takes a sidereal
-  time, or a date for one that precesses. A `star:` is an HR number in data/stars.tsv (the Yale Bright Star Catalogue's
-  rows for the stars lessons name).
+  time, or a date for one that precesses, and a widget that lists no epoch in tools/WIDGETS takes none. A `star:` is an
+  HR number in data/stars.tsv (the Yale Bright Star Catalogue's rows for the stars lessons name). A widget whose
+  parameters limit each other has a rule in widgets.py's RULES.
+- Two more parameter types (T249 batch 1). A `block` names a keys block of the same lesson, which the widget replays
+  (the stack, RPN only). An `expr` is a function of x in tools/exprs.py's grammar: numbers, x, `+ - * / ^`,
+  parentheses, and `sin cos tan sqrt ln exp`. `-x^2` is -(x²), `^` is right-associative, and there is no implicit
+  multiplication (`2*x`, not `2x`). An expr undefined anywhere the widget draws it is refused.
+- A widget whose readout is a number (secant-tangent, riemann, unit-circle) reads it at the lesson's FIX display.
+  check.py keys its function and its readouts on keyrun, in RPN and algebraic entry, each from a fresh calculator. The
+  calculator's printed X must agree with Python within half a unit in the display's last place, and a `shows:` line
+  must be the calculator's printed text exactly. So cos 90° is `0.0000`, never `-0.0000`, and a cosine near π/2 in
+  radians may print in SCI, as rpn-03 explains. riemann's integral is checked against tanh-sinh quadrature, whose
+  levels agree to a twentieth of the last place.
 - `shows: <key> | <text>` gives a figure the lesson may quote, as the readout prints it at the starting state the
   parameters set; the page's "Back to the lesson's view" returns a learner to that state.
 - A quote is `<disp v="W01" kind="widget" k="ra">18h 37m</disp>`, and must give that key's shows text exactly.

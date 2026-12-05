@@ -114,6 +114,20 @@ ask: Why do the sums come down toward 9 from above, and never below it?
 because: Each rectangle is as tall as the curve at its right end, and $x^{2}$ rises along every strip, so every rectangle sticks out above the curve; thinner strips stick out less.
 ```
 
+The rectangles below start as A01's three, with their total of <disp v="W01" kind="widget" k="total">14.0000</disp>.
+Slide the number of rectangles up and watch them hug the curve, and their total come down toward the area under it,
+<disp v="W01" kind="widget" k="integral">9.0000</disp>.
+
+```widget W01 riemann
+f: x^2
+a: 0
+b: 3
+n: 3
+side: right
+shows: total | 14.0000
+shows: integral | 9.0000
+```
+
 ## The built-in integral
 
 The calculator can estimate the integral itself. ∫, gold above 8, finds the integral of the expression
