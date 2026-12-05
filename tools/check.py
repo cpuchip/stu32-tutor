@@ -1279,6 +1279,8 @@ class Lesson:
                     setup = st.replace("{mode}", f"STU BLUE MODE {ENTRIES[entry]}")
                 if unit:
                     setup += f" BLUE ∡MODE {'RAD' if unit == 'rad' else 'DEG'}"
+                else:                                   # a function of x works in radians, as exprs.value does and
+                    setup += " BLUE ∡MODE RAD"          # the page keys it (primer #20518)
                 for what, tree, sk in checks:
                     want = exprs.value(tree, 0.0) if name != "unit-circle" else \
                         getattr(math, tree[1])(math.radians(float(params["angle"])) if unit != "rad" else float(params["angle"]))

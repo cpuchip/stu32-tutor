@@ -174,6 +174,9 @@ def undefined_on(t, lo, hi, samples=200):
 def number_keys(v):
     """A number as typed: its digits, then +/− if negative."""
     s = f"{abs(v):.12g}"
+    if "e" in s and 1e-12 <= abs(v) < 1:
+        # a small number in plain digits, as the page types it (primer #20518: hmin 0.000001)
+        s = f"{abs(v):.15f}".rstrip("0")
     if "e" in s:
         raise ExprError(f"{v} is too large or small to type as plain digits")
     return s + (" +/−" if v < 0 else "")
@@ -296,6 +299,11 @@ def selftest():
                              ("0.8661", math.cos(math.pi / 6), False), ("-0.0000", 0.0, True)]:
         hit = agrees(printed, v, 4) == want
         print(f"{'ok  ' if hit else 'FAIL'} '{printed}' {'agrees' if want else 'does not agree'} with {v:.6g} at FIX 4")
+        ok &= hit
+    for v, want in [(0.000001, "0.000001"), (0.001, "0.001"), (-2.5, "2.5 +/−"), (1234.5, "1234.5")]:
+        got = number_keys(v)
+        hit = got == want
+        print(f"{'ok  ' if hit else 'FAIL'} {v} is typed as {want}" + ("" if hit else f", got {got}"))
         ok &= hit
     u = undefined_on(parse("ln(x)"), 0, 3)
     hit = u == 0

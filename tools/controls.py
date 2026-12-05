@@ -1176,6 +1176,9 @@ GREENS_FOR.setdefault("der-01-the-derivative", []).extend([
      SECANT_W01 + "\n" + SECANT_W01.replace("W01", "W09").replace("f: 2*x^2", "f: -x^2").replace("slope | 6.0000", "slope | -3.0000")),
     ("a power read right to left, in rpn and alg", "lesson.md", SECANT_W01,
      SECANT_W01 + "\n" + SECANT_W01.replace("W01", "W09").replace("f: 2*x^2", "f: 2^x^2").replace("slope | 6.0000", "slope | 14.0000")),
+    # sin(x) keyed in radians, as Python works it, though the lesson's calculator starts in degrees (primer #20518)
+    ("a function with sin(x), keyed in radians", "lesson.md", SECANT_W01,
+     SECANT_W01 + "\n" + SECANT_W01.replace("W01", "W09").replace("f: 2*x^2", "f: sin(x)").replace("slope | 6.0000", "slope | 0.0678")),
 ])
 
 
