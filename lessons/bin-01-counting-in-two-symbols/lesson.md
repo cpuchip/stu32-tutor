@@ -50,7 +50,7 @@ When the ones place is full, it goes back to 0 and the next place gains a 1, jus
 | 8 | 1000 |
 
 ```item BN1A
-prompt: You are counting in binary and have reached 1011. What number do you write next?
+prompt: You are counting in binary and have reached 1011. What number comes next, in binary?
 topics: binary-counting
 answer: text
 calculator: no
