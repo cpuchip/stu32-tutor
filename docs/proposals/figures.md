@@ -16,7 +16,10 @@ They are not new. Each comes from a decision already made:
 3. **Motion only when the learner asks for it**, with reduced motion honoured. This is Michael's ruling, as abacus
    relayed it: motion only where things change, on tap (#8295). The counters move on +1 or on Play, never on
    their own.
-4. **Light**: under 10 KB of script per lesson across all its figures, so a phone loads it quickly.
+4. **Light**: under 10 KB of script per lesson across all its figures, counted gzipped as it goes over the wire,
+   the way the word-problems prototype was measured, so a phone loads it quickly. The binary counter is 3,865 B
+   gzipped (10,489 B as written), so bin-01's two counters, which share it, use about two fifths of the budget
+   (abacus #20475).
 5. **Every figure is a widget**: a line in tools/WIDGETS, a fenced block in the lesson, parameters checked by
    tools/widgets.py, and the page's drawing checked by primer's probe against an independent reference, with a
    planted fault that must fail. That is how the counters were done.
