@@ -60,19 +60,25 @@ def load_stars(path):
     return out
 
 
-def counter_rule(params):
-    """binary-counter (T249): places and start are whole numbers, and start fits in that many places."""
+def counter_rule(params, shows):
+    """binary-counter (T249): places and start are whole numbers, start fits in that many places, and its shows:
+    lines are what it shows at start: binary is start in that many places, value is start in tens (abacus #20320)."""
     out = []
     try:
         places, start = int(params.get("places", "")), int(params.get("start", ""))
     except ValueError:
         return ["places and start are whole numbers"]
     if not 0 <= start < 2 ** places:
-        out.append(f"start {start} does not fit in {places} places (0 to {2 ** places - 1})")
+        return [f"start {start} does not fit in {places} places (0 to {2 ** places - 1})"]
+    want = {"binary": format(start, f"0{places}b"), "value": str(start)}
+    for k, text in shows.items():
+        if k in want and text != want[k]:
+            out.append(f"shows {k} '{text}', but at start {start} in {places} places it shows '{want[k]}'")
     return out
 
 
-# A widget whose parameters limit each other: its rule, given the block's parameters, names what is wrong.
+# A widget whose parameters limit each other: its rule, given the block's parameters and shows: lines, names what is
+# wrong.
 RULES = {"binary-counter": counter_rule}
 
 
@@ -124,7 +130,7 @@ def problems(text, widgets, stars, other_ids=()):
         elif not (params["epoch"] in spec["epochs"] or ("date" in spec["epochs"] and DATE.match(params["epoch"]))):
             bad.append(f"widget {wid}: {name} takes epoch {' or '.join(sorted(spec['epochs']))}, not '{params['epoch']}'")
         if name in RULES:
-            bad += [f"widget {wid}: {p}" for p in RULES[name](params)]
+            bad += [f"widget {wid}: {p}" for p in RULES[name](params, shows)]
         for key, (typ, args) in spec["params"].items():
             if key not in params:
                 bad.append(f"widget {wid}: no {key}: line")
@@ -189,6 +195,12 @@ def selftest():
          "start 8 does not fit in 3 places"),
         ("a counter with a fraction of a place", counter.replace("places: 3", "places: 2.5"),
          "places and start are whole numbers"),
+        ("a counter's binary shows that is not its start", counter.replace("binary | 000", "binary | 001"),
+         "shows binary '001', but at start 0 in 3 places it shows '000'"),
+        ("a counter's value shows that is not its start", counter.replace("value | 0\n", "value | 1\n"),
+         "shows value '1', but at start 0 in 3 places it shows '0'"),
+        ("a counter's binary shows short of its places", counter.replace("binary | 000", "binary | 0"),
+         "shows binary '0', but at start 0 in 3 places it shows '000'"),
     ]
     clean = problems(good, widgets, stars) + problems(counter, widgets, stars)
     ok = not clean
