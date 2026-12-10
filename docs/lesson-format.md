@@ -66,6 +66,19 @@ variants, and is neither tried nor an item.
   must be the calculator's printed text exactly. So cos 90° is `0.0000`, never `-0.0000`, and a cosine near π/2 in
   radians may print in SCI, as rpn-03 explains. riemann's integral is checked against tanh-sinh quadrature, whose
   levels agree to a twentieth of the last place.
+- Batch 2 (T249, A211) adds three of each kind. tens-counter, number-line and fraction-pies load no calculator:
+  widgets.py works out their readouts exactly, and a `shows:` line must be that text (number-line's end with the
+  lesson's minus, −3). two-points, compounding and closing-in are keyed as above: two-points' slope and intercept
+  (and, with the second point dragged to the first's x, the message DIVIDE BY 0 the page shows), every rung of
+  compounding's ladder with e to the rate, and every row closing-in adds, never f at a itself. two-points' rise and
+  run print a hyphen for minus, as the calculator's slope beside them does.
+- `mark: <key> | ≈` (batch 2, abacus #21719): STU's home draws ≈ before a number the calculator has rounded, and a
+  keyed widget's page draws the same mark beside its readout, outside the text. The line says the readout at the
+  start state carries it; no line says it does not. check.py holds each readout to keyrun's XMARK in STU with RPN
+  entry, the reader's default (primer measured no mark in ALG, #21723), and primer's probe holds every mark the page
+  draws to its core. Only a keyed widget takes a mark line. A marked readout is quoted as a keys display is: bare
+  inside `<mode m="33s,35s">`, and as `≈0.8660` inside `<mode m="STU">` (trig-03's cos 30°); a bare quote where STU
+  is among the modes, a ≈ where it is not, and any marked quote in a lesson with algebraic entry are refused.
 - `shows: <key> | <text>` gives a figure the lesson may quote, as the readout prints it at the starting state the
   parameters set; the page's "Back to the lesson's view" returns a learner to that state.
 - A quote is `<disp v="W01" kind="widget" k="ra">18h 37m</disp>`, and must give that key's shows text exactly.

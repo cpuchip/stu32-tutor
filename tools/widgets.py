@@ -28,6 +28,7 @@ WIDGET_FENCE = re.compile(r"^[ \t]*```widget\b.*$", re.M)
 QUOTE = re.compile(r'<disp((?:\s+[a-z]+="[^"]*")*)\s*>(.*?)</disp>', re.S)
 ATTR = re.compile(r'([a-z]+)="([^"]*)"')
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}$")
+MODE_SPAN = re.compile(r'<mode m="([^"]*)">(.*?)</mode>', re.S)    # as check.py's
 
 
 def load_widgets(path):
@@ -210,17 +211,135 @@ def circle_rule(params, shows, ctx=None):
     return _shows(shows, {"cos": math.cos(t), "sin": math.sin(t)}, (ctx or {}).get("digits"))
 
 
+def _whole(params, *keys):
+    """The parameters as whole numbers, or None if one is missing or not whole (the type checks name a missing one)."""
+    try:
+        vals = [float(params[k]) for k in keys]
+    except (KeyError, ValueError):
+        return None
+    return [int(v) for v in vals] if all(v == int(v) for v in vals) else None
+
+
+def signed(n):
+    """A whole number with the lesson's minus sign (U+2212), as a widget with no calculator prints it."""
+    return f"−{-n}" if n < 0 else str(n)
+
+
+def _exact(shows, want):
+    """Each shows: line against the exact text a widget with no calculator prints (T249 batch 2)."""
+    return [f"shows {k} '{shows[k]}', but it shows '{v}'" for k, v in want.items() if k in shows and shows[k] != v]
+
+
+def tens_rule(params, shows, ctx=None):
+    """tens-counter (T249 batch 2): places and start whole, start fits in that many places, and shows digits is start
+    with zeros in front."""
+    v = _whole(params, "places", "start")
+    if v is None:
+        return ["places and start are whole numbers"]
+    places, start = v
+    if not 0 <= start < 10 ** places:
+        return [f"start {start} does not fit in {places} places (0 to {10 ** places - 1})"]
+    return _exact(shows, {"digits": format(start, f"0{places}d")})
+
+
+def line_rule(params, shows, ctx=None):
+    """number-line (T249 batch 2): whole numbers, lo below hi by at most 24 steps (a phone's width), a step that is
+    not 0, start and end on the line; end is start plus step (add) or start minus step (take)."""
+    v = _whole(params, "lo", "hi", "start", "step")
+    if v is None:
+        return ["lo, hi, start and step are whole numbers"]
+    lo, hi, start, step = v
+    end = start + step if params.get("op") == "add" else start - step
+    if not lo < hi <= lo + 24:
+        return [f"the line {lo} to {hi} is not lo below hi by at most 24 steps"]
+    if step == 0:
+        return ["step is 0, so the marker does not move"]
+    off = [f"{k} {x}" for k, x in (("start", start), ("end", end)) if not lo <= x <= hi]
+    if off:
+        return [f"{' and '.join(off)} off the line {lo} to {hi}"]
+    return _exact(shows, {"end": signed(end)})
+
+
+def points_rule(params, shows, ctx=None):
+    """two-points (T249 batch 2): whole-number points with x1 != x2 at the start; rise and run exact, slope and
+    intercept within half a unit of the display (their text is the calculator's, keyed by check.py)."""
+    v = _whole(params, "x1", "y1", "x2", "y2")
+    if v is None:
+        return ["x1, y1, x2 and y2 are whole numbers"]
+    x1, y1, x2, y2 = v
+    if x1 == x2:
+        return [f"x1 and x2 are both {x1}: the line starts straight up, with no slope (the learner may drag there)"]
+    out = _exact(shows, {"rise": str(y2 - y1), "run": str(x2 - x1)})    # a hyphen, as the slope beside them (primer #21717)
+    m = (y2 - y1) / (x2 - x1)
+    return out + _shows(shows, {"slope": m, "intercept": y1 - m * x1}, (ctx or {}).get("digits"))
+
+
+def pies_rule(params, shows, ctx=None):
+    """fraction-pies (T249 batch 2): whole numbers, top at most bottom; shows cut is top × by over bottom × by."""
+    v = _whole(params, "top", "bottom", "by")
+    if v is None:
+        return ["top, bottom and by are whole numbers"]
+    top, bottom, by = v
+    if top > bottom:
+        return [f"top {top} is more than bottom {bottom}: more pieces shaded than the pie has"]
+    return _exact(shows, {"cut": f"{top * by}/{bottom * by}"})
+
+
+def compounding_rule(params, shows, ctx=None):
+    """compounding (T249 batch 2): shows factor is (1 + rate/n)^n and limit is e^rate, at the lesson's display."""
+    try:
+        rate, n = _num(params, "rate", "n")
+    except (KeyError, ValueError):
+        return []
+    return _shows(shows, {"factor": (1 + rate / n) ** n, "limit": math.exp(rate)}, (ctx or {}).get("digits"))
+
+
+def closing_rows(a, h, hmin, side):
+    """The x of each row, in the order the taps add them: h, h/10, ... down to hmin, from above, below or both."""
+    out, d = [], h
+    while d >= hmin * (1 - 1e-9):
+        out += [a + d] * (side in ("above", "both")) + [a - d] * (side in ("below", "both"))
+        d /= 10
+    return out
+
+
+def closing_rule(params, shows, ctx=None):
+    """closing-in (T249 batch 2): hmin above 0 and at most h (the ranges allow 7 distances at most, a tap each), f
+    defined at every row; shows value is f at the first row. f is never worked out at a itself."""
+    try:
+        a, h, hmin = _num(params, "a", "h", "hmin")
+    except (KeyError, ValueError):
+        return []
+    if not 0 < hmin <= h:
+        return [f"hmin {hmin:g} is not above 0 and at most h {h:g}"]
+    try:
+        f = exprs.parse(params["f"])
+    except (KeyError, exprs.ExprError):
+        return []                                   # the type checks name it
+    rows = closing_rows(a, h, hmin, params.get("side", "both"))
+    for x in rows:
+        if exprs.undefined_on(f, x, x, samples=1) is not None:
+            return [f"f is undefined at the row x = {x:g}"]
+    return _shows(shows, {"value": exprs.value(f, rows[0])}, (ctx or {}).get("digits"))
+
+
 # A widget whose parameters limit each other: its rule, given the block's parameters, its shows: lines and the
 # lesson's context (the display's FIX digits), names what is wrong.
 RULES = {"binary-counter": counter_rule, "secant-tangent": secant_rule, "riemann": riemann_rule,
-         "unit-circle": circle_rule}
+         "unit-circle": circle_rule, "tens-counter": tens_rule, "number-line": line_rule, "two-points": points_rule,
+         "fraction-pies": pies_rule, "compounding": compounding_rule, "closing-in": closing_rule}
+# The widgets whose readouts are the calculator's own text, keyed by check.py's widget_keyrun: only they take a
+# mark: line, and check.py holds each readout's XMARK on keyrun to the fence's mark (none when it has no line).
+KEYED = ("secant-tangent", "riemann", "unit-circle", "two-points", "compounding", "closing-in")
 
 
-def problems(text, widgets, stars, other_ids=(), keys_ids=(), digits=None):
+def problems(text, widgets, stars, other_ids=(), keys_ids=(), digits=None, modes=("33s", "35s", "STU"),
+             entries=("rpn",)):
     """The problems with a lesson's widget blocks and its widget quotes. other_ids: the IDs a widget may not take (the
     keys blocks', or a no-device lesson's items'); keys_ids: the keys blocks a `block` parameter may name; digits: the
-    lesson's FIX display, for the readouts (T249 batch 1)."""
-    bad, blocks = [], {}
+    lesson's FIX display, for the readouts (T249 batch 1); modes and entries: the lesson's, for a marked readout's
+    quotes (batch 2)."""
+    bad, blocks, marks_of = [], {}, {}
     found = list(WIDGET.finditer(text))
     if len(found) != len(WIDGET_FENCE.findall(text)):
         bad.append("a widget fence not in the form ```widget ID name ... ```")
@@ -232,7 +351,7 @@ def problems(text, widgets, stars, other_ids=(), keys_ids=(), digits=None):
             bad.append(f"widget {wid}: '{name}' is not a widget in tools/WIDGETS")
             continue
         spec = widgets[name]
-        params, shows = {}, {}
+        params, shows, marks = {}, {}, {}
         for line in body.splitlines():
             if not line.strip():
                 continue
@@ -240,6 +359,16 @@ def problems(text, widgets, stars, other_ids=(), keys_ids=(), digits=None):
             key, val = key.strip(), val.strip()
             if not sep or not val:
                 bad.append(f"widget {wid}: '{line.strip()}' is not a key: value line")
+            elif key == "mark":                     # T249 batch 2 (abacus #21719): the ≈ STU draws before a readout
+                mk, bar, mtext = (x.strip() for x in val.partition("|"))
+                if name not in KEYED:
+                    bad.append(f"widget {wid}: {name}'s readouts are not the calculator's, so it takes no mark: line")
+                elif not bar or mtext != "≈":
+                    bad.append(f"widget {wid}: mark: is a shows key, a |, and ≈ ('{val}')")
+                elif mk in marks:
+                    bad.append(f"widget {wid}: mark '{mk}' twice")
+                else:
+                    marks[mk] = mtext
             elif key == "shows":
                 sk, bar, stext = val.partition("|")
                 sk, stext = sk.strip(), stext.strip()
@@ -265,6 +394,9 @@ def problems(text, widgets, stars, other_ids=(), keys_ids=(), digits=None):
             bad.append(f"widget {wid}: no epoch: line (J2000, or a date for a widget that precesses)")
         elif not (params["epoch"] in spec["epochs"] or ("date" in spec["epochs"] and DATE.match(params["epoch"]))):
             bad.append(f"widget {wid}: {name} takes epoch {' or '.join(sorted(spec['epochs']))}, not '{params['epoch']}'")
+        for mk in marks:
+            if mk not in shows:
+                bad.append(f"widget {wid}: mark '{mk}' has no shows: line")
         if name in RULES:
             bad += [f"widget {wid}: {p}" for p in RULES[name](params, shows, {"digits": digits})]
         for key, (typ, args) in spec["params"].items():
@@ -292,20 +424,39 @@ def problems(text, widgets, stars, other_ids=(), keys_ids=(), digits=None):
                 except exprs.ExprError as e:
                     bad.append(f"widget {wid}: {key}: {e}")
         blocks[wid] = shows
+        marks_of[wid] = marks
+    # The <mode> spans around each quote: a marked readout (batch 2) is quoted bare where STU is not among the modes,
+    # and as ≈ and the text where STU is the only one, as a keys display is (abacus #21719).
+    spans = [(m.start(), m.end(), set(x.strip() for x in m.group(1).split(","))) for m in MODE_SPAN.finditer(text)]
     for q in QUOTE.finditer(text):
         a = dict(ATTR.findall(q.group(1)))
         if a.get("kind") != "widget":
             continue
         wid, k = a.get("v", ""), a.get("k")
+        tag = f'<disp v="{wid}" kind="widget" k="{k}">'
         if wid not in blocks:
             bad.append(f'<disp v="{wid}" kind="widget">: no widget block {wid} in the lesson')
         elif k is None:
             bad.append(f'<disp v="{wid}" kind="widget">: no k= naming the shows key it quotes')
         elif k not in blocks[wid]:
-            bad.append(f'<disp v="{wid}" kind="widget" k="{k}">: the widget has no shows: line for {k}')
-        elif q.group(2) != blocks[wid][k]:
-            bad.append(f'<disp v="{wid}" kind="widget" k="{k}">: the prose quotes \'{q.group(2)}\', '
-                       f"the widget shows '{blocks[wid][k]}'")
+            bad.append(f'{tag}: the widget has no shows: line for {k}')
+        elif k not in marks_of.get(wid, {}):
+            if q.group(2) != blocks[wid][k]:
+                bad.append(f"{tag}: the prose quotes '{q.group(2)}', the widget shows '{blocks[wid][k]}'")
+        else:
+            here = next((s for b, e, s in spans if b <= q.start() < e), set(modes)) & set(modes)
+            if "alg" in entries:
+                bad.append(f"{tag}: a marked readout in a lesson with algebraic entry, where ALG draws no mark (#21723)")
+            elif q.group(2) == "≈" + blocks[wid][k]:
+                if here != {"STU"}:
+                    bad.append(f"{tag}: the prose quotes ≈ where the modes are {' '.join(sorted(here))}: only STU "
+                               f"draws it, so put the quote in <mode m=\"STU\">")
+            elif q.group(2) == blocks[wid][k]:
+                if "STU" in here:
+                    bad.append(f"{tag}: STU draws ≈ before {k}, and the prose quotes it bare there: quote it as "
+                               f"≈{blocks[wid][k]} in <mode m=\"STU\">")
+            else:
+                bad.append(f"{tag}: the prose quotes '{q.group(2)}', the widget shows '{blocks[wid][k]}'")
     return bad
 
 
@@ -376,6 +527,87 @@ def selftest():
         ("a degree-sized angle in radians", circ.replace("unit: deg", "unit: rad"), "angle 30 is outside -12.5664 to 12.5664 for rad"),
         ("a sine that is not the sine", circ.replace("sin | 0.5000", "sin | 0.5001"), "shows sin '0.5001', but it works out to 0.5000"),
         ("a readout in a lesson with no FIX display", circ, "the lesson has no FIX display"),
+    ]
+    # T249 batch 2: three with no calculator (exact text) and three with one (FIX 4, keyed by check.py)
+    tens = "```widget W07 tens-counter\nplaces: 4\nstart: 5000\nshows: digits | 5000\n```\n"
+    nline = "```widget W08 number-line\nlo: -8\nhi: 6\nstart: 5\nop: add\nstep: -8\nshows: end | −3\n```\n"
+    pts = ("```widget W09 two-points\nx1: 3\ny1: 9\nx2: 5\ny2: 13\nshows: rise | 4\nshows: run | 2\n"
+           "shows: slope | 2.0000\nshows: intercept | 3.0000\n```\n")
+    pies = "```widget W10 fraction-pies\ntop: 1\nbottom: 2\nby: 2\nshows: cut | 2/4\n```\n"
+    comp = "```widget W11 compounding\nrate: 1\nn: 12\nshows: factor | 2.6130\nshows: limit | 2.7183\n```\n"
+    close = ("```widget W12 closing-in\nf: (x^2-1)/(x-1)\na: 1\nh: 0.1\nhmin: 0.000001\nside: both\n"
+             "shows: value | 2.1000\n```\n")
+    b2 = all(n in widgets for n in ("tens-counter", "number-line", "two-points", "fraction-pies", "compounding",
+                                    "closing-in"))
+    greens += [] if not b2 else [
+        tens, nline, pts, pies, comp, close,
+        tens.replace("start: 5000", "start: 374").replace("digits | 5000", "digits | 0374"),
+        nline.replace("lo: -8\nhi: 6\nstart: 5\nop: add", "lo: -6\nhi: 4\nstart: -4\nop: take")
+        .replace("step: -8", "step: -6").replace("end | −3", "end | 2"),
+        pts.replace("x1: 3\ny1: 9\nx2: 5\ny2: 13", "x1: 0\ny1: 10\nx2: 5\ny2: 0").replace("rise | 4", "rise | -10")
+        .replace("run | 2", "run | 5").replace("slope | 2.0000", "slope | -2.0000").replace("intercept | 3.0000", "intercept | 10.0000"),
+        comp.replace("rate: 1\nn: 12", "rate: 0.06\nn: 365").replace("factor | 2.6130", "factor | 1.0618")
+        .replace("limit | 2.7183", "limit | 1.0618"),
+        close.replace("side: both", "side: below").replace("value | 2.1000", "value | 1.9000"),
+    ]
+    plants += [] if not b2 else [
+        ("a tens-counter start that does not fit its places", tens.replace("start: 5000", "start: 10000"),
+         "start 10000 does not fit in 4 places"),
+        ("a tens-counter with a fraction of a place", tens.replace("places: 4", "places: 2.5"),
+         "places and start are whole numbers"),
+        ("a tens-counter's digits without the zeros in front", tens.replace("start: 5000", "start: 374")
+         .replace("digits | 5000", "digits | 374"), "shows digits '374', but it shows '0374'"),
+        ("a number line's end that took where it added", nline.replace("end | −3", "end | 13"),
+         "shows end '13', but it shows '−3'"),
+        ("a number line's end with a hyphen for the minus", nline.replace("end | −3", "end | -3"),
+         "shows end '-3', but it shows '−3'"),
+        ("a number line whose end is off the line", nline.replace("op: add", "op: take"), "end 13 off the line -8 to 6"),
+        ("a number line whose start is off the line", nline.replace("start: 5", "start: 7"), "start 7 off the line"),
+        ("a number line too long for a phone", nline.replace("lo: -8", "lo: -20"), "at most 24 steps"),
+        ("a number line step of 0", nline.replace("step: -8", "step: 0"), "step is 0"),
+        ("a number line on a fraction", nline.replace("start: 5", "start: 4.5"), "are whole numbers"),
+        ("two points with the same x at the start", pts.replace("x2: 5", "x2: 3"), "x1 and x2 are both 3"),
+        ("a slope that is run over rise", pts.replace("slope | 2.0000", "slope | 0.5000"),
+         "shows slope '0.5000', but it works out to 2.0000"),
+        ("a rise taken the other way round", pts.replace("rise | 4", "rise | -4"), "shows rise '-4', but it shows '4'"),
+        ("a rise with the lesson's minus where the slope beside it has a hyphen",
+         pts.replace("x1: 3\ny1: 9\nx2: 5\ny2: 13", "x1: 0\ny1: 10\nx2: 5\ny2: 0").replace("rise | 4", "rise | −10")
+         .replace("run | 2", "run | 5").replace("slope | 2.0000", "slope | -2.0000")
+         .replace("intercept | 3.0000", "intercept | 10.0000"), "shows rise '−10', but it shows '-10'"),
+        ("an intercept that is y1", pts.replace("intercept | 3.0000", "intercept | 9.0000"),
+         "shows intercept '9.0000', but it works out to 3.0000"),
+        ("more pieces shaded than the pie has", pies.replace("top: 1", "top: 3"), "top 3 is more than bottom 2"),
+        ("a cut that cut only the bottom", pies.replace("cut | 2/4", "cut | 1/4"), "shows cut '1/4', but it shows '2/4'"),
+        ("a factor at another rung of the ladder", comp.replace("n: 12", "n: 365"),
+         "shows factor '2.6130', but it works out to 2.7146"),
+        ("a limit that is not e to the rate", comp.replace("limit | 2.7183", "limit | 2.7182"),
+         "shows limit '2.7182', but it works out to 2.7183"),
+        ("an n off the ladder", comp.replace("n: 12", "n: 100"), "not one of"),
+        ("an hmin above h", close.replace("hmin: 0.000001", "hmin: 0.5"), "is not above 0 and at most h"),
+        ("a value from below where the rows start above", close.replace("value | 2.1000", "value | 1.9000"),
+         "shows value '1.9000', but it works out to 2.1000"),
+        ("a row where f has no value", close.replace("f: (x^2-1)/(x-1)\na: 1", "f: ln(x)\na: 0"),
+         "f is undefined at the row x = -0.1"),
+        ("a mark on a widget with no calculator", tens.replace("shows: digits", "mark: digits | ≈\nshows: digits"),
+         "takes no mark: line"),
+        ("a mark that is not ≈", comp.replace("shows: factor", "mark: factor | ~\nshows: factor"), "a |, and ≈"),
+        ("a mark for a readout with no shows line", comp.replace("shows: limit | 2.7183\n", "mark: limit | ≈\n"),
+         "mark 'limit' has no shows: line"),
+        ("a mark given twice", comp.replace("shows: factor", "mark: factor | ≈\nmark: factor | ≈\nshows: factor"),
+         "mark 'factor' twice"),
+    ]
+    greens += [] if not b2 else [comp.replace("shows: factor", "mark: factor | ≈\nshows: factor")]
+    # a marked readout's quotes: bare outside STU, ≈ in STU only (abacus #21719)
+    mcirc = circ.replace("shows: cos", "mark: cos | ≈\nshows: cos")
+    split = ('At 30 degrees P is <mode m="33s,35s"><disp v="W06" kind="widget" k="cos">0.8660</disp></mode>'
+             '<mode m="STU"><disp v="W06" kind="widget" k="cos">≈0.8660</disp></mode> across.\n')
+    greens += [] if not b2 else [mcirc + split]
+    plants += [] if not b2 else [
+        ("a marked readout quoted bare where STU is among the modes", mcirc + 'P is <disp v="W06" kind="widget" k="cos">0.8660</disp>.\n',
+         "STU draws ≈ before cos, and the prose quotes it bare there"),
+        ("a marked readout quoted with ≈ in the 33s mode", mcirc + split.replace('m="33s,35s"><disp v="W06" kind="widget" k="cos">0.8660',
+         'm="33s,35s"><disp v="W06" kind="widget" k="cos">≈0.8660'), "the prose quotes ≈ where the modes are 33s 35s"),
+        ("an unmarked readout quoted with ≈", circ + split, "the prose quotes '≈0.8660', the widget shows '0.8660'"),
     ]
     clean = [p for g in greens for p in problems(g, widgets, stars, keys_ids=("S01",), digits=4)]
     ok = not clean

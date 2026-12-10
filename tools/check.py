@@ -1216,6 +1216,9 @@ class Lesson:
             r = self.run(f"{self.core}/build/keyrun", "--sequence", t.name)
         finally:
             os.unlink(t.name)
+        # STU's ≈ before X's number (unit 096), kept for the caller: "" for none, None if keyrun printed no XMARK
+        self.xmark = next(("" if p[2] == "-" else p[2] for p in (l.split("\t") for l in r.stdout.splitlines())
+                           if p[0] == "XMARK" and len(p) == 3 and p[1] == "W"), None)
         for line in r.stdout.splitlines():
             p = line.split("\t")
             if p[0] == "X" and len(p) == 4 and p[1] == "W":
@@ -1236,14 +1239,17 @@ class Lesson:
         offers_alg = "alg" in lesson_entries(meta, meta.get("modes", "33s 35s STU").split())[0]
         st = " ".join(setup_t.split())
         keyed = 0
+
+        def num(v):                                     # a number as a tree, a negative one typed with +/−
+            return ("neg", ("num", -v, exprs.number_keys(-v))) if v < 0 else ("num", v, exprs.number_keys(v))
         for m in found:
             wid, name, text = m.group(1), m.group(2), m.group(3)
-            params, shows = {}, {}
+            params, shows, marks = {}, {}, {}
             for line in text.splitlines():
                 k, _, v = line.strip().partition(":")
-                if k.strip() == "shows":
+                if k.strip() in ("shows", "mark"):
                     sk, _, sv = v.partition("|")
-                    shows[sk.strip()] = sv.strip()
+                    (shows if k.strip() == "shows" else marks)[sk.strip()] = sv.strip()
                 elif k.strip():
                     params[k.strip()] = v.strip()
             if name == "stack":
@@ -1277,6 +1283,27 @@ class Lesson:
                 ang = float(params["angle"])
                 arg = ("num", ang, exprs.number_keys(ang)) if ang >= 0 else ("neg", ("num", -ang, exprs.number_keys(-ang)))
                 checks += [("cos", ("fn", "cos", arg), "cos"), ("sin", ("fn", "sin", arg), "sin")]
+            elif name == "two-points":                  # T249 batch 2: the slope and intercept, as L01 and L03 key them
+                x1, y1, x2, y2 = (float(params[k]) for k in ("x1", "y1", "x2", "y2"))
+                slope = ("/", ("-", num(y2), num(y1)), ("-", num(x2), num(x1)))
+                checks += [("the slope", slope, "slope"),
+                           ("the intercept", ("-", num(y1), ("*", slope, num(x1))), "intercept")]
+                # dragged to x1's x, the run is 0: the page shows the calculator's message (abacus #21714)
+                flat = ("/", ("-", num(y2), num(y1)), ("-", num(x1), num(x1)))
+                checks.append(("the slope with x2 dragged to x1", flat, "DIVIDE BY 0"))
+            elif name == "compounding":                 # every rung of the ladder; factor at the start rung, and e^rate
+                rate, n0 = float(params["rate"]), float(params["n"])
+                for n in widgets.load_widgets(os.path.join(os.path.dirname(os.path.abspath(__file__)), "WIDGETS")
+                                              )["compounding"]["params"]["n"][1]:
+                    tree = ("^", ("+", num(1.0), ("/", num(rate), num(float(n)))), num(float(n)))
+                    checks.append((f"the factor at n = {n}", tree, "factor" if float(n) == n0 else None))
+                checks.append(("e to the rate", ("fn", "exp", num(rate)), "limit"))
+            elif name == "closing-in":                  # every row the taps add, f never at a itself
+                f = exprs.parse(params["f"])
+                rows = widgets.closing_rows(float(params["a"]), float(params["h"]), float(params["hmin"]),
+                                            params.get("side", "both"))
+                for j, x in enumerate(rows):
+                    checks.append((f"f at the row x = {x:.12g}", exprs.substitute(f, round(x, 12)), "value" if j == 0 else None))
             else:
                 continue
             for entry in ("rpn", "alg"):
@@ -1289,6 +1316,12 @@ class Lesson:
                 else:                                   # a function of x works in radians, as exprs.value does and
                     setup += " BLUE ∡MODE RAD"          # the page keys it (primer #20518)
                 for what, tree, sk in checks:
+                    if sk == "DIVIDE BY 0":
+                        kind, got = self.keyed_x(setup, exprs.keys(tree, entry))
+                        keyed += 1
+                        if (kind, got) != ("message", "DIVIDE BY 0"):
+                            self.bad(f"widget {wid}: {what} keyed in {entry} gives '{got}' ({kind}), not the message DIVIDE BY 0")
+                        continue
                     want = exprs.value(tree, 0.0) if name != "unit-circle" else \
                         getattr(math, tree[1])(math.radians(float(params["angle"])) if unit != "rad" else float(params["angle"]))
                     kind, got = self.keyed_x(setup, exprs.keys(tree, entry))
@@ -1297,6 +1330,13 @@ class Lesson:
                         self.bad(f"widget {wid}: {what} keyed in {entry} gives '{got}' ({kind}), Python {exprs.show(want, digits)}")
                     elif sk and sk in shows and shows[sk] != got:
                         self.bad(f"widget {wid}: shows {sk} '{shows[sk]}', but the calculator prints '{got}' ({entry})")
+                    elif entry == "rpn" and sk and sk in shows and self.xmark != marks.get(sk, ""):
+                        # T249 batch 2 (abacus #21719): the page draws the device's ≈ beside the readout, so the
+                        # fence's mark: line must be the mark STU's home draws. It states STU in RPN, the reader's
+                        # default: keyed in ALG, primer measured no XMARK at all (#21723), and primer's probe holds
+                        # the page's mark to its core in whichever entry the page is in.
+                        self.bad(f"widget {wid}: STU draws {repr(self.xmark) if self.xmark else 'no mark'} before {sk} "
+                                 f"({entry}), the fence {'≈' if marks.get(sk) else 'no mark'}")
         if keyed:
             self.notes.append(f"widgets: {keyed} readouts keyed on the calculator, rpn and alg, agreeing with Python")
 
@@ -1428,7 +1468,9 @@ class Lesson:
             fix = re.match(r"FIX\s*(\d+)$", " ".join(meta.get("display", "").split()))
             wbad = widgets.problems(body, widgets.load_widgets(os.path.join(here, "WIDGETS")),
                                     widgets.load_stars(os.path.join(here, "..", "data", "stars.tsv")),
-                                    other_ids=keys_ids, keys_ids=keys_ids, digits=int(fix.group(1)) if fix else None)
+                                    other_ids=keys_ids, keys_ids=keys_ids, digits=int(fix.group(1)) if fix else None,
+                                    modes=meta.get("modes", "33s 35s STU").split(),
+                                    entries=lesson_entries(meta, meta.get("modes", "33s 35s STU").split())[0])
             for p in wbad:
                 self.bad(p)
             if not wbad:

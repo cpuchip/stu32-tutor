@@ -122,6 +122,17 @@ ask: Why does 5000 have to borrow from its thousands for the ones column?
 because: Its tens and hundreds hold nothing, so a thousand is traded down one step at a time until the ones have ten.
 ```
 
+The counter below has four wheels, one for each place, and starts at <disp v="W01" kind="widget" k="digits">5000</disp>.
+Press −1 and watch the wheels. The ones have nothing to give, so the tens trade down, and the hundreds, and one of the
+thousands, all in one press: 4999. That is the trade above, 4 thousands, 9 hundreds, 9 tens and 10 ones, with one of
+the ones taken away. Press +1 and the carries roll it back to 5000.
+
+```widget W01 tens-counter
+places: 4
+start: 5000
+shows: digits | 5000
+```
+
 ## Estimating, to catch a slip
 
 A calculator does exactly what it is told, so a key missed in typing gives a wrong answer that looks

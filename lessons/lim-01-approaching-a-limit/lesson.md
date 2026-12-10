@@ -124,6 +124,20 @@ X shows <disp v="L04" m="33s,35s">1.9000</disp><disp v="L04" m="STU">≈1.9000</
 ÷ with a division by 0; if you try it, C clears the message and GOLD GTO . . frees the program, as
 before.)
 
+The figure below draws $f$, with a gap at $x = 1$ where it has no value. It starts with the rows at 1.1 and 0.9, with
+the values L01 and L04 gave. Each tap comes ten times closer to 1 from both
+sides, down to a millionth, and adds the two rows. The values close in on 2 from above and from below, and the
+points close in on the gap.
+
+```widget W01 closing-in
+f: (x^2-1)/(x-1)
+a: 1
+h: 0.1
+hmin: 0.000001
+side: both
+shows: value | 2.1000
+```
+
 A few values only suggest a limit; they cannot show that the values come as near to 2 as you like.
 Here the algebra settles it. $(x − 1) × (x + 1)$ is $x^{2} + x − x − 1$, which is $x^{2} − 1$. So wherever $x$ is not
 1, $f(x)$ is $(x − 1) × (x + 1)$ divided by $x − 1$, which is $x + 1$. Near 1, $x + 1$ is as near to 2 as you like.

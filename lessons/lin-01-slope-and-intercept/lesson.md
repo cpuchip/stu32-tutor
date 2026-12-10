@@ -180,6 +180,24 @@ Check it with the other point. At $x = 5$ the line should give 13:
 
 X shows <disp v="L04">13.0000</disp>. Both points are on the line.
 
+The two points below are (3, 9) and (5, 13), with the line through them. The rise is
+<disp v="G01" kind="widget" k="rise">4</disp>, the run <disp v="G01" kind="widget" k="run">2</disp>, the slope
+<disp v="G01" kind="widget" k="slope">2.0000</disp> and the intercept <disp v="G01" kind="widget" k="intercept">3.0000</disp>,
+where the line crosses the vertical axis. Drag either point and watch all four change. Move one point down past the
+other and the slope turns negative; give the two points the same $y$ and it is 0. Give them the same $x$ and the
+calculator has no slope to show, as the next section explains.
+
+```widget G01 two-points
+x1: 3
+y1: 9
+x2: 5
+y2: 13
+shows: rise | 4
+shows: run | 2
+shows: slope | 2.0000
+shows: intercept | 3.0000
+```
+
 ## Lines that fall, lines that are flat
 
 A line that falls to the right has a negative slope. Through (0, 10) and (5, 0), the rise is $0 − 10$

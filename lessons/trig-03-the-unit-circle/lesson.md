@@ -47,12 +47,13 @@ point P, and P's coordinates are the cosine and the sine of the angle: $\text{ac
 "Across" and "up" are coordinates, so they carry a sign: negative to the left of the y axis, and
 negative below the x axis.
 
-Turn the arm in the circle below and watch P move. At 30 degrees P is <disp v="W01" kind="widget" k="cos">0.8660</disp>
+Turn the arm in the circle below and watch P move. At 30 degrees P is <mode m="33s,35s"><disp v="W01" kind="widget" k="cos">0.8660</disp></mode><mode m="STU"><disp v="W01" kind="widget" k="cos">≈0.8660</disp></mode>
 across and <disp v="W01" kind="widget" k="sin">0.5000</disp> up: the cosine and the sine of 30 degrees.
 
 ```widget W01 unit-circle
 angle: 30
 unit: deg
+mark: cos | ≈
 shows: cos | 0.8660
 shows: sin | 0.5000
 ```

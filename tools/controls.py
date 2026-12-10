@@ -1199,7 +1199,8 @@ GREENS_FOR = {
 
 # T249 batch 1: the widgets (tools/widgets.py, tools/exprs.py and check.py's widget_keyrun; abacus #20484, #20488).
 SECANT_W01 = "```widget W01 secant-tangent\nf: 2*x^2\na: 1\nh: 1\nhmin: 0.001\nshows: slope | 6.0000\n```\n"
-CIRCLE_W01 = "```widget W01 unit-circle\nangle: 30\nunit: deg\nshows: cos | 0.8660\nshows: sin | 0.5000\n```\n"
+# trig-03's fence as it stands: batch 2 gave cos 30° its mark line (STU draws ≈ before 0.8660, tutor H131)
+CIRCLE_W01 = "```widget W01 unit-circle\nangle: 30\nunit: deg\nmark: cos | ≈\nshows: cos | 0.8660\nshows: sin | 0.5000\n```\n"
 CONTROLS_FOR["der-01-the-derivative"] += [
     ("a widget function with implicit multiplication", "lesson.md", "f: 2*x^2\n", "f: 2x^2\n", {},
      "widget W01: f: no implicit multiplication"),
@@ -1239,9 +1240,74 @@ GREENS_FOR.setdefault("der-01-the-derivative", []).extend([
      SECANT_W01 + "\n" + SECANT_W01.replace("W01", "W09").replace("f: 2*x^2", "f: -x^2").replace("slope | 6.0000", "slope | -3.0000")),
     ("a power read right to left, in rpn and alg", "lesson.md", SECANT_W01,
      SECANT_W01 + "\n" + SECANT_W01.replace("W01", "W09").replace("f: 2*x^2", "f: 2^x^2").replace("slope | 6.0000", "slope | 14.0000")),
-    # sin(x) keyed in radians, as Python works it, though the lesson's calculator starts in degrees (primer #20518)
+    # sin(x) keyed in radians, as Python works it, though the lesson's calculator starts in degrees (primer #20518).
+    # Its slope is rounded, so STU draws ≈ before it, and the fence says so (batch 2, abacus #21719)
     ("a function with sin(x), keyed in radians", "lesson.md", SECANT_W01,
-     SECANT_W01 + "\n" + SECANT_W01.replace("W01", "W09").replace("f: 2*x^2", "f: sin(x)").replace("slope | 6.0000", "slope | 0.0678")),
+     SECANT_W01 + "\n" + SECANT_W01.replace("W01", "W09").replace("f: 2*x^2", "f: sin(x)")
+     .replace("shows: slope | 6.0000", "mark: slope | ≈\nshows: slope | 0.0678")),
+])
+
+# T249 batch 2 (A211; abacus #21714, #21719; primer #21717, #21723): a plant per figure, each through check.py.
+CONTROLS_FOR["der-01-the-derivative"] += [
+    # a batch 1 widget's rounded readout with no mark line: found by this check's first run (tutor H133)
+    ("a sin(x) slope's ≈ missing from the fence", "lesson.md", SECANT_W01,
+     SECANT_W01 + "\n" + SECANT_W01.replace("W01", "W09").replace("f: 2*x^2", "f: sin(x)")
+     .replace("slope | 6.0000", "slope | 0.0678"), {}, "widget W09: STU draws '≈' before slope (rpn), the fence no mark"),
+]
+CONTROLS_FOR.setdefault("whole-01-adding-and-subtracting", []).extend([
+    ("a tens-counter start that does not fit its places", "lesson.md", "places: 4\nstart: 5000\n",
+     "places: 4\nstart: 50000\n", {}, "widget W01: start 50000 does not fit in 4 places"),
+    ("a tens-counter's digits after one press, not at its start", "lesson.md", "shows: digits | 5000\n",
+     "shows: digits | 4999\n", {}, "widget W01: shows digits '4999', but it shows '5000'"),
+])
+CONTROLS_FOR.setdefault("neg-01-negative-numbers", []).extend([
+    ("a number line's end with a hyphen for the minus", "lesson.md", "shows: end | −3\n", "shows: end | -3\n", {},
+     "widget W01: shows end '-3', but it shows '−3'"),
+    ("taking away −6 read as adding it", "lesson.md", "start: -4\nop: take\n", "start: -4\nop: add\n", {},
+     "widget W02: end -10 off the line -6 to 4"),
+])
+CONTROLS_FOR.setdefault("lin-01-slope-and-intercept", []).extend([
+    ("a point moved, the readouts not", "lesson.md", "x1: 3\ny1: 9\n", "x1: 3\ny1: 8\n", {},
+     "widget G01: shows rise '4', but it shows '5'"),
+    ("two points with one x at the start", "lesson.md", "x2: 5\ny2: 13\n", "x2: 3\ny2: 13\n", {},
+     "widget G01: x1 and x2 are both 3"),
+])
+CONTROLS_FOR.setdefault("frac-01-equivalent-fractions", []).extend([
+    ("a cut named in simplest form", "lesson.md", "shows: cut | 2/4\n", "shows: cut | 1/2\n", {},
+     "widget W01: shows cut '1/2', but it shows '2/4'"),
+])
+CONTROLS_FOR.setdefault("exp-02-the-number-e", []).extend([
+    ("a factor read at another rung", "lesson.md", "n: 12\n", "n: 365\n", {},
+     "widget W01: shows factor '2.6130', but it works out to 2.7146"),
+    # the mark, checked on keyrun (abacus #21719): one dropped where STU draws it
+    ("the factor's ≈ dropped from the fence", "lesson.md", "mark: factor | ≈\n", "", {},
+     "widget W01: STU draws '≈' before factor (rpn), the fence no mark"),
+])
+CONTROLS_FOR.setdefault("lim-01-approaching-a-limit", []).extend([
+    ("rows from below where the fence's value is the row above", "lesson.md", "side: both\n", "side: below\n", {},
+     "widget W01: shows value '2.1000', but it works out to 1.9000"),
+    # and one given where STU draws none: (1.1^2 - 1) / (1.1 - 1) keyed is 2.1 exactly
+    ("a ≈ on a readout the calculator gives exactly", "lesson.md", "shows: value | 2.1000\n",
+     "mark: value | ≈\nshows: value | 2.1000\n", {}, "widget W01: STU draws no mark before value (rpn), the fence ≈"),
+])
+CONTROLS_FOR.setdefault("trig-03-the-unit-circle", []).extend([
+    # batch 2 found the live figure's cos 30° unmarked where STU draws ≈ (tutor run H131); the fence and quote now say it
+    ("cos 30° quoted bare in STU", "lesson.md", '<mode m="STU"><disp v="W01" kind="widget" k="cos">≈0.8660</disp>',
+     '<mode m="STU"><disp v="W01" kind="widget" k="cos">0.8660</disp>', {},
+     "STU draws ≈ before cos, and the prose quotes it bare there"),
+    ("cos 30°'s mark dropped from the fence", "lesson.md", "mark: cos | ≈\n", "", {},
+     "the prose quotes '≈0.8660', the widget shows '0.8660'"),
+    ("the ≈ quoted in the 33s and 35s modes", "lesson.md", '<mode m="33s,35s"><disp v="W01" kind="widget" k="cos">0.8660</disp>',
+     '<mode m="33s,35s"><disp v="W01" kind="widget" k="cos">≈0.8660</disp>', {}, "the prose quotes ≈ where the modes are 33s 35s"),
+])
+# A second two-points that falls, to key negative numbers with +/− in both entries (the slope -2.0000, as L05)
+POINTS_W01 = ("```widget G01 two-points\nx1: 3\ny1: 9\nx2: 5\ny2: 13\nshows: rise | 4\nshows: run | 2\n"
+              "shows: slope | 2.0000\nshows: intercept | 3.0000\n```\n")
+GREENS_FOR.setdefault("lin-01-slope-and-intercept", []).extend([
+    ("a falling line, its negatives keyed in rpn and alg", "lesson.md", POINTS_W01,
+     POINTS_W01 + "\n" + POINTS_W01.replace("G01", "G09").replace("x1: 3\ny1: 9\nx2: 5\ny2: 13", "x1: 0\ny1: 10\nx2: 5\ny2: 0")
+     .replace("rise | 4", "rise | -10").replace("run | 2", "run | 5").replace("slope | 2.0000", "slope | -2.0000")
+     .replace("intercept | 3.0000", "intercept | 10.0000")),
 ])
 
 
