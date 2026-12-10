@@ -183,8 +183,8 @@ X shows <disp v="L04">13.0000</disp>. Both points are on the line.
 The two points below are (3, 9) and (5, 13), with the line through them. The rise is
 <disp v="G01" kind="widget" k="rise">4</disp>, the run <disp v="G01" kind="widget" k="run">2</disp>, the slope
 <disp v="G01" kind="widget" k="slope">2.0000</disp> and the intercept <disp v="G01" kind="widget" k="intercept">3.0000</disp>,
-where the line crosses the vertical axis. Drag either point and watch all four change. Move one point down past the
-other and the slope turns negative; give the two points the same $y$ and it is 0. Give them the same $x$ and the
+where the line crosses the vertical axis. Drag either point and watch all four change. Move the right-hand point down
+past the other and the slope turns negative; give the two points the same $y$ and it is 0. Give them the same $x$ and the
 calculator has no slope to show, as the next section explains.
 
 ```widget G01 two-points
