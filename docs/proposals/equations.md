@@ -146,7 +146,9 @@ What a student can do:
 - **Use it:** a print layout, so it can be "pulled out" as paper. Each lesson equation keeps a link back to its
   lesson.
 - **If a lesson changes:**
-  - a pulled equation is kept by its id and shows the lesson's current form;
+  - a pulled equation is kept by its id and shows the lesson's current form, so a fix reaches the student. But
+    the sheet doesn't change silently: an entry whose equation changed is marked "changed in the lesson" until
+    the student opens it, and the old form is shown beside it until then (abacus);
   - if the id is gone, the sheet keeps the copy it had and marks it no longer in the lessons.
   - A student's own equations and labels are never changed by the site.
 
