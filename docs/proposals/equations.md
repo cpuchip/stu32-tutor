@@ -35,11 +35,12 @@ at every moment"):
 - **TeX.** All 62 lessons are already written in it, and check.py's closed list and plants read it. KaTeX is
   vendored in the page and renders without a server.
 - **Typst can render in a browser** (typst.ts). But its docs say the renderer alone "will take 350 KB network
-  bandwidth", and "it will take 12MB (7.62 MB wasm and 4.42 MB fonts) to run a compiler". The sheet (§6) needs a
+  bandwidth", and "it will take 12MB (7.62 MB wasm and 4.42 MB fonts) to run a compiler"
+  (https://myriad-dreamin.github.io/typst.ts/cookery/get-started.html, read 2026-12-11). The sheet (§6) needs a
   compiler on the page, because a student types their own equations. Typst would also be a second maths language
   beside the one every lesson and check uses.
 - **What KaTeX can't do, we do.** KaTeX has `\tag` on rows of `align` and `gather`, but its supported-functions
-  page doesn't list `\label`, `\ref` or `\eqref`. So numbers and references are ours: the lesson names each
+  page (https://katex.org/docs/supported.html, read 2026-12-11) doesn't list `\label`, `\ref` or `\eqref`. So numbers and references are ours: the lesson names each
   equation, our tools work out its number, and the page draws the number and the links as ordinary HTML. No TeX
   numbering command joins the closed list.
 
