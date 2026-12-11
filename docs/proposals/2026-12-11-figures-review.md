@@ -33,9 +33,10 @@ built. His other two asks are already moving:
 
 ### angle-01, protractor (now: still at 50°, both scales, the readings ringed)
 
-- **Control.** Drag the second arm round the half circle, 0° to 180°. The ringed reading on each scale follows
+- **Control.** Drag the second arm round the half circle, 1° to 180°. The ringed reading on each scale follows
   it, and the kind changes as it moves: acute, right at exactly 90° (with the corner square), obtuse, straight at
-  180°.
+  180°. The ends are defined in WIDGETS before the probe samples them: the drag stops at 1°, since the lesson has
+  no word for an angle of 0, and reaches 180°, named straight; the start parameter stays 1 to 179 (abacus).
 - **A second control.** "Lay 0 on the other arm" turns the protractor round. That is the check the lesson asks for
   in words: "put the protractor's 0 line along your new arm instead, and read the angle again". The reading stays
   50° on the other scale.
@@ -58,7 +59,8 @@ built. His other two asks are already moving:
 - **Control.** Turn one line. The four angles update, the opposite pairs stay marked alike, and a line under it
   reads a + b = 180°.
 - **Items it would answer:** "A path leaves the straight road at 57°. What angle does it make with the road on
-  its other side?"
+  its other side?" (item S1T1, line 72). The figure is at line 186, so it already comes after that item.
+- **What I'd build unless he says otherwise:** the control, where the figure is.
 
 ### parallel-01, transversal (now: still, two streets and the road across, eight angles in two groups)
 
@@ -93,10 +95,14 @@ built. His other two asks are already moving:
 
 - **Control.** Drag the point on whole numbers, as two-points does. r and θ stay named, and the dashed twin
   appears the moment the point crosses to the left of the y axis. That is exactly where ATAN starts pointing the
-  wrong way. Coordinates print exactly; r and θ stay names only.
+  wrong way. Coordinates print exactly; r and θ stay names only. On the y axis (x = 0, y not 0) there is no twin,
+  and the drag never stops on O; each is a plant in the probe (abacus).
 - **Phone width.** In the second figure the label O is crossed by the dashed line.
 - **Items it would answer:** "A point is at r = 4 and angle 180°. What is its x?" and "r = 2 and angle 90°" (by
-  reading x at (−4, 0) and (0, 2)). "How far is (6, 8) from O?" is answered only if r gets a readout.
+  reading x at (−4, 0) and (0, 2)): items TR4M3 and CP7C, in the mixed review and the checkpoint at the page's
+  end, after both figures. "How far is (6, 8) from O?" is answered only if r gets a readout.
+- **What I'd build unless he says otherwise:** after the items. The two figures stay still where they are, and a
+  third, which drags, goes after the checkpoint.
 
 ### cnt-01, choice-tree (now: still, 3 shirts × 4 trousers × 2 shoes, 24 ends)
 
@@ -151,7 +157,8 @@ These read well at phone width. Small additions only:
 ## Small things seen on the way
 
 - **The degree sign inside a formula.** `$140 − 35 = 105°$` renders on his phone as "105 ˚ .", with the sign set
-  apart. It's on 26 lines across 7 lessons (angle-01, angle-02, parallel-01, trig-01 to trig-04). Writing the
+  apart. It's in 7 lessons (angle-01, angle-02, parallel-01, trig-01 to trig-04); the count comes from the fix's
+  own diff, since two loose counts disagree. Writing the
   sign outside the formula, or as `^\circ`, would fix it. That's a tutor change across the seven lessons, checked
   by the gate like any lesson edit.
 - **The pinned calculator takes the top third of a phone screen**, and the text scrolls under it (his
