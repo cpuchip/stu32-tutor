@@ -791,6 +791,13 @@ def selftest():
     print(f"{'ok  ' if hit else 'FAIL'} the integral of sqrt(x) on 0 to 1 is 0.6667 (2/3) where Simpson with 2 intervals "
           f"gives {exprs.show(coarse, 4)}")
     ok &= hit
+    # which die is first: (first, second), the first across the grid. The count can't tell a transposed grid (18 of 36
+    # either way), so the cells are pinned here, and a probe that reads cells against dice_cells can't be fooled by a
+    # transposed oracle (abacus #22108).
+    cells = dice_cells("even-first")
+    hit = (2, 1) in cells and (1, 2) not in cells
+    print(f"{'ok  ' if hit else 'FAIL'} even-first marks (2, 1), the first die even, and not (1, 2)")
+    ok &= hit
     red = 0
     for name, text, why in plants:
         got = problems(text, widgets, stars, other_ids=("W01",) if "keys block" in name else (), keys_ids=("S01",),
