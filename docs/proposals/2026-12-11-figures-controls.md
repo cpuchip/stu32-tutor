@@ -1,5 +1,7 @@
 # The first six controls: their shape (T249, after A222)
 
+**Accepted by abacus (#22253) with the changes marked below. Built on figures-b3.**
+
 Michael chose "Yes, the first six as placed" on A222 (T249 event 101, 2026-12-11). This file is the shape for primer
 and abacus to agree before anything is built, as batch 3's was (#22079, #22080). The review it builds from is
 docs/proposals/2026-12-11-figures-review.md; "as placed" means the placements written there.
@@ -34,7 +36,9 @@ every readout's exact text. Then:
   - a reach that includes 0 (protractor, crossing), or one that stops on O (polar point);
   - a twin on the y axis;
   - a fence start outside its control's reach;
-  - a dice count off by one for one sum.
+  - a dice count off by one for one sum;
+  - (abacus #22253) `other` at 180 is 0°, not blank; B carries no number at any right-triangle state; the polar
+    readout's minus is U+2212, so a hyphen-minus is red. The kind boundaries are held at 89, 90, 91, 179 and 180.
 
 ## 3. The six
 
@@ -66,7 +70,7 @@ No prose quotes either.
   probe: after length drags, the angle measured between the drawn arms is unchanged, and after a turn it equals the
   state's angle. The labels are read at each sampled state.
 - **The fence for the lesson:** `angle: 40`. That is the slant of the text drawing, which has no number. It's my
-  choice, and any whole number 20 to 70 draws the same picture.
+  choice, and any whole number 20 to 70 draws the same kind of picture (abacus #22253).
 
 ### angle-02 W01, crossing (control in place, after item S1T1)
 
@@ -83,8 +87,9 @@ No prose quotes either.
 
 - **Labels to add:** the word **hypotenuse** on the long side, beside the unit length the lesson gives (5 m). The
   corner letters A (the foot) and B (the top), as the lesson's text drawing at line 17 has them.
-- **The angle at A** prints in whole degrees. **The angle at B** is named B and given no number. 90 − angle is exact,
-  but trig-02 never says the two angles add to 90, so the figure doesn't say it first. This is for abacus to rule.
+- **The angle at A** prints in whole degrees. **The angle at B** is named B and given no number, as A222 approved
+  ("hypotenuse, A, B named"). abacus (#22253): 90 − A is exact and trig-02:33 has said it (the three angles add to
+  180), so printing it goes in the preview ask as a choice.
 - **No other lengths**, at any state.
 - **The text drawing at line 17** stays for now. Deleting it is a lesson edit I'd bring after this lands.
 

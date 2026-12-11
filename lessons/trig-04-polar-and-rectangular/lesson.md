@@ -84,6 +84,7 @@ X shows <disp v="P02" m="33s,35s">53.1301</disp><disp v="P02" m="STU">≈53.1301
 x: 3
 y: 4
 twin: none
+drag: off
 ```
 
 ```why
@@ -125,6 +126,7 @@ the same direction between 0 and 360.
 x: -3
 y: 4
 twin: atan
+drag: off
 ```
 
 ## Polar to rectangular
@@ -250,4 +252,17 @@ answer: type
 calculator: no
 working: none
 slip: CP7C1 | r itself | At 90° the point is straight up, on the $y$ axis, so $x = r × \cos 90° = 0$.
+```
+
+## On the grid
+
+Drag the point to any whole-number place and read its coordinates. Whenever it is left of the $y$
+axis, ATAN's point appears dashed on the other side of O, as it did for (−3, 4).
+
+```widget W03 polar-point
+x: 3
+y: 4
+twin: atan
+drag: on
+shows: point | (3, 4)
 ```

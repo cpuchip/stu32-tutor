@@ -87,6 +87,14 @@ variants, and is neither tried nor an item.
   prints a number STU would mark. widgets.py works the readouts out exactly (whole degrees with °). Two parameter
   types join the list: `numbers LO HI`, whole numbers in that range separated by spaces, and `words`, lower-case
   words; a type widgets.py does not check is refused. parallax is the one figure drawn not to scale, and says so.
+- Controls (T249, A222; docs/proposals/2026-12-11-figures-controls.md, abacus #22253). A `control` row in
+  tools/WIDGETS names what the reader moves and how far: a parameter the fence opens it on (protractor's `angle`,
+  1 to 180) or a state of its own that no fence writes (its `flip`). A fence opens inside its controls' reach.
+  widgets.py walks every state they reach, holds each readout exact (whole degrees with °, n of 36, whole coordinates
+  with the lesson's −), and reads each widget's facts a second way (a protractor's kind at 89, 90, 91, 179 and 180, a
+  polar point's twin exactly left of the y axis and never at O, B named with no number). `widgets.py --states` gives
+  primer's probe every state and its readouts. Six widgets have controls: protractor, angle-arms (no readout, and
+  placed before the lesson's degrees), crossing, right-triangle, polar-point with `drag: on`, and dice-grid.
 - `shows: <key> | <text>` gives a figure the lesson may quote, as the readout prints it at the starting state the
   parameters set; the page's "Back to the lesson's view" returns a learner to that state.
 - A quote is `<disp v="W01" kind="widget" k="ra">18h 37m</disp>`, and must give that key's shows text exactly.

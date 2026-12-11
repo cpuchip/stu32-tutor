@@ -60,12 +60,8 @@ ruler. A ray starts at a point and goes on forever one way only, like the beam o
 Two rays that start at the same point make an angle. The point is the angle's vertex, and the rays
 are its arms. Here the vertex is B, and the arms go through A and through C:
 
-```
-          C
-         /
-        /
-       /
-      B---------A
+```widget W01 angle-arms
+angle: 40
 ```
 
 The angle is written ∠ABC, with the vertex in the middle; ∠CBA is the same angle. When there is no
@@ -139,7 +135,7 @@ ray, find 50 on the scale that starts at 0 on your ray, and mark a dot there. Jo
 Then check it: put the protractor's 0 line along your new arm instead, and read the angle again from
 the scale that starts at 0 there. It should still be 50°.
 
-```widget W01 protractor
+```widget W02 protractor
 angle: 50
 shows: angle | 50°
 shows: other | 130°

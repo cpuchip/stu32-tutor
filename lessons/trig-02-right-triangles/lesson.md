@@ -87,6 +87,8 @@ X shows <disp v="L02" m="33s,35s">1.7101</disp><disp v="L02" m="STU">≈1.7101</
 hyp: 5
 angle: 70
 unit: m
+from: a
+shows: angle | 70°
 ```
 
 ```why
