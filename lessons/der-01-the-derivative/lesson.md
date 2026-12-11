@@ -48,16 +48,35 @@ BLUE MODE {mode} GOLD DISP FIX 4
 ## The speed at every moment
 
 The last lesson worked at $t = 1$. Do the same algebra at any time $a$. Over the short time from $a$ to $a + h$, the
-ball goes $d(a + h) − d(a) = 2(a + h)^{2} − 2a^{2}$. Since $(a + h)^{2} = a^{2} + 2ah + h^{2}$, the first part is
-$2(a^{2} + 2ah + h^{2}) = 2a^{2} + 4ah + 2h^{2}$, and taking away $2a^{2}$ leaves $4ah + 2h^{2}$. Divided by the time $h$, the
-average speed is $4a + 2h$, for any $h$ that is not 0. As $h$ shrinks from either side, $4a + 2h$ closes in on
-$4a$, because $2h$ shrinks to 0. $h = 0$ could not go into the first fraction (it would be $0 ÷ 0$), but
+ball goes $d(a + h) − d(a)$. Since $(a + h)^{2} = a^{2} + 2ah + h^{2}$, that distance works out step by step:
+
+```math
+\begin{aligned}
+d(a + h) − d(a) &= 2(a + h)^{2} − 2a^{2} \\
+&= 2(a^{2} + 2ah + h^{2}) − 2a^{2} \\
+&= 2a^{2} + 4ah + 2h^{2} − 2a^{2} \\
+&= 4ah + 2h^{2}
+\end{aligned}
+```
+
+Divided by the time $h$, the average speed from $a$ to $a + h$ is
+
+```math ball-average-speed name="the ball's average speed from a to a + h"
+\frac{d(a + h) − d(a)}{h} = 4a + 2h
+```
+
+for any $h$ that is not 0. As $h$ shrinks from either side, $4a + 2h$ closes in on $4a$, because $2h$ shrinks to 0.
+$h = 0$ could not go into the fraction on the left of <eq ref="ball-average-speed"> (it would be $0 ÷ 0$), but
 $4a + 2h$ has no division left in it.
 
 So at time $a$ the ball is going $4a$ metres a second: 4 at $t = 1$, as found before, and 12 at $t = 3$. $a$ was
 any time, so call it $t$ again: one rule gives the speed at every moment, and the speed is itself a
 function of $t$. It is called the derivative of $d$, and written $d'$, read "$d$ prime". Its value at $t$ is
-$d'(t)$, and here $d'(t) = 4t$.
+$d'(t)$, and here
+
+```math ball-speed name="the ball's speed at time t, the derivative of its distance"
+d'(t) = 4t
+```
 
 ## Checking it
 
@@ -108,7 +127,7 @@ X shows <disp v="D02" m="33s,35s">11.9980</disp><disp v="D02" m="STU">≈11.9980
 ```
 
 X shows <disp v="D02B" m="33s,35s">12.0002</disp><disp v="D02B" m="STU">≈12.0002</disp>: nearer still. The averages close in on 12, which is $d'(3) = 4 × 3$,
-as the rule said. Carrying on, at half a second, where $d'$ says 2:
+as the rule <eq ref="ball-speed"> said. Carrying on, at half a second, where $d'$ says 2:
 
 ```keys D03 after=D02B
 0.5 STO A 0.001 XEQ V

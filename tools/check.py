@@ -205,8 +205,17 @@ WHY_BLOCK = re.compile(r"^[ \t]*```why[ \t]*\n(.*?)^[ \t]*```[ \t]*$", re.M | re
 # written \$. The page renders the TeX with KaTeX. check.py reads each span back to the plain text the lessons wrote
 # before the markup (maths_text, over a closed list of commands), and every other check reads that text, so the
 # markup changes nothing a check sees.
-MATHS_FENCE = re.compile(r"^[ \t]*```math[ \t]*\n(.*?)^[ \t]*```[ \t]*$", re.M | re.S)
-MATHS_TAG = re.compile(r"</?(?:voice|mode|entry|disp)\b[^>]*>")
+MATHS_FENCE = re.compile(r"^[ \t]*```math(?P<info>[^\n]*)\n(?P<tex>.*?)^[ \t]*```[ \t]*$", re.M | re.S)
+MATHS_TAG = re.compile(r"</?(?:voice|mode|entry|disp|eq)\b[^>]*>")
+# Numbered equations (T305, Michael's A224; docs/proposals/equations.md): a ```math fence may take an id and a name
+# on its opening line, ```math derivative-from-average name="the speed at time a". The id is the author's, unique
+# across every lesson, and never changes; the number shown is worked out, the equation's place among its lesson's
+# numbered ones. <eq ref="id"> in prose refers to one; the page draws its number as a link. A fence may hold working
+# set out step under step, one row a line inside \begin{aligned} ... \end{aligned}, the only place & and \\ go.
+EQ_ID = r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*"
+MATHS_INFO = re.compile(rf'(?:[ \t]+(?P<id>{EQ_ID}))?(?:[ \t]+name="(?P<name>[^"]+)")?[ \t]*')
+EQ_REF = re.compile(rf'<eq ref="({EQ_ID})">')
+EQ_TAG = re.compile(r"</?eq\b[^>]*>")
 MATHS_KEEP, MATHS_END = "", ""      # around a span's reading, so seen() strips no tag or id inside it
 SUP_CHARS = "0123456789-+()nxytrkabcdeimhT"        # the letters the lessons write raised: eˣ, (eʳ)ᵗ, 1.04ᵀ (abacus #7274)
 SUP_FORMS = "⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺⁽⁾ⁿˣʸᵗʳᵏᵃᵇᶜᵈᵉⁱᵐʰᵀ"
@@ -295,6 +304,11 @@ def maths_text(tex):
                 out.append(a)
             elif name in MATHS_COMMANDS:
                 out.append(MATHS_COMMANDS[name])
+            elif name == "\\\\":
+                raise MathsRefused(r"\\ (a new row) goes only between the rows of a ```math fence's \begin{aligned}")
+            elif name in (r"\begin", r"\end"):
+                raise MathsRefused(f"{name}: \\begin{{aligned}} and \\end{{aligned}} are a ```math fence's first and "
+                                   f"last lines, and go nowhere else")
             else:
                 raise MathsRefused(f"{name} is not on the list")
         elif c == "^":
@@ -320,6 +334,8 @@ def maths_text(tex):
             raise MathsRefused("a bare brace")
         elif c == "%":
             raise MathsRefused(r"a bare % (TeX takes it as a comment and drops the rest of the span): write \%")
+        elif c == "&":
+            raise MathsRefused(r"a & (it lines up the rows of a ```math fence's \begin{aligned}, and goes nowhere else)")
         else:
             out.append(c)
             i += 1
@@ -351,6 +367,130 @@ def maths_scan(text):
 def maths_spans(text):
     """The inline maths spans of a text, each (start, end, tex): the page's `maths` question (primer)."""
     return maths_scan(text)[0]
+
+
+def fence_info(info):
+    """A ```math fence's opening line after `math`, as (id, name), both None for an unnumbered display (T305). A
+    numbered equation has both; an id is lower-case letters and digits in words joined by hyphens."""
+    m = MATHS_INFO.fullmatch(info)
+    if not m:
+        raise MathsRefused(f"the opening line '```math{info}': it takes an id (lower-case words joined by hyphens) "
+                           f"and name=\"...\", or nothing")
+    eid, name = m.group("id"), m.group("name")
+    if eid and not name:
+        raise MathsRefused(f"the numbered equation {eid} has no name=\"...\"; a numbered equation is named")
+    if name and not eid:
+        raise MathsRefused(f"name=\"{name}\" with no id: an unnumbered display has no name")
+    return eid, name
+
+
+def fence_rows(tex):
+    """A ```math fence's TeX as its rows and whether they are aligned (T305): one equation on one line, or
+    \\begin{aligned} on the first line, \\end{aligned} on the last, and one row a line between, each but the last
+    ending in \\\\. The rows are returned without the \\\\."""
+    if "$" in tex:
+        raise MathsRefused("a ```math fence holds TeX with no $")
+    lines = [l.strip() for l in tex.splitlines() if l.strip()]
+    if not lines:
+        raise MathsRefused("an empty ```math fence")
+    if lines[0] != r"\begin{aligned}":
+        if len(lines) != 1:
+            raise MathsRefused(f"a ```math fence holds one equation on one line, or one row a line inside "
+                               f"\\begin{{aligned}} ... \\end{{aligned}}: {lines}")
+        return lines, False
+    if len(lines) < 3 or lines[-1] != r"\end{aligned}":
+        raise MathsRefused(r"a \begin{aligned} needs its rows and then \end{aligned} on the fence's last line")
+    rows = []
+    for k, row in enumerate(lines[1:-1]):
+        last = k == len(lines) - 3
+        if r"\begin" in row or r"\end" in row:
+            raise MathsRefused(f"an aligned display inside another: '{row}'")
+        if row.endswith("\\\\") == last:
+            raise MathsRefused(f"each row but the last ends with \\\\, and the last has none: '{row}'")
+        body = row if last else row[:-2].rstrip()
+        if "\\\\" in body:
+            raise MathsRefused(f"one row a line: a \\\\ inside the row '{row}'")
+        rows.append(body)
+    return rows, True
+
+
+def fence_reading(tex):
+    """Each row of a ```math fence read as plain text (maths_text; an aligned row's & marks where the rows line up,
+    and reads as nothing)."""
+    rows, aligned = fence_rows(tex)
+    return [maths_text(r.replace("&", "") if aligned else r) for r in rows]
+
+
+def lesson_equations(body):
+    """A lesson's numbered equations in order, as (id, number, name, tex): the number is its place among them."""
+    out = []
+    for m in MATHS_FENCE.finditer(body):
+        try:
+            eid, name = fence_info(m.group("info"))
+        except MathsRefused:
+            continue
+        if eid:
+            out.append((eid, len(out) + 1, name, m.group("tex").strip("\n")))
+    return out
+
+
+def tree_equations(mine=None, body=None):
+    """{lesson folder: its numbered equations} over lessons/, with body read in place of the folder mine's lesson
+    (a control's planted copy is what is checked)."""
+    root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lessons")
+    out = {}
+    for d in sorted(os.listdir(root)):
+        path = os.path.join(root, d, "lesson.md")
+        if d == mine:
+            out[d] = lesson_equations(body)
+        elif os.path.exists(path):
+            out[d] = lesson_equations(front_matter(open(path, encoding="utf-8").read())[1])
+    if mine and mine not in out:
+        out[mine] = lesson_equations(body)
+    return out
+
+
+def check_equations(body, meta, lesson_dir):
+    """Problems with a lesson's numbered equations and its references to them (T305): an id used twice, here or in
+    any lesson; an <eq> not in the form <eq ref="id">; a ref to no numbered equation in the lessons; and a ref where
+    only prose, an item's prompt: or a why's because: may hold one."""
+    out = []
+    mine = hand_key(meta, lesson_dir)               # the lesson's folder in lessons/, found by its id
+    tree = tree_equations(mine, body)
+    here = tree[mine]
+    where = {}
+    for d, eqs in tree.items():
+        for eid, *_ in eqs:
+            where.setdefault(eid, []).append(d)
+    for eid, *_ in here:
+        others = [d for d in where.get(eid, []) if d != mine]
+        if [e for e, *_ in here].count(eid) > 1:
+            out.append(f"the equation id {eid} is used twice in the lesson; an id is unique across all the lessons")
+        elif others:
+            out.append(f"the equation id {eid} is used in {', '.join(others)} too; an id is unique across all the lessons")
+    places = [(m.start(), m.end(), what) for pattern, what in
+              ((re.compile(r"^#+ [^\n]*$", re.M), "a heading"), (KEYS_ANY, "a keys block"), (DISP_ANY, "a <disp> quote"),
+               (MATHS_FENCE, "a ```math fence"), (WIDGET_FENCE_BLOCK, "a widget block"))
+              for m in pattern.finditer(body)]
+    for block, keep in ((ITEM_BLOCK, "prompt"), (WHY_BLOCK, "because")):
+        for m in block.finditer(body):
+            at = m.start(m.lastindex)
+            for line in m.group(m.lastindex).splitlines(keepends=True):
+                if line.split(":", 1)[0].strip() != keep:
+                    places.append((at, at + len(line), f"an {'item' if keep == 'prompt' else 'why block'}'s field "
+                                                       f"other than {keep}:"))
+                at += len(line)
+    for m in EQ_TAG.finditer(body):
+        ref = EQ_REF.fullmatch(m.group(0))
+        if not ref:
+            out.append(f"'{m.group(0)}': a reference is <eq ref=\"id\">, with no closing tag")
+            continue
+        spot = next((what for s, e, what in places if s <= m.start() < e), None)
+        if spot:
+            out.append(f"{m.group(0)} in {spot}: a reference goes in prose, an item's prompt: or a why's because:")
+        elif ref.group(1) not in where:
+            out.append(f"{m.group(0)} refers to no numbered equation in the lessons")
+    return out
 
 
 KEY_ONLY_POWERS = {"yˣ", "ˣ√y", "10ˣ"}     # raised legends that are only ever keys in these lessons (abacus #7452)
@@ -461,15 +601,18 @@ def check_maths(body):
             # (a plural s is English: "how many $\frac{2}{10}$s make")
             out.append(f"a maths span touching more maths outside it: '{hidden[max(0, a - 12):a]}${tex}${hidden[b:b + 12]}'"
                        f"; put the whole expression in the span")
+    # A display is the same in every voice (T305: a numbered equation's number may not depend on the reading). The
+    # voice rules read the lesson after maths_read, where a fence is already its reading, so this is checked here.
+    for m in VOICE_SPAN.finditer(body):
+        if MATHS_FENCE.search(m.group(2)):
+            out.append(f'<voice v="{m.group(1)}"> holds a ```math display; a display is shared by every voice')
     for m in MATHS_FENCE.finditer(body):
-        lines = [l for l in m.group(1).splitlines() if l.strip()]
-        if len(lines) != 1 or "$" in m.group(1):
-            out.append(f"a ```math fence holds one equation on one line, with no $: {lines}")
-            continue
+        lines = [l.strip() for l in m.group("tex").splitlines() if l.strip()]
         try:
-            maths_text(lines[0].strip())
+            fence_info(m.group("info"))
+            fence_reading(m.group("tex"))
         except MathsRefused as e:
-            out.append(f"the ```math fence '{lines[0].strip()}': {e}")
+            out.append(f"the ```math fence '{(lines or [''])[0]}': {e}")
     return out
 
 
@@ -478,7 +621,7 @@ def maths_read(body):
     MATHS_KEEP and MATHS_END), and \\$ by $. A span check_maths refused is left as written."""
     def fence(m):
         try:
-            return MATHS_KEEP + maths_text(m.group(1).strip()) + MATHS_END
+            return "\n".join(MATHS_KEEP + row + MATHS_END for row in fence_reading(m.group("tex")))
         except MathsRefused:
             return m.group(0)
     body = MATHS_FENCE.sub(fence, body)
@@ -1361,6 +1504,8 @@ class Lesson:
         meta, body = front_matter(text)
         # Maths: the spans as written; then every check below reads each one as its plain text (maths_read).
         for p in check_maths(body):
+            self.bad(p)
+        for p in check_equations(body, meta, self.d):
             self.bad(p)
         for p in plain_powers(body, hand_key(meta, self.d)):
             self.bad(p)

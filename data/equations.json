@@ -1,0 +1,77 @@
+[
+ {
+  "id": "ball-average-speed",
+  "lesson": "der-01",
+  "folder": "der-01-the-derivative",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 1,
+  "label": "der-01.1",
+  "name": "the ball's average speed from a to a + h",
+  "tex": "\\frac{d(a + h) − d(a)}{h} = 4a + 2h",
+  "plain": [
+   "(d(a + h) − d(a))/h = 4a + 2h"
+  ]
+ },
+ {
+  "id": "ball-speed",
+  "lesson": "der-01",
+  "folder": "der-01-the-derivative",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 2,
+  "label": "der-01.2",
+  "name": "the ball's speed at time t, the derivative of its distance",
+  "tex": "d'(t) = 4t",
+  "plain": [
+   "d′(t) = 4t"
+  ]
+ },
+ {
+  "id": "sine-ratio",
+  "lesson": "trig-02",
+  "folder": "trig-02-right-triangles",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 1,
+  "label": "trig-02.1",
+  "name": "the sine of an angle in a right triangle",
+  "tex": "\\sin A = \\frac{\\text{opposite}}{\\text{hypotenuse}}",
+  "plain": [
+   "sin A = opposite/hypotenuse"
+  ]
+ },
+ {
+  "id": "cosine-ratio",
+  "lesson": "trig-02",
+  "folder": "trig-02-right-triangles",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 2,
+  "label": "trig-02.2",
+  "name": "the cosine of an angle in a right triangle",
+  "tex": "\\cos A = \\frac{\\text{adjacent}}{\\text{hypotenuse}}",
+  "plain": [
+   "cos A = adjacent/hypotenuse"
+  ]
+ },
+ {
+  "id": "tangent-ratio",
+  "lesson": "trig-02",
+  "folder": "trig-02-right-triangles",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 3,
+  "label": "trig-02.3",
+  "name": "the tangent of an angle in a right triangle",
+  "tex": "\\tan A = \\frac{\\text{opposite}}{\\text{adjacent}}",
+  "plain": [
+   "tan A = opposite/adjacent"
+  ]
+ }
+]

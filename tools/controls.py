@@ -141,6 +141,51 @@ CONTROLS = [
      "the maths span '$7% + 5%$': a bare %"),
     ("an operator name off the list", "lesson.md", "To add 7 and 5, type 7,", "To add $\\operatorname{SUM}(7, 5)$, type 7,", {},
      "\\operatorname{SUM} is not on the list"),
+    # Numbered equations and aligned working (T305, A224; docs/proposals/equations.md): an id and a name on the
+    # fence's opening line, unique across the lessons; <eq ref="id"> in prose; & and \\ only inside aligned.
+    ("a numbered equation with no name", "lesson.md", "To add 7 and 5, type 7,",
+     "```math seven-and-five\n7 + 5 = 12\n```\n\nTo add 7 and 5, type 7,", {}, "has no name=\"...\""),
+    ("a name with no id", "lesson.md", "To add 7 and 5, type 7,",
+     "```math name=\"seven and five\"\n7 + 5 = 12\n```\n\nTo add 7 and 5, type 7,", {}, "with no id: an unnumbered display has no name"),
+    ("an equation id not in lower-case words", "lesson.md", "To add 7 and 5, type 7,",
+     "```math Seven_Five name=\"seven and five\"\n7 + 5 = 12\n```\n\nTo add 7 and 5, type 7,", {}, "it takes an id"),
+    ("an equation id used twice in the lesson", "lesson.md", "To add 7 and 5, type 7,",
+     "```math seven-and-five name=\"seven and five\"\n7 + 5 = 12\n```\n\n```math seven-and-five name=\"again\"\n5 + 7 = 12\n```\n\n"
+     "To add 7 and 5, type 7,", {}, "the equation id seven-and-five is used twice in the lesson"),
+    ("an equation id another lesson has", "lesson.md", "To add 7 and 5, type 7,",
+     "```math ball-speed name=\"seven and five\"\n7 + 5 = 12\n```\n\nTo add 7 and 5, type 7,", {},
+     "the equation id ball-speed is used in der-01-the-derivative too"),
+    ("a reference to no numbered equation", "lesson.md", "To add 7 and 5, type 7,",
+     "As <eq ref=\"no-such-equation\"> says, to add 7 and 5, type 7,", {}, "refers to no numbered equation in the lessons"),
+    ("a reference to an unnumbered display", "lesson.md", "To add 7 and 5, type 7,",
+     "```math\n7 + 5 = 12\n```\n\nAs <eq ref=\"seven-and-five\"> says, to add 7 and 5, type 7,", {},
+     "refers to no numbered equation in the lessons"),
+    ("a reference in a heading", "lesson.md", "## Two numbers, one operation\n",
+     "```math seven-and-five name=\"seven and five\"\n7 + 5 = 12\n```\n\n## Two numbers, one operation <eq ref=\"seven-and-five\">\n",
+     {}, "in a heading: a reference goes in prose"),
+    ("a reference with a closing tag", "lesson.md", "To add 7 and 5, type 7,",
+     "```math seven-and-five name=\"seven and five\"\n7 + 5 = 12\n```\n\nAs <eq ref=\"seven-and-five\">this</eq> says, to add "
+     "7 and 5, type 7,", {}, "with no closing tag"),
+    ("a reference in a maths span", "lesson.md", "To add 7 and 5, type 7,",
+     "```math seven-and-five name=\"seven and five\"\n7 + 5 = 12\n```\n\nAs $7 + 5 <eq ref=\"seven-and-five\">$ says, to add "
+     "7 and 5, type 7,", {}, "a maths span across a tag"),
+    ("a & outside an aligned display", "lesson.md", "To add 7 and 5, type 7,", "To add $7 & 5$, type 7,", {},
+     "a & (it lines up the rows"),
+    ("a new row outside an aligned display", "lesson.md", "To add 7 and 5, type 7,", "To add $7 \\\\ 5$, type 7,", {},
+     "(a new row) goes only between the rows"),
+    ("an aligned display in a span", "lesson.md", "To add 7 and 5, type 7,",
+     "To add $\\begin{aligned} 7 \\end{aligned}$, type 7,", {}, "are a ```math fence's first and last lines"),
+    ("an aligned display with no end", "lesson.md", "To add 7 and 5, type 7,",
+     "```math\n\\begin{aligned}\n7 + 5 &= 12 \\\\\n&= 10 + 2\n```\n\nTo add 7 and 5, type 7,", {},
+     "needs its rows and then \\end{aligned}"),
+    ("an aligned display inside another", "lesson.md", "To add 7 and 5, type 7,",
+     "```math\n\\begin{aligned}\n7 + 5 &= 12 \\\\\n\\begin{aligned} 1 \\end{aligned} \\\\\n&= 10 + 2\n\\end{aligned}\n```\n\n"
+     "To add 7 and 5, type 7,", {}, "an aligned display inside another"),
+    ("two lines in a display that is not aligned", "lesson.md", "To add 7 and 5, type 7,",
+     "```math\n7 + 5 = 12\n10 + 2 = 12\n```\n\nTo add 7 and 5, type 7,", {}, "one equation on one line, or one row a line"),
+    ("an aligned row with no new row after it", "lesson.md", "To add 7 and 5, type 7,",
+     "```math\n\\begin{aligned}\n7 + 5 &= 12\n&= 10 + 2\n\\end{aligned}\n```\n\nTo add 7 and 5, type 7,", {},
+     "each row but the last ends with"),
     # Twins and faded blocks (step 5, abacus #7299, primer #7300): S09T twins S09, S06 is faded by two keystrokes.
     ("a twin naming no block", "lesson.md", "```keys S09T twin=S09", "```keys S09T twin=S99", {},
      "twin=S99 names no keys block before it"),
@@ -192,6 +237,11 @@ CONTROLS = [
 # Negative controls: harmless changes that must still pass, so a red above is not a check that
 # fails on everything near it. (The first em-dash check counted the text "2014".)
 GREENS = [
+    # T305: a numbered equation, aligned working and a reference in prose change nothing a check sees
+    ("a numbered equation, aligned working and a reference", "lesson.md", "To add 7 and 5, type 7,",
+     "```math\n\\begin{aligned}\n7 + 5 &= 12 \\\\\n&= 10 + 2\n\\end{aligned}\n```\n\n"
+     "```math seven-and-five name=\"seven and five\"\n7 + 5 = 12\n```\n\nAs <eq ref=\"seven-and-five\"> says, to add 7 and 5, "
+     "type 7,"),
     ("a why block naming a lesson id", "lesson.md", 'X shows <disp v=\"S01\">12.0000</disp>, the sum of 7 and 5.\n', 'X shows <disp v=\"S01\">12.0000</disp>, the sum of 7 and 5.\n\n```why\nask: Why does Y hold 7 when + is pressed?\nbecause: ENTER copied it up, as num-04 relies on.\n```\n'),
     ("a why number from its example's lead-in", [("lesson.md", "To add 7 and 5, type 7, press ENTER, type 5, and press +.",
       "To add 7 and 5, 2 numbers, type 7, press ENTER, type 5, and press +."), ("lesson.md", 'X shows <disp v="S01">12.0000</disp>, the sum of 7 and 5.\n', 'X shows <disp v="S01">12.0000</disp>, the sum of 7 and 5.\n\n```why\nask: Why do 2 numbers go in before +?\nbecause: + needs both, so each is typed and kept first.\n```\n')], None, None),
@@ -1206,7 +1256,24 @@ CONTROLS_FOR["der-01-the-derivative"] += [
      "widget W01: f: no implicit multiplication"),
     ("a secant slope that is not the slope", "lesson.md", "shows: slope | 6.0000\n", "shows: slope | 6.0001\n", {},
      "widget W01: shows slope '6.0001', but it works out to 6.0000"),
+    # T305: der-01's two numbered equations and its references (A224)
+    ("a reference to an equation that was renamed", "lesson.md", 'as the rule <eq ref="ball-speed"> said.',
+     'as the rule <eq ref="ball-speeds"> said.', {}, '<eq ref="ball-speeds"> refers to no numbered equation'),
+    ("a reference in an item's topics", "lesson.md", "topics: average-rate\n",
+     'topics: average-rate <eq ref="ball-speed">\n', {}, "in an item's field other than prompt:"),
+    ("a numbered equation with no name", "lesson.md", '```math ball-speed name="the ball\'s speed at time t, the derivative of '
+     'its distance"\n', "```math ball-speed\n", {}, "the numbered equation ball-speed has no name"),
 ]
+CONTROLS_FOR.setdefault("angle-01-points-lines-and-angles", []).extend([
+    # T305: a display is the same in every voice, so a voice span holds none
+    ("a maths display in one voice", "lesson.md",
+     '<voice v="plain">A harbour town on a wide bay is being mapped for the first time.</voice>',
+     '<voice v="plain">A harbour town on a wide bay is being mapped for the first time.\n\n```math\n360 ÷ 8 = 45\n```\n</voice>',
+     {}, '<voice v="plain"> holds a ```math display'),
+])
+GREENS_FOR.setdefault("der-01-the-derivative", []).append(
+    ("a reference in an item's prompt", "lesson.md", "prompt: For $d(t) = 2t^{2}$, how fast is the ball going at $t = 3.5$?",
+     'prompt: For $d(t) = 2t^{2}$, how fast is the ball going at $t = 3.5$? <eq ref="ball-speed"> gives it.'))
 CONTROLS_FOR["trig-03-the-unit-circle"] += [
     # the calculator prints cos 90° and sin 180° as 0.0000, never -0.0000 (tutor #20494); Python cannot tell them apart
     ("a cos readout of -0.0000 at 90 degrees", "lesson.md", CIRCLE_W01,

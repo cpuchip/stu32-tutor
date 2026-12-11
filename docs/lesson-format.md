@@ -352,7 +352,22 @@ The page typesets maths with KaTeX (docs/proposals/maths-markup.md: TeX inside, 
 arithmetic too, Michael via abacus #6967). The lesson says where the maths is:
 - **Inline:** `$…$`. A span opens at a `$` and closes at the next `$` on the same line. It is never empty, never
   starts or ends with a space, and never crosses a line. A `$` that is not maths is written `\$`.
-- **Display:** a ```` ```math ```` fence holding one equation on one line, with no `$`.
+- **Display:** a ```` ```math ```` fence holding one equation on one line, with no `$`. A display is the same in
+  every voice, so a `<voice>` span holds none.
+- **Working step under step** (T305, A224; docs/proposals/equations.md): `\begin{aligned}` on the fence's first
+  line, `\end{aligned}` on its last, and one row a line between, each but the last ending in `\\`. `&` marks where
+  the rows line up. These four go nowhere else. check.py reads each row as its own line of plain text.
+- **A numbered equation:** the fence's opening line takes an id and a name,
+  ```` ```math ball-speed name="the ball's speed at time t, the derivative of its distance" ````. The id is
+  lower-case words joined by hyphens, the author's, unique across every lesson, and never changed. The number shown
+  is worked out, never written: the equation's place among its lesson's numbered ones, (2) in its own lesson and
+  (der-01.2) elsewhere. A numbered equation is a result a student would keep. Working gets an unnumbered display,
+  and short arithmetic stays inline.
+- **A reference:** `<eq ref="ball-speed">`, with no closing tag, in prose, an item's `prompt:` or a why's
+  `because:`. The page draws the number as a link to the equation.
+- **The export:** tools/equations.py writes data/equations.json, one row per numbered equation (id, lesson,
+  courses, number, label, name, TeX, plain reading). `make check` fails when the file is stale. primer's page draws
+  the numbers, links and listings from it.
 - **Where it may go:** prose, an item's `prompt:` and `slip:` lines, and a why block's `ask:` and `because:`. It may
   not go in a heading, a keys block, a `<disp>` quote, a tag, or an item's other fields.
 - **It may not cross a tag.** A span lies wholly inside one `<voice>` span or outside them all.
@@ -405,7 +420,14 @@ check.py refuses:
 - an empty span, or one that starts or ends with a space;
 - a span in a place maths may not go, or across a tag;
 - a span written before the word "key";
-- a ```` ```math ```` fence that is not one line of TeX;
+- a ```` ```math ```` fence that is not one line of TeX or an aligned display as above (no `\end{aligned}`, one
+  inside another, a row not ended by `\\`, or a `\\` on the last);
+- `&`, `\\`, `\begin` or `\end` anywhere else;
+- a ```` ```math ```` display inside a `<voice>` span;
+- a numbered equation with no name, a name with no id, an id not in lower-case words, or an id used twice in the
+  lessons;
+- an `<eq>` not in the form `<eq ref="id">`, a reference to no numbered equation, or one in a heading, a keys
+  block, a quote, a fence or an item's or why's other fields;
 - a command off the list, a bare brace, or a command missing its argument.
 
 The controls are in rpn-01's set: a span across a line, in a heading, in a keys block, with a command off the list,

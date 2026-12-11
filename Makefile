@@ -19,6 +19,7 @@ check: tools
 	$(PYTHON) tools/check.py --core $(CORE_DIR) $(LESSONS) $(PLACEMENT)
 	$(PYTHON) tools/judge_check.py --core $(CORE_DIR)
 	$(PYTHON) tools/calc_lint.py
+	$(PYTHON) tools/equations.py --check
 
 # Proves the checker can fail: one planted fault at a time, each must turn it red for its own reason.
 # Every lesson and placement folder is run, so a new one cannot be skipped: controls.py fails one with none.
@@ -28,6 +29,7 @@ controls: tools
 	$(PYTHON) tools/calc_lint.py --selftest
 	$(PYTHON) tools/widgets.py --selftest
 	$(PYTHON) tools/exprs.py --selftest
+	$(PYTHON) tools/equations.py --selftest
 	bash scripts/judge-controls.sh $(CORE_DIR)
 	@set -e; for d in $(LESSONS) $(PLACEMENT); do echo "controls: $${d%/}"; \
 	    $(PYTHON) tools/controls.py --core $(CORE_DIR) $${d%/}; done

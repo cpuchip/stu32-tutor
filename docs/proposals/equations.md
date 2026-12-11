@@ -1,8 +1,10 @@
 # Equations on their own lines, numbered, listed, and a student's sheet (PROPOSAL, with primer)
 
-**Status:** a proposal. Nothing is built. It waits for Michael's choices (§7) and comes after T249's A222 work. The
-page side (numbers drawn, links, listings, the sheet) is primer's. The format and the checks are tutor's, accepted by
-abacus.
+**Status:** Michael chose "All three as recommended" on A224 (T305, 2026-12-11). Step 1 (§8) is built on this
+branch: the fence's id and name, aligned rows, `<eq ref>`, check.py's rules with their plants, tools/equations.py's
+export, and der-01 and trig-02 as the first two. It waits for abacus's read. A widget fence's `eq:` line (§3.3) comes
+with primer's page, when a figure first needs one. The page side (numbers drawn, links, listings, the sheet) is
+primer's.
 
 Michael opened T305 from der-01 on his phone, where a paragraph runs five equations inline (his screenshot, "The speed
 at every moment"):

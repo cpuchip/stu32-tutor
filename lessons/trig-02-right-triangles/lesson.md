@@ -28,7 +28,17 @@ In this picture the right angle is the square corner at the bottom left:
 
 The sine, cosine and tangent of A are ratios of these sides:
 
-$\sin A = \text{opposite} ÷ \text{hypotenuse}$,  $\cos A = \text{adjacent} ÷ \text{hypotenuse}$,  $\tan A = \text{opposite} ÷ \text{adjacent}$.
+```math sine-ratio name="the sine of an angle in a right triangle"
+\sin A = \frac{\text{opposite}}{\text{hypotenuse}}
+```
+
+```math cosine-ratio name="the cosine of an angle in a right triangle"
+\cos A = \frac{\text{adjacent}}{\text{hypotenuse}}
+```
+
+```math tangent-ratio name="the tangent of an angle in a right triangle"
+\tan A = \frac{\text{opposite}}{\text{adjacent}}
+```
 
 They depend only on the angle, not on the size of the triangle. A triangle's three angles add up to
 180 degrees, so two right triangles that share the angle A share all three angles, and one is a
@@ -66,7 +76,7 @@ BLUE MODE {mode} GOLD DISP FIX 4 BLUE ∡MODE DEG
 ## A side from an angle
 
 A 5 m ladder leans against a wall, at 70 degrees to the ground. The ladder is the hypotenuse; the
-height it reaches up the wall is the side opposite the 70 degrees. $\sin 70° = \text{height} ÷ 5$, and
+height it reaches up the wall is the side opposite the 70 degrees. By <eq ref="sine-ratio">, $\sin 70° = \text{height} ÷ 5$, and
 multiplying both sides by 5 gives the height: $5 × \sin 70°$. On the stack, SIN works on X alone, so
 the 5 waits in Y while 70 becomes $\sin 70°$, and × multiplies them:
 
