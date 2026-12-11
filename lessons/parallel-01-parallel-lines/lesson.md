@@ -102,6 +102,18 @@ $q = 65°$, so $u = 65°$ too. The angle beside $q$ on the straight street, $p$,
 The screen shows <disp v="A01">115.0000</disp>. With vertically opposite angles (angle-02), every
 angle is now known: $q$, $s$, $u$ and $w$ are 65°, and $p$, $r$, $t$ and $v$ are 115°.
 
+```widget W01 transversal
+q: 65
+shows: p | 115°
+shows: q | 65°
+shows: r | 115°
+shows: s | 65°
+shows: t | 115°
+shows: u | 65°
+shows: v | 115°
+shows: w | 65°
+```
+
 ```why
 ask: Why does one measured angle, $q = 65°$, give all eight?
 because: At each crossing the angles are that one and the angle beside it on a straight line, each twice over, and corresponding angles carry the same two sizes to the other crossing.

@@ -183,6 +183,14 @@ The screen shows <disp v="V02">70.0000</disp>, the same as $b$, the angle opposi
 said it must be. This is
 the first thing in the course shown to be true for every drawing, not just measured on one.
 
+```widget W01 crossing
+b: 70
+shows: a | 110°
+shows: b | 70°
+shows: c | 110°
+shows: d | 70°
+```
+
 ## Exercises
 
 Draw first, then check.

@@ -52,6 +52,10 @@ to half of that: 1 AU. So the Sun, the Earth and the star make a right triangle 
 angle p at the star and the star's distance d next to it. The tangent is opposite over next to, so $\tan p = 1 ÷ d$,
 and $d = 1 ÷ \tan p$, counted in AU.
 
+```widget W01 parallax
+p: 0.3136
+```
+
 Bessel's angle is 0.3136 arcseconds. An arcsecond is $1 ÷ 3600$ of a degree (hms-01), so divide by 3600 for degrees,
 press TAN and then 1/x:
 

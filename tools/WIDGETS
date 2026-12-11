@@ -86,3 +86,38 @@ closing-in | param | h | number 0.000001 1 | the first distance from a
 closing-in | param | hmin | number 0.000001 1 | the smallest distance; each tap divides the distance by 10
 closing-in | param | side | one-of above below both | which side of a the rows come from
 closing-in | shows | value | f at the first row, a + h (a - h for below), the calculator's text, as 2.1000
+# T249 batch 3 (Michael's "Yes, batch 3", A220; shape agreed with primer #22079 and abacus #22080). Still pictures with
+# no controls and no calculator. A figure labels only what its lesson's text has already said: the numbers the lesson
+# gives, and a worked number only where the text printed it whole and unmarked (110°, 24, 1 of 36); what the lesson
+# asks for it names by its letter or word, and the keys give it. Angles print as whole degrees with °. Two more
+# parameter types: numbers LO HI, whole numbers in that range separated by spaces; words, lower-case words.
+protractor | param | angle | number 1 179 | the angle, whole degrees; the 0 line lies along the first arm
+protractor | shows | angle | the reading on the scale that starts at 0 on the first arm, as 50°
+protractor | shows | other | the reading on the other scale, 180 − angle, as 130°
+protractor | shows | kind | acute, right or obtuse
+crossing | param | b | number 1 179 | the angle b, whole degrees; a and c are 180 − b, d is b
+crossing | shows | a | a, as 110°
+crossing | shows | b | b, as 70°
+crossing | shows | c | c, opposite a
+crossing | shows | d | d, opposite b
+transversal | param | q | number 1 179 | the angle q where the line across meets the first parallel, whole degrees
+transversal | shows | p | 180 − q, as 115°
+transversal | shows | q | q, as 65°
+transversal | shows | r | 180 − q
+transversal | shows | s | q
+transversal | shows | t | 180 − q
+transversal | shows | u | q
+transversal | shows | v | 180 − q
+transversal | shows | w | q
+right-triangle | param | hyp | number 1 100 | the hypotenuse, labelled with unit; the triangle drawn to scale
+right-triangle | param | angle | number 15 75 | the angle at the foot, whole degrees; the other two sides named opposite and adjacent
+right-triangle | param | unit | one-of m cm km | the length's unit
+parallax | param | p | number 0.0001 10 | the parallax angle in arcseconds, labelled; d named only; drawn not to scale, and labelled so
+polar-point | param | x | number -20 20 | the point's x, a whole number; its coordinates labelled, r and θ named only
+polar-point | param | y | number -20 20 | its y, a whole number; x and y are not both 0
+polar-point | param | twin | one-of none atan | atan: (−x, −y) drawn dashed, where ATAN's angle points (a point left of the y axis only)
+choice-tree | param | counts | numbers 1 6 | the choices at each step, 1 to 4 steps, as 3 4 2; at most 48 ends
+choice-tree | param | names | words | what each step chooses, one word per count, as shirt trousers shoes
+choice-tree | shows | ends | the number of ends, the counts multiplied, as 24
+dice-grid | param | event | one-of double-six even-first sum-seven | the outcomes of two fair dice marked on the 6 by 6 grid
+dice-grid | shows | count | the marked outcomes out of 36, as 1 of 36

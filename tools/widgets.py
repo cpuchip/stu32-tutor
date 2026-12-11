@@ -323,11 +323,100 @@ def closing_rule(params, shows, ctx=None):
     return _shows(shows, {"value": exprs.value(f, rows[0])}, (ctx or {}).get("digits"))
 
 
+def deg(n):
+    """A whole number of degrees, as a batch 3 figure labels it."""
+    return f"{n}°"
+
+
+def protractor_rule(params, shows, ctx=None):
+    """protractor (T249 batch 3): a whole angle; shows angle on the scale that starts at 0 on the first arm, other on
+    the other scale (the two add to 180), and kind: acute below 90, right at 90, obtuse above."""
+    v = _whole(params, "angle")
+    if v is None:
+        return ["angle is a whole number of degrees"]
+    (a,) = v
+    kind = "acute" if a < 90 else "right" if a == 90 else "obtuse"
+    return _exact(shows, {"angle": deg(a), "other": deg(180 - a), "kind": kind})
+
+
+def crossing_rule(params, shows, ctx=None):
+    """crossing (T249 batch 3): two lines crossing, b whole; a and c, on a straight line with b, are 180 − b, and d,
+    opposite b, is b (angle-02's names, going round)."""
+    v = _whole(params, "b")
+    if v is None:
+        return ["b is a whole number of degrees"]
+    (b,) = v
+    return _exact(shows, {"a": deg(180 - b), "b": deg(b), "c": deg(180 - b), "d": deg(b)})
+
+
+def transversal_rule(params, shows, ctx=None):
+    """transversal (T249 batch 3): q whole; q, s, u and w are q, and p, r, t and v are 180 − q (parallel-01's names,
+    p q r s round the first crossing and t u v w in the same places at the second)."""
+    v = _whole(params, "q")
+    if v is None:
+        return ["q is a whole number of degrees"]
+    (q,) = v
+    return _exact(shows, {k: deg(q if k in "qsuw" else 180 - q) for k in "pqrstuvw"})
+
+
+def triangle_rule(params, shows, ctx=None):
+    """right-triangle (T249 batch 3): the angle at the foot a whole number of degrees; no readouts."""
+    return [] if _whole(params, "angle") is not None or "angle" not in params else ["angle is a whole number of degrees"]
+
+
+def polar_rule(params, shows, ctx=None):
+    """polar-point (T249 batch 3): a whole-number point that is not O; atan's dashed twin (−x, −y) only for a point
+    left of the y axis, where ATAN's angle points away from it (trig-04, lines 111-112)."""
+    v = _whole(params, "x", "y")
+    if v is None:
+        return ["x and y are whole numbers"]
+    x, y = v
+    if x == 0 and y == 0:
+        return ["the point is O itself, which has no angle"]
+    if params.get("twin") == "atan" and x >= 0:
+        return [f"twin atan at x = {x}: ATAN's angle points at the point itself right of the y axis, so there is no twin"]
+    return []
+
+
+def tree_rule(params, shows, ctx=None):
+    """choice-tree (T249 batch 3): 1 to 4 steps, one name per count, at most 48 ends (a phone's column, primer
+    #22079); shows ends is the counts multiplied."""
+    counts, names = params.get("counts", "").split(), params.get("names", "").split()
+    if not all(c.isdigit() for c in counts):
+        return []                                   # the type check names it
+    if not 1 <= len(counts) <= 4:
+        return [f"{len(counts)} steps: a tree has 1 to 4"]
+    if len(names) != len(counts):
+        return [f"{len(names)} names for {len(counts)} counts: one name per step"]
+    ends = math.prod(int(c) for c in counts)
+    if ends > 48:
+        return [f"{ends} ends: at most 48 fit a phone's column"]
+    return _exact(shows, {"ends": str(ends)})
+
+
+DICE = {"double-six": lambda a, b: a == b == 6, "even-first": lambda a, b: a % 2 == 0,
+        "sum-seven": lambda a, b: a + b == 7}
+
+
+def dice_cells(event):
+    """The marked cells (first die, second die) of the 6 by 6 grid for an event."""
+    return [(a, b) for a in range(1, 7) for b in range(1, 7) if DICE[event](a, b)]
+
+
+def dice_rule(params, shows, ctx=None):
+    """dice-grid (T249 batch 3): shows count is the event's marked cells out of 36."""
+    if params.get("event") not in DICE:
+        return []                                   # the type check names it
+    return _exact(shows, {"count": f"{len(dice_cells(params['event']))} of 36"})
+
+
 # A widget whose parameters limit each other: its rule, given the block's parameters, its shows: lines and the
 # lesson's context (the display's FIX digits), names what is wrong.
 RULES = {"binary-counter": counter_rule, "secant-tangent": secant_rule, "riemann": riemann_rule,
          "unit-circle": circle_rule, "tens-counter": tens_rule, "number-line": line_rule, "two-points": points_rule,
-         "fraction-pies": pies_rule, "compounding": compounding_rule, "closing-in": closing_rule}
+         "fraction-pies": pies_rule, "compounding": compounding_rule, "closing-in": closing_rule,
+         "protractor": protractor_rule, "crossing": crossing_rule, "transversal": transversal_rule,
+         "right-triangle": triangle_rule, "polar-point": polar_rule, "choice-tree": tree_rule, "dice-grid": dice_rule}
 # The widgets whose readouts are the calculator's own text, keyed by check.py's widget_keyrun: only they take a
 # mark: line, and check.py holds each readout's XMARK on keyrun to the fence's mark (none when it has no line).
 KEYED = ("secant-tangent", "riemann", "unit-circle", "two-points", "compounding", "closing-in")
@@ -423,6 +512,13 @@ def problems(text, widgets, stars, other_ids=(), keys_ids=(), digits=None, modes
                     exprs.parse(val)
                 except exprs.ExprError as e:
                     bad.append(f"widget {wid}: {key}: {e}")
+            elif typ == "numbers" and not all(x.isdigit() and int(args[0]) <= int(x) <= int(args[1])
+                                              for x in val.split()):
+                bad.append(f"widget {wid}: {key} is '{val}', not whole numbers from {args[0]} to {args[1]}")
+            elif typ == "words" and not all(re.fullmatch(r"[a-z]+", x) for x in val.split()):
+                bad.append(f"widget {wid}: {key} is '{val}', not lower-case words")
+            elif typ not in ("number", "one-of", "star", "block", "expr", "numbers", "words"):
+                bad.append(f"widget {wid}: {key}'s type '{typ}' in tools/WIDGETS is not one widgets.py checks")
         blocks[wid] = shows
         marks_of[wid] = marks
     # The <mode> spans around each quote: a marked readout (batch 2) is quoted bare where STU is not among the modes,
@@ -608,6 +704,81 @@ def selftest():
         ("a marked readout quoted with ≈ in the 33s mode", mcirc + split.replace('m="33s,35s"><disp v="W06" kind="widget" k="cos">0.8660',
          'm="33s,35s"><disp v="W06" kind="widget" k="cos">≈0.8660'), "the prose quotes ≈ where the modes are 33s 35s"),
         ("an unmarked readout quoted with ≈", circ + split, "the prose quotes '≈0.8660', the widget shows '0.8660'"),
+    ]
+    # T249 batch 3: still pictures, no calculator, exact text (abacus #22080's plants in this layer)
+    prot = "```widget W13 protractor\nangle: 50\nshows: angle | 50°\nshows: other | 130°\nshows: kind | acute\n```\n"
+    cross = ("```widget W14 crossing\nb: 70\nshows: a | 110°\nshows: b | 70°\nshows: c | 110°\nshows: d | 70°\n```\n")
+    trans = ("```widget W15 transversal\nq: 65\n" + "".join(f"shows: {k} | {'65' if k in 'qsuw' else '115'}°\n"
+                                                         for k in "pqrstuvw") + "```\n")
+    tri = "```widget W16 right-triangle\nhyp: 5\nangle: 70\nunit: m\n```\n"
+    par = "```widget W17 parallax\np: 0.3136\n```\n"
+    polar = "```widget W18 polar-point\nx: 3\ny: 4\ntwin: none\n```\n"
+    tree = "```widget W19 choice-tree\ncounts: 3 4 2\nnames: shirt trousers shoes\nshows: ends | 24\n```\n"
+    dice = "```widget W20 dice-grid\nevent: double-six\nshows: count | 1 of 36\n```\n"
+    b3 = all(n in widgets for n in ("protractor", "crossing", "transversal", "right-triangle", "parallax",
+                                    "polar-point", "choice-tree", "dice-grid"))
+    greens += [] if not b3 else [
+        prot, cross, trans, tri, par, polar, tree, dice,
+        prot.replace("angle: 50", "angle: 90").replace("angle | 50°", "angle | 90°").replace("other | 130°", "other | 90°")
+        .replace("kind | acute", "kind | right"),
+        polar.replace("x: 3", "x: -3").replace("twin: none", "twin: atan"),
+        dice.replace("double-six", "even-first").replace("1 of 36", "18 of 36"),
+        dice.replace("double-six", "sum-seven").replace("1 of 36", "6 of 36"),
+        tree.replace("counts: 3 4 2\nnames: shirt trousers shoes", "counts: 6 4 2\nnames: shirt trousers shoes")
+        .replace("ends | 24", "ends | 48"),
+    ]
+    plants += [] if not b3 else [
+        ("a protractor angle that is not whole", prot.replace("angle: 50", "angle: 50.5"), "angle is a whole number of degrees"),
+        ("a protractor angle of 0", prot.replace("angle: 50", "angle: 0"), "not a number from 1 to 179"),
+        ("a protractor read on its other scale", prot.replace("angle | 50°", "angle | 130°"),
+         "shows angle '130°', but it shows '50°'"),
+        ("a protractor's other scale that does not add to 180", prot.replace("other | 130°", "other | 310°"),
+         "shows other '310°', but it shows '130°'"),
+        ("an angle of 89 named right", prot.replace("angle: 50", "angle: 89").replace("angle | 50°", "angle | 89°")
+         .replace("other | 130°", "other | 91°").replace("kind | acute", "kind | right"),
+         "shows kind 'right', but it shows 'acute'"),
+        ("an angle of 90 named acute", prot.replace("angle: 50", "angle: 90").replace("angle | 50°", "angle | 90°")
+         .replace("other | 130°", "other | 90°"), "shows kind 'acute', but it shows 'right'"),
+        ("an angle of 91 named right", prot.replace("angle: 50", "angle: 91").replace("angle | 50°", "angle | 91°")
+         .replace("other | 130°", "other | 89°").replace("kind | acute", "kind | right"),
+         "shows kind 'right', but it shows 'obtuse'"),
+        ("a crossing's a and b swapped", cross.replace("a | 110°\nshows: b | 70°", "a | 70°\nshows: b | 110°"),
+         "shows a '70°', but it shows '110°'"),
+        ("a crossing whose d is a's", cross.replace("d | 70°", "d | 110°"), "shows d '110°', but it shows '70°'"),
+        ("a crossing's angle in radians", cross.replace("b: 70", "b: 1.2217"), "b is a whole number of degrees"),
+        ("a crossing's angle of 180", cross.replace("b: 70", "b: 180"), "not a number from 1 to 179"),
+        ("a transversal's two groups swapped", trans.replace("p | 115°", "p | 65°").replace("q | 65°", "q | 115°"),
+         "shows p '65°', but it shows '115°'"),
+        ("a transversal with an alternate angle that is not equal", trans.replace("u | 65°", "u | 115°"),
+         "shows u '115°', but it shows '65°'"),
+        ("a transversal's q that is not whole", trans.replace("q: 65", "q: 65.5"), "q is a whole number of degrees"),
+        ("a right triangle's angle too steep to label", tri.replace("angle: 70", "angle: 89"), "not a number from 15 to 75"),
+        ("a right triangle's angle that is not whole", tri.replace("angle: 70", "angle: 70.5"),
+         "angle is a whole number of degrees"),
+        ("a right triangle's unit not offered", tri.replace("unit: m", "unit: in"), "not one of m cm km"),
+        ("a parallax angle of 0", par.replace("p: 0.3136", "p: 0"), "not a number from 0.0001 to 10"),
+        ("a polar point at O", polar.replace("x: 3\ny: 4", "x: 0\ny: 0"), "the point is O itself"),
+        ("a polar point off the whole numbers", polar.replace("x: 3", "x: 2.5"), "x and y are whole numbers"),
+        ("an ATAN twin for a point right of the y axis", polar.replace("twin: none", "twin: atan"),
+         "twin atan at x = 3"),
+        ("a tree's counts and names of different lengths", tree.replace("names: shirt trousers shoes", "names: shirt trousers"),
+         "2 names for 3 counts"),
+        ("a tree with 49 ends", tree.replace("counts: 3 4 2\nnames: shirt trousers shoes", "counts: 7 7\nnames: shirt hat")
+         .replace("ends | 24", "ends | 49"), "not whole numbers from 1 to 6"),
+        ("a tree with more ends than a phone's column", tree.replace("counts: 3 4 2", "counts: 6 3 3")
+         .replace("ends | 24", "ends | 54"), "54 ends: at most 48"),
+        ("a tree with five steps", tree.replace("counts: 3 4 2\nnames: shirt trousers shoes",
+                                                "counts: 2 2 2 2 2\nnames: a b c d e").replace("ends | 24", "ends | 32"),
+         "5 steps: a tree has 1 to 4"),
+        ("a tree whose ends are added, not multiplied", tree.replace("ends | 24", "ends | 9"),
+         "shows ends '9', but it shows '24'"),
+        ("a tree's name with a capital", tree.replace("names: shirt", "names: Shirt"), "not lower-case words"),
+        ("a double six counted as both orders", dice.replace("1 of 36", "2 of 36"), "shows count '2 of 36', but it shows '1 of 36'"),
+        ("an even first die counted as a sixth", dice.replace("double-six", "even-first").replace("1 of 36", "6 of 36"),
+         "shows count '6 of 36', but it shows '18 of 36'"),
+        ("a sum of seven counted as one way", dice.replace("double-six", "sum-seven"),
+         "shows count '1 of 36', but it shows '6 of 36'"),
+        ("a dice event not offered", dice.replace("double-six", "any-six"), "not one of"),
     ]
     clean = [p for g in greens for p in problems(g, widgets, stars, keys_ids=("S01",), digits=4)]
     ok = not clean

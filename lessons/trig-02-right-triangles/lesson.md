@@ -83,6 +83,12 @@ the wall, so that distance is $5 × \cos 70°$:
 
 X shows <disp v="L02" m="33s,35s">1.7101</disp><disp v="L02" m="STU">≈1.7101</disp> m.
 
+```widget W01 right-triangle
+hyp: 5
+angle: 70
+unit: m
+```
+
 ```why
 ask: Why do the height and the distance along the ground not add up to the ladder's 5 m?
 because: They are the two shorter sides of a right triangle, and the ladder is the longest. It is their squares that add up to $5^{2}$, not the sides themselves.

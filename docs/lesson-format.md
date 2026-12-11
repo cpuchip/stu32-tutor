@@ -79,6 +79,14 @@ variants, and is neither tried nor an item.
   draws to its core. Only a keyed widget takes a mark line. A marked readout is quoted as a keys display is: bare
   inside `<mode m="33s,35s">`, and as `≈0.8660` inside `<mode m="STU">` (trig-03's cos 30°); a bare quote where STU
   is among the modes, a ≈ where it is not, and any marked quote in a lesson with algebraic entry are refused.
+- Batch 3 (T249, A220; abacus #22080, primer #22079) adds eight still pictures with no controls and no calculator:
+  protractor, crossing, transversal, right-triangle, parallax, polar-point, choice-tree and dice-grid. A figure
+  labels only what the lesson's text has already said: the numbers the lesson gives, and a worked number only where
+  the text printed it whole and unmarked (angle-02's 110°, cnt-01's 24, prob-01's "1 in 36"). What the lesson asks
+  for, the figure names by its letter or word (r, θ, d, opposite, adjacent), and the keys give it, so a figure never
+  prints a number STU would mark. widgets.py works the readouts out exactly (whole degrees with °). Two parameter
+  types join the list: `numbers LO HI`, whole numbers in that range separated by spaces, and `words`, lower-case
+  words; a type widgets.py does not check is refused. parallax is the one figure drawn not to scale, and says so.
 - `shows: <key> | <text>` gives a figure the lesson may quote, as the readout prints it at the starting state the
   parameters set; the page's "Back to the lesson's view" returns a learner to that state.
 - A quote is `<disp v="W01" kind="widget" k="ra">18h 37m</disp>`, and must give that key's shows text exactly.

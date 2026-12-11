@@ -139,6 +139,13 @@ ray, find 50 on the scale that starts at 0 on your ray, and mark a dot there. Jo
 Then check it: put the protractor's 0 line along your new arm instead, and read the angle again from
 the scale that starts at 0 there. It should still be 50°.
 
+```widget W01 protractor
+angle: 50
+shows: angle | 50°
+shows: other | 130°
+shows: kind | acute
+```
+
 ## Kinds of angle
 
 - An **acute** angle is less than 90°.

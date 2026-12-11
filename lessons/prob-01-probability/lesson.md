@@ -88,6 +88,11 @@ showing 6, as $\frac{1}{6}$ times $\frac{1}{6}$:
 
 X shows <disp v="A01" m="33s,35s">0.0278</disp><disp v="A01" m="STU">≈0.0278</disp>: exactly 1 in 36, which FIX 4 rounds to four places.
 
+```widget W01 dice-grid
+event: double-six
+shows: count | 1 of 36
+```
+
 ```why
 ask: Why are the chances multiplied for both dice, and not added?
 because: Of the 36 equally likely outcomes, a sixth have the first die on 6, and of those only a sixth have the second die on 6 too: a sixth of a sixth.

@@ -1300,6 +1300,40 @@ CONTROLS_FOR.setdefault("trig-03-the-unit-circle", []).extend([
     ("the ≈ quoted in the 33s and 35s modes", "lesson.md", '<mode m="33s,35s"><disp v="W01" kind="widget" k="cos">0.8660</disp>',
      '<mode m="33s,35s"><disp v="W01" kind="widget" k="cos">≈0.8660</disp>', {}, "the prose quotes ≈ where the modes are 33s 35s"),
 ])
+# T249 batch 3 (A220; abacus #22080, primer #22079): a plant per figure, each through check.py. The drawing's own
+# plants (sides swapped, a twin misplaced, the dice transposed, names adjacent, "not to scale" dropped) are primer's.
+CONTROLS_FOR.setdefault("angle-01-points-lines-and-angles", []).extend([
+    ("a protractor read on the other scale", "lesson.md", "shows: angle | 50°\n", "shows: angle | 130°\n", {},
+     "widget W01: shows angle '130°', but it shows '50°'"),
+])
+CONTROLS_FOR.setdefault("angle-02-angle-pairs", []).extend([
+    ("opposite angles at a crossing taken as neighbours", "lesson.md", "shows: c | 110°\n", "shows: c | 70°\n", {},
+     "widget W01: shows c '70°', but it shows '110°'"),
+])
+CONTROLS_FOR.setdefault("parallel-01-parallel-lines", []).extend([
+    ("co-interior angles taken as equal", "lesson.md", "shows: r | 115°\n", "shows: r | 65°\n", {},
+     "widget W01: shows r '65°', but it shows '115°'"),
+])
+CONTROLS_FOR.setdefault("trig-02-right-triangles", []).extend([
+    ("a ladder too steep for its sides' names", "lesson.md", "hyp: 5\nangle: 70\n", "hyp: 5\nangle: 85\n", {},
+     "widget W01: angle is '85', not a number from 15 to 75"),
+])
+CONTROLS_FOR.setdefault("par-01-parallax", []).extend([
+    ("a parallax angle of 0", "lesson.md", "p: 0.3136\n", "p: 0\n", {},
+     "widget W01: p is '0', not a number from 0.0001 to 10"),
+])
+CONTROLS_FOR.setdefault("trig-04-polar-and-rectangular", []).extend([
+    ("an ATAN twin for the point right of the y axis", "lesson.md", "x: 3\ny: 4\ntwin: none\n",
+     "x: 3\ny: 4\ntwin: atan\n", {}, "widget W01: twin atan at x = 3"),
+])
+CONTROLS_FOR.setdefault("cnt-01-counting", []).extend([
+    ("a tree's ends added, not multiplied", "lesson.md", "shows: ends | 24\n", "shows: ends | 9\n", {},
+     "widget W01: shows ends '9', but it shows '24'"),
+])
+CONTROLS_FOR.setdefault("prob-01-probability", []).extend([
+    ("a double six counted in both orders", "lesson.md", "shows: count | 1 of 36\n", "shows: count | 2 of 36\n", {},
+     "widget W01: shows count '2 of 36', but it shows '1 of 36'"),
+])
 # A second two-points that falls, to key negative numbers with +/− in both entries (the slope -2.0000, as L05)
 POINTS_W01 = ("```widget G01 two-points\nx1: 3\ny1: 9\nx2: 5\ny2: 13\nshows: rise | 4\nshows: run | 2\n"
               "shows: slope | 2.0000\nshows: intercept | 3.0000\n```\n")

@@ -80,6 +80,12 @@ x↔y
 
 X shows <disp v="P02" m="33s,35s">53.1301</disp><disp v="P02" m="STU">≈53.1301</disp> degrees. So (3, 4) is (5, 53.1301°) in polar form.
 
+```widget W01 polar-point
+x: 3
+y: 4
+twin: none
+```
+
 ```why
 ask: Why is $r$ exactly 5 for the point (3, 4)?
 because: $r$ is the distance from O, the longest side of a right triangle whose other sides are 3 and 4, and $3^{2} + 4^{2}$ is $5^{2}$.
@@ -114,6 +120,12 @@ add 180 yourself. →POL knows the signs of both coordinates, so it puts the ang
 without that. Its angles run from just above −180 up to and including 180 degrees (a point straight
 left gets 180, never −180): a point below the $x$ axis gets a negative angle, and adding 360 gives
 the same direction between 0 and 360.
+
+```widget W02 polar-point
+x: -3
+y: 4
+twin: atan
+```
 
 ## Polar to rectangular
 
