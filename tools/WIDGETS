@@ -136,7 +136,7 @@ protractor | control | angle | number 1 180 | drag the second arm; 180 is straig
 protractor | control | flip | one-of off on | on: the protractor turned round, its 0 line along the second arm; the reading stays
 angle-arms | control | angle | number 1 179 | drag C round: the second arm turns
 angle-arms | control | arm | one-of first second | drag A (first) or C (second) out along its arm: it gets longer, the angle stays
-crossing | control | b | number 1 179 | turn one line
+crossing | control | b | number 1 179 | turn the lines about the upright; b, at the top, opens and closes
 right-triangle | control | angle | number 15 75 | drag the angle at A; the hypotenuse keeps its length
 right-triangle | control | from | one-of a b | measure from A or from B: opposite and adjacent swap sides
 polar-point | control | x | number -6 6 | drag the point; whole numbers
