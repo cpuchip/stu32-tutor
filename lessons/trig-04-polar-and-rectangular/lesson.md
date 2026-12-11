@@ -256,8 +256,8 @@ slip: CP7C1 | r itself | At 90° the point is straight up, on the $y$ axis, so $
 
 ## On the grid
 
-Drag the point to any whole-number place and read its coordinates. Whenever it is left of the $y$
-axis, ATAN's point appears dashed on the other side of O, as it did for (−3, 4).
+Drag the point to any whole-number place on the grid except O, and read its coordinates. Whenever it
+is left of the $y$ axis, ATAN's point appears dashed on the other side of O, as it did for (−3, 4).
 
 ```widget W03 polar-point
 x: 3
