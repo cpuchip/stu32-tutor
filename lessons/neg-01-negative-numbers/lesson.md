@@ -67,6 +67,18 @@ degrees, 8 degrees colder: $5 + (−8)$. Start at 5 and move 8 to the left: 5 st
 reach −3. So $5 + (−8) = −3$, the same as $5 − 8$. Tonight the air is 3 degrees below zero, and the pond's top
 freezes.
 
+On the line below, the marker starts at 5. Each press moves it one step of the 8, to the left, because the 8 is
+negative. It passes 0 and stops at <disp v="W01" kind="widget" k="end">−3</disp>.
+
+```widget W01 number-line
+lo: -8
+hi: 6
+start: 5
+op: add
+step: -8
+shows: end | −3
+```
+
 On the calculator, the − key takes away, and +/− flips the sign of the number being typed: 8 becomes
 −8 (and −8 would become 8 again).
 <entry e="alg">On the algebraic line, +/− can come before or after the digits; either way the line
@@ -127,6 +139,18 @@ Taking away is the opposite of adding, so taking away a negative moves the other
 picture it: in the morning the air is −4 degrees, and the sun takes away 6 degrees of cold:
 $−4 − (−6)$. Start at −4 and move 6 to the right: 4 steps reach 0, and 2 more reach 2. So
 $−4 − (−6) = 2$, the same as $−4 + 6$. Taking away a negative is adding the positive: − (−6) is + 6.
+
+Here the marker starts at −4, and each press takes away one step of the −6. Taking away a negative moves it to the
+right, past 0, to <disp v="W02" kind="widget" k="end">2</disp>.
+
+```widget W02 number-line
+lo: -6
+hi: 4
+start: -4
+op: take
+step: -6
+shows: end | 2
+```
 
 ```keys A02 entry=alg
 4 +/− − 6 +/− ENTER

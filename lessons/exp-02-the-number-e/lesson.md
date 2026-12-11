@@ -111,6 +111,19 @@ X shows <disp v="L04" m="33s,35s">2.7183</disp><disp v="L04" m="STU">≈2.7183</
 calculator keeps 34 digits (ALL, from rpn-03, shows more of them), and the two first differ in the
 sixth decimal place. Like π, $e$ never ends and never repeats.
 
+The slider below runs $n$ from once a year to a million times, through monthly, daily and hourly. It starts at
+$n = 12$, with L01's factor, and the line above it is $e$, as L04 showed it. Slide $n$ up and the factor climbs toward
+the line, by less at each step. At a million it agrees with $e$ in every place shown, and it never passes the line.
+
+```widget W01 compounding
+rate: 1
+n: 12
+mark: factor | ≈
+mark: limit | ≈
+shows: factor | 2.6130
+shows: limit | 2.7183
+```
+
 ```why
 ask: Why is the factor for $n$ shares $(1 + \frac{1}{n})^{n}$?
 because: Each share keeps the whole amount, the 1, and adds one $n$-th of it, so it multiplies by $1 + \frac{1}{n}$; $n$ shares multiply by that $n$ times.

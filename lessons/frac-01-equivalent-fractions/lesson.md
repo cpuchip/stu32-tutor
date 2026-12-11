@@ -42,6 +42,18 @@ customer's piece is now $1 × 2 = 2$ of them. The amount of pie has not changed:
 piece into 3 instead, and there are $2 × 3 = 6$ pieces, with the customer's piece now $1 × 3 = 3$ of
 them: $\frac{1}{2} = \frac{3}{6}$.
 
+The two pies below are the same size. The left one is cut into 2 and has 1 piece shaded. The right one has the same
+amount shaded, with every piece cut in two, so it shows <disp v="W01" kind="widget" k="cut">2/4</disp>. Cut its
+pieces into 3 and it shows 3/6; keep going up to 6 pieces from each. The name changes each time, and the shaded part
+never moves.
+
+```widget W01 fraction-pies
+top: 1
+bottom: 2
+by: 2
+shows: cut | 2/4
+```
+
 That is the rule. Multiply the top and the bottom by the same whole number (any but 0), and the new
 fraction names the same amount. By 4, $\frac{1}{2}$ becomes $\frac{4}{8}$. So $\frac{1}{2}$, $\frac{2}{4}$, $\frac{3}{6}$ and $\frac{4}{8}$ are all equivalent.
 

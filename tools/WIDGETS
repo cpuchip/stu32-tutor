@@ -49,3 +49,40 @@ unit-circle | param | angle | number -720 720 | the start angle; in radians -12.
 unit-circle | param | unit | one-of deg rad | the angle's unit, fixed for the widget (no toggle)
 unit-circle | shows | cos | cos of the angle, P's across
 unit-circle | shows | sin | sin of the angle, P's up
+# T249 batch 2 (Michael's "Yes, batch 2", A211; shape agreed with abacus #21714 and primer #21717). tens-counter,
+# number-line and fraction-pies load no calculator: widgets.py works their readouts out exactly. two-points,
+# compounding and closing-in print the calculator's own text at the lesson's FIX display, keyed by check.py.
+# A readout is the number only: where the reader's mode marks a result inexact (≈ in STU), the page draws the mark
+# beside it, outside the text (primer #21717). number-line's end uses the lesson's minus (−); two-points' rise and run
+# use a hyphen, as the calculator's slope and intercept beside them do.
+tens-counter | param | places | number 1 6 | how many places it has; 4 counts 0 to 9999
+tens-counter | param | start | number 0 999999 | the number it starts at, below 10 to the power places
+tens-counter | shows | digits | every place's digit, zeros in front, as 4999
+number-line | param | lo | number -30 30 | the line's left end, a whole number
+number-line | param | hi | number -30 30 | its right end, above lo and at most 24 steps from it
+number-line | param | start | number -30 30 | where the marker starts, a whole number
+number-line | param | op | one-of add take | add moves the marker by step; take moves it by minus step
+number-line | param | step | number -30 30 | the signed whole number added or taken, not 0
+number-line | shows | end | the number the marker reaches, with the lesson's minus sign, as −3
+two-points | param | x1 | number -20 20 | the first point's x, a whole number; the points drag on whole numbers
+two-points | param | y1 | number -20 20 | the first point's y
+two-points | param | x2 | number -20 20 | the second point's x, not x1 at the start
+two-points | param | y2 | number -20 20 | the second point's y
+two-points | shows | rise | y2 - y1, a whole number with a hyphen for minus, as 4 or -10
+two-points | shows | run | x2 - x1, the same way, as 2
+two-points | shows | slope | rise over run, the calculator's text, as 2.0000; DIVIDE BY 0 when the run is 0
+two-points | shows | intercept | y1 - slope × x1, the calculator's text, as 3.0000; blank when the run is 0
+fraction-pies | param | top | number 1 12 | the pieces shaded, a whole number, at most bottom
+fraction-pies | param | bottom | number 2 12 | the pieces in the left pie
+fraction-pies | param | by | number 1 6 | the right pie's start cut: each piece cut into by; the stepper runs 1 to 6
+fraction-pies | shows | cut | the right pie's name, top × by over bottom × by, as 2/4
+compounding | param | rate | number 0.01 1 | the year's rate as a decimal, 1 for 100%
+compounding | param | n | one-of 1 2 4 12 52 365 8760 1000000 | the start rung of the ladder, payments a year
+compounding | shows | factor | (1 + rate ÷ n) to the power n, the calculator's text, as 2.6130
+compounding | shows | limit | e to the power rate, the calculator's text, as 2.7183
+closing-in | param | f | expr | the function of x, which may have no value at a
+closing-in | param | a | number -1000 1000 | the x the rows close in on
+closing-in | param | h | number 0.000001 1 | the first distance from a
+closing-in | param | hmin | number 0.000001 1 | the smallest distance; each tap divides the distance by 10
+closing-in | param | side | one-of above below both | which side of a the rows come from
+closing-in | shows | value | f at the first row, a + h (a - h for below), the calculator's text, as 2.1000
