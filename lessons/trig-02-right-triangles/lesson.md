@@ -12,18 +12,12 @@ display: FIX 4
 A right triangle has one square corner, a right angle of 90 degrees. Its longest side, across from
 the right angle, is the hypotenuse. Pick one of the other two angles and call it $A$. The side across
 from $A$ is the opposite side, and the side beside $A$ that is not the hypotenuse is the adjacent side.
-In this picture the right angle is the square corner at the bottom left:
+In this picture the right angle is the square corner at the bottom right:
 
-```
-                 B
-                 |\
-                 | \
-    opposite     |  \   hypotenuse
-    (across      |   \
-     from A)     |    \
-                 |_    \
-                 |_|____\ A
-                 adjacent (beside A)
+```widget W01 right-triangle
+marks: names
+angle: 50
+from: a
 ```
 
 The sine, cosine and tangent of A are ratios of these sides:
@@ -83,7 +77,8 @@ the wall, so that distance is $5 × \cos 70°$:
 
 X shows <disp v="L02" m="33s,35s">1.7101</disp><disp v="L02" m="STU">≈1.7101</disp> m.
 
-```widget W01 right-triangle
+```widget W02 right-triangle
+marks: numbers
 hyp: 5
 angle: 70
 unit: m

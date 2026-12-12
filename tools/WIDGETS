@@ -62,7 +62,7 @@ tens-counter | shows | digits | every place's digit, zeros in front, as 4999
 number-line | param | lo | number -30 30 | the line's left end, a whole number
 number-line | param | hi | number -30 30 | its right end, above lo and at most 24 steps from it
 number-line | param | start | number -30 30 | where the marker starts, a whole number
-number-line | param | op | one-of add take | add moves the marker by step; take moves it by minus step
+number-line | param | op | one-of add take none | add moves the marker by step; take moves it by minus step; none: the line and its numbers only, with no marker, start or step (T249, A226)
 number-line | param | step | number -30 30 | the signed whole number added or taken, not 0
 number-line | shows | end | the number the marker reaches, with the lesson's minus sign, as −3
 two-points | param | x1 | number -20 20 | the first point's x, a whole number; the points drag on whole numbers
@@ -97,11 +97,13 @@ protractor | shows | angle | the reading on the scale that starts at 0 on the fi
 protractor | shows | other | the reading on the other scale, 180 − angle, as 130°
 protractor | shows | kind | acute, right or obtuse; straight at 180, which only the drag reaches
 crossing | param | b | number 1 179 | the angle b, whole degrees; a and c are 180 − b, d is b
+crossing | param | marks | one-of numbers names | numbers: the degrees; names: a b c d only, every arc alike, no number and no control; b still sets the drawing and is not 90 (T249, A226)
 crossing | shows | a | a, as 110°
 crossing | shows | b | b, as 70°
 crossing | shows | c | c, opposite a
 crossing | shows | d | d, opposite b
 transversal | param | q | number 1 179 | the angle q where the line across meets the first parallel, whole degrees
+transversal | param | marks | one-of numbers names | numbers: the degrees; names: p to w only, every arc alike, no number; q still sets the slant and is not 90 (T249, A226)
 transversal | shows | p | 180 − q, as 115°
 transversal | shows | q | q, as 65°
 transversal | shows | r | 180 − q
@@ -114,12 +116,14 @@ right-triangle | param | hyp | number 1 100 | the hypotenuse, labelled with unit
 right-triangle | param | angle | number 15 75 | the angle at the foot, whole degrees; the other two sides named opposite and adjacent
 right-triangle | param | unit | one-of m cm km | the length's unit
 right-triangle | param | from | one-of a b | the corner the angle is measured from: a, the foot, or b, the top
+right-triangle | param | marks | one-of numbers names | numbers: the hypotenuse and the angle at A; names: A at the bottom left, B above the right angle, opposite, adjacent and hypotenuse, no length and no angle; angle still sets the drawing, and hyp and unit may be left out (T249, A226)
 right-triangle | shows | angle | the angle at A, whole degrees, as 70°; B is named and given no number
 parallax | param | p | number 0.0001 10 | the parallax angle in arcseconds, labelled; d named only; drawn not to scale, and labelled so
 polar-point | param | x | number -20 20 | the point's x, a whole number; its coordinates labelled, r and θ named only
 polar-point | param | y | number -20 20 | its y, a whole number; x and y are not both 0
 polar-point | param | twin | one-of none atan | atan: (−x, −y) drawn dashed, where ATAN's angle points (a point left of the y axis only)
 polar-point | param | drag | one-of off on | on: the point drags (its control rows); off: a still, and twin atan needs x below 0
+polar-point | param | marks | one-of numbers names | numbers: the grid and the coordinates; names: no grid, the axes, x, y, O, a dashed drop from the point to the x axis with y on it and x under it, r, θ, and (x, y), or (r, θ) at the point; twin none and drag off (T249, A226)
 polar-point | shows | point | its coordinates with the lesson's minus, as (−3, 4)
 choice-tree | param | counts | numbers 1 6 | the choices at each step, 1 to 4 steps, as 3 4 2; at most 48 ends
 choice-tree | param | names | words | what each step chooses, one word per count, as shirt trousers shoes
@@ -142,3 +146,16 @@ right-triangle | control | from | one-of a b | measure from A or from B: opposit
 polar-point | control | x | number -6 6 | drag the point; whole numbers
 polar-point | control | y | number -6 6 | the drag never stops on O
 dice-grid | control | event | one-of double-six even-first sum-2 sum-3 sum-4 sum-5 sum-6 sum-7 sum-8 sum-9 sum-10 sum-11 sum-12 | a chooser under the grid
+# T249 after A226 (Michael: "These (and others) typed figures should be drawn like the new figures so they are
+# easily interpreted"; docs/proposals/2026-12-12-typed-figures.md, abacus #22582, primer #22583). The eight typed
+# figures are drawn: split-angle and factor-tree are new, crossing, transversal, right-triangle and polar-point gain a
+# names-only form (marks: names, no number printed and no shows lines), and number-line gains op: none. All are
+# stills. check.py refuses a plain fence, so a typed figure can't come back.
+split-angle | param | whole | one-of 90 180 | 180: a line leaving a straight line; 90: a line from the corner of a right angle, its square marked
+split-angle | param | angle | number 1 179 | the angle between the arm and the right-hand base, whole degrees, below whole; the other is whole − angle
+split-angle | param | base | words | the base line's name, as coast road or wall
+split-angle | param | arm | words | the arm's name, as lane or path
+split-angle | shows | angle | the angle, as 70°
+split-angle | shows | other | whole − angle, as 110°
+factor-tree | param | n | number 4 999 | a whole number that is not prime, split by its smallest prime at each step, the primes ringed
+factor-tree | shows | primes | its prime factors, smallest first, as 2 × 2 × 3 × 7

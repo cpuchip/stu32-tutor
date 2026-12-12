@@ -49,8 +49,10 @@ A number below zero is negative, written with a minus sign in front: −3 is "th
 whole numbers and their negatives together are the integers. Picture them on a line, zero in the
 middle, the positive numbers to the right and the negatives to the left:
 
-```
-  −8  −7  −6  −5  −4  −3  −2  −1   0   1   2   3   4   5
+```widget W01 number-line
+lo: -8
+hi: 5
+op: none
 ```
 
 Further right is bigger. So 5 is bigger than −3, and −3 is bigger than −8, even though 8 is bigger
@@ -68,9 +70,9 @@ reach −3. So $5 + (−8) = −3$, the same as $5 − 8$. Tonight the air is 3 
 freezes.
 
 On the line below, the marker starts at 5. Each press moves it one step of the 8, to the left, because the 8 is
-negative. It passes 0 and stops at <disp v="W01" kind="widget" k="end">−3</disp>.
+negative. It passes 0 and stops at <disp v="W02" kind="widget" k="end">−3</disp>.
 
-```widget W01 number-line
+```widget W02 number-line
 lo: -8
 hi: 6
 start: 5
@@ -141,9 +143,9 @@ $−4 − (−6)$. Start at −4 and move 6 to the right: 4 steps reach 0, and 2
 $−4 − (−6) = 2$, the same as $−4 + 6$. Taking away a negative is adding the positive: − (−6) is + 6.
 
 Here the marker starts at −4, and each press takes away one step of the −6. Taking away a negative moves it to the
-right, past 0, to <disp v="W02" kind="widget" k="end">2</disp>.
+right, past 0, to <disp v="W03" kind="widget" k="end">2</disp>.
 
-```widget W02 number-line
+```widget W03 number-line
 lo: -6
 hi: 4
 start: -4

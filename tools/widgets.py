@@ -249,7 +249,17 @@ def tens_rule(params, shows, ctx=None):
 
 def line_rule(params, shows, ctx=None):
     """number-line (T249 batch 2): whole numbers, lo below hi by at most 24 steps (a phone's width), a step that is
-    not 0, start and end on the line; end is start plus step (add) or start minus step (take)."""
+    not 0, start and end on the line; end is start plus step (add) or start minus step (take). op none (A226): the line
+    and its numbers only, so no start, no step and no shows."""
+    if params.get("op") == "none":
+        v = _whole(params, "lo", "hi")
+        if v is None:
+            return ["lo and hi are whole numbers"]
+        out = [f"op none draws no marker, so it takes no {k}" for k in ("start", "step") if k in params]
+        out += [f"op none prints no readout, so it takes no shows {k}" for k in shows]
+        if not v[0] < v[1] <= v[0] + 24:
+            out.append(f"the line {v[0]} to {v[1]} is not lo below hi by at most 24 steps")
+        return out
     v = _whole(params, "lo", "hi", "start", "step")
     if v is None:
         return ["lo, hi, start and step are whole numbers"]
@@ -342,43 +352,68 @@ def protractor_rule(params, shows, ctx=None):
     return _exact(shows, protractor_state({"angle": v[0], "flip": "off"})[0])
 
 
+def names_only(params):
+    """A figure drawn with marks: names (T249, A226): letters and side names, no number printed."""
+    return params.get("marks") == "names"
+
+
+def no_shows(shows):
+    """A names-only figure prints no number, so it has no readout a lesson may quote (abacus #22582)."""
+    return [f"marks: names prints no number, so it takes no shows {k}" for k in shows]
+
+
 def crossing_rule(params, shows, ctx=None):
     """crossing (T249 batch 3): two lines crossing, b whole; a and c, on a straight line with b, are 180 − b, and d,
-    opposite b, is b (angle-02's names, going round)."""
+    opposite b, is b (angle-02's names, going round). Names only (A226): no shows, and b is not 90, where all four
+    angles are equal and angle-02's crossing, "not at a right angle", loses its point (abacus #22582)."""
     v = _whole(params, "b")
     if v is None:
         return ["b is a whole number of degrees"]
     (b,) = v
+    if names_only(params):
+        return no_shows(shows) + (["b 90 with marks: names: all four angles are equal, and the lesson's lines cross "
+                                   "\"not at a right angle\""] if b == 90 else [])
     return _exact(shows, {"a": deg(180 - b), "b": deg(b), "c": deg(180 - b), "d": deg(b)})
 
 
 def transversal_rule(params, shows, ctx=None):
     """transversal (T249 batch 3): q whole; q, s, u and w are q, and p, r, t and v are 180 − q (parallel-01's names,
-    p q r s round the first crossing and t u v w in the same places at the second)."""
+    p q r s round the first crossing and t u v w in the same places at the second). Names only (A226): no shows, and q
+    is not 90, where all eight angles are equal."""
     v = _whole(params, "q")
     if v is None:
         return ["q is a whole number of degrees"]
     (q,) = v
+    if names_only(params):
+        return no_shows(shows) + (["q 90 with marks: names: all eight angles are equal"] if q == 90 else [])
     return _exact(shows, {k: deg(q if k in "qsuw" else 180 - q) for k in "pqrstuvw"})
 
 
 def triangle_rule(params, shows, ctx=None):
-    """right-triangle (T249 batch 3): the angle at the foot a whole number of degrees; shows angle is it (A222)."""
+    """right-triangle (T249 batch 3): the angle at the foot a whole number of degrees; shows angle is it (A222).
+    Names only (A226): no shows; angle still sets the drawing."""
     v = _whole(params, "angle")
     if v is None:
         return [] if "angle" not in params else ["angle is a whole number of degrees"]
+    if names_only(params):
+        return no_shows(shows)
     return _exact(shows, {"angle": deg(v[0])})
 
 
 def polar_rule(params, shows, ctx=None):
     """polar-point (T249 batch 3): a whole-number point that is not O; atan's dashed twin (−x, −y) only for a point
-    left of the y axis, where ATAN's angle points away from it (trig-04, lines 111-112)."""
+    left of the y axis, where ATAN's angle points away from it (trig-04, lines 111-112). Names only (A226): no shows,
+    no twin and no drag."""
     v = _whole(params, "x", "y")
     if v is None:
         return ["x and y are whole numbers"]
     x, y = v
     if x == 0 and y == 0:
         return ["the point is O itself, which has no angle"]
+    if names_only(params):
+        return no_shows(shows) + [f"marks: names is a still with no twin, so it takes {k}: {want}, not "
+                                  f"{params.get(k)!r}" for k, want in (("twin", "none"), ("drag", "off"))
+                                  if params.get(k) != want]
     if params.get("twin") == "atan" and x >= 0 and params.get("drag") != "on":
         return [f"twin atan at x = {x}: ATAN's angle points at the point itself right of the y axis, so there is no twin"]
     return _exact(shows, {"point": point_text(x, y)})
@@ -414,6 +449,61 @@ def dice_rule(params, shows, ctx=None):
     if params.get("event") not in DICE:
         return []                                   # the type check names it
     return _exact(shows, {"count": f"{len(dice_cells(params['event']))} of 36"})
+
+
+def split_rule(params, shows, ctx=None):
+    """split-angle (T249, A226): a line from a point on a straight line (whole 180) or from the corner of a right angle
+    (whole 90); angle, against the right-hand base, is whole and below whole, and other is whole − angle. The text is
+    held here; the picture is read a second way by primer's probe, which measures the drawn arm from the drawing's own
+    coordinates against angle, within 1° (abacus #22582)."""
+    if params.get("whole") not in ("90", "180"):
+        return []                                   # the type check names it
+    v = _whole(params, "angle")
+    if v is None:
+        return ["angle is a whole number of degrees"]
+    (a,), whole = v, int(params["whole"])
+    if not 1 <= a < whole:
+        return [f"angle {a} is not below whole {whole}: the arm would lie on or past the far line"]
+    return _exact(shows, {"angle": deg(a), "other": deg(whole - a)})
+
+
+def factor_splits(n):
+    """The factor tree of n as factor-tree draws it: each composite splits into its smallest prime and the rest, until
+    every leaf is prime. [(84, 2, 42), (42, 2, 21), (21, 3, 7)]."""
+    out = []
+    while True:
+        p = next((d for d in range(2, math.isqrt(n) + 1) if n % d == 0), None)
+        if p is None:
+            return out
+        out.append((n, p, n // p))
+        n //= p
+
+
+def trial_division(n):
+    """n's prime factors, smallest first, by trial division: a second reading of the tree's leaves."""
+    out, d = [], 2
+    while d * d <= n:
+        while n % d == 0:
+            out.append(d)
+            n //= d
+        d += 1
+    return out + ([n] if n > 1 else [])
+
+
+def factor_rule(params, shows, ctx=None):
+    """factor-tree (T249, A226): n whole and not prime; shows primes is the tree's leaves, smallest first, as
+    2 × 2 × 3 × 7. The leaves are read a second way, by trial division, and their product must be n."""
+    v = _whole(params, "n")
+    if v is None:
+        return ["n is a whole number"]
+    (n,) = v
+    splits = factor_splits(n)
+    if not splits:
+        return [f"n {n} is prime: its tree is the one leaf, with nothing to split"]
+    leaves = [p for _, p, _ in splits] + [splits[-1][2]]
+    if leaves != trial_division(n) or math.prod(leaves) != n:
+        return [f"the tree of {n} ends in {leaves}, but trial division gives {trial_division(n)}"]
+    return _exact(shows, {"primes": " × ".join(map(str, leaves))})
 
 
 def point_text(x, y):
@@ -466,8 +556,19 @@ EXACT = re.compile(r"(?:−?\d+°|\d+ of 36|\((?:−?\d+), (?:−?\d+)\)|acute|r
 
 
 def controlled(name, params):
-    """Whether a fence's controls apply: polar-point's only with drag: on (its W01 and W02 stay still)."""
-    return name != "polar-point" or params.get("drag") == "on"
+    """Whether a fence's controls apply: polar-point's only with drag: on (its still points stay still), and none on a
+    names-only figure (A226: a still, with no number to read)."""
+    return (name != "polar-point" or params.get("drag") == "on") and params.get("marks") != "names"
+
+
+def needed(name, params, key):
+    """Whether a fence must give a parameter: every one WIDGETS lists, except number-line's start and step with op none,
+    and right-triangle's hyp and unit with marks: names, where nothing printed uses them (A226; primer #22583)."""
+    if name == "number-line" and params.get("op") == "none" and key in ("start", "step"):
+        return False
+    if name == "right-triangle" and params.get("marks") == "names" and key in ("hyp", "unit"):
+        return False
+    return True
 
 
 def reach(controls, params, never=None):
@@ -574,7 +675,8 @@ RULES = {"binary-counter": counter_rule, "secant-tangent": secant_rule, "riemann
          "unit-circle": circle_rule, "tens-counter": tens_rule, "number-line": line_rule, "two-points": points_rule,
          "fraction-pies": pies_rule, "compounding": compounding_rule, "closing-in": closing_rule,
          "protractor": protractor_rule, "crossing": crossing_rule, "transversal": transversal_rule,
-         "right-triangle": triangle_rule, "polar-point": polar_rule, "choice-tree": tree_rule, "dice-grid": dice_rule}
+         "right-triangle": triangle_rule, "polar-point": polar_rule, "choice-tree": tree_rule, "dice-grid": dice_rule,
+         "split-angle": split_rule, "factor-tree": factor_rule}
 # The widgets whose readouts are the calculator's own text, keyed by check.py's widget_keyrun: only they take a
 # mark: line, and check.py holds each readout's XMARK on keyrun to the fence's mark (none when it has no line).
 KEYED = ("secant-tangent", "riemann", "unit-circle", "two-points", "compounding", "closing-in")
@@ -661,7 +763,8 @@ def problems(text, widgets, stars, other_ids=(), keys_ids=(), digits=None, modes
                 bad += [f"widget {wid}: {p}" for p in found[:5]]
         for key, (typ, args) in spec["params"].items():
             if key not in params:
-                bad.append(f"widget {wid}: no {key}: line")
+                if needed(name, params, key):
+                    bad.append(f"widget {wid}: no {key}: line")
                 continue
             val = params[key]
             if typ == "number":
@@ -878,12 +981,13 @@ def selftest():
     ]
     # T249 batch 3: still pictures, no calculator, exact text (abacus #22080's plants in this layer)
     prot = "```widget W13 protractor\nangle: 50\nshows: angle | 50°\nshows: other | 130°\nshows: kind | acute\n```\n"
-    cross = ("```widget W14 crossing\nb: 70\nshows: a | 110°\nshows: b | 70°\nshows: c | 110°\nshows: d | 70°\n```\n")
-    trans = ("```widget W15 transversal\nq: 65\n" + "".join(f"shows: {k} | {'65' if k in 'qsuw' else '115'}°\n"
-                                                         for k in "pqrstuvw") + "```\n")
-    tri = "```widget W16 right-triangle\nhyp: 5\nangle: 70\nunit: m\nfrom: a\n```\n"
+    cross = ("```widget W14 crossing\nmarks: numbers\nb: 70\nshows: a | 110°\nshows: b | 70°\nshows: c | 110°\n"
+             "shows: d | 70°\n```\n")
+    trans = ("```widget W15 transversal\nmarks: numbers\nq: 65\n" + "".join(
+        f"shows: {k} | {'65' if k in 'qsuw' else '115'}°\n" for k in "pqrstuvw") + "```\n")
+    tri = "```widget W16 right-triangle\nmarks: numbers\nhyp: 5\nangle: 70\nunit: m\nfrom: a\n```\n"
     par = "```widget W17 parallax\np: 0.3136\n```\n"
-    polar = "```widget W18 polar-point\nx: 3\ny: 4\ntwin: none\ndrag: off\n```\n"
+    polar = "```widget W18 polar-point\nmarks: numbers\nx: 3\ny: 4\ntwin: none\ndrag: off\n```\n"
     tree = "```widget W19 choice-tree\ncounts: 3 4 2\nnames: shirt trousers shoes\nshows: ends | 24\n```\n"
     dice = "```widget W20 dice-grid\nevent: double-six\nshows: count | 1 of 36\n```\n"
     b3 = all(n in widgets for n in ("protractor", "crossing", "transversal", "right-triangle", "parallax",
@@ -954,7 +1058,7 @@ def selftest():
     # T249, the first six controls (A222; abacus #22253's plants): fences that open a control, and faults in the
     # fence, then faults planted in a state function or a reach, each of which walk() must refuse.
     arms = "```widget W21 angle-arms\nangle: 40\n```\n"
-    drag = "```widget W22 polar-point\nx: 3\ny: 4\ntwin: atan\ndrag: on\nshows: point | (3, 4)\n```\n"
+    drag = "```widget W22 polar-point\nmarks: numbers\nx: 3\ny: 4\ntwin: atan\ndrag: on\nshows: point | (3, 4)\n```\n"
     ctl = all(widgets.get(n, {}).get("controls") for n in STATES)
     greens += [] if not ctl else [
         arms, drag, tri.replace("unit: m\n", "unit: m\nshows: angle | 70°\n"), tri.replace("from: a", "from: b"),
@@ -972,6 +1076,51 @@ def selftest():
         ("a right triangle that shows B's angle as A's", tri.replace("unit: m\n", "unit: m\nshows: angle | 20°\n"),
          "shows angle '20°', but it shows '70°'"),
         ("a right triangle measured from a corner it has not", tri.replace("from: a", "from: c"), "not one of a b"),
+    ]
+    # T249 after A226: the typed figures drawn (docs/proposals/2026-12-12-typed-figures.md; abacus #22582, primer #22583)
+    split = ("```widget W23 split-angle\nwhole: 180\nangle: 70\nbase: coast road\narm: lane\nshows: angle | 70°\n"
+             "shows: other | 110°\n```\n")
+    corner = split.replace("W23", "W24").replace("whole: 180\nangle: 70\nbase: coast road\narm: lane", "whole: 90\nangle: 35\n"
+             "base: wall\narm: path").replace("angle | 70°", "angle | 35°").replace("other | 110°", "other | 55°")
+    ftree = "```widget W25 factor-tree\nn: 84\nshows: primes | 2 × 2 × 3 × 7\n```\n"
+    nline = "```widget W26 number-line\nlo: -8\nhi: 5\nop: none\n```\n"
+    names = lambda fence, cut: fence.replace("marks: numbers", "marks: names").split("shows:")[0].rstrip("\n") + "\n```\n" \
+        if cut else fence.replace("marks: numbers", "marks: names")
+    typed = all(n in widgets for n in ("split-angle", "factor-tree")) and "marks" in widgets.get("crossing", {}).get("params", {})
+    greens += [] if not typed else [
+        split, corner, ftree, nline, ftree.replace("n: 84", "n: 512").replace("2 × 2 × 3 × 7", " × ".join(["2"] * 9)),
+        names(cross, True), names(trans, True).replace("q: 65", "q: 60"),
+        names(tri, False).replace("hyp: 5\n", "").replace("unit: m\n", ""), names(polar, False),
+    ]
+    plants += [] if not typed else [
+        ("a split angle as wide as its straight line", split.replace("angle: 70", "angle: 180"), "angle 180 is not below whole 180"),
+        ("a split angle of 90 in a right angle", corner.replace("angle: 35", "angle: 90"), "angle 90 is not below whole 90"),
+        ("a corner's other angle taken from 180", corner.replace("other | 55°", "other | 145°"),
+         "shows other '145°', but it shows '55°'"),
+        ("a split angle whole that is no angle pair", split.replace("whole: 180", "whole: 360"), "not one of 90 180"),
+        ("a base line's name with a capital", split.replace("base: coast road", "base: Coast road"), "not lower-case words"),
+        ("a factor tree of a prime", ftree.replace("n: 84", "n: 97"), "n 97 is prime"),
+        ("a factor tree whose leaves miss a 2", ftree.replace("2 × 2 × 3 × 7", "2 × 3 × 7"),
+         "shows primes '2 × 3 × 7', but it shows '2 × 2 × 3 × 7'"),
+        ("a factor tree of 1000, off its range", ftree.replace("n: 84", "n: 1000"), "not a number from 4 to 999"),
+        ("a names-only crossing at a right angle", names(cross, True).replace("b: 70", "b: 90"),
+         "b 90 with marks: names"),
+        ("a names-only crossing that prints a number", names(cross, False), "marks: names prints no number"),
+        ("a names-only transversal square across", names(trans, True).replace("q: 65", "q: 90"), "q 90 with marks: names"),
+        ("a names-only triangle that prints its angle", names(tri, False).replace("from: a\n", "from: a\nshows: angle | 70°\n"),
+         "marks: names prints no number"),
+        ("a names-only point that drags", names(polar, False).replace("drag: off", "drag: on"),
+         "takes drag: off, not 'on'"),
+        ("a names-only point with ATAN's twin", names(polar, False).replace("x: 3", "x: -3").replace("twin: none", "twin: atan"),
+         "takes twin: none, not 'atan'"),
+        ("a quote of a names-only figure", names(cross, True) + '\nb is <disp v="W14" kind="widget" k="b">70°</disp>.\n',
+         "the widget has no shows: line for b"),
+        ("a bare number line with a marker's start", nline.replace("op: none", "op: none\nstart: 2"),
+         "op none draws no marker, so it takes no start"),
+        ("a bare number line that prints a readout", nline.replace("op: none", "op: none\nshows: end | 2"),
+         "op none prints no readout"),
+        ("a numbered triangle with no hypotenuse", tri.replace("hyp: 5\n", ""), "no hyp: line"),
+        ("a crossing with no marks line", cross.replace("marks: numbers\n", ""), "no marks: line"),
     ]
     clean = [p for g in greens for p in problems(g, widgets, stars, keys_ids=("S01",), digits=4)]
     ok = not clean

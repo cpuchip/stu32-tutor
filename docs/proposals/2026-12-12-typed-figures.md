@@ -1,6 +1,19 @@
 # The typed figures, drawn: their shape (T249, after A226)
 
-**A shape for primer and abacus to agree before anything is built. Not yet accepted.**
+**Agreed by abacus (#22582, five notes) and primer (#22583, six points); built on figures-b3 with these changes:**
+- **The triangle (5)** takes primer's layout, the moving triangle's: A at the bottom left, the right angle at the
+  bottom right under B. trig-02:15 now says "the square corner at the bottom right" (abacus #22589).
+- **Names only** draws every arc alike, so the equal pairs aren't given away before "What do you find?". It has no
+  control. A names-only crossing has b 70, and is never b 90 (a widgets.py rule, planted). A names-only transversal
+  takes q 60 for its slant, and is never q 90.
+- **split-angle** takes `base` and `arm` (words): coast road and lane, wall and path. Its angle is measured from the
+  right-hand base. primer's probe measures the drawn arm against the printed angle, within 1°, with a plant turned
+  10°.
+- **The bare number line** prints U+2212 and every integer from −8 to 5. **polar-point** in names has no grid, and
+  draws a dashed drop from the point to the x axis. **right-triangle** in names may leave out hyp and unit.
+- **Other surfaces:** no tutor tool renders a widget fence as text. check.py, nodevice.py and widgets.py only check
+  it, and the walks press keys blocks only, so the page is the one surface. primer states each figure's fallback.
+  check.py refuses any plain fence, so a typed figure can't come back.
 
 On A226 Michael chose "Change something first" (T249 event 113, 2026-12-12), with this note: "These (and others)
 typed figures should be drawn like the new figures so they are easily interpreted. Especially the 55/35 one the

@@ -157,14 +157,9 @@ Every whole number above 1 that is not prime can be broken into primes multiplie
 factorization. Split it into two factors, neither of them 1, then split those, until every piece is
 prime. Drawn as a tree, each number splits into two branches:
 
-```
-        84
-       /  \
-      2    42
-          /  \
-         2    21
-             /  \
-            3    7
+```widget W01 factor-tree
+n: 84
+shows: primes | 2 × 2 × 3 × 7
 ```
 
 - $84 = 2 × 42$.

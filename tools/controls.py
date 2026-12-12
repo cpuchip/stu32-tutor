@@ -1262,9 +1262,9 @@ CONTROLS_FOR.setdefault("whole-01-adding-and-subtracting", []).extend([
 ])
 CONTROLS_FOR.setdefault("neg-01-negative-numbers", []).extend([
     ("a number line's end with a hyphen for the minus", "lesson.md", "shows: end | −3\n", "shows: end | -3\n", {},
-     "widget W01: shows end '-3', but it shows '−3'"),
+     "widget W02: shows end '-3', but it shows '−3'"),
     ("taking away −6 read as adding it", "lesson.md", "start: -4\nop: take\n", "start: -4\nop: add\n", {},
-     "widget W02: end -10 off the line -6 to 4"),
+     "widget W03: end -10 off the line -6 to 4"),
 ])
 CONTROLS_FOR.setdefault("lin-01-slope-and-intercept", []).extend([
     ("a point moved, the readouts not", "lesson.md", "x1: 3\ny1: 9\n", "x1: 3\ny1: 8\n", {},
@@ -1311,17 +1311,17 @@ CONTROLS_FOR.setdefault("angle-01-points-lines-and-angles", []).extend([
 ])
 CONTROLS_FOR.setdefault("angle-02-angle-pairs", []).extend([
     ("opposite angles at a crossing taken as neighbours", "lesson.md", "shows: c | 110°\n", "shows: c | 70°\n", {},
-     "widget W01: shows c '70°', but it shows '110°'"),
+     "widget W04: shows c '70°', but it shows '110°'"),
 ])
 CONTROLS_FOR.setdefault("parallel-01-parallel-lines", []).extend([
     ("co-interior angles taken as equal", "lesson.md", "shows: r | 115°\n", "shows: r | 65°\n", {},
-     "widget W01: shows r '65°', but it shows '115°'"),
+     "widget W02: shows r '65°', but it shows '115°'"),
 ])
 CONTROLS_FOR.setdefault("trig-02-right-triangles", []).extend([
     ("a ladder too steep for its sides' names", "lesson.md", "hyp: 5\nangle: 70\n", "hyp: 5\nangle: 85\n", {},
-     "widget W01: angle is '85', not a number from 15 to 75"),
+     "widget W02: angle is '85', not a number from 15 to 75"),
     ("the angle at A shown as B's", "lesson.md", "shows: angle | 70°\n", "shows: angle | 20°\n", {},
-     "widget W01: shows angle '20°', but it shows '70°'"),
+     "widget W02: shows angle '20°', but it shows '70°'"),
 ])
 CONTROLS_FOR.setdefault("par-01-parallax", []).extend([
     ("a parallax angle of 0", "lesson.md", "p: 0.3136\n", "p: 0\n", {},
@@ -1329,11 +1329,11 @@ CONTROLS_FOR.setdefault("par-01-parallax", []).extend([
 ])
 CONTROLS_FOR.setdefault("trig-04-polar-and-rectangular", []).extend([
     ("an ATAN twin for the point right of the y axis", "lesson.md", "x: 3\ny: 4\ntwin: none\n",
-     "x: 3\ny: 4\ntwin: atan\n", {}, "widget W01: twin atan at x = 3"),
+     "x: 3\ny: 4\ntwin: atan\n", {}, "widget W02: twin atan at x = 3"),
     ("the dragged point with a hyphen for its minus", "lesson.md", "x: 3\ny: 4\ntwin: atan\ndrag: on\nshows: point | (3, 4)\n",
-     "x: -3\ny: 4\ntwin: atan\ndrag: on\nshows: point | (-3, 4)\n", {}, "widget W03: shows point '(-3, 4)', but it shows '(−3, 4)'"),
+     "x: -3\ny: 4\ntwin: atan\ndrag: on\nshows: point | (-3, 4)\n", {}, "widget W04: shows point '(-3, 4)', but it shows '(−3, 4)'"),
     ("the drag opening off its grid", "lesson.md", "x: 3\ny: 4\ntwin: atan\ndrag: on\n", "x: 9\ny: 4\ntwin: atan\ndrag: on\n", {},
-     "widget W03: x '9' is outside its control's reach"),
+     "widget W04: x '9' is outside its control's reach"),
 ])
 CONTROLS_FOR.setdefault("cnt-01-counting", []).extend([
     ("a tree's ends added, not multiplied", "lesson.md", "shows: ends | 24\n", "shows: ends | 9\n", {},
@@ -1342,6 +1342,41 @@ CONTROLS_FOR.setdefault("cnt-01-counting", []).extend([
 CONTROLS_FOR.setdefault("prob-01-probability", []).extend([
     ("a double six counted in both orders", "lesson.md", "shows: count | 1 of 36\n", "shows: count | 2 of 36\n", {},
      "widget W01: shows count '2 of 36', but it shows '1 of 36'"),
+])
+# T249 after A226 (docs/proposals/2026-12-12-typed-figures.md; abacus #22582): the typed figures drawn. A plant for
+# each lesson's new figure, each through check.py; the drawings' own plants (an arm turned 10°, a name in the wrong
+# place) are primer's probe.
+CONTROLS_FOR.setdefault("angle-02-angle-pairs", []).extend([
+    ("a corner's other angle taken from 180", "lesson.md", "shows: other | 55°\n", "shows: other | 145°\n", {},
+     "widget W02: shows other '145°', but it shows '55°'"),
+    ("the names-only crossing drawn square", "lesson.md", "marks: names\nb: 70\n", "marks: names\nb: 90\n", {},
+     "widget W03: b 90 with marks: names"),
+    ("a typed figure put back", "lesson.md", "```widget W01 split-angle\n", "```\n      lane\n   ---+---\n```\n\n```widget W01 split-angle\n",
+     {}, "opens a plain ``` fence"),
+])
+CONTROLS_FOR.setdefault("parallel-01-parallel-lines", []).extend([
+    ("the names-only transversal printing q", "lesson.md", "marks: names\nq: 60\n", "marks: names\nq: 60\nshows: q | 60°\n",
+     {}, "widget W01: marks: names prints no number"),
+])
+CONTROLS_FOR.setdefault("neg-01-negative-numbers", []).extend([
+    ("the bare number line given a marker", "lesson.md", "hi: 5\nop: none\n", "hi: 5\nop: none\nstart: 0\n", {},
+     "widget W01: op none draws no marker, so it takes no start"),
+    ("a quote left on its widget's old ID", "lesson.md", '<disp v="W02" kind="widget" k="end">−3</disp>',
+     '<disp v="W01" kind="widget" k="end">−3</disp>', {}, '<disp v="W01" kind="widget" k="end">: the widget has no shows: line for end'),
+])
+CONTROLS_FOR.setdefault("trig-02-right-triangles", []).extend([
+    ("the names-only triangle printing its angle", "lesson.md", "marks: names\nangle: 50\nfrom: a\n",
+     "marks: names\nangle: 50\nfrom: a\nshows: angle | 50°\n", {}, "widget W01: marks: names prints no number"),
+])
+CONTROLS_FOR.setdefault("trig-04-polar-and-rectangular", []).extend([
+    ("the names-only point made to drag", "lesson.md", "marks: names\nx: 4\ny: 3\ntwin: none\ndrag: off\n",
+     "marks: names\nx: 4\ny: 3\ntwin: none\ndrag: on\n", {}, "widget W01: marks: names is a still with no twin, so it takes drag: off"),
+])
+CONTROLS_FOR.setdefault("factor-01-factors-and-primes", []).extend([
+    ("the factor tree's leaves missing a 2", "lesson.md", "shows: primes | 2 × 2 × 3 × 7\n", "shows: primes | 2 × 3 × 7\n", {},
+     "widget W01: shows primes '2 × 3 × 7', but it shows '2 × 2 × 3 × 7'"),
+    ("a factor tree of a prime", "lesson.md", "n: 84\nshows: primes | 2 × 2 × 3 × 7\n", "n: 89\nshows: primes | 89\n", {},
+     "widget W01: n 89 is prime"),
 ])
 # A second two-points that falls, to key negative numbers with +/− in both entries (the slope -2.0000, as L05)
 POINTS_W01 = ("```widget G01 two-points\nx1: 3\ny1: 9\nx2: 5\ny2: 13\nshows: rise | 4\nshows: run | 2\n"

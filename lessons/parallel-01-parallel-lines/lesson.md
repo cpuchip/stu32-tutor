@@ -59,16 +59,9 @@ Harbour Street and Market Street, which are parallel. So here the road is the tr
 and the streets are the parallel lines. At each crossing it makes four angles, so eight
 in all:
 
-```
-                     /
-                 p  / q
-   -----------------+-----------------  Harbour Street
-                 s  / r
-                   /
-               t  / u
-   --------------+-------------------  Market Street
-              w  / v
-                /
+```widget W01 transversal
+marks: names
+q: 60
 ```
 
 At the Harbour Street crossing the angles are $p$, $q$, $r$ and $s$, going round; at the Market Street
@@ -102,7 +95,8 @@ $q = 65°$, so $u = 65°$ too. The angle beside $q$ on the straight street, $p$,
 The screen shows <disp v="A01">115.0000</disp>. With vertically opposite angles (angle-02), every
 angle is now known: $q$, $s$, $u$ and $w$ are 65°, and $p$, $r$, $t$ and $v$ are 115°.
 
-```widget W01 transversal
+```widget W02 transversal
+marks: numbers
 q: 65
 shows: p | 115°
 shows: q | 65°

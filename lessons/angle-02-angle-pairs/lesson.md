@@ -61,12 +61,13 @@ $180 − 70$:
 The screen shows <disp v="S01">110.0000</disp>. Two angles that add to 180° are called
 supplementary.
 
-```
-                 lane
-                /
-               /
-       110°   /  70°
-   ----------+----------  coast road
+```widget W01 split-angle
+whole: 180
+angle: 70
+base: coast road
+arm: lane
+shows: angle | 70°
+shows: other | 110°
 ```
 
 ```item S1T1
@@ -84,14 +85,13 @@ slip: S1T1B | took it from 360 | The two angles lie on one side of the road, a s
 The harbour master's yard has a square corner, 90°. A path runs out from the corner across the
 yard, between the two walls, at 35° to one wall:
 
-```
-   |
-   |  55°    /  path
-   |       /
-   |     /
-   |   /   35°
-   | /
-   +-------------- wall
+```widget W02 split-angle
+whole: 90
+angle: 35
+base: wall
+arm: path
+shows: angle | 35°
+shows: other | 55°
 ```
 
 Its angle to the other wall is what is left of the right angle, $90 − 35$:
@@ -137,14 +137,9 @@ because: Going round from one street back to the same street is one full turn, a
 The coast road and the hill road are both straight, and they cross. That makes four angles. Here
 they are named $a$, $b$, $c$ and $d$, going round:
 
-```
-      \     /
-       \ b /
-        \ /
-     a   X   c
-        / \
-       / d \
-      /     \
+```widget W03 crossing
+marks: names
+b: 70
 ```
 
 **Draw it.** Draw two straight lines that cross, not at a right angle, and measure all four angles.
@@ -183,7 +178,8 @@ The screen shows <disp v="V02">70.0000</disp>, the same as $b$, the angle opposi
 said it must be. This is
 the first thing in the course shown to be true for every drawing, not just measured on one.
 
-```widget W01 crossing
+```widget W04 crossing
+marks: numbers
 b: 70
 shows: a | 110°
 shows: b | 70°
