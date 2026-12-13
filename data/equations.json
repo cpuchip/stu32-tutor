@@ -53,7 +53,7 @@
   ],
   "number": 2,
   "label": "eq-02.2",
-  "name": "a temperature in degrees Celsius, C, in degrees Fahrenheit, F",
+  "name": "a temperature in degrees Fahrenheit, F, from degrees Celsius, C",
   "tex": "F = 1.8 × C + 32",
   "plain": [
    "F = 1.8 × C + 32"

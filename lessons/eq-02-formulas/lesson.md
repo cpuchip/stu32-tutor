@@ -131,7 +131,7 @@ because: $A$ and $W$ still held the area and the width from before, and only one
 To turn a temperature in degrees Celsius, $C$, into degrees Fahrenheit, $F$, multiply by 1.8 and add
 32:
 
-```math celsius-to-fahrenheit name="a temperature in degrees Celsius, C, in degrees Fahrenheit, F"
+```math celsius-to-fahrenheit name="a temperature in degrees Fahrenheit, F, from degrees Celsius, C"
 F = 1.8 × C + 32
 ```
 
