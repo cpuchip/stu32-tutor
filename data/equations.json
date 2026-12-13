@@ -30,6 +30,66 @@
   ]
  },
  {
+  "id": "rectangle-area",
+  "lesson": "eq-02",
+  "folder": "eq-02-formulas",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 1,
+  "label": "eq-02.1",
+  "name": "the area of a rectangle, its length times its width",
+  "tex": "A = L × W",
+  "plain": [
+   "A = L × W"
+  ]
+ },
+ {
+  "id": "celsius-to-fahrenheit",
+  "lesson": "eq-02",
+  "folder": "eq-02-formulas",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 2,
+  "label": "eq-02.2",
+  "name": "a temperature in degrees Celsius, C, in degrees Fahrenheit, F",
+  "tex": "F = 1.8 × C + 32",
+  "plain": [
+   "F = 1.8 × C + 32"
+  ]
+ },
+ {
+  "id": "circuit-voltage",
+  "lesson": "eq-04",
+  "folder": "eq-04-rearranging-a-formula",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 1,
+  "label": "eq-04.1",
+  "name": "the voltage in a circuit, the current times the resistance",
+  "tex": "V = I × R",
+  "plain": [
+   "V = I × R"
+  ]
+ },
+ {
+  "id": "circuit-resistance",
+  "lesson": "eq-04",
+  "folder": "eq-04-rearranging-a-formula",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 2,
+  "label": "eq-04.2",
+  "name": "the resistance in a circuit, the voltage divided by the current",
+  "tex": "R = V ÷ I",
+  "plain": [
+   "R = V ÷ I"
+  ]
+ },
+ {
   "id": "sine-ratio",
   "lesson": "trig-02",
   "folder": "trig-02-right-triangles",

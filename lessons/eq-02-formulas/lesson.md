@@ -10,7 +10,12 @@ display: FIX 4
 # Solving a formula for any letter
 
 A formula ties several quantities together. The area of a rectangle is its length times its width:
-$A = L × W$. Usually a formula is written to give one of them, here $A$. But if you know the area and
+
+```math rectangle-area name="the area of a rectangle, its length times its width"
+A = L × W
+```
+
+Usually a formula is written to give one of them, here $A$. But if you know the area and
 the length, the same formula tells you the width. With SOLVE you type a formula once and solve it
 for whichever letter you need.
 
@@ -124,7 +129,13 @@ because: $A$ and $W$ still held the area and the width from before, and only one
 ## A formula with more in it
 
 To turn a temperature in degrees Celsius, $C$, into degrees Fahrenheit, $F$, multiply by 1.8 and add
-32: $F = 1.8 × C + 32$. This example starts fresh. F is on the Σ+ key and C on LN. Typing while an
+32:
+
+```math celsius-to-fahrenheit name="a temperature in degrees Celsius, C, in degrees Fahrenheit, F"
+F = 1.8 × C + 32
+```
+
+This example starts fresh. F is on the Σ+ key and C on LN. Typing while an
 equation is showing starts a new one, and the area formula stays in the calculator's list. Type the
 temperature formula and ask SOLVE for $C$:
 
