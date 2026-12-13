@@ -80,9 +80,14 @@ X holds 2,081.2080.
 ## The number e
 
 Take the simplest case: an amount of 1, and growth of 100% shared out $n$ times, so each share adds
-$\frac{1}{n}$ and the factor for the whole is $(1 + \frac{1}{n})^{n}$. Here the keys put the 1 first and then add $\frac{1}{n}$ to
-it; adding in either order gives the same. For $n = 12$, with 1/x (the fifth key of the top row) for
-one twelfth:
+$\frac{1}{n}$ and the factor for the whole is
+
+```math shared-growth name="the factor for growth of 100% shared out n times"
+(1 + \frac{1}{n})^{n}
+```
+
+Here the keys put the 1 first and then add $\frac{1}{n}$ to it; adding in either order gives the same. For
+$n = 12$, with 1/x (the fifth key of the top row) for one twelfth:
 
 ```keys L01
 1 ENTER 12 1/x + 12 yˣ
@@ -154,7 +159,11 @@ X shows <disp v="L06" m="33s,35s">1.0618</disp><disp v="L06" m="STU">≈1.0618</
 X shows <disp v="G01" m="33s,35s">1,061.8365</disp><disp v="G01" m="STU">≈1,061.8365</disp>: just above the daily 1061.8313, and above every way of
 paying 6% a fixed number of times. Over $t$ years the factor is $e^{r}$ multiplied by itself $t$ times,
 $(e^{r})^{t}$, and a power of a power multiplies the powers, as $(2^{3})^{2} = 2^{6} = 64$: so the factor is $e^{r × t}$,
-and continuous growth from an amount $a$ is $a × e^{r × t}$.
+and continuous growth from an amount $a$ is
+
+```math continuous-growth name="continuous growth from an amount a, at rate r for t years"
+a × e^{r × t}
+```
 
 ```why
 ask: Why is continuous growth above every way of paying 6% a fixed number of times?

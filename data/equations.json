@@ -90,6 +90,36 @@
   ]
  },
  {
+  "id": "shared-growth",
+  "lesson": "exp-02",
+  "folder": "exp-02-the-number-e",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 1,
+  "label": "exp-02.1",
+  "name": "the factor for growth of 100% shared out n times",
+  "tex": "(1 + \\frac{1}{n})^{n}",
+  "plain": [
+   "(1 + 1/n)ⁿ"
+  ]
+ },
+ {
+  "id": "continuous-growth",
+  "lesson": "exp-02",
+  "folder": "exp-02-the-number-e",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 2,
+  "label": "exp-02.2",
+  "name": "continuous growth from an amount a, at rate r for t years",
+  "tex": "a × e^{r × t}",
+  "plain": [
+   "a × e^(r × t)"
+  ]
+ },
+ {
   "id": "linear-function",
   "lesson": "lin-01",
   "folder": "lin-01-slope-and-intercept",
