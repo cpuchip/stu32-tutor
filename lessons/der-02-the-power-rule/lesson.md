@@ -60,8 +60,13 @@ The same work for the smaller powers:
 | $x^{3}$ | $3a^{2} + 3ah + h^{2}$ | $3x^{2}$ |
 
 The pattern: the power comes down in front, and the new power is one less. For $n = 1$, 2, 3 and on,
-the derivative of $x^{n}$ is $n·x^{n-1}$. This is the power rule. (For $n = 1$ it gives $1·x^{0}$, and $x^{0}$ is 1, so the
-$x$ row fits.)
+the derivative of $x^{n}$ is
+
+```math power-rule name="the power rule, the derivative of x to the power n"
+n·x^{n-1}
+```
+
+This is the power rule. (For $n = 1$ it gives $1·x^{0}$, and $x^{0}$ is 1, so the $x$ row fits.)
 
 Why $n$ in front, for every $n$? $(a + h)^{n}$ is $n$ brackets of ($a + h$) multiplied together. Multiplying out
 takes one letter from each bracket. Taking $a$ from every bracket gives $a^{n}$. A term with exactly one $h$

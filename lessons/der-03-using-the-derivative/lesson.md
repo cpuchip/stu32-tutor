@@ -46,8 +46,13 @@ BLUE MODE {mode} GOLD DISP FIX 4
 ## The tangent line
 
 der-01 called the tangent line at $a$ the line through ($a$, $f(a)$) with slope $f'(a)$. That line is
-$y = f(a) + f'(a)(x − a)$. At $x = a$ it gives $f(a)$, and each 1 added to $x$ adds $f'(a)$ to $y$, so it is the line
-through that point with that slope (the slope of lin-01). At $x = 3$,
+
+```math tangent-line name="the tangent line to a function f at a"
+y = f(a) + f'(a)(x − a)
+```
+
+At $x = a$ it gives $f(a)$, and each 1 added to $x$ adds $f'(a)$ to $y$, so it is the line through that
+point with that slope (the slope of lin-01). At $x = 3$,
 $q(3) = 9 − 12 + 3 = 0$ and $q'(3) = 2 × 3 − 4 = 2$, so the tangent line is $y = 0 + 2(x − 3)$, or $y = 2x − 6$.
 
 Near the point, the tangent line and the curve are very close. At $x = 3.1$, $q$ is worked out on the

@@ -746,10 +746,34 @@ def lead_in(body, blocks, i):
     variants (mode= or entry=) taken as one block, or "" when that paragraph is a heading or another fence."""
     while i > 0 and blocks[i - 1].group(2) == blocks[i].group(2) and not body[blocks[i - 1].end():blocks[i].start()].strip():
         i -= 1
-    para = body[:blocks[i].start()].rstrip().split("\n\n")[-1]
+    paras = body[:blocks[i].start()].rstrip().split("\n\n")
+    para = paras[-1]
     if re.search(r"^## ", para, re.M) or para.strip().endswith("```"):
         return ""
+    # A display set inside a sentence (T305 step 4, abacus #23186): when the paragraph above the keys block starts
+    # right after a ```math display, the lead-in also takes that display and the one prose paragraph directly before
+    # it, as a student reads them: one sentence. One display and one paragraph only, never through a second display,
+    # a heading or another block.
+    if len(paras) >= 3 and is_display_para(paras[-2]) and is_prose_para(paras[-3]):
+        return "\n\n".join(paras[-3:])
     return para
+
+
+def is_display_para(para):
+    """A ```math display as a paragraph: the fence as written, or, in a read lesson (maths_read), its rows, each a
+    reading between MATHS_KEEP and MATHS_END."""
+    p = para.strip()
+    if p.startswith("```math") and p.endswith("```"):
+        return True
+    rows = [r.strip() for r in p.split("\n") if r.strip()]
+    return bool(rows) and all(r.startswith(MATHS_KEEP) and r.endswith(MATHS_END) for r in rows)
+
+
+def is_prose_para(para):
+    """A paragraph of prose: not empty, not a heading, not a fence or block, and not a display."""
+    p = para.strip()
+    return bool(p) and not re.search(r"^#", p, re.M) and not p.startswith("```") and not p.endswith("```") \
+        and not is_display_para(p)
 
 
 def seen(text):
