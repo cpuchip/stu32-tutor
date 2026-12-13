@@ -32,9 +32,14 @@ changed from the shape below:
   scratch copy of the file. Taking `\times` out turns a lesson that uses it red. Adding `\color` flips its refused case
   on both readers.
 - **primer's KaTeX settings for the sheet** (both): trust false (set explicitly), strict 'error', throwOnError,
-  maxExpand 0, maxSize set, a fresh macros object per render, output html only. KaTeX sees only text the list has
-  passed. A refused entry shows as plain text through textContent, never innerHTML. The entry's length cap on the page
-  is primer's. The file's 300-byte bound is the list's own.
+  ~~maxExpand 0~~ maxExpand 1000 (KaTeX's default, set explicitly), maxSize 10, a fresh macros object per render,
+  output html only. KaTeX sees only text the list has passed. A refused entry shows as plain text through textContent,
+  never innerHTML. The entry's length cap on the page is primer's. The file's 300-byte bound is the list's own.
+  - **Corrected by primer (#23060), measured on KaTeX 0.16.47:** maxExpand 0 typesets only 29 of the 39 ok cases
+    (\frac, \neq, \dots, \, and \operatorname all fail), and 5 is the least that typesets all 39. At the 300-byte
+    bound, 150 × \, and 50 × \neq each need more than 100. What stops an expansion bomb is the list itself: it
+    refuses \def, \gdef, \newcommand and every other way to make a macro, and it has the 300-byte and depth-4 bounds.
+    maxExpand does not do that job.
 
 The shape as first sent follows.
 
