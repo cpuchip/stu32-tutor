@@ -90,6 +90,51 @@
   ]
  },
  {
+  "id": "linear-function",
+  "lesson": "lin-01",
+  "folder": "lin-01-slope-and-intercept",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 1,
+  "label": "lin-01.1",
+  "name": "a linear function, with slope m and intercept b",
+  "tex": "y = mx + b",
+  "plain": [
+   "y = mx + b"
+  ]
+ },
+ {
+  "id": "slope",
+  "lesson": "lin-01",
+  "folder": "lin-01-slope-and-intercept",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 2,
+  "label": "lin-01.2",
+  "name": "the slope of a line, its rise divided by its run",
+  "tex": "m = \\text{rise} ÷ \\text{run}",
+  "plain": [
+   "m = rise ÷ run"
+  ]
+ },
+ {
+  "id": "line-intercept",
+  "lesson": "lin-01",
+  "folder": "lin-01-slope-and-intercept",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 3,
+  "label": "lin-01.3",
+  "name": "the intercept of a line, from its slope and any point on it",
+  "tex": "b = y − mx",
+  "plain": [
+   "b = y − mx"
+  ]
+ },
+ {
   "id": "sine-ratio",
   "lesson": "trig-02",
   "folder": "trig-02-right-triangles",

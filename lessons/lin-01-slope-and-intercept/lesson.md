@@ -10,9 +10,15 @@ trial: productive failure (decision 81), judged by reading, since nothing about 
 
 # Slope and intercept
 
-A linear function has the form $y = mx + b$. Its graph, drawn on axes as in fn-02, is a straight
-line, and the two numbers $m$ and $b$ say everything about it. A question about steepness comes first,
-before any of it is taught; what $m$ and $b$ mean, and how to find them from two points, follow from it.
+A linear function has the form
+
+```math linear-function name="a linear function, with slope m and intercept b"
+y = mx + b
+```
+
+Its graph, drawn on axes as in fn-02, is a straight line, and the two numbers $m$ and $b$ say everything
+about it. A question about steepness comes first, before any of it is taught; what $m$ and $b$ mean,
+and how to find them from two points, follow from it.
 
 ## From before
 
@@ -116,10 +122,15 @@ is one, with slope 2 and intercept 3.
 
 Between two points on a line, the rise is how much $y$ changes and the run is how much $x$ changes.
 Work both out from the same point, in the same order: the second point's $y$ minus the first's, and
-the second point's $x$ minus the first's. The slope is the rise divided by the run, and on a straight
-line it is the same whichever two points you pick. Take the points (3, 9) and (5, 13). The rise is
-$13 − 9$ and the run is $5 − 3$, so the slope is $(13 − 9) ÷ (5 − 3)$. On the stack, work out the rise,
-then the run, then divide:
+the second point's $x$ minus the first's. The slope is the rise divided by the run:
+
+```math slope name="the slope of a line, its rise divided by its run"
+m = \text{rise} ÷ \text{run}
+```
+
+On a straight line it is the same whichever two points you pick. Take the points (3, 9) and (5, 13).
+The rise is $13 − 9$ and the run is $5 − 3$, so the slope is $(13 − 9) ÷ (5 − 3)$. On the stack, work
+out the rise, then the run, then divide:
 
 ```keys L01
 13 ENTER 9 − 5 ENTER 3 − ÷
@@ -149,8 +160,14 @@ slip: L1T1B | one difference turned round | Take both from the same point: $15 �
 
 ## The intercept
 
-Any point on the line makes $y = mx + b$ true. Take $mx$ from both sides of that, and it gives
-the intercept: $b = y − mx$. With the point (3, 9) and the slope in M, that is $b = 9 − m × 3$. Start it:
+Any point on the line makes <eq ref="linear-function"> true. Take $mx$ from both sides of that, and
+it gives the intercept:
+
+```math line-intercept name="the intercept of a line, from its slope and any point on it"
+b = y − mx
+```
+
+With the point (3, 9) and the slope in M, that is $b = 9 − m × 3$. Start it:
 
 ```keys L03A after=L02
 9 RCL M 3
