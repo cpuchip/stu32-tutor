@@ -135,6 +135,36 @@
   ]
  },
  {
+  "id": "quadratic-formula",
+  "lesson": "poly-03",
+  "folder": "poly-03-the-quadratic-formula",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 1,
+  "label": "poly-03.1",
+  "name": "the quadratic formula, the roots of a quadratic",
+  "tex": "x = (−b ± \\sqrt{b^{2} − 4ac}) ÷ (2a)",
+  "plain": [
+   "x = (−b ± √(b² − 4ac)) ÷ (2a)"
+  ]
+ },
+ {
+  "id": "i-squared",
+  "lesson": "poly-04",
+  "folder": "poly-04-complex-roots",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 1,
+  "label": "poly-04.1",
+  "name": "the rule that defines i",
+  "tex": "i × i = −1",
+  "plain": [
+   "i × i = −1"
+  ]
+ },
+ {
   "id": "sine-ratio",
   "lesson": "trig-02",
   "folder": "trig-02-right-triangles",

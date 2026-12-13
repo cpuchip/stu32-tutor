@@ -43,10 +43,15 @@ BLUE MODE {mode} GOLD DISP FIX 4
 
 ## A number whose square is −1
 
-The new number is called $i$, and it is defined by one rule: $i × i = −1$. A complex number is a real
-number plus a real number times $i$, written $a + bi$. $a$ is its real part and $b$ its imaginary part (the
-"$i$ part"): $−1 + 2i$, for example, or $4i$, which is $0 + 4i$. The real numbers are the complex numbers
-whose imaginary part is 0.
+The new number is called $i$, and it is defined by one rule:
+
+```math i-squared name="the rule that defines i"
+i × i = −1
+```
+
+A complex number is a real number plus a real number times $i$, written $a + bi$. $a$ is its real part
+and $b$ its imaginary part (the "$i$ part"): $−1 + 2i$, for example, or $4i$, which is $0 + 4i$. The real
+numbers are the complex numbers whose imaginary part is 0.
 
 <mode m="35s,STU">The calculator keeps both parts of a complex number in one stack level. To type one,
 type the real part, then press CMPLX (blue above +/−), which opens a menu like MODE's, and
