@@ -240,6 +240,36 @@
   ]
  },
  {
+  "id": "arithmetic-sum",
+  "lesson": "seq-01",
+  "folder": "seq-01-sequences-and-sums",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 1,
+  "label": "seq-01.1",
+  "name": "the sum of the first n terms of an arithmetic sequence",
+  "tex": "\\text{sum} = n × (\\text{first} + \\text{last}) ÷ 2",
+  "plain": [
+   "sum = n × (first + last) ÷ 2"
+  ]
+ },
+ {
+  "id": "geometric-sum",
+  "lesson": "seq-01",
+  "folder": "seq-01-sequences-and-sums",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 2,
+  "label": "seq-01.2",
+  "name": "the sum of the first n terms of a geometric sequence with ratio r",
+  "tex": "\\text{sum} = \\text{first} × (r^{n} − 1) ÷ (r − 1)",
+  "plain": [
+   "sum = first × (rⁿ − 1) ÷ (r − 1)"
+  ]
+ },
+ {
   "id": "sine-ratio",
   "lesson": "trig-02",
   "folder": "trig-02-right-triangles",
