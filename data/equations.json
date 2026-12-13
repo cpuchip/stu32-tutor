@@ -30,6 +30,111 @@
   ]
  },
  {
+  "id": "rectangle-area",
+  "lesson": "eq-02",
+  "folder": "eq-02-formulas",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 1,
+  "label": "eq-02.1",
+  "name": "the area of a rectangle, its length times its width",
+  "tex": "A = L × W",
+  "plain": [
+   "A = L × W"
+  ]
+ },
+ {
+  "id": "celsius-to-fahrenheit",
+  "lesson": "eq-02",
+  "folder": "eq-02-formulas",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 2,
+  "label": "eq-02.2",
+  "name": "a temperature in degrees Fahrenheit, F, from degrees Celsius, C",
+  "tex": "F = 1.8 × C + 32",
+  "plain": [
+   "F = 1.8 × C + 32"
+  ]
+ },
+ {
+  "id": "circuit-voltage",
+  "lesson": "eq-04",
+  "folder": "eq-04-rearranging-a-formula",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 1,
+  "label": "eq-04.1",
+  "name": "the voltage in a circuit, the current times the resistance",
+  "tex": "V = I × R",
+  "plain": [
+   "V = I × R"
+  ]
+ },
+ {
+  "id": "circuit-resistance",
+  "lesson": "eq-04",
+  "folder": "eq-04-rearranging-a-formula",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 2,
+  "label": "eq-04.2",
+  "name": "the resistance in a circuit, the voltage divided by the current",
+  "tex": "R = V ÷ I",
+  "plain": [
+   "R = V ÷ I"
+  ]
+ },
+ {
+  "id": "linear-function",
+  "lesson": "lin-01",
+  "folder": "lin-01-slope-and-intercept",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 1,
+  "label": "lin-01.1",
+  "name": "a linear function, with slope m and intercept b",
+  "tex": "y = mx + b",
+  "plain": [
+   "y = mx + b"
+  ]
+ },
+ {
+  "id": "slope",
+  "lesson": "lin-01",
+  "folder": "lin-01-slope-and-intercept",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 2,
+  "label": "lin-01.2",
+  "name": "the slope of a line, its rise divided by its run",
+  "tex": "m = \\text{rise} ÷ \\text{run}",
+  "plain": [
+   "m = rise ÷ run"
+  ]
+ },
+ {
+  "id": "line-intercept",
+  "lesson": "lin-01",
+  "folder": "lin-01-slope-and-intercept",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 3,
+  "label": "lin-01.3",
+  "name": "the intercept of a line, from its slope and any point on it",
+  "tex": "b = y − mx",
+  "plain": [
+   "b = y − mx"
+  ]
+ },
+ {
   "id": "sine-ratio",
   "lesson": "trig-02",
   "folder": "trig-02-right-triangles",

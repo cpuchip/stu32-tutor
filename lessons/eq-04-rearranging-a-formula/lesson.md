@@ -14,7 +14,12 @@ display: FIX 4
 In eq-02, Solving a formula for any letter, SOLVE asked for every other letter and gave back one number.
 Ask again with other values and it works the whole thing out again. Rearranging a formula does the work
 once. It writes the letter you want in terms of the others, and that rule answers for every value at once.
-In an electric circuit, $V = I × R$ ties the voltage, $V$, to the current, $I$, and the resistance, $R$.
+In an electric circuit, the voltage, $V$, the current, $I$, and the resistance, $R$, are tied together:
+
+```math circuit-voltage name="the voltage in a circuit, the current times the resistance"
+V = I × R
+```
+
 Rearranged for $R$, it says how to find the resistance from any voltage and any current.
 
 ## From before
@@ -50,7 +55,11 @@ BLUE MODE {mode} GOLD DISP FIX 4
 
 $V = I × R$ says that $R$ is multiplied by $I$. To get $R$ on its own, undo the times $I$, and do it
 to both sides so that they stay equal: divide both sides by $I$. That leaves
-$V ÷ I = R$, which is the same as $R = V ÷ I$.
+$V ÷ I = R$, which is the same as
+
+```math circuit-resistance name="the resistance in a circuit, the voltage divided by the current"
+R = V ÷ I
+```
 
 Check it by putting numbers back. Take $V = 12$ and $I = 3$. The rule gives $R = 12 ÷ 3 = 4$, and
 $I × R = 3 × 4 = 12$, which is $V$. This works on any calculator, or with none: the same step on both sides,
