@@ -30,6 +30,36 @@
   ]
  },
  {
+  "id": "power-rule",
+  "lesson": "der-02",
+  "folder": "der-02-the-power-rule",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 1,
+  "label": "der-02.1",
+  "name": "the power rule, the derivative of x to the power n",
+  "tex": "n·x^{n-1}",
+  "plain": [
+   "n·xⁿ⁻¹"
+  ]
+ },
+ {
+  "id": "tangent-line",
+  "lesson": "der-03",
+  "folder": "der-03-using-the-derivative",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 1,
+  "label": "der-03.1",
+  "name": "the tangent line to a function f at a",
+  "tex": "y = f(a) + f'(a)(x − a)",
+  "plain": [
+   "y = f(a) + f′(a)(x − a)"
+  ]
+ },
+ {
   "id": "rectangle-area",
   "lesson": "eq-02",
   "folder": "eq-02-formulas",
