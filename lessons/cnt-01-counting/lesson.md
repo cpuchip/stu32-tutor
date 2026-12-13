@@ -54,6 +54,12 @@ whatever was picked before it, the number of ways is the numbers of choices mult
 
 X shows <disp v="M01">24.0000</disp> outfits.
 
+```widget W01 choice-tree
+counts: 3 4 2
+names: shirt trousers shoes
+shows: ends | 24
+```
+
 ```why
 ask: Why are the choices multiplied, and not added?
 because: Each of the 3 shirts starts its own set of $4 × 2$ outfits, so there are 3 equal sets of them. Adding $3 + 4 + 2$ would count the pieces of clothing, not the outfits.

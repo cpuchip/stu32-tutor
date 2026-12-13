@@ -34,14 +34,15 @@ MODE_SPAN = re.compile(r'<mode m="([^"]*)">(.*?)</mode>', re.S)    # as check.py
 def load_widgets(path):
     """{name: {"params": {key: (type, args)}, "shows": set, "epochs": set}} from tools/WIDGETS:
     `name | param | key | number LO HI` or `one-of A B C` or `star`; `name | shows | key`; `name | epoch | J2000` or
-    `date`. Text after a further | is a note for people."""
+    `date`; `name | control | key | number LO HI` or `one-of A B C` (T249, A222: what the reader moves). Text after a
+    further | is a note for people."""
     out = {}
     for n, line in enumerate(open(path, encoding="utf-8").read().splitlines(), 1):
         if not line.strip() or line.lstrip().startswith("#"):
             continue
         f = [x.strip() for x in line.split("|")]
         name, kind = f[0], f[1] if len(f) > 1 else ""
-        w = out.setdefault(name, {"params": {}, "shows": set(), "epochs": set()})
+        w = out.setdefault(name, {"params": {}, "shows": set(), "epochs": set(), "controls": {}})
         if kind == "param" and len(f) >= 4:
             spec = f[3].split()
             w["params"][f[2]] = (spec[0], spec[1:])
@@ -49,8 +50,12 @@ def load_widgets(path):
             w["shows"].add(f[2])
         elif kind == "epoch" and len(f) >= 3:
             w["epochs"].add(f[2])
+        elif kind == "control" and len(f) >= 4 and f[3].split()[0] in ("number", "one-of"):
+            spec = f[3].split()
+            w["controls"][f[2]] = (spec[0], spec[1:])
         else:
-            raise ValueError(f"{path}:{n}: expected name | param | key | spec, name | shows | key, or name | epoch | e")
+            raise ValueError(f"{path}:{n}: expected name | param | key | spec, name | shows | key, name | epoch | e, "
+                             f"or name | control | key | number LO HI or one-of A B C")
     return out
 
 
@@ -244,7 +249,17 @@ def tens_rule(params, shows, ctx=None):
 
 def line_rule(params, shows, ctx=None):
     """number-line (T249 batch 2): whole numbers, lo below hi by at most 24 steps (a phone's width), a step that is
-    not 0, start and end on the line; end is start plus step (add) or start minus step (take)."""
+    not 0, start and end on the line; end is start plus step (add) or start minus step (take). op none (A226): the line
+    and its numbers only, so no start, no step and no shows."""
+    if params.get("op") == "none":
+        v = _whole(params, "lo", "hi")
+        if v is None:
+            return ["lo and hi are whole numbers"]
+        out = [f"op none draws no marker, so it takes no {k}" for k in ("start", "step") if k in params]
+        out += [f"op none prints no readout, so it takes no shows {k}" for k in shows]
+        if not v[0] < v[1] <= v[0] + 24:
+            out.append(f"the line {v[0]} to {v[1]} is not lo below hi by at most 24 steps")
+        return out
     v = _whole(params, "lo", "hi", "start", "step")
     if v is None:
         return ["lo, hi, start and step are whole numbers"]
@@ -323,11 +338,345 @@ def closing_rule(params, shows, ctx=None):
     return _shows(shows, {"value": exprs.value(f, rows[0])}, (ctx or {}).get("digits"))
 
 
+def deg(n):
+    """A whole number of degrees, as a batch 3 figure labels it."""
+    return f"{n}°"
+
+
+def protractor_rule(params, shows, ctx=None):
+    """protractor (T249 batch 3): a whole angle; shows angle on the scale that starts at 0 on the first arm, other on
+    the other scale (the two add to 180), and kind: acute below 90, right at 90, obtuse above."""
+    v = _whole(params, "angle")
+    if v is None:
+        return ["angle is a whole number of degrees"]
+    return _exact(shows, protractor_state({"angle": v[0], "flip": "off"})[0])
+
+
+def names_only(params):
+    """A figure drawn with marks: names (T249, A226): letters and side names, no number printed."""
+    return params.get("marks") == "names"
+
+
+def no_shows(shows):
+    """A names-only figure prints no number, so it has no readout a lesson may quote (abacus #22582)."""
+    return [f"marks: names prints no number, so it takes no shows {k}" for k in shows]
+
+
+def crossing_rule(params, shows, ctx=None):
+    """crossing (T249 batch 3): two lines crossing, b whole; a and c, on a straight line with b, are 180 − b, and d,
+    opposite b, is b (angle-02's names, going round). Names only (A226): no shows, and b is not 90, where all four
+    angles are equal and angle-02's crossing, "not at a right angle", loses its point (abacus #22582)."""
+    v = _whole(params, "b")
+    if v is None:
+        return ["b is a whole number of degrees"]
+    (b,) = v
+    if names_only(params):
+        return no_shows(shows) + (["b 90 with marks: names: all four angles are equal, and the lesson's lines cross "
+                                   "\"not at a right angle\""] if b == 90 else [])
+    return _exact(shows, {"a": deg(180 - b), "b": deg(b), "c": deg(180 - b), "d": deg(b)})
+
+
+def transversal_rule(params, shows, ctx=None):
+    """transversal (T249 batch 3): q whole; q, s, u and w are q, and p, r, t and v are 180 − q (parallel-01's names,
+    p q r s round the first crossing and t u v w in the same places at the second). Names only (A226): no shows, and q
+    is not 90, where all eight angles are equal."""
+    v = _whole(params, "q")
+    if v is None:
+        return ["q is a whole number of degrees"]
+    (q,) = v
+    if names_only(params):
+        return no_shows(shows) + (["q 90 with marks: names: all eight angles are equal"] if q == 90 else [])
+    return _exact(shows, {k: deg(q if k in "qsuw" else 180 - q) for k in "pqrstuvw"})
+
+
+def triangle_rule(params, shows, ctx=None):
+    """right-triangle (T249 batch 3): the angle at the foot a whole number of degrees; shows angle is it (A222).
+    Names only (A226): no shows; angle still sets the drawing."""
+    v = _whole(params, "angle")
+    if v is None:
+        return [] if "angle" not in params else ["angle is a whole number of degrees"]
+    if names_only(params):
+        return no_shows(shows)
+    return _exact(shows, {"angle": deg(v[0])})
+
+
+def polar_rule(params, shows, ctx=None):
+    """polar-point (T249 batch 3): a whole-number point that is not O; atan's dashed twin (−x, −y) only for a point
+    left of the y axis, where ATAN's angle points away from it (trig-04, lines 111-112). Names only (A226): no shows,
+    no twin and no drag."""
+    v = _whole(params, "x", "y")
+    if v is None:
+        return ["x and y are whole numbers"]
+    x, y = v
+    if x == 0 and y == 0:
+        return ["the point is O itself, which has no angle"]
+    if names_only(params):
+        return no_shows(shows) + [f"marks: names is a still with no twin, so it takes {k}: {want}, not "
+                                  f"{params.get(k)!r}" for k, want in (("twin", "none"), ("drag", "off"))
+                                  if params.get(k) != want]
+    if params.get("twin") == "atan" and x >= 0 and params.get("drag") != "on":
+        return [f"twin atan at x = {x}: ATAN's angle points at the point itself right of the y axis, so there is no twin"]
+    return _exact(shows, {"point": point_text(x, y)})
+
+
+def tree_rule(params, shows, ctx=None):
+    """choice-tree (T249 batch 3): 1 to 4 steps, one name per count, at most 48 ends (a phone's column, primer
+    #22079); shows ends is the counts multiplied."""
+    counts, names = params.get("counts", "").split(), params.get("names", "").split()
+    if not all(c.isdigit() for c in counts):
+        return []                                   # the type check names it
+    if not 1 <= len(counts) <= 4:
+        return [f"{len(counts)} steps: a tree has 1 to 4"]
+    if len(names) != len(counts):
+        return [f"{len(names)} names for {len(counts)} counts: one name per step"]
+    ends = math.prod(int(c) for c in counts)
+    if ends > 48:
+        return [f"{ends} ends: at most 48 fit a phone's column"]
+    return _exact(shows, {"ends": str(ends)})
+
+
+DICE = {"double-six": lambda a, b: a == b == 6, "even-first": lambda a, b: a % 2 == 0,
+        **{f"sum-{n}": (lambda n: lambda a, b: a + b == n)(n) for n in range(2, 13)}}
+
+
+def dice_cells(event):
+    """The marked cells (first die, second die) of the 6 by 6 grid for an event."""
+    return [(a, b) for a in range(1, 7) for b in range(1, 7) if DICE[event](a, b)]
+
+
+def dice_rule(params, shows, ctx=None):
+    """dice-grid (T249 batch 3): shows count is the event's marked cells out of 36."""
+    if params.get("event") not in DICE:
+        return []                                   # the type check names it
+    return _exact(shows, {"count": f"{len(dice_cells(params['event']))} of 36"})
+
+
+def split_rule(params, shows, ctx=None):
+    """split-angle (T249, A226): a line from a point on a straight line (whole 180) or from the corner of a right angle
+    (whole 90); angle, against the right-hand base, is whole and below whole, and other is whole − angle. The text is
+    held here; the picture is read a second way by primer's probe, which measures the drawn arm from the drawing's own
+    coordinates against angle, within 1° (abacus #22582)."""
+    if params.get("whole") not in ("90", "180"):
+        return []                                   # the type check names it
+    v = _whole(params, "angle")
+    if v is None:
+        return ["angle is a whole number of degrees"]
+    (a,), whole = v, int(params["whole"])
+    if not 1 <= a < whole:
+        return [f"angle {a} is not below whole {whole}: the arm would lie on or past the far line"]
+    return _exact(shows, {"angle": deg(a), "other": deg(whole - a)})
+
+
+def factor_splits(n):
+    """The factor tree of n as factor-tree draws it: each composite splits into its smallest prime and the rest, until
+    every leaf is prime. [(84, 2, 42), (42, 2, 21), (21, 3, 7)]."""
+    out = []
+    while True:
+        p = next((d for d in range(2, math.isqrt(n) + 1) if n % d == 0), None)
+        if p is None:
+            return out
+        out.append((n, p, n // p))
+        n //= p
+
+
+def trial_division(n):
+    """n's prime factors, smallest first, by trial division: a second reading of the tree's leaves."""
+    out, d = [], 2
+    while d * d <= n:
+        while n % d == 0:
+            out.append(d)
+            n //= d
+        d += 1
+    return out + ([n] if n > 1 else [])
+
+
+def factor_rule(params, shows, ctx=None):
+    """factor-tree (T249, A226): n whole and not prime; shows primes is the tree's leaves, smallest first, as
+    2 × 2 × 3 × 7. The leaves are read a second way, by trial division, and their product must be n."""
+    v = _whole(params, "n")
+    if v is None:
+        return ["n is a whole number"]
+    (n,) = v
+    splits = factor_splits(n)
+    if not splits:
+        return [f"n {n} is prime: its tree is the one leaf, with nothing to split"]
+    leaves = [p for _, p, _ in splits] + [splits[-1][2]]
+    if leaves != trial_division(n) or math.prod(leaves) != n:
+        return [f"the tree of {n} ends in {leaves}, but trial division gives {trial_division(n)}"]
+    return _exact(shows, {"primes": " × ".join(map(str, leaves))})
+
+
+def point_text(x, y):
+    """A polar point's coordinates as trig-04 writes them, with its minus (U+2212): (−3, 4)."""
+    return f"({signed(x)}, {signed(y)})"
+
+
+# T249, the first six controls (A222; docs/proposals/2026-12-11-figures-controls.md, abacus #22253). Each widget with
+# control rows has a state function: given its parameters with the controls' values laid over them, (its readouts,
+# what its drawing must show). walk() calls it at every state the controls reach and holds each readout exact, and
+# each widget's facts to a second reading of its own; --states exports the states for primer's probe.
+def protractor_state(st):
+    a = int(st["angle"])
+    kind = "acute" if a < 90 else "right" if a == 90 else "obtuse" if a < 180 else "straight"
+    return ({"angle": deg(a), "other": deg(180 - a), "kind": kind},
+            {"square": a == 90, "zero": "second" if st.get("flip") == "on" else "first"})
+
+
+def arms_state(st):
+    return {}, {"angle": int(st["angle"]), "longer": st.get("arm", "first"), "names": ["vertex", "arm", "arm", "A", "B", "C"]}
+
+
+def crossing_state(st):
+    b = int(st["b"])
+    return {"a": deg(180 - b), "b": deg(b), "c": deg(180 - b), "d": deg(b)}, {"alike": [["a", "c"], ["b", "d"]]}
+
+
+def triangle_state(st):
+    a, frm = int(st["angle"]), st.get("from", "a")
+    up, ground = ("opposite", "adjacent") if frm == "a" else ("adjacent", "opposite")
+    return ({"angle": deg(a)}, {"marked": frm.upper(), "upright": up, "ground": ground, "long": "hypotenuse",
+                                "B": "B", "hyp": f"{st.get('hyp')} {st.get('unit')}"})
+
+
+def polar_state(st):
+    x, y = int(st["x"]), int(st["y"])
+    return {"point": point_text(x, y)}, {"twin": st.get("twin") == "atan" and x < 0}
+
+
+def dice_state(st):
+    cells = dice_cells(st["event"])
+    return {"count": f"{len(cells)} of 36"}, {"cells": [list(c) for c in cells]}
+
+
+STATES = {"protractor": protractor_state, "angle-arms": arms_state, "crossing": crossing_state,
+          "right-triangle": triangle_state, "polar-point": polar_state, "dice-grid": dice_state}
+# A state the controls never stop on: polar-point's O, which has no angle.
+NEVER = {"polar-point": lambda st: int(st["x"]) == 0 and int(st["y"]) == 0}
+EXACT = re.compile(r"(?:−?\d+°|\d+ of 36|\((?:−?\d+), (?:−?\d+)\)|acute|right|obtuse|straight)")
+
+
+def controlled(name, params):
+    """Whether a fence's controls apply: polar-point's only with drag: on (its still points stay still), and none on a
+    names-only figure (A226: a still, with no number to read)."""
+    return (name != "polar-point" or params.get("drag") == "on") and params.get("marks") != "names"
+
+
+def needed(name, params, key):
+    """Whether a fence must give a parameter: every one WIDGETS lists, except number-line's start and step with op none,
+    and right-triangle's hyp and unit with marks: names, where nothing printed uses them (A226; primer #22583)."""
+    if name == "number-line" and params.get("op") == "none" and key in ("start", "step"):
+        return False
+    if name == "right-triangle" and params.get("marks") == "names" and key in ("hyp", "unit"):
+        return False
+    return True
+
+
+def reach(controls, params, never=None):
+    """Every state the controls reach from a fence's parameters, as a dict of parameters with the controls' values
+    laid over them; never names the states the controls skip."""
+    states = [dict(params)]
+    for key, (typ, args) in controls.items():
+        vals = [str(v) for v in range(int(args[0]), int(args[1]) + 1)] if typ == "number" else list(args)
+        states = [{**s, key: v} for s in states for v in vals]
+    return [s for s in states if not (never and never(s))]
+
+
+def second_reading(name, st, shows, drawn):
+    """Each widget's facts read a second way, from the state alone (abacus #22253's plants in this layer)."""
+    out = []
+    num = lambda t: int(t.replace("−", "-").rstrip("°")) if re.fullmatch(r"−?\d+°", t or "") else None
+    if name == "protractor":
+        a = int(st["angle"])
+        if not 1 <= a <= 180:
+            out.append(f"the drag reaches {a}: it runs 1 to 180, and the lesson has no angle of 0")
+        if num(shows.get("angle")) != a or num(shows.get("other")) is None or num(shows["angle"]) + num(shows["other"]) != 180:
+            out.append(f"at {a}: the two scales read {shows.get('angle')!r} and {shows.get('other')!r}, which do not add to 180")
+        if a == 180 and shows.get("other") != "0°":
+            out.append(f"at 180 the other scale reads {shows.get('other')!r}: it is 0°, its own end")
+        want = {89: "acute", 90: "right", 91: "obtuse", 179: "obtuse", 180: "straight"}.get(a)
+        if want and shows.get("kind") != want:
+            out.append(f"at {a} the kind is {shows.get('kind')!r}: it is {want}")
+        if drawn.get("square") != (a == 90):
+            out.append(f"at {a} the corner square is {'drawn' if drawn.get('square') else 'not drawn'}")
+    elif name == "angle-arms":
+        if not 1 <= int(st["angle"]) <= 179 or drawn.get("angle") != int(st["angle"]):
+            out.append(f"at {st['angle']} (arm {st.get('arm')} longer) the drawn angle is {drawn.get('angle')}")
+        if shows:
+            out.append(f"angle-arms prints {shows}: it prints no number")
+    elif name == "crossing":
+        b = int(st["b"])
+        if not 1 <= b <= 179:
+            out.append(f"the turn reaches b = {b}: it runs 1 to 179")
+        a, bb, c, d = (num(shows.get(k)) for k in "abcd")
+        if None in (a, bb, c, d) or bb != b or a + bb != 180 or a != c or bb != d:
+            out.append(f"at b = {b}: a, b, c, d read {[shows.get(k) for k in 'abcd']}")
+    elif name == "right-triangle":
+        if re.search(r"\d", str(drawn.get("B"))) or any(re.search(r"\d", str(v)) for k, v in shows.items() if k != "angle"):
+            out.append(f"at {st['angle']} from {st.get('from')}: B carries a number ({drawn.get('B')!r}); it is named only")
+        if {drawn.get("upright"), drawn.get("ground")} != {"opposite", "adjacent"} or \
+                (drawn.get("upright") == "opposite") != (st.get("from") == "a"):
+            out.append(f"from {st.get('from')}: the upright side is named {drawn.get('upright')!r}")
+    elif name == "polar-point":
+        x, y = int(st["x"]), int(st["y"])
+        if x == 0 and y == 0:
+            out.append("a state at O: the drag never stops on O, which has no angle")
+        if "-" in shows.get("point", ""):
+            out.append(f"at ({x}, {y}) the point reads {shows.get('point')!r}: its minus is the lesson's −, not a hyphen")
+        if drawn.get("twin") != (st.get("twin") == "atan" and x < 0):
+            out.append(f"at ({x}, {y}) the twin is {'drawn' if drawn.get('twin') else 'not drawn'}: it is drawn exactly "
+                       f"left of the y axis")
+    elif name == "dice-grid":
+        e = st["event"]
+        n = {"double-six": 1, "even-first": 18}.get(e) or (6 - abs(int(e[4:]) - 7) if e.startswith("sum-") else None)
+        if shows.get("count") != f"{n} of 36":
+            out.append(f"{e} reads {shows.get('count')!r}: it is {n} of 36")
+    return out
+
+
+def walk(name, params, controls, states_fn=None, never=None):
+    """The problems at every state a fence's controls reach (A222): a readout that is not exact, or a fact its second
+    reading refuses. states_fn and never stand in for the widget's own, so --selftest can plant a fault in either."""
+    fn = states_fn or STATES[name]
+    out = []
+    for st in reach(controls, params, never if never is not None else NEVER.get(name)):
+        shows, drawn = fn(st)
+        bad = [f"{k} {v!r}" for k, v in shows.items() if not EXACT.fullmatch(v)]
+        if bad:
+            out.append(f"at {', '.join(f'{k} {st[k]}' for k in controls)}: {', '.join(bad)} is not exact")
+        out += second_reading(name, st, shows, drawn)
+    return out
+
+
+def export_states(root=ROOT):
+    """--states: every fence in lessons/ whose controls apply, with every state they reach, its readouts and its
+    drawing's facts, for primer's probe (A222)."""
+    widgets = load_widgets(os.path.join(root, "tools", "WIDGETS"))
+    out = []
+    for d in sorted(os.listdir(os.path.join(root, "lessons"))):
+        path = os.path.join(root, "lessons", d, "lesson.md")
+        if not os.path.exists(path):
+            continue
+        for m in WIDGET.finditer(open(path, encoding="utf-8").read()):
+            wid, name, body = m.groups()
+            controls = widgets.get(name, {}).get("controls")
+            params = dict((k.strip(), v.strip()) for k, _, v in (l.partition(":") for l in body.splitlines() if ":" in l)
+                          if k.strip() not in ("shows", "mark"))
+            if not controls or not controlled(name, params):
+                continue
+            states = [{"state": {k: st[k] for k in controls}, "shows": shows, "drawn": drawn}
+                      for st in reach(controls, params, NEVER.get(name)) for shows, drawn in [STATES[name](st)]]
+            out.append({"lesson": d, "id": wid, "widget": name, "params": params, "states": states})
+    return out
+
+
 # A widget whose parameters limit each other: its rule, given the block's parameters, its shows: lines and the
 # lesson's context (the display's FIX digits), names what is wrong.
 RULES = {"binary-counter": counter_rule, "secant-tangent": secant_rule, "riemann": riemann_rule,
          "unit-circle": circle_rule, "tens-counter": tens_rule, "number-line": line_rule, "two-points": points_rule,
-         "fraction-pies": pies_rule, "compounding": compounding_rule, "closing-in": closing_rule}
+         "fraction-pies": pies_rule, "compounding": compounding_rule, "closing-in": closing_rule,
+         "protractor": protractor_rule, "crossing": crossing_rule, "transversal": transversal_rule,
+         "right-triangle": triangle_rule, "polar-point": polar_rule, "choice-tree": tree_rule, "dice-grid": dice_rule,
+         "split-angle": split_rule, "factor-tree": factor_rule}
 # The widgets whose readouts are the calculator's own text, keyed by check.py's widget_keyrun: only they take a
 # mark: line, and check.py holds each readout's XMARK on keyrun to the fence's mark (none when it has no line).
 KEYED = ("secant-tangent", "riemann", "unit-circle", "two-points", "compounding", "closing-in")
@@ -399,9 +748,23 @@ def problems(text, widgets, stars, other_ids=(), keys_ids=(), digits=None, modes
                 bad.append(f"widget {wid}: mark '{mk}' has no shows: line")
         if name in RULES:
             bad += [f"widget {wid}: {p}" for p in RULES[name](params, shows, {"digits": digits})]
+        # The controls (A222): a fence opens inside its controls' reach, and every state they reach is walked. A
+        # control-only key (protractor's flip) is no parameter, so a fence that writes one is refused above.
+        if spec.get("controls") and controlled(name, params):
+            outside = [k for k, (typ, args) in spec["controls"].items() if k in params and not (
+                spec["params"].get(k, ("",))[0] == "one-of" and params[k] not in spec["params"][k][1]) and not (
+                (typ == "number" and re.fullmatch(r"-?\d+", params[k]) and int(args[0]) <= int(params[k]) <= int(args[1]))
+                or (typ == "one-of" and params[k] in args))]
+            for k in outside:
+                bad.append(f"widget {wid}: {k} '{params[k]}' is outside its control's reach "
+                           f"({' '.join(spec['controls'][k][1])}): the control opens on the lesson's numbers")
+            if not outside and name in STATES and all(k in params for k in spec["params"]):
+                found = walk(name, params, spec["controls"])
+                bad += [f"widget {wid}: {p}" for p in found[:5]]
         for key, (typ, args) in spec["params"].items():
             if key not in params:
-                bad.append(f"widget {wid}: no {key}: line")
+                if needed(name, params, key):
+                    bad.append(f"widget {wid}: no {key}: line")
                 continue
             val = params[key]
             if typ == "number":
@@ -423,6 +786,13 @@ def problems(text, widgets, stars, other_ids=(), keys_ids=(), digits=None, modes
                     exprs.parse(val)
                 except exprs.ExprError as e:
                     bad.append(f"widget {wid}: {key}: {e}")
+            elif typ == "numbers" and not all(x.isdigit() and int(args[0]) <= int(x) <= int(args[1])
+                                              for x in val.split()):
+                bad.append(f"widget {wid}: {key} is '{val}', not whole numbers from {args[0]} to {args[1]}")
+            elif typ == "words" and not all(re.fullmatch(r"[a-z]+", x) for x in val.split()):
+                bad.append(f"widget {wid}: {key} is '{val}', not lower-case words")
+            elif typ not in ("number", "one-of", "star", "block", "expr", "numbers", "words"):
+                bad.append(f"widget {wid}: {key}'s type '{typ}' in tools/WIDGETS is not one widgets.py checks")
         blocks[wid] = shows
         marks_of[wid] = marks
     # The <mode> spans around each quote: a marked readout (batch 2) is quoted bare where STU is not among the modes,
@@ -609,6 +979,149 @@ def selftest():
          'm="33s,35s"><disp v="W06" kind="widget" k="cos">≈0.8660'), "the prose quotes ≈ where the modes are 33s 35s"),
         ("an unmarked readout quoted with ≈", circ + split, "the prose quotes '≈0.8660', the widget shows '0.8660'"),
     ]
+    # T249 batch 3: still pictures, no calculator, exact text (abacus #22080's plants in this layer)
+    prot = "```widget W13 protractor\nangle: 50\nshows: angle | 50°\nshows: other | 130°\nshows: kind | acute\n```\n"
+    cross = ("```widget W14 crossing\nmarks: numbers\nb: 70\nshows: a | 110°\nshows: b | 70°\nshows: c | 110°\n"
+             "shows: d | 70°\n```\n")
+    trans = ("```widget W15 transversal\nmarks: numbers\nq: 65\n" + "".join(
+        f"shows: {k} | {'65' if k in 'qsuw' else '115'}°\n" for k in "pqrstuvw") + "```\n")
+    tri = "```widget W16 right-triangle\nmarks: numbers\nhyp: 5\nangle: 70\nunit: m\nfrom: a\n```\n"
+    par = "```widget W17 parallax\np: 0.3136\n```\n"
+    polar = "```widget W18 polar-point\nmarks: numbers\nx: 3\ny: 4\ntwin: none\ndrag: off\n```\n"
+    tree = "```widget W19 choice-tree\ncounts: 3 4 2\nnames: shirt trousers shoes\nshows: ends | 24\n```\n"
+    dice = "```widget W20 dice-grid\nevent: double-six\nshows: count | 1 of 36\n```\n"
+    b3 = all(n in widgets for n in ("protractor", "crossing", "transversal", "right-triangle", "parallax",
+                                    "polar-point", "choice-tree", "dice-grid"))
+    greens += [] if not b3 else [
+        prot, cross, trans, tri, par, polar, tree, dice,
+        prot.replace("angle: 50", "angle: 90").replace("angle | 50°", "angle | 90°").replace("other | 130°", "other | 90°")
+        .replace("kind | acute", "kind | right"),
+        polar.replace("x: 3", "x: -3").replace("twin: none", "twin: atan"),
+        dice.replace("double-six", "even-first").replace("1 of 36", "18 of 36"),
+        dice.replace("double-six", "sum-7").replace("1 of 36", "6 of 36"),
+        tree.replace("counts: 3 4 2\nnames: shirt trousers shoes", "counts: 6 4 2\nnames: shirt trousers shoes")
+        .replace("ends | 24", "ends | 48"),
+    ]
+    plants += [] if not b3 else [
+        ("a protractor angle that is not whole", prot.replace("angle: 50", "angle: 50.5"), "angle is a whole number of degrees"),
+        ("a protractor angle of 0", prot.replace("angle: 50", "angle: 0"), "not a number from 1 to 179"),
+        ("a protractor read on its other scale", prot.replace("angle | 50°", "angle | 130°"),
+         "shows angle '130°', but it shows '50°'"),
+        ("a protractor's other scale that does not add to 180", prot.replace("other | 130°", "other | 310°"),
+         "shows other '310°', but it shows '130°'"),
+        ("an angle of 89 named right", prot.replace("angle: 50", "angle: 89").replace("angle | 50°", "angle | 89°")
+         .replace("other | 130°", "other | 91°").replace("kind | acute", "kind | right"),
+         "shows kind 'right', but it shows 'acute'"),
+        ("an angle of 90 named acute", prot.replace("angle: 50", "angle: 90").replace("angle | 50°", "angle | 90°")
+         .replace("other | 130°", "other | 90°"), "shows kind 'acute', but it shows 'right'"),
+        ("an angle of 91 named right", prot.replace("angle: 50", "angle: 91").replace("angle | 50°", "angle | 91°")
+         .replace("other | 130°", "other | 89°").replace("kind | acute", "kind | right"),
+         "shows kind 'right', but it shows 'obtuse'"),
+        ("a crossing's a and b swapped", cross.replace("a | 110°\nshows: b | 70°", "a | 70°\nshows: b | 110°"),
+         "shows a '70°', but it shows '110°'"),
+        ("a crossing whose d is a's", cross.replace("d | 70°", "d | 110°"), "shows d '110°', but it shows '70°'"),
+        ("a crossing's angle in radians", cross.replace("b: 70", "b: 1.2217"), "b is a whole number of degrees"),
+        ("a crossing's angle of 180", cross.replace("b: 70", "b: 180"), "not a number from 1 to 179"),
+        ("a transversal's two groups swapped", trans.replace("p | 115°", "p | 65°").replace("q | 65°", "q | 115°"),
+         "shows p '65°', but it shows '115°'"),
+        ("a transversal with an alternate angle that is not equal", trans.replace("u | 65°", "u | 115°"),
+         "shows u '115°', but it shows '65°'"),
+        ("a transversal's q that is not whole", trans.replace("q: 65", "q: 65.5"), "q is a whole number of degrees"),
+        ("a right triangle's angle too steep to label", tri.replace("angle: 70", "angle: 89"), "not a number from 15 to 75"),
+        ("a right triangle's angle that is not whole", tri.replace("angle: 70", "angle: 70.5"),
+         "angle is a whole number of degrees"),
+        ("a right triangle's unit not offered", tri.replace("unit: m", "unit: in"), "not one of m cm km"),
+        ("a parallax angle of 0", par.replace("p: 0.3136", "p: 0"), "not a number from 0.0001 to 10"),
+        ("a polar point at O", polar.replace("x: 3\ny: 4", "x: 0\ny: 0"), "the point is O itself"),
+        ("a polar point off the whole numbers", polar.replace("x: 3", "x: 2.5"), "x and y are whole numbers"),
+        ("an ATAN twin for a point right of the y axis", polar.replace("twin: none", "twin: atan"),
+         "twin atan at x = 3"),
+        ("a tree's counts and names of different lengths", tree.replace("names: shirt trousers shoes", "names: shirt trousers"),
+         "2 names for 3 counts"),
+        ("a tree with 49 ends", tree.replace("counts: 3 4 2\nnames: shirt trousers shoes", "counts: 7 7\nnames: shirt hat")
+         .replace("ends | 24", "ends | 49"), "not whole numbers from 1 to 6"),
+        ("a tree with more ends than a phone's column", tree.replace("counts: 3 4 2", "counts: 6 3 3")
+         .replace("ends | 24", "ends | 54"), "54 ends: at most 48"),
+        ("a tree with five steps", tree.replace("counts: 3 4 2\nnames: shirt trousers shoes",
+                                                "counts: 2 2 2 2 2\nnames: a b c d e").replace("ends | 24", "ends | 32"),
+         "5 steps: a tree has 1 to 4"),
+        ("a tree whose ends are added, not multiplied", tree.replace("ends | 24", "ends | 9"),
+         "shows ends '9', but it shows '24'"),
+        ("a tree's name with a capital", tree.replace("names: shirt", "names: Shirt"), "not lower-case words"),
+        ("a double six counted as both orders", dice.replace("1 of 36", "2 of 36"), "shows count '2 of 36', but it shows '1 of 36'"),
+        ("an even first die counted as a sixth", dice.replace("double-six", "even-first").replace("1 of 36", "6 of 36"),
+         "shows count '6 of 36', but it shows '18 of 36'"),
+        ("a sum of seven counted as one way", dice.replace("double-six", "sum-7"),
+         "shows count '1 of 36', but it shows '6 of 36'"),
+        ("a dice event not offered", dice.replace("double-six", "any-six"), "not one of"),
+    ]
+    # T249, the first six controls (A222; abacus #22253's plants): fences that open a control, and faults in the
+    # fence, then faults planted in a state function or a reach, each of which walk() must refuse.
+    arms = "```widget W21 angle-arms\nangle: 40\n```\n"
+    drag = "```widget W22 polar-point\nmarks: numbers\nx: 3\ny: 4\ntwin: atan\ndrag: on\nshows: point | (3, 4)\n```\n"
+    ctl = all(widgets.get(n, {}).get("controls") for n in STATES)
+    greens += [] if not ctl else [
+        arms, drag, tri.replace("unit: m\n", "unit: m\nshows: angle | 70°\n"), tri.replace("from: a", "from: b"),
+        drag.replace("x: 3", "x: -3").replace("(3, 4)", "(−3, 4)"), polar.replace("twin: none", "twin: none\nshows: point | (3, 4)"),
+        dice.replace("double-six", "sum-2"),
+    ]
+    plants += [] if not ctl else [
+        ("a fence that writes a control's own state", prot.replace("angle: 50\n", "angle: 50\nflip: on\n"),
+         "takes no parameter 'flip'"),
+        ("a dragged point that opens outside the drag", drag.replace("x: 3", "x: 9").replace("(3, 4)", "(9, 4)"),
+         "x '9' is outside its control's reach"),
+        ("a point quoted with a hyphen for its minus", drag.replace("x: 3", "x: -3").replace("(3, 4)", "(-3, 4)"),
+         "shows point '(-3, 4)', but it shows '(−3, 4)'"),
+        ("an angle-arms angle of 180", arms.replace("angle: 40", "angle: 180"), "not a number from 1 to 179"),
+        ("a right triangle that shows B's angle as A's", tri.replace("unit: m\n", "unit: m\nshows: angle | 20°\n"),
+         "shows angle '20°', but it shows '70°'"),
+        ("a right triangle measured from a corner it has not", tri.replace("from: a", "from: c"), "not one of a b"),
+    ]
+    # T249 after A226: the typed figures drawn (docs/proposals/2026-12-12-typed-figures.md; abacus #22582, primer #22583)
+    split = ("```widget W23 split-angle\nwhole: 180\nangle: 70\nbase: coast road\narm: lane\nshows: angle | 70°\n"
+             "shows: other | 110°\n```\n")
+    corner = split.replace("W23", "W24").replace("whole: 180\nangle: 70\nbase: coast road\narm: lane", "whole: 90\nangle: 35\n"
+             "base: wall\narm: path").replace("angle | 70°", "angle | 35°").replace("other | 110°", "other | 55°")
+    ftree = "```widget W25 factor-tree\nn: 84\nshows: primes | 2 × 2 × 3 × 7\n```\n"
+    nline = "```widget W26 number-line\nlo: -8\nhi: 5\nop: none\n```\n"
+    names = lambda fence, cut: fence.replace("marks: numbers", "marks: names").split("shows:")[0].rstrip("\n") + "\n```\n" \
+        if cut else fence.replace("marks: numbers", "marks: names")
+    typed = all(n in widgets for n in ("split-angle", "factor-tree")) and "marks" in widgets.get("crossing", {}).get("params", {})
+    greens += [] if not typed else [
+        split, corner, ftree, nline, ftree.replace("n: 84", "n: 512").replace("2 × 2 × 3 × 7", " × ".join(["2"] * 9)),
+        names(cross, True), names(trans, True).replace("q: 65", "q: 60"),
+        names(tri, False).replace("hyp: 5\n", "").replace("unit: m\n", ""), names(polar, False),
+    ]
+    plants += [] if not typed else [
+        ("a split angle as wide as its straight line", split.replace("angle: 70", "angle: 180"), "angle 180 is not below whole 180"),
+        ("a split angle of 90 in a right angle", corner.replace("angle: 35", "angle: 90"), "angle 90 is not below whole 90"),
+        ("a corner's other angle taken from 180", corner.replace("other | 55°", "other | 145°"),
+         "shows other '145°', but it shows '55°'"),
+        ("a split angle whole that is no angle pair", split.replace("whole: 180", "whole: 360"), "not one of 90 180"),
+        ("a base line's name with a capital", split.replace("base: coast road", "base: Coast road"), "not lower-case words"),
+        ("a factor tree of a prime", ftree.replace("n: 84", "n: 97"), "n 97 is prime"),
+        ("a factor tree whose leaves miss a 2", ftree.replace("2 × 2 × 3 × 7", "2 × 3 × 7"),
+         "shows primes '2 × 3 × 7', but it shows '2 × 2 × 3 × 7'"),
+        ("a factor tree of 1000, off its range", ftree.replace("n: 84", "n: 1000"), "not a number from 4 to 999"),
+        ("a names-only crossing at a right angle", names(cross, True).replace("b: 70", "b: 90"),
+         "b 90 with marks: names"),
+        ("a names-only crossing that prints a number", names(cross, False), "marks: names prints no number"),
+        ("a names-only transversal square across", names(trans, True).replace("q: 65", "q: 90"), "q 90 with marks: names"),
+        ("a names-only triangle that prints its angle", names(tri, False).replace("from: a\n", "from: a\nshows: angle | 70°\n"),
+         "marks: names prints no number"),
+        ("a names-only point that drags", names(polar, False).replace("drag: off", "drag: on"),
+         "takes drag: off, not 'on'"),
+        ("a names-only point with ATAN's twin", names(polar, False).replace("x: 3", "x: -3").replace("twin: none", "twin: atan"),
+         "takes twin: none, not 'atan'"),
+        ("a quote of a names-only figure", names(cross, True) + '\nb is <disp v="W14" kind="widget" k="b">70°</disp>.\n',
+         "the widget has no shows: line for b"),
+        ("a bare number line with a marker's start", nline.replace("op: none", "op: none\nstart: 2"),
+         "op none draws no marker, so it takes no start"),
+        ("a bare number line that prints a readout", nline.replace("op: none", "op: none\nshows: end | 2"),
+         "op none prints no readout"),
+        ("a numbered triangle with no hypotenuse", tri.replace("hyp: 5\n", ""), "no hyp: line"),
+        ("a crossing with no marks line", cross.replace("marks: numbers\n", ""), "no marks: line"),
+    ]
     clean = [p for g in greens for p in problems(g, widgets, stars, keys_ids=("S01",), digits=4)]
     ok = not clean
     print(f"{'ok  ' if ok else 'FAIL'} the clean widgets pass" + ("" if ok else f": {clean}"))
@@ -620,6 +1133,13 @@ def selftest():
     print(f"{'ok  ' if hit else 'FAIL'} the integral of sqrt(x) on 0 to 1 is 0.6667 (2/3) where Simpson with 2 intervals "
           f"gives {exprs.show(coarse, 4)}")
     ok &= hit
+    # which die is first: (first, second), the first across the grid. The count can't tell a transposed grid (18 of 36
+    # either way), so the cells are pinned here, and a probe that reads cells against dice_cells can't be fooled by a
+    # transposed oracle (abacus #22108).
+    cells = dice_cells("even-first")
+    hit = (2, 1) in cells and (1, 2) not in cells
+    print(f"{'ok  ' if hit else 'FAIL'} even-first marks (2, 1), the first die even, and not (1, 2)")
+    ok &= hit
     red = 0
     for name, text, why in plants:
         got = problems(text, widgets, stars, other_ids=("W01",) if "keys block" in name else (), keys_ids=("S01",),
@@ -628,8 +1148,103 @@ def selftest():
         print(f"{'ok  ' if hit else 'FAIL'} {name}" + (f"\n       -> {hit[0]}" if hit else f": {got[:2]}"))
         red += bool(hit)
     print(f"{red}/{len(plants)} widget controls red as planted")
-    return ok and red == len(plants)
+    good_all = red == len(plants)
+    if ctl:
+        ok &= walk_selftest(widgets)
+    return ok and good_all
+
+
+def walk_selftest(widgets):
+    """The controls' walk (A222): the reach is what WIDGETS says, its ends and boundaries are in it, and each fault
+    planted in a state function or a reach is refused (abacus #22253)."""
+    c = {n: widgets[n]["controls"] for n in STATES}
+    P = {"protractor": {"angle": "50"}, "angle-arms": {"angle": "40"}, "crossing": {"b": "70"},
+         "right-triangle": {"hyp": "5", "angle": "70", "unit": "m", "from": "a"},
+         "polar-point": {"x": "3", "y": "4", "twin": "atan", "drag": "on"}, "dice-grid": {"event": "double-six"}}
+    ok = True
+    sizes = {n: len(reach(c[n], P[n], NEVER.get(n))) for n in STATES}
+    want = {"protractor": 360, "angle-arms": 358, "crossing": 179, "right-triangle": 122, "polar-point": 168, "dice-grid": 13}
+    hit = sizes == want
+    print(f"{'ok  ' if hit else 'FAIL'} the reach: {sizes}" + ("" if hit else f", not {want}"))
+    ok &= hit
+    pr = reach(c["polar-point"], P["polar-point"], NEVER["polar-point"])
+    ends = ({"180", "1"} <= {s["angle"] for s in reach(c["protractor"], P["protractor"])}
+            and "0" not in {s["angle"] for s in reach(c["protractor"], P["protractor"])}
+            and all(any(s["x"] == x and s["y"] == y for s in pr) for x, y in (("-4", "0"), ("0", "2"), ("-6", "-6"), ("6", "6")))
+            and not any(s["x"] == "0" and s["y"] == "0" for s in pr))
+    print(f"{'ok  ' if ends else 'FAIL'} the ends: the protractor reaches 1 and 180 and not 0; the point reaches (−4, 0) "
+          f"and (0, 2) (TR4M3, CP7C), both corners, and never O")
+    ok &= ends
+    clean = [p for n in STATES for p in walk(n, P[n], c[n])]
+    hit = not clean
+    print(f"{'ok  ' if hit else 'FAIL'} every state of the six walks clean" + ("" if hit else f": {clean[:3]}"))
+    ok &= hit
+    at180 = protractor_state({"angle": "180", "flip": "off"})[0]
+    hit = at180 == {"angle": "180°", "other": "0°", "kind": "straight"}
+    print(f"{'ok  ' if hit else 'FAIL'} the protractor at 180: {at180}")
+    ok &= hit
+
+    def mut(fn, when, change, part=0):
+        def g(st):
+            out = [dict(x) for x in fn(st)]
+            if when(st):
+                out[part].update(change(st))
+            return tuple(out)
+        return g
+    A = lambda st: int(st["angle"])
+    walks = [
+        ("a protractor reading that is not exact", "protractor", None,
+         mut(protractor_state, lambda st: A(st) == 50, lambda st: {"angle": "50.5°"}), None, "'50.5°' is not exact"),
+        ("89 named right", "protractor", None, mut(protractor_state, lambda st: A(st) == 89, lambda st: {"kind": "right"}),
+         None, "at 89 the kind is 'right'"),
+        ("90 named acute", "protractor", None, mut(protractor_state, lambda st: A(st) == 90, lambda st: {"kind": "acute"}),
+         None, "at 90 the kind is 'acute'"),
+        ("91 named right", "protractor", None, mut(protractor_state, lambda st: A(st) == 91, lambda st: {"kind": "right"}),
+         None, "at 91 the kind is 'right'"),
+        ("179 named straight", "protractor", None,
+         mut(protractor_state, lambda st: A(st) == 179, lambda st: {"kind": "straight"}), None, "at 179 the kind is 'straight'"),
+        ("180 named obtuse", "protractor", None,
+         mut(protractor_state, lambda st: A(st) == 180, lambda st: {"kind": "obtuse"}), None, "at 180 the kind is 'obtuse'"),
+        ("the other scale blank at 180", "protractor", None,
+         mut(protractor_state, lambda st: A(st) == 180, lambda st: {"other": ""}), None, "at 180 the other scale reads ''"),
+        ("the corner square at 89", "protractor", None,
+         mut(protractor_state, lambda st: A(st) == 89, lambda st: {"square": True}, 1), None, "at 89 the corner square is drawn"),
+        ("a protractor drag that reaches 0", "protractor", {**c["protractor"], "angle": ("number", ["0", "180"])}, None,
+         None, "the drag reaches 0"),
+        ("an arm made longer that turns the angle", "angle-arms", None,
+         mut(arms_state, lambda st: st["arm"] == "second", lambda st: {"angle": A(st) + 1}, 1), None, "the drawn angle is"),
+        ("a crossing that turns to 0", "crossing", {"b": ("number", ["0", "179"])}, None, None, "the turn reaches b = 0"),
+        ("a crossing whose d is a", "crossing", None,
+         mut(crossing_state, lambda st: st["b"] == "30", lambda st: {"d": "150°"}), None, "at b = 30"),
+        ("B given a number", "right-triangle", None,
+         mut(triangle_state, lambda st: st["from"] == "b", lambda st: {"B": f"B {90 - A(st)}°"}, 1), None, "B carries a number"),
+        ("opposite and adjacent that do not swap", "right-triangle", None,
+         mut(triangle_state, lambda st: st["from"] == "b", lambda st: {"upright": "opposite", "ground": "adjacent"}, 1),
+         None, "from b: the upright side is named 'opposite'"),
+        ("a drag that stops on O", "polar-point", None, None, lambda st: False, "a state at O"),
+        ("a twin on the y axis", "polar-point", None,
+         mut(polar_state, lambda st: st["x"] == "0", lambda st: {"twin": True}, 1), None, "the twin is drawn"),
+        ("a point with a hyphen for its minus", "polar-point", None,
+         mut(polar_state, lambda st: st["x"] == "-2", lambda st: {"point": f"(-2, {signed(int(st['y']))})"}), None,
+         "not a hyphen"),
+        ("a sum of 8 counted one short", "dice-grid", None,
+         mut(dice_state, lambda st: st["event"] == "sum-8", lambda st: {"count": "4 of 36"}), None,
+         "sum-8 reads '4 of 36': it is 5 of 36"),
+    ]
+    red = 0
+    for desc, n, ctrl, fn, never, why in walks:
+        got = walk(n, P[n], ctrl or c[n], fn, never)
+        hit = [p for p in got if why in p]
+        print(f"{'ok  ' if hit else 'FAIL'} {desc}" + (f"\n       -> {hit[0]}" if hit else f": {got[:2]}"))
+        red += bool(hit)
+    print(f"{red}/{len(walks)} control walks red as planted")
+    return ok and red == len(walks)
 
 
 if __name__ == "__main__":
+    if "--states" in sys.argv:
+        import json
+        sys.stdout.reconfigure(encoding="utf-8")
+        print(json.dumps(export_states(), ensure_ascii=False, indent=1))
+        sys.exit(0)
     sys.exit(0 if "--selftest" in sys.argv and selftest() else 1 if "--selftest" in sys.argv else 0)

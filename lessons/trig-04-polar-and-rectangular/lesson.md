@@ -14,17 +14,12 @@ A point on a plane can be named two ways. Rectangular coordinates say how far ac
 axes cross, and in which direction: a distance $r$ and an angle θ, measured anticlockwise from the
 positive $x$ axis. A point in polar form is written ($r$, θ).
 
-```
-            y
-            |
-            |         * (x, y), or (r, θ)
-            |        /|
-            |     r / |
-            |      /  | y
-            |     /   |
-            |    / θ  |
-   ---------O---------+------ x
-            |    x
+```widget W01 polar-point
+marks: names
+x: 4
+y: 3
+twin: none
+drag: off
 ```
 
 The point lies on the same arm as the point P on the unit circle, $r$ times as far out. Every length
@@ -80,6 +75,14 @@ x↔y
 
 X shows <disp v="P02" m="33s,35s">53.1301</disp><disp v="P02" m="STU">≈53.1301</disp> degrees. So (3, 4) is (5, 53.1301°) in polar form.
 
+```widget W02 polar-point
+marks: numbers
+x: 3
+y: 4
+twin: none
+drag: off
+```
+
 ```why
 ask: Why is $r$ exactly 5 for the point (3, 4)?
 because: $r$ is the distance from O, the longest side of a right triangle whose other sides are 3 and 4, and $3^{2} + 4^{2}$ is $5^{2}$.
@@ -114,6 +117,14 @@ add 180 yourself. →POL knows the signs of both coordinates, so it puts the ang
 without that. Its angles run from just above −180 up to and including 180 degrees (a point straight
 left gets 180, never −180): a point below the $x$ axis gets a negative angle, and adding 360 gives
 the same direction between 0 and 360.
+
+```widget W03 polar-point
+marks: numbers
+x: -3
+y: 4
+twin: atan
+drag: off
+```
 
 ## Polar to rectangular
 
@@ -238,4 +249,18 @@ answer: type
 calculator: no
 working: none
 slip: CP7C1 | r itself | At 90° the point is straight up, on the $y$ axis, so $x = r × \cos 90° = 0$.
+```
+
+## On the grid
+
+Drag the point to any whole-number place on the grid except O, and read its coordinates. Whenever it
+is left of the $y$ axis, ATAN's point appears dashed on the other side of O, as it did for (−3, 4).
+
+```widget W04 polar-point
+marks: numbers
+x: 3
+y: 4
+twin: atan
+drag: on
+shows: point | (3, 4)
 ```

@@ -401,6 +401,27 @@ def hand_key(meta, lesson_dir):
                 os.path.basename(os.path.normpath(lesson_dir)))
 
 
+def plain_fences(body):
+    """A fence with no kind after its ``` (T249, A226): the plain block a typed figure was drawn in. Michael: "These
+    (and others) typed figures should be drawn like the new figures so they are easily interpreted." Every figure is a
+    widget now, so a plain fence is refused, and a typed figure can't come back (abacus #22582)."""
+    out, inside = [], False
+    for n, line in enumerate(body.split("\n"), 1):
+        m = re.match(r"^[ \t]*```(.*)$", line)
+        if not m:
+            continue
+        if inside:
+            if m.group(1).strip() == "":                   # only a bare ``` closes
+                inside = False
+        elif m.group(1).strip() == "":
+            out.append(f"line {n} of the body opens a plain ``` fence: a figure is drawn as a ```widget (tools/WIDGETS), "
+                       f"never typed")
+            inside = True
+        else:
+            inside = True
+    return out
+
+
 def check_maths(body):
     """Problems with a lesson's maths: the $ marks; a span where maths may not go (a heading, a keys block, a <disp>
     quote, a tag, a ```math fence, an item's field other than prompt: and slip:); a span across a tag (a voice span's
@@ -1363,6 +1384,8 @@ class Lesson:
         for p in check_maths(body):
             self.bad(p)
         for p in plain_powers(body, hand_key(meta, self.d)):
+            self.bad(p)
+        for p in plain_fences(body):
             self.bad(p)
         body = maths_read(body)
         # A lesson with no device (T65, the computer science course): its own checks, tools/nodevice.py, and the

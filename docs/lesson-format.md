@@ -79,6 +79,31 @@ variants, and is neither tried nor an item.
   draws to its core. Only a keyed widget takes a mark line. A marked readout is quoted as a keys display is: bare
   inside `<mode m="33s,35s">`, and as `≈0.8660` inside `<mode m="STU">` (trig-03's cos 30°); a bare quote where STU
   is among the modes, a ≈ where it is not, and any marked quote in a lesson with algebraic entry are refused.
+- Batch 3 (T249, A220; abacus #22080, primer #22079) adds eight still pictures with no controls and no calculator:
+  protractor, crossing, transversal, right-triangle, parallax, polar-point, choice-tree and dice-grid. A figure
+  labels only what the lesson's text has already said: the numbers the lesson gives, and a worked number only where
+  the text printed it whole and unmarked (angle-02's 110°, cnt-01's 24, prob-01's "1 in 36"). What the lesson asks
+  for, the figure names by its letter or word (r, θ, d, opposite, adjacent), and the keys give it, so a figure never
+  prints a number STU would mark. widgets.py works the readouts out exactly (whole degrees with °). Two parameter
+  types join the list: `numbers LO HI`, whole numbers in that range separated by spaces, and `words`, lower-case
+  words; a type widgets.py does not check is refused. parallax is the one figure drawn not to scale, and says so.
+- Controls (T249, A222; docs/proposals/2026-12-11-figures-controls.md, abacus #22253). A `control` row in
+  tools/WIDGETS names what the reader moves and how far: a parameter the fence opens it on (protractor's `angle`,
+  1 to 180) or a state of its own that no fence writes (its `flip`). A fence opens inside its controls' reach.
+  widgets.py walks every state they reach, holds each readout exact (whole degrees with °, n of 36, whole coordinates
+  with the lesson's −), and reads each widget's facts a second way (a protractor's kind at 89, 90, 91, 179 and 180, a
+  polar point's twin exactly left of the y axis and never at O, B named with no number). `widgets.py --states` gives
+  primer's probe every state and its readouts. Six widgets have controls: protractor, angle-arms (no readout, and
+  placed before the lesson's degrees), crossing, right-triangle, polar-point with `drag: on`, and dice-grid.
+- No figure is typed (T249, A226; docs/proposals/2026-12-12-typed-figures.md, abacus #22582, primer #22583). Michael:
+  "These (and others) typed figures should be drawn like the new figures so they are easily interpreted." A figure is
+  a widget, and check.py refuses a plain ``` fence. The eight typed figures became stills: split-angle (a line leaving
+  a straight line, whole 180, or a right angle's corner, whole 90, its two angles printed, its lines named by `base`
+  and `arm`) and factor-tree (split by the smallest prime, the leaves read a second way by trial division) are new;
+  crossing, transversal, right-triangle and polar-point take `marks: numbers` or `marks: names`, where names prints
+  letters and side names only, has no shows lines and no control, and draws every arc alike, so equal angles aren't
+  given away before the lesson asks; a names-only crossing or transversal is not drawn square. number-line takes
+  `op: none`, the line and its numbers with no marker.
 - `shows: <key> | <text>` gives a figure the lesson may quote, as the readout prints it at the starting state the
   parameters set; the page's "Back to the lesson's view" returns a learner to that state.
 - A quote is `<disp v="W01" kind="widget" k="ra">18h 37m</disp>`, and must give that key's shows text exactly.
