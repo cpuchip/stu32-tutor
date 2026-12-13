@@ -1,0 +1,72 @@
+{
+  "about": "The closed list of TeX the lessons and a student's own entries may use (T305; docs/proposals/2026-12-13-maths-list.md). tools/check.py and primer's page both read it, and both are judged against data/maths-cases.json. A command or character not listed here is refused.",
+  "symbols": {
+    "\\times": "×",
+    "\\div": "÷",
+    "\\le": "≤",
+    "\\ge": "≥",
+    "\\pm": "±",
+    "\\neq": "≠",
+    "\\cdot": "·",
+    "\\pi": "π",
+    "\\theta": "θ",
+    "\\infty": "∞",
+    "\\,": "",
+    "\\left": "",
+    "\\right": "",
+    "\\%": "%",
+    "\\angle": "∠",
+    "\\dots": "…"
+  },
+  "functions": [
+    "sin",
+    "cos",
+    "tan",
+    "log",
+    "ln"
+  ],
+  "operators": [
+    "LCM",
+    "GCF"
+  ],
+  "vulgar": {
+    "1/2": "½",
+    "1/4": "¼",
+    "3/4": "¾"
+  },
+  "groups": {
+    "\\frac": 2,
+    "\\dfrac": 2,
+    "\\sqrt": 1,
+    "\\text": 1,
+    "\\operatorname": 1
+  },
+  "text": "^[A-Za-z]+( [A-Za-z]+)*$",
+  "chars": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 !()+,-./<=>|°±·×÷θπ−≠≤≥",
+  "braces": "a group { } follows ^ or is a command's argument; {,} is the thousands comma; any other brace is bare",
+  "display_only": {
+    "environment": "aligned",
+    "row": "\\\\",
+    "align": "&"
+  },
+  "bounds": {
+    "bytes": 300,
+    "depth": 4
+  },
+  "reasons": {
+    "off-list": "a command that is not on the list",
+    "char": "a character that is not on the list",
+    "bare-percent": "a bare % (TeX takes it as a comment): write \\%",
+    "bare-brace": "a brace that is neither a group after ^, a command's argument, nor {,}",
+    "args": "a command or ^ missing its argument",
+    "sqrt-index": "\\sqrt takes no [n]",
+    "vulgar": "\\dfrac writes ½ ¼ ¾ only; a fraction is \\frac",
+    "operator": "\\operatorname takes LCM or GCF only",
+    "text": "\\text holds letters and single spaces only",
+    "display-only": "\\begin{aligned}, \\\\ and & belong inside a display's aligned rows only",
+    "aligned-shape": "a display is one line, or \\begin{aligned}, one row a line, and \\end{aligned}",
+    "fence-info": "a ```math fence's opening line takes an id and a name, or nothing",
+    "length": "longer than the list allows",
+    "depth": "braces nested deeper than the list allows"
+  }
+}

@@ -32,6 +32,7 @@ A file with no vectors, or a vector with no expectation, fails: a check that che
 not a pass.
 """
 import argparse
+import json
 import os
 import re
 import subprocess
@@ -220,36 +221,84 @@ MATHS_KEEP, MATHS_END = "", ""      # around a span's reading, so seen() s
 SUP_CHARS = "0123456789-+()nxytrkabcdeimhT"        # the letters the lessons write raised: eˣ, (eʳ)ᵗ, 1.04ᵀ (abacus #7274)
 SUP_FORMS = "⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺⁽⁾ⁿˣʸᵗʳᵏᵃᵇᶜᵈᵉⁱᵐʰᵀ"
 SUP = str.maketrans(SUP_CHARS, SUP_FORMS)
-MATHS_COMMANDS = {r"\times": "×", r"\div": "÷", r"\le": "≤", r"\ge": "≥", r"\pm": "±", r"\neq": "≠", r"\cdot": "·",
-                  r"\pi": "π", r"\theta": "θ", r"\infty": "∞", r"\,": "", r"\left": "", r"\right": "",
-                  r"\%": "%", r"\angle": "∠",         # \% and \angle: abacus #7218
-                  r"\dots": "…"}                      # a sum's ellipsis, 1 + 2 + … + 10
-MATHS_VULGAR = {("1", "2"): "½", ("1", "4"): "¼", ("3", "4"): "¾"}   # \dfrac{1}{2} reads as ½ (KaTeX refuses ½ itself;
-#   \dfrac as the page sets every fraction, primer #7286: \tfrac would be text-size, which abacus ruled too small)
-MATHS_OPERATORS = ("LCM", "GCF")                      # \operatorname{...}: upright names (abacus #7227)
-MATHS_FUNCTIONS = ("sin", "cos", "tan", "log", "ln")  # \sin ...: KaTeX's own names (abacus #7263); unlike other
-#                                                       letter commands the space after one is kept: "sin x"
+# The closed list is data/maths-list.json (T305 step 3, docs/proposals/2026-12-13-maths-list.md), the one file this and
+# primer's page both read, so a student's own entry on the sheet is held to the same list as the lessons. Its history:
+# \% and \angle abacus #7218; \dots a sum's ellipsis; \dfrac{1}{2} reads as ½ (KaTeX refuses ½ itself; \dfrac as the
+# page sets every fraction, primer #7286: \tfrac would be text-size, which abacus ruled too small); \operatorname's
+# upright names abacus #7227; \sin and the rest KaTeX's own names (abacus #7263), and unlike other letter commands the
+# space after one is kept: "sin x". The file also holds the characters a text may use, its bounds, and the reasons'
+# codes. A refusal carries its code, which data/maths-cases.json and primer's gate compare; check.py prints its own
+# fuller message.
+MATHS_LIST_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "maths-list.json")
+MATHS_READERS = {r"\frac": 2, r"\dfrac": 2, r"\sqrt": 1, r"\text": 1, r"\operatorname": 1}   # maths_text reads these
+MATHS_DISPLAY_ONLY = {"environment": "aligned", "row": "\\\\", "align": "&"}
+MATHS_CODES = ("off-list", "char", "bare-percent", "bare-brace", "args", "sqrt-index", "vulgar", "operator", "text",
+               "display-only", "aligned-shape", "fence-info", "length", "depth")
 MATHS_KEY_NAMES = ("SIN", "COS", "TAN", "LOG", "LN", "ABS", "ASIN", "ACOS", "ATAN")   # keys: never in a span
 
 
+def load_maths_list(path=MATHS_LIST_PATH):
+    """Read the closed list into MATHS_COMMANDS (the symbols), MATHS_FUNCTIONS, MATHS_OPERATORS, MATHS_VULGAR,
+    MATHS_TEXT, MATHS_CHARS and the bounds. A file whose group commands, display rules or reasons differ from what
+    maths_text has readers and codes for is refused: the list may not name a command check.py cannot read."""
+    global MATHS_COMMANDS, MATHS_FUNCTIONS, MATHS_OPERATORS, MATHS_VULGAR, MATHS_TEXT, MATHS_CHARS, MATHS_BYTES, \
+        MATHS_DEPTH, MATHS_REASONS
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    for key, want in (("groups", MATHS_READERS), ("display_only", MATHS_DISPLAY_ONLY)):
+        if data.get(key) != want:
+            raise SystemExit(f"{path}: its {key} {data.get(key)} are not the ones check.py reads ({want})")
+    if sorted(data.get("reasons", {})) != sorted(MATHS_CODES):
+        raise SystemExit(f"{path}: its reasons' codes {sorted(data.get('reasons', {}))} are not check.py's "
+                         f"{sorted(MATHS_CODES)}")
+    MATHS_COMMANDS = dict(data["symbols"])
+    MATHS_FUNCTIONS = tuple(data["functions"])
+    MATHS_OPERATORS = tuple(data["operators"])
+    MATHS_VULGAR = {tuple(k.split("/")): v for k, v in data["vulgar"].items()}
+    MATHS_TEXT = re.compile(data["text"])
+    MATHS_CHARS = frozenset(data["chars"])
+    MATHS_BYTES, MATHS_DEPTH = data["bounds"]["bytes"], data["bounds"]["depth"]
+    MATHS_REASONS = dict(data["reasons"])
+
+
+load_maths_list()
+
+
 class MathsRefused(ValueError):
-    pass
+    """TeX the closed list refuses: the message is check.py's, the code is data/maths-list.json's reasons key."""
+
+    def __init__(self, message, code):
+        super().__init__(message)
+        self.code = code
+
+
+def maths_bounds(tex):
+    """Refuse TeX longer than the list's bytes or with braces nested deeper than its depth, before it is read."""
+    size = len(tex.encode("utf-8"))
+    if size > MATHS_BYTES:
+        raise MathsRefused(f"{size} bytes, past the list's {MATHS_BYTES}", "length")
+    depth = deepest = 0
+    for c in tex:
+        depth += {"{": 1, "}": -1}.get(c, 0)
+        deepest = max(deepest, depth)
+    if deepest > MATHS_DEPTH:
+        raise MathsRefused(f"braces nested {deepest} deep, past the list's {MATHS_DEPTH}", "depth")
 
 
 def maths_group(tex, i):
     """(the text of the {...} group or the single character at i, the index after it)."""
     if i >= len(tex):
-        raise MathsRefused("a command is missing its argument")
+        raise MathsRefused("a command is missing its argument", "args")
     if tex[i] == "{":
         depth, j = 1, i + 1
         while depth:
             if j >= len(tex):
-                raise MathsRefused("an unclosed {")
+                raise MathsRefused("an unclosed {", "bare-brace")
             depth += {"{": 1, "}": -1}.get(tex[j], 0)
             j += 1
         return tex[i + 1:j - 1], j
     if tex[i] in "}\\":
-        raise MathsRefused("a command is missing its argument")
+        raise MathsRefused("a command is missing its argument", "args")
     return tex[i], i + 1
 
 
@@ -260,20 +309,24 @@ def maths_wrap(s):
 def maths_text(tex):
     """A maths span's TeX read as the plain text the lessons write: ^2 as ², ^{r × t} as ^(r × t), ^{2.5} as ^2.5,
     \\frac{1}{4} as 1/4, \\frac{1 + 3}{4 + 8} as (1 + 3)/(4 + 8), \\sqrt{x} as √x, ' as ′, \\operatorname{LCM} as LCM
-    (MATHS_OPERATORS only), and MATHS_COMMANDS as their symbols. Anything else is taken as
-    written. A command off the list, a bare brace or a missing argument is refused (MathsRefused)."""
+    (MATHS_OPERATORS only), and MATHS_COMMANDS as their symbols. A character on the list (MATHS_CHARS) is taken as
+    written. A command off the list, a character off it, a bare brace or a missing argument is refused
+    (MathsRefused, with its code). A command is read as a tokenizer reads it: \\ and then either letters, the whole
+    run of them one name (\\hrefx is not \\href), or one other character."""
     out, i = [], 0
     while i < len(tex):
         c = tex[i]
         if c == "\\":
             m = re.match(r"\\([A-Za-z]+|.)", tex[i:], re.S)
+            if not m:
+                raise MathsRefused("a \\ at the end, with no command after it", "off-list")
             name = "\\" + m.group(1)
             i += len(m.group(0))
             if m.group(1) in MATHS_FUNCTIONS:
                 out.append(m.group(1))              # sin, cos ...: the space after is kept, as the lessons write it
                 continue
-            if m.group(1) == "dots":
-                out.append("…")                     # and after the ellipsis: "… + 44"
+            if name == r"\dots" and name in MATHS_COMMANDS:
+                out.append(MATHS_COMMANDS[name])    # and after the ellipsis: "… + 44"
                 continue
             if m.group(1).isalpha() and i < len(tex) and tex[i] == " ":
                 i += 1                              # TeX drops one space after a letter command
@@ -283,34 +336,36 @@ def maths_text(tex):
                 out.append(f"{maths_wrap(maths_text(a))}/{maths_wrap(maths_text(b))}")
             elif name == r"\sqrt":
                 if tex[i:i + 1] == "[":
-                    raise MathsRefused(r"\sqrt[n] is not on the list")
+                    raise MathsRefused(r"\sqrt[n] is not on the list", "sqrt-index")
                 a, i = maths_group(tex, i)
                 out.append("√" + maths_wrap(maths_text(a)))
             elif name == r"\dfrac":
                 a, i = maths_group(tex, i)
                 b, i = maths_group(tex, i)
                 if (a, b) not in MATHS_VULGAR:
-                    raise MathsRefused(f"\\dfrac{{{a}}}{{{b}}} is not on the list: \\dfrac writes ½ ¼ ¾ only; a fraction is \\frac")
+                    raise MathsRefused(f"\\dfrac{{{a}}}{{{b}}} is not on the list: \\dfrac writes ½ ¼ ¾ only; a fraction is \\frac", "vulgar")
                 out.append(MATHS_VULGAR[(a, b)])
             elif name == r"\text":
                 a, i = maths_group(tex, i)          # words in a formula, sin A = \text{opposite} (abacus #7274)
-                if not re.fullmatch(r"[A-Za-z]+(?: [A-Za-z]+)*", a):
-                    raise MathsRefused(f"\\text{{{a}}} holds words only: letters and single spaces, no digit")
+                if not MATHS_TEXT.fullmatch(a):
+                    raise MathsRefused(f"\\text{{{a}}} holds words only: letters and single spaces, no digit",
+                                       "text")
                 out.append(a)
             elif name == r"\operatorname":
                 a, i = maths_group(tex, i)
                 if a not in MATHS_OPERATORS:
-                    raise MathsRefused(f"\\operatorname{{{a}}} is not on the list ({', '.join(MATHS_OPERATORS)})")
+                    raise MathsRefused(f"\\operatorname{{{a}}} is not on the list ({', '.join(MATHS_OPERATORS)})", "operator")
                 out.append(a)
             elif name in MATHS_COMMANDS:
                 out.append(MATHS_COMMANDS[name])
             elif name == "\\\\":
-                raise MathsRefused(r"\\ (a new row) goes only between the rows of a ```math fence's \begin{aligned}")
+                raise MathsRefused(r"\\ (a new row) goes only between the rows of a ```math fence's \begin{aligned}",
+                                   "display-only")
             elif name in (r"\begin", r"\end"):
                 raise MathsRefused(f"{name}: \\begin{{aligned}} and \\end{{aligned}} are a ```math fence's first and "
-                                   f"last lines, and go nowhere else")
+                                   f"last lines, and go nowhere else", "display-only")
             else:
-                raise MathsRefused(f"{name} is not on the list")
+                raise MathsRefused(f"{name} is not on the list", "off-list")
         elif c == "^":
             a, i = maths_group(tex, i + 1)
             body = maths_text(a)
@@ -331,11 +386,13 @@ def maths_text(tex):
             out.append(",")                         # a thousands comma, 10{,}000: no space after it
             i += 3
         elif c in "{}":
-            raise MathsRefused("a bare brace")
+            raise MathsRefused("a bare brace", "bare-brace")
         elif c == "%":
-            raise MathsRefused(r"a bare % (TeX takes it as a comment and drops the rest of the span): write \%")
+            raise MathsRefused(r"a bare % (TeX takes it as a comment and drops the rest of the span): write \%", "bare-percent")
         elif c == "&":
-            raise MathsRefused(r"a & (it lines up the rows of a ```math fence's \begin{aligned}, and goes nowhere else)")
+            raise MathsRefused(r"a & (it lines up the rows of a ```math fence's \begin{aligned}, and goes nowhere else)", "display-only")
+        elif c not in MATHS_CHARS:
+            raise MathsRefused(f"the character {c} (U+{ord(c):04X}) is not on the list", "char")
         else:
             out.append(c)
             i += 1
@@ -375,12 +432,12 @@ def fence_info(info):
     m = MATHS_INFO.fullmatch(info)
     if not m:
         raise MathsRefused(f"the opening line '```math{info}': it takes an id (lower-case words joined by hyphens) "
-                           f"and name=\"...\", or nothing")
+                           f"and name=\"...\", or nothing", "fence-info")
     eid, name = m.group("id"), m.group("name")
     if eid and not name:
-        raise MathsRefused(f"the numbered equation {eid} has no name=\"...\"; a numbered equation is named")
+        raise MathsRefused(f"the numbered equation {eid} has no name=\"...\"; a numbered equation is named", "fence-info")
     if name and not eid:
-        raise MathsRefused(f"name=\"{name}\" with no id: an unnumbered display has no name")
+        raise MathsRefused(f"name=\"{name}\" with no id: an unnumbered display has no name", "fence-info")
     return eid, name
 
 
@@ -389,36 +446,50 @@ def fence_rows(tex):
     \\begin{aligned} on the first line, \\end{aligned} on the last, and one row a line between, each but the last
     ending in \\\\. The rows are returned without the \\\\."""
     if "$" in tex:
-        raise MathsRefused("a ```math fence holds TeX with no $")
+        raise MathsRefused("a ```math fence holds TeX with no $", "char")
     lines = [l.strip() for l in tex.splitlines() if l.strip()]
     if not lines:
-        raise MathsRefused("an empty ```math fence")
+        raise MathsRefused("an empty ```math fence", "aligned-shape")
     if lines[0] != r"\begin{aligned}":
         if len(lines) != 1:
             raise MathsRefused(f"a ```math fence holds one equation on one line, or one row a line inside "
-                               f"\\begin{{aligned}} ... \\end{{aligned}}: {lines}")
+                               f"\\begin{{aligned}} ... \\end{{aligned}}: {lines}", "aligned-shape")
         return lines, False
     if len(lines) < 3 or lines[-1] != r"\end{aligned}":
-        raise MathsRefused(r"a \begin{aligned} needs its rows and then \end{aligned} on the fence's last line")
+        raise MathsRefused(r"a \begin{aligned} needs its rows and then \end{aligned} on the fence's last line", "aligned-shape")
     rows = []
     for k, row in enumerate(lines[1:-1]):
         last = k == len(lines) - 3
         if r"\begin" in row or r"\end" in row:
-            raise MathsRefused(f"an aligned display inside another: '{row}'")
+            raise MathsRefused(f"an aligned display inside another: '{row}'", "aligned-shape")
         if row.endswith("\\\\") == last:
-            raise MathsRefused(f"each row but the last ends with \\\\, and the last has none: '{row}'")
+            raise MathsRefused(f"each row but the last ends with \\\\, and the last has none: '{row}'", "aligned-shape")
         body = row if last else row[:-2].rstrip()
         if "\\\\" in body:
-            raise MathsRefused(f"one row a line: a \\\\ inside the row '{row}'")
+            raise MathsRefused(f"one row a line: a \\\\ inside the row '{row}'", "aligned-shape")
         rows.append(body)
     return rows, True
 
 
 def fence_reading(tex):
     """Each row of a ```math fence read as plain text (maths_text; an aligned row's & marks where the rows line up,
-    and reads as nothing)."""
+    and reads as nothing). The whole fence is held to the list's bounds first."""
+    maths_bounds(tex)
     rows, aligned = fence_rows(tex)
     return [maths_text(r.replace("&", "") if aligned else r) for r in rows]
+
+
+def maths_entry(tex):
+    """A student's own equation, as primer's sheet takes it (T305 step 3): a display, read as a ```math fence's body
+    with no opening line, so the same list, bounds and aligned rows apply. Its rows' readings, or MathsRefused with
+    the code data/maths-cases.json names."""
+    return fence_reading(tex)
+
+
+def maths_span_text(tex):
+    """An inline span's reading, held to the list's bounds first."""
+    maths_bounds(tex)
+    return maths_text(tex)
 
 
 def lesson_equations(body):
@@ -605,7 +676,7 @@ def check_maths(body):
             out.append(f"a maths span holds the key name {named[0]}: '${tex}$'; a key's name is plain, and in maths "
                        f"the function is written {maths}")
         try:
-            maths_text(tex)
+            maths_span_text(tex)
         except MathsRefused as e:
             out.append(f"the maths span '${tex}$': {e}")
     # A half-span (abacus #7274, its maths_halfspan detector): an operator in the prose touching a span, as in
@@ -648,7 +719,7 @@ def maths_read(body):
     body = MATHS_FENCE.sub(fence, body)
     for a, b, tex in reversed(maths_spans(body)):
         try:
-            body = body[:a] + MATHS_KEEP + maths_text(tex) + MATHS_END + body[b:]
+            body = body[:a] + MATHS_KEEP + maths_span_text(tex) + MATHS_END + body[b:]
         except MathsRefused:
             pass
     return body.replace("\\$", "$")

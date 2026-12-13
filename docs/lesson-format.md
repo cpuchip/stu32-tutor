@@ -403,9 +403,17 @@ arithmetic too, Michael via abacus #6967). The lesson says where the maths is:
   \log \ln` (abacus #7263), whose following space the reader keeps ("sin x"); a thousands comma is `10{,}000`; a
   sum's ellipsis is `\dots` (its following space kept too: "1 + 2 + \dots + 10"); ½ ¼ ¾ are `\dfrac{1}{2}` and the
   like (KaTeX refuses the characters). The
-  calculator's key names (SIN, COS, TAN, LOG, LN, ABS) are refused inside a span: a key is plain. Any
-  other character is taken as written, so − × ÷ ≤ ≥ ° π may be written as they are. A bare `%` is refused: TeX
-  takes it as a comment and drops the rest of the span.
+  calculator's key names (SIN, COS, TAN, LOG, LN, ABS) are refused inside a span: a key is plain. Other
+  characters are taken as written if the list has them: letters, digits, the space, `! ( ) + , - . / < = > |`,
+  and ° ± · × ÷ θ π − ≠ ≤ ≥, so those may be written as they are. Anything else is refused, `_ $ # ~` among
+  them. A bare `%` is refused: TeX takes it as a comment and drops the rest of the span.
+- **The list is one file, data/maths-list.json** (T305 step 3, docs/proposals/2026-12-13-maths-list.md).
+  check.py and primer's page both read it, and a student's own equation on the sheet is held to it too. A span
+  is at most 300 bytes, a display the same, and braces nest at most 4 deep. data/maths-cases.json is its
+  oracle, written by hand: `make check` runs check.py's reader against every case (tools/maths_list.py), and
+  primer's gate runs the page's. A command goes on the list by adding it to the file, a case for it, and, for a
+  command that takes arguments, a reader in check.py (the file is refused if it names a group command check.py
+  cannot read).
 - **What is a span** (the conversion's rules, docs/proposals/maths-markup.md §6): an expression or relation,
   arithmetic too, and a power, root, prime or function on its own (LCM(4, 8) = 8 included); a variable named in
   words. Every fraction is stacked, a bracket over a bracket too (`\frac{1 + 3}{4 + 8}`), and a mixed number is one

@@ -13,7 +13,8 @@ changed from the shape below:
   end.
 - **Characters are listed too.** Outside a command, a text may hold only the characters the file lists: ASCII letters,
   digits, the space, `!&'()+,-./<=>^{|}`, `%` after `\` only, and the ten non-ASCII characters the lessons use (° ± · ×
-  ÷ θ π − ≠ ≥, measured over all 3,720 spans and fences at 3d3ae31). Anything else is refused as `char`: a fullwidth
+  ÷ θ π − ≠ ≥, measured over all 3,720 spans and fences at 3d3ae31), and ≤, which lesson-format.md
+  already allowed written as itself. Anything else is refused as `char`: a fullwidth
   `＼`, `$`, `#`, `~`, `_`. No lesson writes `_`, and in check.py it read as itself while KaTeX would draw a subscript,
   so refusing it moves nothing.
 - **Braces as data** (primer): a group is allowed after `^`, as a command's argument, and as `{,}` (the thousands
