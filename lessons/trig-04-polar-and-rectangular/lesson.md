@@ -25,11 +25,23 @@ drag: off
 The point lies on the same arm as the point P on the unit circle, $r$ times as far out. Every length
 is stretched by $r$ and the angle stays the same, as with the scaled triangles of trig-02, so
 
-$x = r$ $\cos θ$, $y = r$ $\sin θ$, and $r = \sqrt{x^{2} + y^{2}}$
+```math polar-x name="a point's x from its distance r and angle θ"
+x = r \cos θ
+```
 
-by Pythagoras' rule, squaring removing any signs. The point (3, 4) is 5 from O, since
-$3^{2} + 4^{2} = 5^{2}$, at an angle of about 53 degrees. The calculator converts between the two forms. Both
-conversions use the angle unit that is set, so check it first; here it is degrees.
+```math polar-y name="a point's y from its distance r and angle θ"
+y = r \sin θ
+```
+
+and, by Pythagoras' rule, squaring removing any signs,
+
+```math polar-r name="a point's distance r from O, from its x and y"
+r = \sqrt{x^{2} + y^{2}}
+```
+
+The point (3, 4) is 5 from O, since $3^{2} + 4^{2} = 5^{2}$, at an angle of about 53 degrees. The
+calculator converts between the two forms. Both conversions use the angle unit that is set, so check it
+first; here it is degrees.
 
 ## From before
 

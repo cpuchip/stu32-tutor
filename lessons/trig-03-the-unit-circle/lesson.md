@@ -43,7 +43,16 @@ BLUE MODE {mode} GOLD DISP FIX 4 BLUE ∡MODE DEG
 Draw axes, as in fn-02, and a circle of radius 1 centred where they cross, at O: the unit circle.
 An angle, written θ (the Greek letter theta, often used for angles), starts along the positive x axis
 and its moving side, its arm, turns anticlockwise (counterclockwise). The arm meets the circle at a
-point P, and P's coordinates are the cosine and the sine of the angle: $\text{across} = \cos θ$, $\text{up} = \sin θ$.
+point P, and P's coordinates are the cosine and the sine of the angle:
+
+```math unit-circle-across name="how far across the point on the unit circle is, the cosine"
+\text{across} = \cos θ
+```
+
+```math unit-circle-up name="how far up the point on the unit circle is, the sine"
+\text{up} = \sin θ
+```
+
 "Across" and "up" are coordinates, so they carry a sign: negative to the left of the y axis, and
 negative below the x axis.
 
