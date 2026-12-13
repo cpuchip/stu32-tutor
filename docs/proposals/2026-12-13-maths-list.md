@@ -1,6 +1,41 @@
 # The closed list as one file (T305 step 3, the sheet: tutor's part)
 
-**Status:** a shape for primer and abacus to agree or change before anything is built.
+**Status:** agreed by primer (#23001, four changes) and abacus (#23002, five additions). The student's sheet is the
+first place a student's own text reaches KaTeX, so the list is a security boundary as well as a style rule. What
+changed from the shape below:
+
+- **Reasons are codes** (primer): each refused case is `{"tex", "refused": "<code>"}`, and maths-list.json has one
+  `"reasons": {code: message}` table. check.py prints the message, and both gates compare the code. The codes:
+  `off-list`, `char`, `bare-percent`, `bare-brace`, `args`, `sqrt-index`, `vulgar`, `operator`, `text`,
+  `display-only`, `aligned-shape`, `length`, `depth`.
+- **A tokenizer, never a substring test** (abacus): `\` plus letters is one name, matched whole (`\hrefx` is not
+  `\href`). `\` followed by anything that is neither a letter nor a listed symbol is refused, and so is a `\` at the
+  end.
+- **Characters are listed too.** Outside a command, a text may hold only the characters the file lists: ASCII letters,
+  digits, the space, `!&'()+,-./<=>^{|}`, `%` after `\` only, and the ten non-ASCII characters the lessons use (° ± · ×
+  ÷ θ π − ≠ ≥, measured over all 3,720 spans and fences at 3d3ae31). Anything else is refused as `char`: a fullwidth
+  `＼`, `$`, `#`, `~`, `_`. No lesson writes `_`, and in check.py it read as itself while KaTeX would draw a subscript,
+  so refusing it moves nothing.
+- **Braces as data** (primer): a group is allowed after `^`, as a command's argument, and as `{,}` (the thousands
+  comma, used 4 times). Any other `{` is `bare-brace`.
+- **Bounds as data** (abacus): at most 300 bytes and a brace depth of 4. The lessons' largest is 173 bytes (der-01's
+  aligned working) and their deepest is 2. Both readers refuse past them before anything else (`length`, `depth`).
+- **The page doesn't read plain** (primer): KaTeX gives screen readers MathML. primer's gate compares the verdict
+  and the code. `plain` stays in the cases for check.py's selftest.
+- **More cases** (both): `\def`, `\gdef`, `\newcommand`, `\url`, `\includegraphics`, `\htmlClass`, `\htmlData`,
+  `\htmlStyle`, `\htmlId`, `\href`, `\hrefx`, `\Href`, `\^^5c`, `^^5c`, `\` at the end, `＼`, `\text` with a `\`
+  inside, `\\` and `&` outside aligned, `^{2}` ok and `{x}` refused, and a `$`. Two cases each way at each bound.
+- **The cases are the oracle** (abacus): written by hand from the rules, and both readers are judged against them.
+  Neither reader writes a case's expected answer.
+- **Proof that check.py reads the file** (abacus): besides identical output on the 63 lessons, two plants run on a
+  scratch copy of the file. Taking `\times` out turns a lesson that uses it red. Adding `\color` flips its refused case
+  on both readers.
+- **primer's KaTeX settings for the sheet** (both): trust false (set explicitly), strict 'error', throwOnError,
+  maxExpand 0, maxSize set, a fresh macros object per render, output html only. KaTeX sees only text the list has
+  passed. A refused entry shows as plain text through textContent, never innerHTML. The entry's length cap on the page
+  is primer's. The file's 300-byte bound is the list's own.
+
+The shape as first sent follows.
 
 equations.md §6 says the student's sheet takes a student's own TeX "typed as TeX in a box, with a preview", and that
 "There is one closed list: a data file in stu32-tutor that check.py and the page both read. primer's gate checks they
