@@ -323,8 +323,13 @@ check.py refuses:
 The example's region also takes in its lead-in, the prose paragraph directly above its first keys block (abacus
 #6632). An example given in several entry variants (`mode=` or `entry=` blocks one after another) is one example, so
 its lead-in is the paragraph above the first variant. A paragraph that is a `##` heading or ends in another fence is
-no lead-in, and one further up doesn't count. The lead-in rule holds from the algebra course on; pre-algebra's why
-blocks were accepted before it and are left as they are.
+no lead-in, and one further up doesn't count. One exception, for a display set inside a sentence (T305 step 4,
+abacus #23186): when the paragraph above the keys block starts right after a ```math display, the lead-in is that
+paragraph, the display and the one prose paragraph directly before it, read as the one sentence a student reads. A
+paragraph that holds only maths spans, a line each, reads as a display too (seq-01's sum written forwards and
+backwards). It reaches one display and one paragraph only: never through a second display, a heading or another
+block. lim-02's controls plant each of those, and a number in neither paragraph. The lead-in rule holds from the
+algebra course on; pre-algebra's why blocks were accepted before it and are left as they are.
 
 A why block is part of the skeleton every voice shares, so it never sits inside a voice span. The controls are in
 rpn-01's set (a number the example doesn't show, no `because:`, no example above, a heading between, a number from

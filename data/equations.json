@@ -150,6 +150,21 @@
   ]
  },
  {
+  "id": "average-rate",
+  "lesson": "lim-02",
+  "folder": "lim-02-rates-of-change",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 1,
+  "label": "lim-02.1",
+  "name": "the average rate of change of a function between two points a and b",
+  "tex": "(f(b) − f(a)) ÷ (b − a)",
+  "plain": [
+   "(f(b) − f(a)) ÷ (b − a)"
+  ]
+ },
+ {
   "id": "linear-function",
   "lesson": "lin-01",
   "folder": "lin-01-slope-and-intercept",

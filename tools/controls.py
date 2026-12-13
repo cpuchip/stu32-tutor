@@ -683,6 +683,24 @@ CONTROLS_FOR["lim-02-rates-of-change"] = [
      "D-D05: the prose shows '4.0000'"),
     ("the average speed quoted as the speed at an instant", "lesson.md", 'v="A01">8.0000<', 'v="A01">4.0000<', {},
      "D-A01: the prose shows '4.0000'"),
+    # A display set inside a sentence (T305 step 4, abacus #23186): A01's lead-in is the paragraph above it, the
+    # average-rate display and the one prose paragraph before that, where the why block's 18 is. The clean lesson
+    # is the green case. Each plant moves the 18 out of reach, or puts something between, and must be red.
+    ("a why number in neither paragraph of the lead-in", "lesson.md",
+     "Here the rise is the change in $d$, $18 − 2$,", "Here the rise is the change in $d$, $19 − 2$,", {},
+     "a why block under A01 names 19, which its example does not show"),
+    ("a why number two paragraphs before the display", "lesson.md",
+     "average speed is $(18 − 2) ÷ (3 − 1)$. A function has such",
+     "average speed is $(18 − 2) ÷ (3 − 1)$.\n\nA function has such", {},
+     "a why block under A01 names 18, which its example does not show"),
+    ("a heading between the display and the prose before it", "lesson.md",
+     "how much $x$ changed:\n\n```math average-rate",
+     "how much $x$ changed:\n\n## A planted heading\n\n```math average-rate", {},
+     "a why block under A01 names 18, which its example does not show"),
+    ("a second display between the prose and the display", "lesson.md",
+     "how much $x$ changed:\n\n```math average-rate",
+     "how much $x$ changed:\n\n```math\nx = 1\n```\n\n```math average-rate", {},
+     "a why block under A01 names 18, which its example does not show"),
 ]
 CONTROLS_FOR["int-01-area-under-a-curve"] = [
     ("the strips' heights at their left ends (k - 1)", "lesson.md",

@@ -52,9 +52,14 @@ BLUE MODE {mode} GOLD DISP FIX 4
 Over a stretch of time, the ball's average speed is the distance it covers divided by the time it
 takes. From $t = 1$ to $t = 3$ it goes from $d(1) = 2 × 1^{2} = 2$ metres to $d(3) = 2 × 3^{2} = 18$ metres, so its
 average speed is $(18 − 2) ÷ (3 − 1)$. A function has such an average rate of change between any two
-different points where it has values: $(f(b) − f(a)) ÷ (b − a)$, how much $f$ changed over how much $x$
-changed. On a graph it is the slope (lin-01) of the straight line through the two points. Work out the
-top of the fraction, then the bottom, then divide:
+different points where it has values, how much $f$ changed over how much $x$ changed:
+
+```math average-rate name="the average rate of change of a function between two points a and b"
+(f(b) − f(a)) ÷ (b − a)
+```
+
+On a graph it is the slope (lin-01) of the straight line through the two points. Work out the top of the
+fraction, then the bottom, then divide:
 
 ```keys A01
 2 ENTER 3 GOLD x² × 2 ENTER 1 GOLD x² × − 3 ENTER 1 − ÷
