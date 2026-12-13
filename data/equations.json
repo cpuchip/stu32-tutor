@@ -90,6 +90,36 @@
   ]
  },
  {
+  "id": "shared-growth",
+  "lesson": "exp-02",
+  "folder": "exp-02-the-number-e",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 1,
+  "label": "exp-02.1",
+  "name": "the factor for growth of 100% shared out n times",
+  "tex": "(1 + \\frac{1}{n})^{n}",
+  "plain": [
+   "(1 + 1/n)ⁿ"
+  ]
+ },
+ {
+  "id": "continuous-growth",
+  "lesson": "exp-02",
+  "folder": "exp-02-the-number-e",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 2,
+  "label": "exp-02.2",
+  "name": "continuous growth from an amount a, at rate r for t years",
+  "tex": "a × e^{r × t}",
+  "plain": [
+   "a × e^(r × t)"
+  ]
+ },
+ {
   "id": "linear-function",
   "lesson": "lin-01",
   "folder": "lin-01-slope-and-intercept",
@@ -135,6 +165,36 @@
   ]
  },
  {
+  "id": "quadratic-formula",
+  "lesson": "poly-03",
+  "folder": "poly-03-the-quadratic-formula",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 1,
+  "label": "poly-03.1",
+  "name": "the quadratic formula, the roots of a quadratic",
+  "tex": "x = (−b ± \\sqrt{b^{2} − 4ac}) ÷ (2a)",
+  "plain": [
+   "x = (−b ± √(b² − 4ac)) ÷ (2a)"
+  ]
+ },
+ {
+  "id": "i-squared",
+  "lesson": "poly-04",
+  "folder": "poly-04-complex-roots",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 1,
+  "label": "poly-04.1",
+  "name": "the rule that defines i",
+  "tex": "i × i = −1",
+  "plain": [
+   "i × i = −1"
+  ]
+ },
+ {
   "id": "sine-ratio",
   "lesson": "trig-02",
   "folder": "trig-02-right-triangles",
@@ -177,6 +237,81 @@
   "tex": "\\tan A = \\frac{\\text{opposite}}{\\text{adjacent}}",
   "plain": [
    "tan A = opposite/adjacent"
+  ]
+ },
+ {
+  "id": "unit-circle-across",
+  "lesson": "trig-03",
+  "folder": "trig-03-the-unit-circle",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 1,
+  "label": "trig-03.1",
+  "name": "how far across the point on the unit circle is, the cosine",
+  "tex": "\\text{across} = \\cos θ",
+  "plain": [
+   "across = cos θ"
+  ]
+ },
+ {
+  "id": "unit-circle-up",
+  "lesson": "trig-03",
+  "folder": "trig-03-the-unit-circle",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 2,
+  "label": "trig-03.2",
+  "name": "how far up the point on the unit circle is, the sine",
+  "tex": "\\text{up} = \\sin θ",
+  "plain": [
+   "up = sin θ"
+  ]
+ },
+ {
+  "id": "polar-x",
+  "lesson": "trig-04",
+  "folder": "trig-04-polar-and-rectangular",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 1,
+  "label": "trig-04.1",
+  "name": "a point's x from its distance r and angle θ",
+  "tex": "x = r \\cos θ",
+  "plain": [
+   "x = r cos θ"
+  ]
+ },
+ {
+  "id": "polar-y",
+  "lesson": "trig-04",
+  "folder": "trig-04-polar-and-rectangular",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 2,
+  "label": "trig-04.2",
+  "name": "a point's y from its distance r and angle θ",
+  "tex": "y = r \\sin θ",
+  "plain": [
+   "y = r sin θ"
+  ]
+ },
+ {
+  "id": "polar-r",
+  "lesson": "trig-04",
+  "folder": "trig-04-polar-and-rectangular",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 3,
+  "label": "trig-04.3",
+  "name": "a point's distance r from O, from its x and y",
+  "tex": "r = \\sqrt{x^{2} + y^{2}}",
+  "plain": [
+   "r = √(x² + y²)"
   ]
  }
 ]

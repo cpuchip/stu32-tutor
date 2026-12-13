@@ -12,7 +12,9 @@ display: FIX 4
 A polynomial of degree 2, $ax^{2} + bx + c$ with a not 0, is called a quadratic. Its roots do not need
 SOLVE's search: there is a formula for them,
 
-$x = (−b ± \sqrt{b^{2} − 4ac}) ÷ (2a)$,
+```math quadratic-formula name="the quadratic formula, the roots of a quadratic"
+x = (−b ± \sqrt{b^{2} − 4ac}) ÷ (2a)
+```
 
 where ± means the formula gives two answers, one with + and one with −, and $2a$ is $2 × a$. The part
 under the square root, $b^{2} − 4ac$, is called the discriminant. It decides how many real roots there
