@@ -210,6 +210,36 @@
   ]
  },
  {
+  "id": "parallax-distance",
+  "lesson": "par-01",
+  "folder": "par-01-parallax",
+  "courses": [
+   "astronomy-how-we-know"
+  ],
+  "number": 1,
+  "label": "par-01.1",
+  "name": "a star's distance d in AU, from its parallax p",
+  "tex": "d = 1 ÷ \\tan p",
+  "plain": [
+   "d = 1 ÷ tan p"
+  ]
+ },
+ {
+  "id": "parsec-distance",
+  "lesson": "par-01",
+  "folder": "par-01-parallax",
+  "courses": [
+   "astronomy-how-we-know"
+  ],
+  "number": 2,
+  "label": "par-01.2",
+  "name": "a star's distance in parsecs, from its parallax p in arcseconds",
+  "tex": "1 ÷ p",
+  "plain": [
+   "1 ÷ p"
+  ]
+ },
+ {
   "id": "quadratic-formula",
   "lesson": "poly-03",
   "folder": "poly-03-the-quadratic-formula",

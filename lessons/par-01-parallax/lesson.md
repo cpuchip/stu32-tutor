@@ -50,7 +50,11 @@ Draw the Sun, the Earth, and the star far off to one side. From one side of the 
 astronomical units (AU), twice the Earth's distance from the Sun. Half of the six-month shift, the angle p, belongs
 to half of that: 1 AU. So the Sun, the Earth and the star make a right triangle at the Sun, with 1 AU opposite the
 angle p at the star and the star's distance d next to it. The tangent is opposite over next to, so $\tan p = 1 ÷ d$,
-and $d = 1 ÷ \tan p$, counted in AU.
+and, counted in AU,
+
+```math parallax-distance name="a star's distance d in AU, from its parallax p"
+d = 1 ÷ \tan p
+```
 
 ```widget W01 parallax
 p: 0.3136
@@ -80,7 +84,12 @@ An angle of exactly 1 arcsecond gives a distance worth a name of its own:
 
 The X line shows <disp v="P02" m="33s,35s">206,264.8062</disp><disp v="P02" m="STU">≈206,264.8062</disp> AU. That distance is a parsec, from parallax and arcsecond, and
 the International Astronomical Union's education glossary gives it as 206,264.8 AU. For angles this small the
-tangent grows in step with the angle: half the angle, twice the distance. So the distance in parsecs is just $1 ÷ p$,
+tangent grows in step with the angle: half the angle, twice the distance. So the distance in parsecs is just
+
+```math parsec-distance name="a star's distance in parsecs, from its parallax p in arcseconds"
+1 ÷ p
+```
+
 with p in arcseconds and p half the six-month shift. For Bessel's star:
 
 ```keys P03
