@@ -59,12 +59,22 @@ X shows <disp v="A01">48.0000</disp> seats.
 
 How many seats in all 15 rows? Write the sum forwards and backwards, one under the other:
 
-    $20 + 22 + 24 + \dots + 44 + 46 + 48$
-    $48 + 46 + 44 + \dots + 24 + 22 + 20$
+```math
+\begin{aligned}
+&20 + 22 + 24 + \dots + 44 + 46 + 48 \\
+&48 + 46 + 44 + \dots + 24 + 22 + 20
+\end{aligned}
+```
 
 Each column adds to 68, the first term plus the last, and there are 15 columns. So the two lines
 together are $15 × 68$, and the sum is half of that: $15 × (20 + 48) ÷ 2$. In general, the sum of the
 first $n$ terms of an arithmetic sequence is $n$ times (the first term plus the last), divided by 2:
+
+```math arithmetic-sum name="the sum of the first n terms of an arithmetic sequence"
+\text{sum} = n × (\text{first} + \text{last}) ÷ 2
+```
+
+Here $n$ is 15, the first term 20 and the last 48:
 
 ```keys A02
 15 ENTER 20 ENTER 48 + × 2 ÷
@@ -105,8 +115,14 @@ first 10 terms $S$: $S = 3 + 6 + 12 + \dots + 1536$. Twice $S$ is $6 + 12 + \dot
 doubled is the term after it, so it is the same list without the first term and with one more at the
 end. So $2S − S$ takes away every term the two share, leaving $3072 − 3$, and 3072 is $3 × 2^{10}$, so
 $S = 3 × (2^{10} − 1)$. With any ratio $r$, the same steps take $rS − S$, which is $(r − 1)S$, so dividing by
-$r − 1$: the sum of the first $n$ terms is the first term times ($r^{n} − 1$), divided by $r − 1$. That needs $r$
-not to be 1; with $r = 1$ every term is the same, and the sum is $n$ times the first. Here $r − 1$ is 1:
+$r − 1$: the sum of the first $n$ terms is the first term times ($r^{n} − 1$), divided by $r − 1$:
+
+```math geometric-sum name="the sum of the first n terms of a geometric sequence with ratio r"
+\text{sum} = \text{first} × (r^{n} − 1) ÷ (r − 1)
+```
+
+That needs $r$ not to be 1; with $r = 1$ every term is the same, and the sum is $n$ times the first. Here
+$r − 1$ is 1:
 
 ```keys G02
 3 ENTER 2 ENTER 10 yˣ 1 − × 2 ENTER 1 − ÷
