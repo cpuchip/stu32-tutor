@@ -6,7 +6,9 @@ calc run.
 
 ## What the calculator can do today, and what it can't
 
-- **On the keys now: vectors on the stack, from the HP 35s.** A vector has 2 or 3 numbers, typed `[ 3 , 4`.
+- **On the keys now: vectors on the stack, from the HP 35s.** A vector has up to 3 numbers, typed `[ 3 , 4`. A fourth
+  number isn't refused: `[ 1 , 2 , 3 , 4` gives [1,2,34], with its digits joined to the third, so the lesson warns
+  about it.
   - Two vectors can be added and subtracted.
   - A vector can be multiplied or divided by a number.
   - ABS gives a vector's length, and × of two vectors gives their dot product.
@@ -52,12 +54,12 @@ the usual parts (From before, Before you start, the teaching sections, Exercises
 
 | # | Lesson | The mathematics | On the calculator | Can it be written? |
 |---|---|---|---|---|
-| 1 | **vec-01 Vectors** | a vector as an arrow and as a list of 2 or 3 numbers; adding, subtracting, scaling; length by Pythagoras in 2-D and 3-D; length and direction as trig-04's polar form | `[` and `,` to type one; + and − between vectors; × and ÷ by a number; ABS for the length; STO and RCL; INVALID DATA when the lengths differ | **now** |
+| 1 | **vec-01 Vectors** | a vector as an arrow and as a list of up to 3 numbers; adding, subtracting, scaling; length by Pythagoras in 2-D and 3-D; length and direction as trig-04's polar form | `[` and `,` to type one; + and − between vectors; × and ÷ by a number; ABS for the length; STO and RCL; INVALID DATA when the lengths differ | **now** |
 | 2 | **vec-02 The dot product** | the dot product; two vectors at right angles have a dot product of 0; the angle between two vectors; the part of one vector along another (projection); work as force times distance | × of two vectors; ABS; ÷; ACOS; × by a number for the projection. The calculator has no cross product, and the lesson says so | **now** |
 | 3 | **mat-01 Matrices** | a matrix as a table; adding and subtracting; multiplying, as rows times columns (vec-02's dot product); the transpose; sizes that don't fit | Casimir 1.18.0: matrices, + − ×, TRANSPOSE | waits for the matrix screen |
 | 4 | **mat-02 The determinant and the inverse** | the determinant as how much a matrix stretches area; a determinant of 0 is sys-01's "no solution, or every solution"; the inverse; the cross product, whose length is an area | 1.18.0 DET; 1.19.0 INVERSE; 1.20.0 CROSS and NORM | waits for the matrix screen |
 | 5 | **mat-03 Solving systems with matrices** | A×X=B; row reduction as sys-01's elimination done in order; the rank tells one solution, none, or every solution | 1.19.0 LINSOLVE, RREF, RANK | waits for the matrix screen |
-| 6 | **mat-04 Eigenvalues** | the directions a matrix only stretches; finding the stretch from "determinant of A − λI is 0", a quadratic for a 2×2; a rotation's eigenvalues are complex (poly-04) | 1.21.0 EIGENVALUES, as a check on the student's own answer; DET | waits for the matrix screen |
+| 6 | **mat-04 Eigenvalues** | the directions a matrix only stretches; finding the stretch from "determinant of A − λI is 0", a quadratic for a 2×2; a rotation's eigenvalues are complex (poly-04) | 1.21.0 EIGENVALUES, as a check on the student's own answer; DET. A rotation's complex eigenvalues show only with complex results turned on: otherwise EIGENVALUES says NO REAL ROOTS. Which key turns them on is the matrix screen's to decide | waits for the matrix screen |
 
 The two vector lessons would also number their results, as T305 did for the others: a vector's length, the dot
 product and the angle between two vectors.
