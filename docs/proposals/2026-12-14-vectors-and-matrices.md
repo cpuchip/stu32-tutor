@@ -1,6 +1,7 @@
 # Vectors, matrices and eigenvalues: an outline (T364)
 
-**Status:** an outline for Michael to read (A280, "Start with an outline"). No lesson is written until he has read it.
+**Status:** Michael, A282 (T364 seq 8): write the vector lessons now; the matrix lessons wait for the matrix screen,
+T371. The two vector lessons are written and accepted: vec-01 (abacus #24252) and vec-02 (#24268).
 Every claim about the calculator is checked against the firmware at c8ec2e9 (Casimir 1.21.0), which is what learn and
 calc run.
 
