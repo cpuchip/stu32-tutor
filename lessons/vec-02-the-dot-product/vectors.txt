@@ -1,0 +1,36 @@
+# vec-02 the dot product: key vectors (the firmware's format). Every example is ours. Each starts MODE33 FIX2 DEG
+# (the setup; the lesson offers 35s and STU, which replace MODE33). Values from docs/evidence/vec-02.py. x of two
+# vectors is their dot product (firmware 010, M07).
+D01 | [1,2] . [3,4]: x of two vectors | MODE33 FIX2 DEG [ 1 , 2 ENTER [ 3 , 4 * | X=11
+D02 | [2,-1,3] . [4,5,1] | MODE33 FIX2 DEG [ 2 , 1 CHS , 3 ENTER [ 4 , 5 , 1 * | X=6
+R01 | [2,3] . [3,-2]: at right angles | MODE33 FIX2 DEG [ 2 , 3 ENTER [ 3 , 2 CHS * | X=0
+R02 | [4,1] . [-1,2]: more than a right angle apart | MODE33 FIX2 DEG [ 4 , 1 ENTER [ 1 CHS , 2 * | X=-2
+A01 | the angle between [3,4] and [5,12]: the dot first | MODE33 FIX2 DEG [ 3 , 4 ENTER [ 5 , 12 * | X=63
+A01B | continues A01: divided by the first one's length | MODE33 FIX2 DEG [ 3 , 4 ENTER [ 5 , 12 * [ 3 , 4 ABS / | X=12.6
+A01C | continues A01B: divided by the second one's length, the cosine | MODE33 FIX2 DEG [ 3 , 4 ENTER [ 5 , 12 * [ 3 , 4 ABS / [ 5 , 12 ABS / | X=0.9692307692307692307692307692307692
+A01D | continues A01C: ACOS gives the angle | MODE33 FIX2 DEG [ 3 , 4 ENTER [ 5 , 12 * [ 3 , 4 ABS / [ 5 , 12 ABS / ACOS | X=14.2500326978035951239066016824137
+A02 | the angle between [3,4] and [-5,-12], all at once | MODE33 FIX2 DEG [ 3 , 4 ENTER [ 5 CHS , 12 CHS * [ 3 , 4 ABS / [ 5 CHS , 12 CHS ABS / ACOS | X=165.7499673021964048760933983175863
+P01 | how far [2,5] goes along [3,4]: the dot over [3,4]'s length | MODE33 FIX2 DEG [ 2 , 5 ENTER [ 3 , 4 * [ 3 , 4 ABS / | X=5.2
+P02 | continues P01: times [3,4]'s direction gives the part along it | MODE33 FIX2 DEG [ 2 , 5 ENTER [ 3 , 4 * [ 3 , 4 ABS / [ 3 , 4 ENTER ABS / * | X=[3.12,4.16]
+E01 | exercise 1: [6,-4] . [2,3] | MODE33 FIX2 DEG [ 6 , 4 CHS ENTER [ 2 , 3 * | X=0
+E02 | exercise 2: the angle between [1,2,2] and [2,-1,2] | MODE33 FIX2 DEG [ 1 , 2 , 2 ENTER [ 2 , 1 CHS , 2 * [ 1 , 2 , 2 ABS / [ 2 , 1 CHS , 2 ABS / ACOS | X=63.61220003875700224732717564352911
+E03 | exercise 3: the work done by [30,40] newtons over [5,0] metres | MODE33 FIX2 DEG [ 30 , 40 ENTER [ 5 , 0 * | X=150
+# From before.
+VC2F1 | from before: the length of [2,6,9], typed | MODE33 FIX2 DEG 11 | X=11
+VC2F1W | its working | MODE33 FIX2 DEG 2 SQ 6 SQ + 9 SQ + SQRT | X=11
+VC2F1A | slip: added the numbers | MODE33 FIX2 DEG 2 ENTER 6 + 9 + | X=17
+VC2F2 | from before: 0.6^2 + 0.8^2, typed | MODE33 FIX2 DEG 1 | X=1
+VC2F2W | its working | MODE33 FIX2 DEG 0.6 SQ 0.8 SQ + | X=1
+VC2F2A | slip: added without squaring | MODE33 FIX2 DEG 0.6 ENTER 0.8 + | X=1.4
+# Mixed review.
+VC2M1 | mixed review: [3,-2] . [4,5], typed | MODE33 FIX2 DEG 2 | X=2
+VC2M1W | its working | MODE33 FIX2 DEG 3 ENTER 4 * 2 CHS ENTER 5 * + | X=2
+VC2M1A | slip: the minus dropped | MODE33 FIX2 DEG 3 ENTER 4 * 2 ENTER 5 * + | X=22
+VC2M2 | mixed review: y for r = 6 at 90 degrees, typed | MODE33 FIX2 DEG 6 | X=6
+VC2M2W | its working | MODE33 FIX2 DEG 90 SIN 6 * | X=6
+VC2M2A | slip: x, the cosine's | MODE33 FIX2 DEG 90 COS 6 * | X=0
+VC2M3 | mixed review: a dot product of 0 is 90 degrees, typed | MODE33 FIX2 DEG 90 | X=90
+VC2M3A | slip: 0 degrees | MODE33 FIX2 DEG 0 | X=0
+VC2M4 | mixed review: the second number of 3 x [2,-5], typed | MODE33 FIX2 DEG 15 CHS | X=-15
+VC2M4W | its working | MODE33 FIX2 DEG 5 CHS ENTER 3 * | X=-15
+VC2M4A | slip: added 3 | MODE33 FIX2 DEG 5 CHS ENTER 3 + | X=-2

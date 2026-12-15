@@ -615,6 +615,16 @@ CONTROLS_FOR["vec-01-vectors"] = [
     ("S03's Y as a fresh start leaves it", "vectors.txt", "2 / | X=[3,4]\n", "2 / | X=[3,4] Y=0\n", {},
      "S03: working through in order, Y holds ["),
 ]
+CONTROLS_FOR["vec-02-the-dot-product"] = [
+    ("the dot product taken as a sum, not a product", "lesson.md", "```keys D01\nBLUE CMPLX [ 1 GOLD , 2 ENTER BLUE CMPLX [ 3 GOLD , 4 ×\n",
+     "```keys D01\nBLUE CMPLX [ 1 GOLD , 2 ENTER BLUE CMPLX [ 3 GOLD , 4 +\n", {}, "D01: printed keys and vector disagree in 35s mode"),
+    ("a right angle quoted as a dot product of 1", "lesson.md", 'v="R01">0.00<', 'v="R01">1.00<', {},
+     "D-R01: the prose shows '1.00'"),
+    ("the angle quoted without its rounding mark in STU", "lesson.md", 'v="A01D" m="STU">≈14.25<', 'v="A01D" m="STU">14.25<', {},
+     "D-A01D: the device draws ≈ before X's number, the prose no mark (STU)"),
+    ("the length along taken over |v| squared but quoted as over |v|", "lesson.md", 'v="P01">5.20<', 'v="P01">1.04<', {},
+     "D-P01: the prose shows '1.04'"),
+]
 CONTROLS_FOR["sys-01-two-equations-at-once"] = [
     ("a pair that fits one equation quoted as fitting both", "lesson.md", 'v="C01">40.0000<', 'v="C01">37.0000<', {},
      "D-C01: the prose shows '37.0000'"),

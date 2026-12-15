@@ -1,0 +1,15 @@
+# vec-02 display vectors: D-nnn is what X shows after key vector nnn, at FIX 2.
+D-D01 | after D01 | 11 | FIX 2 |  | 11.00
+D-D02 | after D02 | 6 | FIX 2 |  | 6.00
+D-R01 | after R01 | 0 | FIX 2 |  | 0.00
+D-R02 | after R02 | -2 | FIX 2 |  | -2.00
+D-A01 | after A01 | 63 | FIX 2 |  | 63.00
+D-A01B | after A01B | 12.6 | FIX 2 |  | 12.60
+D-A01C | after A01C | 0.9692307692307692307692307692307692 | FIX 2 |  | 0.97
+D-A01D | after A01D | 14.2500326978035951239066016824137 | FIX 2 |  | 14.25
+D-A02 | after A02 | 165.7499673021964048760933983175863 | FIX 2 |  | 165.75
+D-P01 | after P01 | 5.2 | FIX 2 |  | 5.20
+D-P02 | after P02 | [3.12,4.16] | FIX 2 |  | [3.12,4.16]
+D-E01 | after E01 | 0 | FIX 2 |  | 0.00
+D-E02 | after E02 | 63.61220003875700224732717564352911 | FIX 2 |  | 63.61
+D-E03 | after E03 | 150 | FIX 2 |  | 150.00

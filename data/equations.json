@@ -433,5 +433,50 @@
   "plain": [
    "|v| = √(x² + y² + z²)"
   ]
+ },
+ {
+  "id": "dot-product",
+  "lesson": "vec-02",
+  "folder": "vec-02-the-dot-product",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 1,
+  "label": "vec-02.1",
+  "name": "the dot product of u = [a, b, c] and v = [d, e, f]",
+  "tex": "u \\cdot v = ad + be + cf",
+  "plain": [
+   "u ·v = ad + be + cf"
+  ]
+ },
+ {
+  "id": "angle-between",
+  "lesson": "vec-02",
+  "folder": "vec-02-the-dot-product",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 2,
+  "label": "vec-02.2",
+  "name": "the angle θ between vectors u and v",
+  "tex": "\\cos θ = \\frac{u \\cdot v}{|u| \\times |v|}",
+  "plain": [
+   "cos θ = (u ·v)/(|u| ×|v|)"
+  ]
+ },
+ {
+  "id": "projection",
+  "lesson": "vec-02",
+  "folder": "vec-02-the-dot-product",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 3,
+  "label": "vec-02.3",
+  "name": "the part of u along v",
+  "tex": "p = \\frac{u \\cdot v}{|v|} \\times \\frac{v}{|v|}",
+  "plain": [
+   "p = (u ·v)/(|v|) ×v/(|v|)"
+  ]
  }
 ]

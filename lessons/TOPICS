@@ -230,6 +230,12 @@ vector-add | Adding and subtracting vectors | vec-01@35s,STU | Adding vectors
 vector-scale | A number times a vector | vec-01@35s,STU | A number times a vector
 vector-length | A vector's length: Pythagoras, and ABS | vec-01@35s,STU | How long a vector is
 
+# vec-02 The dot product
+dot-product | The dot product: × of two vectors | vec-02@35s,STU | The dot product
+perpendicular | At right angles: a dot product of 0 | vec-02@35s,STU | At right angles
+angle-between | The angle between two vectors, by ACOS | vec-02@35s,STU | The angle between two vectors
+projection | How far one vector goes along another | vec-02@35s,STU | Along another vector
+
 # sys-01 Two equations at once
 system | A system of equations and its solution | sys-01 | -
 check-pair | Checking a pair in both equations | sys-01 | Checking a pair
