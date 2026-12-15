@@ -223,6 +223,13 @@ trig-mirror | One sine, two angles; the ranges of ASIN and ACOS | trig-03 | One 
 to-polar | Rectangular to polar (→POL) | trig-04 | Rectangular to polar
 to-rect | Polar to rectangular (→REC) | trig-04 | Polar to rectangular
 
+# vec-01 Vectors
+vector | A vector: a move, its numbers in brackets | vec-01@35s,STU | -
+vector-entry | Typing a vector: CMPLX's [ and the gold comma | vec-01@35s,STU | Typing a vector
+vector-add | Adding and subtracting vectors | vec-01@35s,STU | Adding vectors
+vector-scale | A number times a vector | vec-01@35s,STU | A number times a vector
+vector-length | A vector's length: Pythagoras, and ABS | vec-01@35s,STU | How long a vector is
+
 # sys-01 Two equations at once
 system | A system of equations and its solution | sys-01 | -
 check-pair | Checking a pair in both equations | sys-01 | Checking a pair

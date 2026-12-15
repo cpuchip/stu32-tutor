@@ -32,6 +32,7 @@ controls: tools
 	$(PYTHON) tools/exprs.py --selftest
 	$(PYTHON) tools/equations.py --selftest
 	$(PYTHON) tools/maths_list.py --selftest
+	$(PYTHON) tools/check.py --selftest-levels
 	bash scripts/judge-controls.sh $(CORE_DIR)
 	@set -e; for d in $(LESSONS) $(PLACEMENT); do echo "controls: $${d%/}"; \
 	    $(PYTHON) tools/controls.py --core $(CORE_DIR) $${d%/}; done

@@ -2126,14 +2126,7 @@ class Lesson:
                 continue
             for level, want_v in re.findall(r"(?:^|\s)([XYZT])=(\S+)", byid[bid][1][3]):
                 got = seq_val[bid].get(level, "")
-                # A complex value is its two parts joined by "i" (the vectors' and keyrun's form);
-                # each part must be equal, so a real never passes for a complex or the reverse.
-                try:
-                    gp, wp = got.split("i"), want_v.split("i")
-                    same = len(gp) == len(wp) and all(Decimal(g) == Decimal(w) for g, w in zip(gp, wp))
-                except InvalidOperation:
-                    same = False
-                if not same:
+                if not level_same(got, want_v):
                     self.bad(f"{bid}: working through in order, {level} holds {got or '(not a real)'}, "
                              f"the vector says {want_v} ({mode})")
             # An expression (082) has no number: the vector names its text, and X's drawn form, as the firmware's
@@ -2179,7 +2172,48 @@ class Lesson:
                 self.bad(f"{vid}: working through in order, {where} shows '{stext}' ({kind}), the prose '{shown_text}' ({mode})")
 
 
+def level_same(got, want):
+    """One stack level as keyrun reports it against a vector's expectation, both as exact text. A complex value is
+    its two parts joined by "i"; a vector is its elements in brackets, "[3,-4]" (T364). Each part or element must be
+    equal by value, and the shapes must match, so a real never passes for a complex or a vector, nor a vector for
+    one of another length."""
+    gv, wv = got.startswith("["), want.startswith("[")
+    if gv != wv:
+        return False
+    try:
+        if wv:
+            if not (got.endswith("]") and want.endswith("]")):
+                return False
+            gp, wp = got[1:-1].split(","), want[1:-1].split(",")
+        else:
+            gp, wp = got.split("i"), want.split("i")
+        return len(gp) == len(wp) and all(Decimal(g) == Decimal(w) for g, w in zip(gp, wp))
+    except InvalidOperation:
+        return False
+
+
+# level_same's cases, written by hand (got, want, same?): `check.py --selftest-levels`, in make controls.
+LEVEL_CASES = [
+    ("12", "12", True), ("12.0", "12", True), ("1.2E+1", "12", True), ("12", "13", False),
+    ("", "12", False), ("3i4", "3i4", True), ("3i4", "3", False), ("3", "3i0", False), ("3i4", "3i5", False),
+    ("[3,4]", "[3,4]", True), ("[3,-4]", "[3,-4]", True), ("[3.00,4]", "[3,4]", True), ("[5]", "[5]", True),
+    ("[2,-3,6]", "[2,-3,6]", True), ("[3,4]", "[3,5]", False), ("[3,4]", "[4,3]", False),
+    ("[3,4]", "[3,4,0]", False), ("[3,4,0]", "[3,4]", False), ("[5]", "5", False), ("5", "[5]", False),
+    ("", "[3,4]", False), ("[3,4]", "3i4", False), ("[3,4", "[3,4]", False), ("[3,,4]", "[3,4]", False),
+]
+
+
+def selftest_levels():
+    bad = [(g, w, s) for g, w, s in LEVEL_CASES if level_same(g, w) != s]
+    for g, w, s in bad:
+        print(f"level_same({g!r}, {w!r}) should be {s}")
+    print(f"levels: {len(LEVEL_CASES) - len(bad)}/{len(LEVEL_CASES)} cases as written")
+    return 1 if bad else 0
+
+
 def main():
+    if sys.argv[1:] == ["--selftest-levels"]:
+        return selftest_levels()
     ap = argparse.ArgumentParser()
     ap.add_argument("--core", required=True)
     ap.add_argument("lessons", nargs="*")

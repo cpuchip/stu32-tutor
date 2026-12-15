@@ -1,0 +1,40 @@
+# vec-01 vectors: key vectors (the firmware's format). Every example is ours. Each starts MODE33 FIX2 (the setup;
+# the lesson offers 35s and STU, which replace MODE33). Values from docs/evidence/vec-01.py. Vectors are typed with
+# CMPLX's [ and the gold comma (firmware 010, tokens [ and ,).
+V01 | [3,4] typed: ENTER ends it and copies it into Y | MODE33 FIX2 [ 3 , 4 ENTER | X=[3,4] Y=[3,4]
+V02 | [2,-3,6]: +/- after its digits makes the second number negative | MODE33 FIX2 [ 2 , 3 CHS , 6 ENTER | X=[2,-3,6]
+V03 | a fourth number is not refused: its digits join the third (firmware M15) | MODE33 FIX2 [ 1 , 2 , 3 , 4 ENTER | X=[1,2,34]
+A01 | [3,1] + [1,4], across with across and up with up | MODE33 FIX2 [ 3 , 1 ENTER [ 1 , 4 + | X=[4,5]
+A02 | [6,2] - [1,5] | MODE33 FIX2 [ 6 , 2 ENTER [ 1 , 5 - | X=[5,-3]
+A03 | vectors of different lengths: INVALID DATA, nothing changed | MODE33 FIX2 [ 1 , 2 ENTER [ 1 , 2 , 3 + | ERR X=[1,2,3] Y=[1,2]
+A04 | continues A03: C clears the message | MODE33 FIX2 [ 1 , 2 ENTER [ 1 , 2 , 3 + C | ERR X=[1,2,3] Y=[1,2]
+S01 | [3,4] times 2 | MODE33 FIX2 [ 3 , 4 ENTER 2 * | X=[6,8]
+S02 | [3,4] times -1: the opposite direction | MODE33 FIX2 [ 3 , 4 ENTER 1 CHS * | X=[-3,-4]
+S03 | [6,8] divided by 2 | MODE33 FIX2 [ 6 , 8 ENTER 2 / | X=[3,4]
+L01 | the length of [3,4]: ABS | MODE33 FIX2 [ 3 , 4 ABS | X=5
+L02 | the length of [2,3,6] | MODE33 FIX2 [ 2 , 3 , 6 ABS | X=7
+L03 | [3,4] divided by its length: length 1, the same direction | MODE33 FIX2 [ 3 , 4 ENTER ABS / | X=[0.6,0.8]
+E01 | exercise 1: [5,-2] then [-1,6] | MODE33 FIX2 [ 5 , 2 CHS ENTER [ 1 CHS , 6 + | X=[4,4]
+E01B | continues E01: how far from the start | MODE33 FIX2 [ 5 , 2 CHS ENTER [ 1 CHS , 6 + ABS | X=5.656854249492380195206754896838792
+E02 | exercise 2: the length of [1,2,2] | MODE33 FIX2 [ 1 , 2 , 2 ABS | X=3
+E03 | exercise 3: [6,-8] divided by its length | MODE33 FIX2 [ 6 , 8 CHS ENTER ABS / | X=[0.6,-0.8]
+# From before.
+VC1F1 | from before: (-5)^2 + 2^2, typed | MODE33 FIX2 29 | X=29
+VC1F1W | its working | MODE33 FIX2 5 CHS SQ 2 SQ + | X=29
+VC1F1A | slip: squared without the sign | MODE33 FIX2 5 SQ CHS 2 SQ + | X=-21
+VC1F2 | from before: (-6, 8) is 10 from O, typed | MODE33 FIX2 10 | X=10
+VC1F2W | its working | MODE33 FIX2 6 CHS SQ 8 SQ + SQRT | X=10
+VC1F2A | slip: added the coordinates | MODE33 FIX2 6 CHS ENTER 8 + | X=2
+# Mixed review.
+VC1M1 | mixed review: the length of [7,24], typed | MODE33 FIX2 25 | X=25
+VC1M1W | its working | MODE33 FIX2 7 SQ 24 SQ + SQRT | X=25
+VC1M1A | slip: added the numbers | MODE33 FIX2 7 ENTER 24 + | X=31
+VC1M2 | mixed review: the angle whose sine is 0.5, in degrees, typed | MODE33 FIX2 30 | X=30
+VC1M2W | its working | MODE33 FIX2 DEG 0.5 ASIN | X=30
+VC1M2A | slip: the cosine's angle | MODE33 FIX2 DEG 0.5 ACOS | X=60
+VC1M3 | mixed review: the first number of [4,-1] + [-7,3], typed | MODE33 FIX2 3 CHS | X=-3
+VC1M3W | its working | MODE33 FIX2 4 ENTER 7 CHS + | X=-3
+VC1M3A | slip: subtracted | MODE33 FIX2 4 ENTER 7 CHS - | X=11
+VC1M4 | mixed review: (20, -21) is 29 from O, typed | MODE33 FIX2 29 | X=29
+VC1M4W | its working | MODE33 FIX2 20 SQ 21 CHS SQ + SQRT | X=29
+VC1M4A | slip: added the coordinates | MODE33 FIX2 20 ENTER 21 CHS + | X=-1

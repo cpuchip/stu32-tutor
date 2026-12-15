@@ -1,0 +1,17 @@
+# vec-01 display vectors: D-nnn is what X shows after key vector nnn, at FIX 2. A vector shows in the bracket form,
+# each element at the display setting (firmware 010's D01-D14).
+D-V01 | after V01 | [3,4] | FIX 2 |  | [3.00,4.00]
+D-V02 | after V02 | [2,-3,6] | FIX 2 |  | [2.00,-3.00,6.00]
+D-V03 | after V03 | [1,2,34] | FIX 2 |  | [1.00,2.00,34.00]
+D-A01 | after A01 | [4,5] | FIX 2 |  | [4.00,5.00]
+D-A02 | after A02 | [5,-3] | FIX 2 |  | [5.00,-3.00]
+D-S01 | after S01 | [6,8] | FIX 2 |  | [6.00,8.00]
+D-S02 | after S02 | [-3,-4] | FIX 2 |  | [-3.00,-4.00]
+D-S03 | after S03 | [3,4] | FIX 2 |  | [3.00,4.00]
+D-L01 | after L01 | 5 | FIX 2 |  | 5.00
+D-L02 | after L02 | 7 | FIX 2 |  | 7.00
+D-L03 | after L03 | [0.6,0.8] | FIX 2 |  | [0.60,0.80]
+D-E01 | after E01 | [4,4] | FIX 2 |  | [4.00,4.00]
+D-E01B | after E01B | 5.656854249492380195206754896838792 | FIX 2 |  | 5.66
+D-E02 | after E02 | 3 | FIX 2 |  | 3.00
+D-E03 | after E03 | [0.6,-0.8] | FIX 2 |  | [0.60,-0.80]

@@ -737,7 +737,9 @@ step below runs once per mode and entry), on that mode's view of it (its blocks,
    gate calls it; with no entry, a lesson that offers entries is worked in its default). It found, the first time it ran in 35s and STU, that a key pressed over a message only
    clears it there, so a lesson clears each message with C before the next example. After each block, every
    exact X, Y, Z and T in its vector must hold, and every quoted display and status annunciator must
-   be what that student sees. Checks 1-4 judge each example from the setup; this one catches what
+   be what that student sees. A level holding a vector (vec-01, T364) is compared element by element, in the
+   vectors' bracket form (`X=[3,-4]`): never equal to a real or to a vector of another length (`check.py
+   --selftest-levels`, in `make controls`, holds the comparison to cases written by hand). Checks 1-4 judge each example from the setup; this one catches what
    an example inherits from the one before it: a display setting, Fraction display, a number still
    being typed. (It found five such breaks in four lessons the first time it ran, three of them
    already accepted.)

@@ -40,7 +40,8 @@ int kr_drawn_line(const screen_page *page, const char *id, char *out, size_t cap
     return n < 0 || (size_t)n >= cap ? -1 : n;
 }
 
-/* A stack level as exact text: a complex number as its two parts joined by "i"; "" for a vector. A
+/* A stack level as exact text: a complex number as its two parts joined by "i"; a vector as its elements in
+   brackets, "[3,-4]" (the vectors' own form, T364: vec-01's student run compares them); "" for anything else. A
    coincidence in X alone (a stray digit that still lands on the right X) must not pass, so all four
    levels are reported. */
 static void level_text(const ab_val *v, char *out, size_t cap)
@@ -52,6 +53,13 @@ static void level_text(const ab_val *v, char *out, size_t cap)
         abn_to_text(&v->re, re, sizeof re);
         abn_to_text(&v->im, im, sizeof im);
         snprintf(out, cap, "%si%s", re, im);
+    } else if (v->kind == AB_VECTOR && v->len >= 1 && v->len <= 3) {
+        const abn *el[3] = {&v->re, &v->im, &v->p3};
+        char part[3][ABN_TEXT_MAX];   /* 3 x 63 + 4 fits the 200 kr_report gives */
+        for (int i = 0; i < v->len; i++) abn_to_text(el[i], part[i], sizeof part[i]);
+        if (v->len == 1) snprintf(out, cap, "[%s]", part[0]);
+        else if (v->len == 2) snprintf(out, cap, "[%s,%s]", part[0], part[1]);
+        else snprintf(out, cap, "[%s,%s,%s]", part[0], part[1], part[2]);
     }
 }
 

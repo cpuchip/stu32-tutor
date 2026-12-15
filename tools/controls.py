@@ -603,6 +603,18 @@ CONTROLS_FOR["trig-04-polar-and-rectangular"] = [
     ("->REC with r and the angle the wrong way round", "lesson.md", "```keys R01\n30 ENTER 10 BLUE ANGLE →REC\n",
      "```keys R01\n10 ENTER 30 BLUE ANGLE →REC\n", {}, "R01: printed keys and vector disagree in 33s mode"),
 ]
+CONTROLS_FOR["vec-01-vectors"] = [
+    ("a vector's two numbers typed the wrong way round", "lesson.md", "```keys A01\nBLUE CMPLX [ 3 GOLD , 1 ENTER",
+     "```keys A01\nBLUE CMPLX [ 1 GOLD , 3 ENTER", {}, "A01: printed keys and vector disagree in 35s mode"),
+    ("the sum quoted as the first move, unchanged", "lesson.md", 'v="A01">[4.00,5.00]<', 'v="A01">[3.00,1.00]<', {},
+     "D-A01: the prose shows '[3.00,1.00]'"),
+    ("a length quoted as the sum of the numbers", "lesson.md", 'v="L01">5.00<', 'v="L01">7.00<', {},
+     "D-L01: the prose shows '7.00'"),
+    # T364: the student run reads a vector on the stack (report.c's level_text). A vector that says Y is 0 after S03
+    # holds from a fresh start, but a student working through has the last example's vector there.
+    ("S03's Y as a fresh start leaves it", "vectors.txt", "2 / | X=[3,4]\n", "2 / | X=[3,4] Y=0\n", {},
+     "S03: working through in order, Y holds ["),
+]
 CONTROLS_FOR["sys-01-two-equations-at-once"] = [
     ("a pair that fits one equation quoted as fitting both", "lesson.md", 'v="C01">40.0000<', 'v="C01">37.0000<', {},
      "D-C01: the prose shows '37.0000'"),

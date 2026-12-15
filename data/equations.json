@@ -418,5 +418,20 @@
   "plain": [
    "r = √(x² + y²)"
   ]
+ },
+ {
+  "id": "vector-length",
+  "lesson": "vec-01",
+  "folder": "vec-01-vectors",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 1,
+  "label": "vec-01.1",
+  "name": "a vector's length from its three numbers",
+  "tex": "|v| = \\sqrt{x^{2} + y^{2} + z^{2}}",
+  "plain": [
+   "|v| = √(x² + y² + z²)"
+  ]
  }
 ]
