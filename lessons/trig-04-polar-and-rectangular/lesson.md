@@ -79,7 +79,7 @@ then $x$, and gives back $r$ in X and the angle in Y. For (3, 4):
 4 ENTER 3 BLUE ANGLE →POL
 ```
 
-X shows <disp v="P01" m="33s,35s">5.0000</disp><disp v="P01" m="STU">≈5.0000</disp>: $r$. The angle is in Y; x↔y brings it down:
+X shows <disp v="P01">5.0000</disp>: $r$. The angle is in Y; x↔y brings it down:
 
 ```keys P02 after=P01
 x↔y
@@ -153,7 +153,7 @@ X shows <disp v="R01" m="33s,35s">8.6603</disp><disp v="R01" m="STU">≈8.6603</
 x↔y
 ```
 
-X shows <disp v="R02" m="33s,35s">5.0000</disp><disp v="R02" m="STU">≈5.0000</disp>: $y$, 10 $\sin 30°$.
+X shows <disp v="R02">5.0000</disp>: $y$, 10 $\sin 30°$.
 
 ```why
 ask: Why is $y$ exactly half of $r$ at 30 degrees?
@@ -173,7 +173,7 @@ because: $y$ is $r$ $\sin 30°$, and the sine of 30 degrees is one half, so $y$ 
    12 +/− ENTER 5 +/− BLUE ANGLE →POL
    ```
 
-   X shows <disp v="E01" m="33s,35s">13.0000</disp><disp v="E01" m="STU">≈13.0000</disp>: $r = \sqrt{25 + 144}$. Then the angle:
+   X shows <disp v="E01">13.0000</disp>: $r = \sqrt{25 + 144}$. Then the angle:
 
    ```keys E01B after=E01
    x↔y
