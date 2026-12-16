@@ -65,3 +65,6 @@ smaller". (1), (3), (4), (5) true; the counter is current.fffii, step 1 when ii 
 STU no longer marks a program's exact answer ≈ (stu32-firmware unit 114, abacus #24913). A01 and A02 lost the mark.
 A03 keeps it: the total is exactly 9.04505, and FIX 4 rounds it to 9.0451. I01C, the integral's own figure for how far
 off it might be, gained the mark: since unit 114 everything a list integral leaves counts as rounded.
+
+A03's STU sentence says why, in abacus's go (#24942): 9.04505 checked in fractions and on the core, where the value is
+exact.

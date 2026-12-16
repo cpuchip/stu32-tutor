@@ -106,8 +106,9 @@ X shows <disp v="A02">9.4550</disp>, and carrying on, 300:
 300 XEQ A ENTER
 ```
 
-<disp v="A03" m="33s,35s">9.0451</disp><disp v="A03" m="STU">≈9.0451</disp>. The sums seem to close in on 9 as the strips thin out, and the built-in
-integral confirms it: the area under $y = x^{2}$ from 0 to 3 is 9.
+<disp v="A03" m="33s,35s">9.0451</disp><disp v="A03" m="STU">≈9.0451</disp>.<mode m="STU"> The ≈ is there because the total is
+9.04505, and the display rounds it to four places.</mode> The sums seem to close in on 9 as the strips thin out, and the
+built-in integral confirms it: the area under $y = x^{2}$ from 0 to 3 is 9.
 
 ```why
 ask: Why do the sums come down toward 9 from above, and never below it?
