@@ -73,7 +73,7 @@
     "text": "\\text holds letters and single spaces only",
     "display-only": "\\begin{aligned} belongs on a display's first line, and \\\\ and & between aligned rows or in a matrix",
     "aligned-shape": "a display is one line, or \\begin{aligned}, one row a line, and \\end{aligned}",
-    "matrix-shape": "a matrix is \\begin{bmatrix}, 1 to 4 rows with \\\\ between them, 1 to 4 filled cells a row with & between them, every row as long, and \\end{bmatrix}; it never goes inside a fraction, a root, a power, another matrix or aligned rows",
+    "matrix-shape": "a matrix is \\begin{bmatrix}, 1 to 4 rows with \\\\ between them, 1 to 4 filled cells a row with & between them, every row as long, and \\end{bmatrix}; it never goes inside a fraction, a root, a power or another matrix",
     "fence-info": "a ```math fence's opening line takes an id and a name, or nothing",
     "length": "longer than the list allows",
     "depth": "braces nested deeper than the list allows"

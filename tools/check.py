@@ -530,10 +530,9 @@ def fence_rows(tex):
     rows = []
     for k, row in enumerate(lines[1:-1]):
         last = k == len(lines) - 3
-        if r"\begin{bmatrix}" in row or r"\end{bmatrix}" in row:
-            raise MathsRefused(f"a matrix inside aligned rows: '{row}'; give each step its own display", "matrix-shape")
         if r"\begin" in row or r"\end" in row:
-            raise MathsRefused(f"an aligned display inside another: '{row}'", "aligned-shape")
+            raise MathsRefused(f"an aligned display inside another, or a matrix in one (give each step its own display): "
+                               f"'{row}'", "aligned-shape")
         if row.endswith("\\\\") == last:
             raise MathsRefused(f"each row but the last ends with \\\\, and the last has none: '{row}'", "aligned-shape")
         body = row if last else row[:-2].rstrip()

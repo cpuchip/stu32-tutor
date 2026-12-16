@@ -119,7 +119,7 @@
     {"tex": "\\frac{\\begin{bmatrix} 1 \\end{bmatrix}}{2}", "refused": "matrix-shape"},
     {"tex": "\\sqrt{\\begin{bmatrix} 1 \\end{bmatrix}}", "refused": "matrix-shape"},
     {"tex": "x^{\\begin{bmatrix} 1 \\end{bmatrix}}", "refused": "matrix-shape"},
-    {"tex": "\\begin{aligned}\nA &= \\begin{bmatrix} 1 & 2 \\end{bmatrix} \\\\\n&= B\n\\end{aligned}", "refused": "matrix-shape"},
+    {"tex": "\\begin{aligned}\nA &= \\begin{bmatrix} 1 & 2 \\end{bmatrix} \\\\\n&= B\n\\end{aligned}", "refused": "aligned-shape"},
     {"tex": "\\begin{bmatrix} 1 \\\\[9em] 2 \\end{bmatrix}", "refused": "char"},
     {"tex": "\\begin{bmatrix} 1 \\\\* 2 \\end{bmatrix}", "refused": "char"},
     {"tex": "\\begin{bmatrix} \\hline 1 \\end{bmatrix}", "refused": "off-list"},

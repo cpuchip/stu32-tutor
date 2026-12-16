@@ -48,8 +48,9 @@ case:
   long, `\end{bmatrix}`, all on one line. Any other environment is `off-list` (`aligned` outside its place stays
   `display-only`), and `\begin` with no `{...}` is `args`.
 - `matrix-shape`: uneven rows, an empty cell, a `\\` after the last row or a trailing `&`, past 4, no `\end`, an `\end`
-  alone, and a matrix inside `\frac`, `\sqrt`, `^{...}`, another matrix or an aligned row. `\text` and `\dfrac` refuse
-  their argument first, as `text` and `vulgar`.
+  alone, and a matrix inside `\frac`, `\sqrt`, `^{...}` or another matrix. `\text` and `\dfrac` refuse their argument
+  first, as `text` and `vulgar`, and a bare `^\begin` is `args`.
+- A matrix in an aligned row, or typed over several lines, is `aligned-shape` (abacus #24621).
 - A stray `&` or `\\` outside a matrix stays `display-only`. `\\[9em]` and `\\*` are `char`: `[` and `*` aren't listed.
 - Depth counts braces, so a matrix adds none: a cell may nest 4 deep, and 5 is `depth`. A 4×4 of `\frac{1}{2}` is 254
   bytes.
