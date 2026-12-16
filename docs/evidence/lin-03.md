@@ -55,3 +55,10 @@ point is on one sloping line (the Cauchy-Schwarz equality case). (b) r divides b
 for flat data. (c) The mirror argument holds for data symmetric about its middle x; the lesson
 states that condition ("The points mirror each other about x = 2"), and any reuse must keep it.
 (d) Low at the ends, high in the middle, as the lesson says.
+
+## The ≈ on firmware 0.113 (2026-12-16, core e50db25)
+
+STU no longer marks an exact statistics answer ≈ (stu32-firmware units 110 to 112, abacus #24812). Twelve quotes lost
+the mark: Q02 to Q05, P01 to P03, F03, F04 and E01B to E01D. Worked again in exact fractions, each ends within 34 digits.
+E01 (r = 72/√5952) doesn't, and it keeps the mark. After P01 the STU text said that the calculator marks every answer
+from its statistics. That is no longer true, so every mode now reads "X shows 1.0000, exactly."

@@ -62,3 +62,9 @@ exactly flat points have no r, which lin-03 shows with a vector (F01). Statement
 confirmed; the sums also survive power-off, and CLEAR ALL clears them (not claimed).
 
 Accepted at 3786117 (abacus #4460): the flat-line sentence reads right, backed by lin-03's F01.
+
+## The ≈ on firmware 0.113 (2026-12-16, core e50db25)
+
+STU no longer marks an exact statistics answer ≈ (stu32-firmware units 110 to 112, abacus #24812). Ten quotes lost the
+mark: D03, D04, D04B, D06, W01, W02, E01, E01B, E01C and E02B. Worked again in exact fractions, each ends within 34
+digits. D05 and E02 (an irrational r) and D07 (141/19) don't, and they keep it.

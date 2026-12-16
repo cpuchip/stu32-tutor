@@ -24,8 +24,8 @@ corner pieces. Its 36 `ID | expectation` lines equal vectors.txt's.
 - **STU mode only**, as mat-01.
 - **No ≈ on DET's, DOT's and NORM's numbers**, since they are exact. VER 0.108 marked them ≈ all the same; 0.110 doesn't
   (abacus #24638).
-- **C02 recalls its vector with RCL, not LASTx.** In STU mode LASTx brings a value back marked ≈ even when it is exact (a
-  firmware fault, abacus #24720), so the dot product of 0 showed as ≈0.00.
+- **C02 recalls its vector with RCL, not LASTx.** Up to VER 0.110, LASTx in STU mode brought a value back marked ≈ even
+  when it was exact (a firmware fault, abacus #24720), so the dot product of 0 showed as ≈0.00. VER 0.113 has the fix.
 - **A determinant of fractions stays a fraction:** X shows 1÷10, not 0.10 (I02).
 - **SINGULAR stays until C is pressed** (S02). The first draft went straight on to the next example, and the keys failed.
 - **The figure sets the lessons can draw have no parallelogram**, so the area is argued in words.

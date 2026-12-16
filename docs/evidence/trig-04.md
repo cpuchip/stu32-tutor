@@ -45,3 +45,8 @@ Taken: "from just above −180 up to and including 180 degrees (a point straight
 `make check`: 10/10 vectors in 33s, 35s and STU, from a fresh and a used core; 11 keys blocks.
 Controls: →POL with x and y swapped, the second-quadrant angle quoted as ATAN's, →REC with r and θ
 swapped; all red.
+
+## The ≈ on firmware 0.113 (2026-12-16, core e50db25)
+
+STU no longer marks an exact answer of →POL or →REC ≈ (stu32-firmware unit 110, abacus #24812). Three quotes lost the
+mark: P01 (r = 5), R02 (y = 5) and E01 (r = 13). The angles and the irrational coordinates keep it.
