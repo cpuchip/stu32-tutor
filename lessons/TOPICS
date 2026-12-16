@@ -267,6 +267,13 @@ matrix-inverse | The inverse undoes a matrix: INV, and the identity | mat-02@STU
 singular | No inverse: SINGULAR | mat-02@STU | When there is no inverse
 cross-product | The cross product: CROSS, DOT and NORM on matrices | mat-02@STU | The cross product
 
+# mat-03 Solving systems with matrices
+matrix-system | A system as A × X = B, solved with the inverse | mat-03@STU | A system as one equation
+lsolv | LSOLV: A in Y, B in X | mat-03@STU | LSOLV
+row-reduction | Row reduction: three moves, and RREF | mat-03@STU | Row reduction
+reduced-none-many | No solution or every solution, read from the last row | mat-03@STU | No solution, or every solution
+rank | The rank: rows that say something new; RANK | mat-03@STU | The rank
+
 # seq-01 Sequences and sums
 sequence | A sequence and its terms | seq-01 | -
 arithmetic-sequence | Arithmetic sequences: the nth term | seq-01 | Arithmetic sequences

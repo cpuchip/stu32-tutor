@@ -668,6 +668,16 @@ CONTROLS_FOR["mat-02-determinant-and-inverse"] = [
     ("NORM looked for on the wrong page", "lesson.md", "RCL C ▸ ▸ NORM\n", "RCL C ▸ NORM\n", {},
      "C03: printed keys and vector disagree in STU mode"),
 ]
+CONTROLS_FOR["mat-03-solving-systems-with-matrices"] = [
+    ("the totals typed before the matrix", "lesson.md", "```keys E01\n   GOLD EQN CAS ▸ ▸ ▸ NEW 2 2 4", "```keys E01\n   GOLD EQN CAS ▸ ▸ ▸ NEW 2 1 4", {},
+     "E01: printed keys and vector disagree in STU mode"),
+    ("a pair with no solution quoted as having many", "lesson.md", 'v="N03" kind="message">NO SOLUTION<',
+     'v="N03" kind="message">MULT SOLUTION<', {}, "N03: the device's X line shows 'NO SOLUTION' (message)"),
+    ("the row of 0s counted in the rank", "vectors.txt", "2 ENTER 2 ENTER 6 ENTER MATRANK | X=1", "2 ENTER 2 ENTER 6 ENTER MATRANK | X=2", {}, "K03"),
+    ("the message not cleared first", "lesson.md", "```keys K01 after=N04\nC GOLD EQN", "```keys K01 after=N04\nGOLD EQN", {}, "K01"),
+    ("x and y read the wrong way round", "lesson.md", 'v="R01" kind="drawn">[[1,0,8],[0,1,7]]<',
+     'v="R01" kind="drawn">[[1,0,7],[0,1,8]]<', {}, "R01: the device's glass shows '[[1,0,8],[0,1,7]]' (drawn)"),
+]
 CONTROLS_FOR["seq-01-sequences-and-sums"] = [
     ("the nth term with n steps, not n - 1", "lesson.md", "```keys A01\n20 ENTER 14 ENTER 2 × +\n",
      "```keys A01\n20 ENTER 15 ENTER 2 × +\n", {}, "A01: printed keys and vector disagree in 33s mode"),

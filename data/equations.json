@@ -255,6 +255,21 @@
   ]
  },
  {
+  "id": "matrix-system",
+  "lesson": "mat-03",
+  "folder": "mat-03-solving-systems-with-matrices",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 1,
+  "label": "mat-03.1",
+  "name": "a system's solution from the inverse of its matrix",
+  "tex": "X = A^{−1} × B",
+  "plain": [
+   "X = A⁻¹ × B"
+  ]
+ },
+ {
   "id": "parallax-distance",
   "lesson": "par-01",
   "folder": "par-01-parallax",

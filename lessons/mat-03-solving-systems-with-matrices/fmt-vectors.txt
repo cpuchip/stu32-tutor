@@ -1,0 +1,4 @@
+# mat-03 display vectors: D-nnn is what X shows after key vector nnn, at FIX 2. A matrix is quoted as drawn, and needs none.
+D-K01 | after K01 | 1 | FIX 2 |  | 1.00
+D-K02 | after K02 | 2 | FIX 2 |  | 2.00
+D-K03 | after K03 | 1 | FIX 2 |  | 1.00

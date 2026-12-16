@@ -1,0 +1,39 @@
+# mat-03 solving systems with matrices: key vectors (the firmware's format). Every example is ours. Each starts MODE33
+# FIX2 (the setup; the lesson is STU's alone, which replaces MODE33). EQN opens the list, and CAS and the ▸ keys are
+# menus, so no token; MATNEW is NEW, MATINV INV, MATLSOLVE LSOLV, MATRREF RREF, MATRANK RANK. %XEXPR is X's matrix as
+# STU's text, %XDRAWN as the screen draws it. An ERR is a message the example means to show. Values from
+# docs/evidence/mat-03.py.
+T01 | the tickets: the inverse times the totals | MODE33 FIX2 EQN MATNEW 2 2 2 ENTER 3 ENTER 1 ENTER 1 ENTER MATINV MATNEW 2 1 37 ENTER 15 ENTER * | %XEXPR=[[8],[7]] %XDRAWN=[[8],[7]]
+L01 | the tickets by LSOLV | MODE33 FIX2 EQN MATNEW 2 2 2 ENTER 3 ENTER 1 ENTER 1 ENTER MATNEW 2 1 37 ENTER 15 ENTER MATLSOLVE | %XEXPR=[[8],[7]] %XDRAWN=[[8],[7]]
+L02 | the market: three unknowns | MODE33 FIX2 EQN MATNEW 3 3 2 ENTER 1 ENTER 1 ENTER 1 ENTER 2 ENTER 1 ENTER 1 ENTER 1 ENTER 2 ENTER MATNEW 3 1 9.5 ENTER 10 ENTER 12.5 ENTER MATLSOLVE | %XEXPR=[[1.5],[2],[4.5]] %XDRAWN=[[1.5],[2],[4.5]]
+R01 | the tickets row-reduced | MODE33 FIX2 EQN MATNEW 2 3 2 ENTER 3 ENTER 37 ENTER 1 ENTER 1 ENTER 15 ENTER MATRREF | %XEXPR=[[1,0,8],[0,1,7]] %XDRAWN=[[1,0,8],[0,1,7]]
+R02 | three equations row-reduced | MODE33 FIX2 EQN MATNEW 3 4 1 ENTER 1 ENTER 1 ENTER 6 ENTER 2 ENTER 1 CHS ENTER 1 ENTER 3 ENTER 1 ENTER 2 ENTER 1 CHS ENTER 2 ENTER MATRREF | %XEXPR=[[1,0,0,1],[0,1,0,2],[0,0,1,3]] %XDRAWN=[[1,0,0,1],[0,1,0,2],[0,0,1,3]]
+N01 | x + y = 3 and x + y = 5: no solution | MODE33 FIX2 EQN MATNEW 2 3 1 ENTER 1 ENTER 3 ENTER 1 ENTER 1 ENTER 5 ENTER MATRREF | %XEXPR=[[1,1,0],[0,0,1]] %XDRAWN=[[1,1,0],[0,0,1]]
+N02 | x + y = 3 and 2x + 2y = 6: every point of a line | MODE33 FIX2 EQN MATNEW 2 3 1 ENTER 1 ENTER 3 ENTER 2 ENTER 2 ENTER 6 ENTER MATRREF | %XEXPR=[[1,1,3],[0,0,0]] %XDRAWN=[[1,1,3],[0,0,0]]
+N03 | the first pair by LSOLV | MODE33 FIX2 EQN MATNEW 2 2 1 ENTER 1 ENTER 1 ENTER 1 ENTER MATNEW 2 1 3 ENTER 5 ENTER MATLSOLVE | ERR %ERRMSG=NO_SOLUTION
+N04 | continues N03: C, then the second pair | MODE33 FIX2 EQN MATNEW 2 2 1 ENTER 1 ENTER 1 ENTER 1 ENTER MATNEW 2 1 3 ENTER 5 ENTER MATLSOLVE C EQN MATNEW 2 2 1 ENTER 1 ENTER 2 ENTER 2 ENTER MATNEW 2 1 3 ENTER 6 ENTER MATLSOLVE | ERR %ERRMSG=MULT_SOLUTION
+K01 | continues N04: C, then the rank of the first pair's A | MODE33 FIX2 EQN MATNEW 2 2 1 ENTER 1 ENTER 1 ENTER 1 ENTER MATNEW 2 1 3 ENTER 5 ENTER MATLSOLVE C EQN MATNEW 2 2 1 ENTER 1 ENTER 2 ENTER 2 ENTER MATNEW 2 1 3 ENTER 6 ENTER MATLSOLVE C EQN MATNEW 2 2 1 ENTER 1 ENTER 1 ENTER 1 ENTER MATRANK | ERR X=1
+K02 | with its totals, 3 and 5 | MODE33 FIX2 EQN MATNEW 2 3 1 ENTER 1 ENTER 3 ENTER 1 ENTER 1 ENTER 5 ENTER MATRANK | X=2
+K03 | the second pair with its totals, 3 and 6 | MODE33 FIX2 EQN MATNEW 2 3 1 ENTER 1 ENTER 3 ENTER 2 ENTER 2 ENTER 6 ENTER MATRANK | X=1
+E01 | exercise 1: LSOLV | MODE33 FIX2 EQN MATNEW 2 2 4 ENTER 3 ENTER 2 ENTER 5 ENTER MATNEW 2 1 2 ENTER 8 ENTER MATLSOLVE | %XEXPR=[[-1],[2]] %XDRAWN=[[-1],[2]]
+E02 | exercise 2: a row reduction | MODE33 FIX2 EQN MATNEW 2 3 1 ENTER 2 ENTER 8 ENTER 3 ENTER 1 ENTER 9 ENTER MATRREF | %XEXPR=[[1,0,2],[0,1,3]] %XDRAWN=[[1,0,2],[0,1,3]]
+E03 | exercise 3: a third equation that says nothing new | MODE33 FIX2 EQN MATNEW 3 4 1 ENTER 2 ENTER 1 ENTER 4 ENTER 2 ENTER 1 ENTER 1 CHS ENTER 2 ENTER 3 ENTER 3 ENTER 0 ENTER 6 ENTER MATRREF | %XEXPR=[[1,0,-1,0],[0,1,1,2],[0,0,0,0]] %XDRAWN=[[1,0,-1,0],[0,1,1,2],[0,0,0,0]]
+E04 | exercise 4: answers in fifths | MODE33 FIX2 EQN MATNEW 2 2 2 ENTER 1 ENTER 1 ENTER 3 ENTER MATNEW 2 1 3 ENTER 5 ENTER MATLSOLVE | %XEXPR=[[4],[7]]÷5 %XDRAWN=[[4],[7]]÷5
+# The items: each answer typed, its working, and the slips'.
+MA3F1 | from before: 2x + y = 7, x + y = 4, x typed | MODE33 FIX2 3 | X=3
+MA3F1W | its working | MODE33 FIX2 7 ENTER 4 - | X=3
+MA3F1A | slip: added the equations | MODE33 FIX2 7 ENTER 4 + | X=11
+MA3F2 | from before: a determinant, typed | MODE33 FIX2 1 CHS | X=-1
+MA3F2W | its working | MODE33 FIX2 2 ENTER 1 * 3 ENTER 1 * - | X=-1
+MA3F2A | slip: added the products | MODE33 FIX2 2 ENTER 1 * 3 ENTER 1 * + | X=5
+MA3M1 | mixed review: the k that makes a determinant 0, typed | MODE33 FIX2 4 | X=4
+MA3M1W | its working | MODE33 FIX2 2 ENTER 6 * 3 / | X=4
+MA3M1A | slip: stopped at 3k | MODE33 FIX2 2 ENTER 6 * | X=12
+MA3M2 | mixed review: a rank read off, typed | MODE33 FIX2 2 | X=2
+MA3M2A | slip: counted the row of 0s | MODE33 FIX2 3 | X=3
+MA3M3 | mixed review: an intercept, typed | MODE33 FIX2 4 | X=4
+MA3M3W | its working | MODE33 FIX2 12 ENTER 3 / | X=4
+MA3M3A | slip: the x axis | MODE33 FIX2 12 ENTER 2 / | X=6
+MA3M4 | mixed review: a dot product, typed | MODE33 FIX2 1 | X=1
+MA3M4W | its working | MODE33 FIX2 3 ENTER 2 * 1 ENTER 5 * - | X=1
+MA3M4A | slip: lost the minus | MODE33 FIX2 3 ENTER 2 * 1 ENTER 5 * + | X=11
