@@ -320,6 +320,8 @@ def maths_matrix(tex, i):
     rows, cell = [[]], []
 
     def close():
+        if "{,}" in "".join(cell):
+            raise shape("cell takes no thousands comma: [[10,000]] would read as two entries")
         text = maths_text("".join(cell).strip(), top=False)
         if not text.strip():
             raise shape("has an empty cell, or a \\\\ or a & with nothing after it")
@@ -802,10 +804,11 @@ def maths_plain(text):
 
 
 def numbers_in(text):
-    """The numbers written in a text, as values, so 12 and 12.0000 are one number. A comma is a thousands comma only
-    before three digits (10,000); any other parts two numbers, as in the screen's [[1,2],[3,4]] and [3.00,4.00]
-    (T375: read until then as 12, 34 and nothing)."""
+    """The numbers written in a text, as values, so 12 and 12.0000 are one number. Inside [ ] every comma parts
+    two numbers, as in the screen's [[1,200],[3,4]] and [3.00,4.00] (abacus #24626); elsewhere a comma is a thousands
+    comma before three digits (10,000), and any other parts two numbers."""
     out = set()
+    text = re.sub(r"\[[^\[\]\n]*\]", lambda m: m.group(0).replace(",", ", "), text)
     for n in re.findall(r"\d{1,3}(?:,\d{3})+(?!\d)(?:\.\d+)?|\d+(?:\.\d+)?", text):
         try:
             out.add(Decimal(n.replace(",", "")))

@@ -133,6 +133,8 @@
     {"tex": "\\begin{bmatrix} 1 & 2 \\\\ 3 & \\end{bmatrix}", "refused": "matrix-shape"},
     {"tex": "\\text{\\begin{bmatrix} 1 \\end{bmatrix}} = 2", "refused": "text"},
     {"tex": "\\dfrac{\\begin{bmatrix} 1 \\end{bmatrix}}{2}", "refused": "vulgar"},
-    {"tex": "x^\\begin{bmatrix} 1 \\end{bmatrix}", "refused": "args"}
+    {"tex": "x^\\begin{bmatrix} 1 \\end{bmatrix}", "refused": "args"},
+    {"tex": "\\begin{bmatrix} 10{,}000 & 2 \\end{bmatrix}", "refused": "matrix-shape"},
+    {"tex": "\\begin{bmatrix} \\frac{10{,}000}{3} \\end{bmatrix}", "refused": "matrix-shape"}
   ]
 }
