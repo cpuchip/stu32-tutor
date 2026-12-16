@@ -1,0 +1,10 @@
+# mat-02 display vectors: D-nnn is what X shows after key vector nnn, at FIX 2. A matrix or a fraction is quoted as
+# drawn, and needs none.
+D-D01 | after D01 | 10 | FIX 2 |  | 10.00
+D-D02 | after D02 | -10 | FIX 2 |  | -10.00
+D-B01 | after B01 | 0 | FIX 2 |  | 0.00
+D-C02 | after C02 | 0 | FIX 2 |  | 0.00
+D-C03 | after C03 | 9 | FIX 2 |  | 9.00
+D-E01 | after E01 | 14 | FIX 2 |  | 14.00
+D-E02 | after E02 | 0 | FIX 2 |  | 0.00
+D-E04 | after E04 | 9 | FIX 2 |  | 9.00

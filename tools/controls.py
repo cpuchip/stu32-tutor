@@ -657,6 +657,17 @@ CONTROLS_FOR["mat-01-matrices"] = [
     ("a why block with an entry no example shows", "lesson.md", "the 5 pies at 7 dollars make 35.",
      "the 5 pies at 7 dollars make 34.", {}, "a why block under M01 names 34, which its example does not show"),
 ]
+CONTROLS_FOR["mat-02-determinant-and-inverse"] = [
+    ("the inverse asked for where the determinant is meant", "lesson.md", "2 ENTER 3 ENTER DET\n", "2 ENTER 3 ENTER INV\n", {},
+     "D01: printed keys and vector disagree in STU mode"),
+    ("the determinant taken as ad + bc", "vectors.txt", "ENTER 2 ENTER 5 ENTER MATDET | X=14", "ENTER 2 ENTER 5 ENTER MATDET | X=26", {}, "E01"),
+    ("an inverse quoted without its division", "lesson.md", 'v="I01" kind="drawn">[[3,-1],[-2,4]]÷10<',
+     'v="I01" kind="drawn">[[3,-1],[-2,4]]<', {}, "I01: the device's glass shows '[[3,-1],[-2,4]]÷10' (drawn)"),
+    ("the cross product the other way round", "lesson.md", 'v="C01" kind="drawn">[[-6,6,-3]]<',
+     'v="C01" kind="drawn">[[6,-6,3]]<', {}, "C01: the device's glass shows '[[-6,6,-3]]' (drawn)"),
+    ("NORM looked for on the wrong page", "lesson.md", "RCL C ▸ ▸ NORM\n", "RCL C ▸ NORM\n", {},
+     "C03: printed keys and vector disagree in STU mode"),
+]
 CONTROLS_FOR["seq-01-sequences-and-sums"] = [
     ("the nth term with n steps, not n - 1", "lesson.md", "```keys A01\n20 ENTER 14 ENTER 2 × +\n",
      "```keys A01\n20 ENTER 15 ENTER 2 × +\n", {}, "A01: printed keys and vector disagree in 33s mode"),

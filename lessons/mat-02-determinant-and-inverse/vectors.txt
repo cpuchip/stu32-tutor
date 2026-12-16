@@ -1,0 +1,42 @@
+# mat-02 the determinant and the inverse: key vectors (the firmware's format). Every example is ours. Each starts MODE33
+# FIX2 (the setup; the lesson is STU's alone, which replaces MODE33). EQN opens the list, and CAS and the ▸ keys are
+# menus, so no token; MATNEW is NEW, MATDET DET, MATINV INV, MATCROSS CROSS, MATDOT DOT, MATNORM NORM. %XEXPR is X's
+# matrix as STU's text, %XDRAWN as the screen draws it. An ERR is a message the example means to show. Values from
+# docs/evidence/mat-02.py.
+Q01 | the square's corners moved by A | MODE33 FIX2 EQN MATNEW 2 2 4 ENTER 1 ENTER 2 ENTER 3 ENTER MATNEW 2 4 0 ENTER 1 ENTER 1 ENTER 0 ENTER 0 ENTER 0 ENTER 1 ENTER 1 ENTER * | %XEXPR=[[0,4,5,1],[0,2,5,3]] %XDRAWN=[[0,4,5,1],[0,2,5,3]]
+D01 | A's determinant | MODE33 FIX2 EQN MATNEW 2 2 4 ENTER 1 ENTER 2 ENTER 3 ENTER MATDET | X=10
+D02 | A's rows the other way round: the sign changes | MODE33 FIX2 EQN MATNEW 2 2 2 ENTER 3 ENTER 4 ENTER 1 ENTER MATDET | X=-10
+B01 | a second row twice the first: 0 | MODE33 FIX2 EQN MATNEW 2 2 1 ENTER 2 ENTER 2 ENTER 4 ENTER MATDET | X=0
+B02 | continues B01: the corners, all on one line | MODE33 FIX2 EQN MATNEW 2 2 1 ENTER 2 ENTER 2 ENTER 4 ENTER MATDET LASTX MATNEW 2 4 0 ENTER 1 ENTER 1 ENTER 0 ENTER 0 ENTER 0 ENTER 1 ENTER 1 ENTER * | %XEXPR=[[0,1,3,2],[0,2,6,4]] %XDRAWN=[[0,1,3,2],[0,2,6,4]]
+I01 | A stored, then its inverse | MODE33 FIX2 EQN MATNEW 2 2 4 ENTER 1 ENTER 2 ENTER 3 ENTER STO:A MATINV | %XEXPR=[[3,-1],[-2,4]]÷10 %XDRAWN=[[3,-1],[-2,4]]÷10
+I03 | continues I01: the inverse times A, the identity | MODE33 FIX2 EQN MATNEW 2 2 4 ENTER 1 ENTER 2 ENTER 3 ENTER STO:A MATINV RCL:A * | %XEXPR=[[1,0],[0,1]] %XDRAWN=[[1,0],[0,1]]
+U01 | the corner (5, 5) undone | MODE33 FIX2 EQN MATNEW 2 2 4 ENTER 1 ENTER 2 ENTER 3 ENTER MATINV MATNEW 2 1 5 ENTER 5 ENTER * | %XEXPR=[[1],[1]] %XDRAWN=[[1],[1]]
+I02 | the inverse's determinant | MODE33 FIX2 EQN MATNEW 2 2 4 ENTER 1 ENTER 2 ENTER 3 ENTER MATINV MATDET | %XEXPR=1÷10 %XDRAWN=1÷10
+S01 | an inverse that isn't there: SINGULAR | MODE33 FIX2 EQN MATNEW 2 2 1 ENTER 2 ENTER 2 ENTER 4 ENTER MATINV | ERR %ERRMSG=SINGULAR %XEXPR=[[1,2],[2,4]]
+S02 | continues S01: C clears the message, the matrix still in X | MODE33 FIX2 EQN MATNEW 2 2 1 ENTER 2 ENTER 2 ENTER 4 ENTER MATINV C | ERR %XEXPR=[[1,2],[2,4]] %XDRAWN=[[1,2],[2,4]]
+C01 | the cross product of two vectors as rows | MODE33 FIX2 EQN MATNEW 1 3 1 ENTER 2 ENTER 2 ENTER MATNEW 1 3 2 ENTER 1 ENTER 2 CHS ENTER MATCROSS | %XEXPR=[[-6,6,-3]] %XDRAWN=[[-6,6,-3]]
+C02 | continues C01: its dot product with the second | MODE33 FIX2 EQN MATNEW 1 3 1 ENTER 2 ENTER 2 ENTER MATNEW 1 3 2 ENTER 1 ENTER 2 CHS ENTER MATCROSS STO:C LASTX MATDOT | X=0
+C03 | continues C02: its length | MODE33 FIX2 EQN MATNEW 1 3 1 ENTER 2 ENTER 2 ENTER MATNEW 1 3 2 ENTER 1 ENTER 2 CHS ENTER MATCROSS STO:C LASTX MATDOT RCL:C MATNORM | X=9
+C04 | A's columns flat in space | MODE33 FIX2 EQN MATNEW 1 3 4 ENTER 2 ENTER 0 ENTER MATNEW 1 3 1 ENTER 3 ENTER 0 ENTER MATCROSS | %XEXPR=[[0,0,10]] %XDRAWN=[[0,0,10]]
+E01 | exercise 1: a determinant | MODE33 FIX2 EQN MATNEW 2 2 4 ENTER 3 ENTER 2 ENTER 5 ENTER MATDET | X=14
+E02 | exercise 2: k = 6 gives 0 | MODE33 FIX2 EQN MATNEW 2 2 2 ENTER 3 ENTER 4 ENTER 6 ENTER MATDET | X=0
+E03 | exercise 3: an inverse of whole numbers | MODE33 FIX2 EQN MATNEW 2 2 2 ENTER 1 ENTER 5 ENTER 3 ENTER MATINV | %XEXPR=[[3,-1],[-5,2]] %XDRAWN=[[3,-1],[-5,2]]
+E04 | exercise 4: half a parallelogram | MODE33 FIX2 EQN MATNEW 2 2 5 ENTER 2 ENTER 1 ENTER 4 ENTER MATDET 2 / | X=9
+# The items: each answer typed, its working, and the slips'.
+MA2F1 | from before: the top entry, typed | MODE33 FIX2 5 | X=5
+MA2F1W | its working | MODE33 FIX2 3 ENTER 1 * 1 ENTER 2 * + | X=5
+MA2F1A | slip: down the first column | MODE33 FIX2 3 ENTER 1 * 4 ENTER 2 * + | X=11
+MA2F2 | from before: the slope of x + 2y = 3, typed | MODE33 FIX2 0.5 CHS | X=-0.5
+MA2F2W | its working | MODE33 FIX2 1 CHS ENTER 2 / | X=-0.5
+MA2F2A | slip: lost the minus | MODE33 FIX2 1 ENTER 2 / | X=0.5
+MA2M1 | mixed review: a determinant, typed | MODE33 FIX2 14 | X=14
+MA2M1W | its working | MODE33 FIX2 5 ENTER 4 * 2 ENTER 3 * - | X=14
+MA2M1A | slip: added the products | MODE33 FIX2 5 ENTER 4 * 2 ENTER 3 * + | X=26
+MA2M2 | mixed review: the columns of a 3x2 times a 2x4, typed | MODE33 FIX2 4 | X=4
+MA2M2A | slip: gave the rows | MODE33 FIX2 3 | X=3
+MA2M3 | mixed review: an area times a determinant, typed | MODE33 FIX2 12 | X=12
+MA2M3W | its working | MODE33 FIX2 4 ENTER 3 * | X=12
+MA2M3A | slip: added | MODE33 FIX2 4 ENTER 3 + | X=7
+MA2M4 | mixed review: [2,k] . [6,-4] = 0, k typed | MODE33 FIX2 3 | X=3
+MA2M4W | its working | MODE33 FIX2 2 ENTER 6 * 4 / | X=3
+MA2M4A | slip: the sign the wrong way round | MODE33 FIX2 2 ENTER 6 * 4 CHS / | X=-3

@@ -259,6 +259,14 @@ transpose | The transpose: rows into columns, TRN | mat-01@STU | Turning rows in
 matrix-sizes | Which sizes fit, and SIZE MISMATCH | mat-01@STU | Sizes that fit
 matrix-order | A times B is not B times A | mat-01@STU | The order matters
 
+# mat-02 The determinant and the inverse
+matrix-moves | A matrix moves points: the corners of a square | mat-02@STU | What a matrix does to a square
+determinant | The determinant, ad − bc: how many times the area; DET | mat-02@STU | The determinant
+determinant-zero | A determinant of 0: squashed flat, two lines with one slope | mat-02@STU | A determinant of 0
+matrix-inverse | The inverse undoes a matrix: INV, and the identity | mat-02@STU | The inverse
+singular | No inverse: SINGULAR | mat-02@STU | When there is no inverse
+cross-product | The cross product: CROSS, DOT and NORM on matrices | mat-02@STU | The cross product
+
 # seq-01 Sequences and sums
 sequence | A sequence and its terms | seq-01 | -
 arithmetic-sequence | Arithmetic sequences: the nth term | seq-01 | Arithmetic sequences

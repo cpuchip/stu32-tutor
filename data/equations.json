@@ -225,6 +225,36 @@
   ]
  },
  {
+  "id": "determinant",
+  "lesson": "mat-02",
+  "folder": "mat-02-determinant-and-inverse",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 1,
+  "label": "mat-02.1",
+  "name": "the determinant of a 2 by 2 matrix",
+  "tex": "\\det \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} = ad − bc",
+  "plain": [
+   "det [[a, b], [c, d]] = ad − bc"
+  ]
+ },
+ {
+  "id": "matrix-inverse",
+  "lesson": "mat-02",
+  "folder": "mat-02-determinant-and-inverse",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 2,
+  "label": "mat-02.2",
+  "name": "the inverse of a 2 by 2 matrix",
+  "tex": "\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}^{−1} = \\frac{1}{ad − bc} \\begin{bmatrix} d & −b \\\\ −c & a \\end{bmatrix}",
+  "plain": [
+   "[[a, b], [c, d]]⁻¹ = 1/(ad − bc) [[d, −b], [−c, a]]"
+  ]
+ },
+ {
   "id": "parallax-distance",
   "lesson": "par-01",
   "folder": "par-01-parallax",
