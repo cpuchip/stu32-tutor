@@ -1,0 +1,41 @@
+# mat-01 matrices: key vectors (the firmware's format). Every example is ours. Each starts MODE33 FIX2 (the setup; the
+# lesson is STU's alone, which replaces MODE33). EQN opens the list, and CAS and its three ▸ are menus, so no token;
+# MATNEW is NEW (the size, then each entry and ENTER), MATEDIT EDIT, MATTRN TRN (firmware unit 107's matrix screen).
+# %XEXPR and %YEXPR are X's and Y's matrix as STU's text, %XDRAWN X as the screen draws it. An ERR is a message the
+# example means to show. Values from docs/evidence/mat-01.py.
+T01 | Saturday typed, its last entry wrong | MODE33 FIX2 EQN MATNEW 2 2 12 ENTER 5 ENTER 8 ENTER 6 ENTER | %XEXPR=[[12,5],[8,6]] %XDRAWN=[[12,5],[8,6]]
+T02 | continues T01: EDIT, the last entry 9 | MODE33 FIX2 EQN MATNEW 2 2 12 ENTER 5 ENTER 8 ENTER 6 ENTER MATEDIT ENTER ENTER ENTER 9 ENTER | %XEXPR=[[12,5],[8,9]] %XDRAWN=[[12,5],[8,9]]
+A01 | Saturday, then Sunday | MODE33 FIX2 EQN MATNEW 2 2 12 ENTER 5 ENTER 8 ENTER 9 ENTER MATNEW 2 2 10 ENTER 4 ENTER 6 ENTER 7 ENTER | %XEXPR=[[10,4],[6,7]] %XDRAWN=[[10,4],[6,7]] %YEXPR=[[12,5],[8,9]]
+A02 | continues A01: the weekend | MODE33 FIX2 EQN MATNEW 2 2 12 ENTER 5 ENTER 8 ENTER 9 ENTER MATNEW 2 2 10 ENTER 4 ENTER 6 ENTER 7 ENTER + | %XEXPR=[[22,9],[14,16]] %XDRAWN=[[22,9],[14,16]]
+A03 | continues A02: less Sunday, back from LASTx | MODE33 FIX2 EQN MATNEW 2 2 12 ENTER 5 ENTER 8 ENTER 9 ENTER MATNEW 2 2 10 ENTER 4 ENTER 6 ENTER 7 ENTER + LASTX - | %XEXPR=[[12,5],[8,9]] %XDRAWN=[[12,5],[8,9]]
+S01 | three Sundays | MODE33 FIX2 EQN MATNEW 2 2 10 ENTER 4 ENTER 6 ENTER 7 ENTER 3 * | %XEXPR=[[30,12],[18,21]] %XDRAWN=[[30,12],[18,21]]
+S02 | continues S01: half of that, an entry a fraction | MODE33 FIX2 EQN MATNEW 2 2 10 ENTER 4 ENTER 6 ENTER 7 ENTER 3 * 2 / | %XEXPR=[[15,6],[9,21÷2]] %XDRAWN=[[15,6],[9,21÷2]]
+M01 | Saturday times the prices, a column | MODE33 FIX2 EQN MATNEW 2 2 12 ENTER 5 ENTER 8 ENTER 9 ENTER MATNEW 2 1 3 ENTER 7 ENTER * | %XEXPR=[[71],[87]] %XDRAWN=[[71],[87]]
+M02 | Saturday times prices and weights | MODE33 FIX2 EQN MATNEW 2 2 12 ENTER 5 ENTER 8 ENTER 9 ENTER MATNEW 2 2 3 ENTER 1 ENTER 7 ENTER 2 ENTER * | %XEXPR=[[71,22],[87,26]] %XDRAWN=[[71,22],[87,26]]
+R01 | the transpose of a 2x3 | MODE33 FIX2 EQN MATNEW 2 3 1 ENTER 2 ENTER 3 ENTER 4 ENTER 5 ENTER 6 ENTER MATTRN | %XEXPR=[[1,4],[2,5],[3,6]] %XDRAWN=[[1,4],[2,5],[3,6]]
+Z01 | the prices typed as a row: SIZE MISMATCH | MODE33 FIX2 EQN MATNEW 2 2 12 ENTER 5 ENTER 8 ENTER 9 ENTER MATNEW 1 2 3 ENTER 7 ENTER * | ERR %ERRMSG=SIZE_MISMATCH %XEXPR=[[3,7]] %YEXPR=[[12,5],[8,9]]
+Z02 | continues Z01: C, the row turned into a column, x | MODE33 FIX2 EQN MATNEW 2 2 12 ENTER 5 ENTER 8 ENTER 9 ENTER MATNEW 1 2 3 ENTER 7 ENTER * C MATTRN * | ERR %XEXPR=[[71],[87]] %XDRAWN=[[71],[87]]
+O01 | A times B, each stored | MODE33 FIX2 EQN MATNEW 2 2 12 ENTER 5 ENTER 8 ENTER 9 ENTER STO:A MATNEW 2 2 3 ENTER 1 ENTER 7 ENTER 2 ENTER STO:B * | %XEXPR=[[71,22],[87,26]] %XDRAWN=[[71,22],[87,26]]
+O02 | continues O01: B times A | MODE33 FIX2 EQN MATNEW 2 2 12 ENTER 5 ENTER 8 ENTER 9 ENTER STO:A MATNEW 2 2 3 ENTER 1 ENTER 7 ENTER 2 ENTER STO:B * RCL:B RCL:A * | %XEXPR=[[44,24],[100,53]] %XDRAWN=[[44,24],[100,53]]
+E01 | exercise 1: a sum with minuses | MODE33 FIX2 EQN MATNEW 2 2 4 ENTER 1 CHS ENTER 2 ENTER 5 ENTER MATNEW 2 2 3 ENTER 6 ENTER 2 CHS ENTER 1 ENTER + | %XEXPR=[[7,5],[0,6]] %XDRAWN=[[7,5],[0,6]]
+E02 | exercise 2: a product | MODE33 FIX2 EQN MATNEW 2 2 2 ENTER 1 ENTER 0 ENTER 3 ENTER MATNEW 2 2 4 ENTER 5 ENTER 1 ENTER 2 ENTER * | %XEXPR=[[9,12],[3,6]] %XDRAWN=[[9,12],[3,6]]
+E03 | exercise 3: a 2x3 times a 3x1 | MODE33 FIX2 EQN MATNEW 2 3 1 ENTER 2 ENTER 3 ENTER 4 ENTER 5 ENTER 6 ENTER MATNEW 3 1 1 ENTER 0 ENTER 2 ENTER * | %XEXPR=[[7],[16]] %XDRAWN=[[7],[16]]
+E04 | exercise 4: a 2x3 plus a 3x2: SIZE MISMATCH | MODE33 FIX2 EQN MATNEW 2 3 1 ENTER 2 ENTER 3 ENTER 4 ENTER 5 ENTER 6 ENTER MATNEW 3 2 1 ENTER 2 ENTER 3 ENTER 4 ENTER 5 ENTER 6 ENTER + | ERR %ERRMSG=SIZE_MISMATCH %XEXPR=[[1,2],[3,4],[5,6]] %YEXPR=[[1,2,3],[4,5,6]]
+# The items: each answer typed, its working, and the slips'.
+MA1F1 | from before: [2,5] . [4,3], typed | MODE33 FIX2 23 | X=23
+MA1F1W | its working | MODE33 FIX2 2 ENTER 4 * 5 ENTER 3 * + | X=23
+MA1F1A | slip: paired the wrong numbers | MODE33 FIX2 2 ENTER 3 * 5 ENTER 4 * + | X=26
+MA1F2 | from before: 4x + 5y at (3, 2), typed | MODE33 FIX2 22 | X=22
+MA1F2W | its working | MODE33 FIX2 4 ENTER 3 * 5 ENTER 2 * + | X=22
+MA1F2A | slip: swapped the pair | MODE33 FIX2 4 ENTER 2 * 5 ENTER 3 * + | X=23
+MA1M1 | mixed review: the top left of a product, typed | MODE33 FIX2 16 | X=16
+MA1M1W | its working | MODE33 FIX2 2 ENTER 5 * 3 ENTER 2 * + | X=16
+MA1M1A | slip: the two top left entries | MODE33 FIX2 2 ENTER 5 * | X=10
+MA1M2 | mixed review: x + y = 11, x - y = 5, x typed | MODE33 FIX2 8 | X=8
+MA1M2W | its working | MODE33 FIX2 11 ENTER 5 + 2 / | X=8
+MA1M2A | slip: found y | MODE33 FIX2 11 ENTER 5 - 2 / | X=3
+MA1M3 | mixed review: the rows of a 2x3's transpose, typed | MODE33 FIX2 3 | X=3
+MA1M3A | slip: kept the rows | MODE33 FIX2 2 | X=2
+MA1M4 | mixed review: the length of [9,12], typed | MODE33 FIX2 15 | X=15
+MA1M4W | its working | MODE33 FIX2 9 SQ 12 SQ + SQRT | X=15
+MA1M4A | slip: added the numbers | MODE33 FIX2 9 ENTER 12 + | X=21

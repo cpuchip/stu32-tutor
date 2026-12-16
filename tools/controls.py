@@ -645,6 +645,18 @@ CONTROLS_FOR["sys-02-the-built-in-solvers"] = [
     ("one line twice quoted as no solution", "lesson.md", 'kind="message">MULT SOLUTION<',
      'kind="message">NO SOLUTION<', {}, "N02: the device's X line shows 'MULT SOLUTION' (message)"),
 ]
+CONTROLS_FOR["mat-01-matrices"] = [
+    ("the weekend multiplied, not added", "lesson.md", "```keys A02 after=A01\n+\n", "```keys A02 after=A01\n×\n", {},
+     "A02: printed keys and vector disagree in STU mode"),
+    ("the prices typed as a column where the row is meant", "lesson.md", "9 ENTER NEW 1 2 3 ENTER 7 ENTER ×",
+     "9 ENTER NEW 2 1 3 ENTER 7 ENTER ×", {}, "Z01: printed keys and vector disagree in STU mode"),
+    ("B times A quoted as A times B", "lesson.md", '<disp v="O02" kind="drawn">[[44,24],[100,53]]<',
+     '<disp v="O02" kind="drawn">[[71,22],[87,26]]<', {}, "O02: the device's glass shows '[[44,24],[100,53]]' (drawn)"),
+    ("a transpose read along its rows", "vectors.txt", "%XEXPR=[[1,4],[2,5],[3,6]] %XDRAWN=[[1,4],[2,5],[3,6]]",
+     "%XEXPR=[[1,2],[3,4],[5,6]] %XDRAWN=[[1,2],[3,4],[5,6]]", {}, "R01"),
+    ("a why block with an entry no example shows", "lesson.md", "the 5 pies at 7 dollars make 35.",
+     "the 5 pies at 7 dollars make 34.", {}, "a why block under M01 names 34, which its example does not show"),
+]
 CONTROLS_FOR["seq-01-sequences-and-sums"] = [
     ("the nth term with n steps, not n - 1", "lesson.md", "```keys A01\n20 ENTER 14 ENTER 2 × +\n",
      "```keys A01\n20 ENTER 15 ENTER 2 × +\n", {}, "A01: printed keys and vector disagree in 33s mode"),

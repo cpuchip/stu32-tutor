@@ -210,6 +210,21 @@
   ]
  },
  {
+  "id": "matrix-product",
+  "lesson": "mat-01",
+  "folder": "mat-01-matrices",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 1,
+  "label": "mat-01.1",
+  "name": "the product of two 2 by 2 matrices: each entry is a row times a column",
+  "tex": "\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix} × \\begin{bmatrix} p & q \\\\ r & s \\end{bmatrix} = \\begin{bmatrix} ap + br & aq + bs \\\\ cp + dr & cq + ds \\end{bmatrix}",
+  "plain": [
+   "[[a, b], [c, d]] × [[p, q], [r, s]] = [[ap + br, aq + bs], [cp + dr, cq + ds]]"
+  ]
+ },
+ {
   "id": "parallax-distance",
   "lesson": "par-01",
   "folder": "par-01-parallax",

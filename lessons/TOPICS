@@ -249,6 +249,16 @@ solver-form | Into the solver's form: rearranging, and 0 for a missing unknown |
 solver-3x3 | The 3×3 solver: A to L | sys-02@35s,STU | Three equations
 solver-none-many | NO SOLUTION and MULT SOLUTION | sys-02@35s,STU | No solution, or every solution
 
+# mat-01 Matrices (STU: the matrix screen, firmware unit 107)
+matrix | A matrix: a table of numbers, its size rows first | mat-01@STU | -
+matrix-entry | Typing a matrix: NEW, the size, each entry; EDIT | mat-01@STU | Typing a matrix
+matrix-add | Adding and taking away matrices | mat-01@STU | Adding matrices
+matrix-scale | A number times a matrix | mat-01@STU | A number times a matrix
+matrix-product | Multiplying matrices: rows times columns | mat-01@STU | Rows times columns
+transpose | The transpose: rows into columns, TRN | mat-01@STU | Turning rows into columns
+matrix-sizes | Which sizes fit, and SIZE MISMATCH | mat-01@STU | Sizes that fit
+matrix-order | A times B is not B times A | mat-01@STU | The order matters
+
 # seq-01 Sequences and sums
 sequence | A sequence and its terms | seq-01 | -
 arithmetic-sequence | Arithmetic sequences: the nth term | seq-01 | Arithmetic sequences
