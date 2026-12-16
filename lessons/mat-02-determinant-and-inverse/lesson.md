@@ -134,8 +134,8 @@ The inverse of a matrix undoes it. It is written $A^{−1}$, and it moves every 
 GOLD EQN CAS ▸ ▸ ▸ NEW 2 2 4 ENTER 1 ENTER 2 ENTER 3 ENTER STO A INV
 ```
 
-X shows <disp v="I01" kind="drawn">[[3,-1],[-2,4]]÷10</disp>: every entry is divided by the 10 written after the
-matrix. For any 2×2 matrix the rule is this:
+X shows <disp v="I01" kind="drawn">[[3,-1],[-2,4]]÷10</disp>. The $\frac{1}{10}$ means that every entry is
+divided by 10. For any 2×2 matrix the rule is this:
 
 ```math matrix-inverse name="the inverse of a 2 by 2 matrix"
 \begin{bmatrix} a & b \\ c & d \end{bmatrix}^{−1} = \frac{1}{ad − bc} \begin{bmatrix} d & −b \\ −c & a \end{bmatrix}
