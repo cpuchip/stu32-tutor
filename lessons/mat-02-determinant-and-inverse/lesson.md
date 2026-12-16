@@ -69,7 +69,7 @@ rectangles fill the rest of the box. Two triangles are 4 by 2, so together they 
 together they are 3. Each rectangle is 1 by 2, so the pair is 4. That leaves $25 − 8 − 3 − 4 = 10$. The square's area was
 1, so $A$ multiplied it by 10.
 
-The same steps with letters always leave one short rule. It is called the determinant, written $\det A$:
+The same steps with letters leave one short rule. It is called the determinant, written $\det A$:
 
 ```math determinant name="the determinant of a 2 by 2 matrix"
 \det \begin{bmatrix} a & b \\ c & d \end{bmatrix} = ad − bc
@@ -197,7 +197,7 @@ because: This matrix puts the whole flat page onto one line, so many points land
 The determinant gives the area between two vectors on a flat page. In space there is another way to it. The cross product
 of two vectors is a third vector, at right angles to both, and its length is the area of the parallelogram they make.
 
-Each of its numbers is a 2×2 determinant. Write (1, 2, 2) above (2, 1, −2). For the first number, cover the first column:
+Each of its numbers is a 2×2 determinant. Write [1, 2, 2] above [2, 1, −2]. For the first number, cover the first column:
 $2 × (−2) − 2 × 1 = −6$. For the second, take the third column and then the first: $2 × 2 − 1 × (−2) = 6$. For the third,
 cover the third column: $1 × 1 − 2 × 2 = −3$.
 

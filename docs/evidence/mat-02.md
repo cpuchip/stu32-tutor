@@ -15,8 +15,8 @@ corner pieces. Its 36 `ID | expectation` lines equal vectors.txt's.
 | I01, I03 | A's inverse, and the inverse times A | [[3,-1],[-2,4]]÷10, [[1,0],[0,1]] |
 | U01, I02 | (5, 5) undone; the inverse's determinant | [[1],[1]], 1÷10 |
 | S01, S02 | INV of [[1,2],[2,4]]: SINGULAR; C, and the matrix still there | [[1,2],[2,4]] |
-| C01 to C03 | (1, 2, 2) cross (2, 1, −2); its dot product with the second; its length | [[-6,6,-3]], 0, 9 |
-| C04 | (4, 2, 0) cross (1, 3, 0): A's columns, flat | [[0,0,10]] |
+| C01 to C03 | [1, 2, 2] cross [2, 1, −2]; its dot product with the second; its length | [[-6,6,-3]], 0, 9 |
+| C04 | [4, 2, 0] cross [1, 3, 0]: A's columns, flat | [[0,0,10]] |
 | E01 to E04 | the exercises | 14, 0, [[3,-1],[-5,2]], 9 |
 
 ## The calculator
