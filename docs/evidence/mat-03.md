@@ -1,6 +1,6 @@
 # mat-03 evidence
 
-## Expected values (2026-12-16, core 2454e31, VER 0.108)
+## Expected values (2026-12-16, core 5545ec7, VER 0.110)
 
 The oracle is docs/evidence/mat-03.py, run as `python3 -I docs/evidence/mat-03.py`. It row-reduces each system in exact
 fractions, with no Casimir, and puts each solution back into every equation. The lesson's three steps by hand are
@@ -19,8 +19,7 @@ worked there too, each from the one before. Its 33 `ID | expectation` lines equa
 ## The calculator
 
 - **STU mode only**, as mat-01.
-- **No ≈ on RANK's numbers**, as firmware 0.110 will show them (abacus #24638). On 2454e31 the only failures are the ≈ on
-  K01, K02 and K03. With the marks put back in a copy, the check passes and its 5 planted mistakes are red.
+- **No ≈ on RANK's numbers**, since they are exact: VER 0.108 marked them, 0.110 doesn't (abacus #24638).
 - **LSOLV takes four unknowns:** pressed on 2454e31 with a 4×4 matrix and a 4×1 column, it gives [[1],[2],[3],[4]]. Not
   in vectors.txt, since the lesson has no example of it.
 - **RREF's matrix has at most four columns** (NEW asks for 1 to 4), so with its totals it takes three unknowns at most.

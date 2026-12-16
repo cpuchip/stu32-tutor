@@ -1,6 +1,6 @@
 # mat-01 evidence
 
-## Expected values (2026-12-16, core 2454e31, VER 0.108)
+## Expected values (2026-12-16, core 5545ec7, VER 0.110)
 
 The oracle is docs/evidence/mat-01.py, run as `python3 -I docs/evidence/mat-01.py`. It works sums, multiples, transposes
 and products (each entry a row times a column) from their definitions in exact fractions, with no Casimir. Its 35

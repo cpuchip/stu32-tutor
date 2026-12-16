@@ -1,6 +1,6 @@
 # mat-04 evidence
 
-## Expected values (2026-12-16, core 2454e31, VER 0.108)
+## Expected values (2026-12-16, core 5545ec7, VER 0.110)
 
 The oracle is docs/evidence/mat-04.py, run as `python3 -I docs/evidence/mat-04.py`. It solves each 2×2's quadratic in
 exact fractions, with no Casimir, and checks that each eigenvalue λ makes det(A − λI) zero. Each eigenvector is proved by
@@ -22,8 +22,7 @@ multiplying it out: the matrix times it is λ times it, exactly. The 3×3 has al
 ## The calculator
 
 - **STU mode only**, as mat-01.
-- **No ≈ on the eigenvalue ENTER copies** (G04), as firmware 0.110 will show it (abacus #24638). On 2454e31 that mark is the
-  only failure. With it put back in a copy, the check passes and its 5 planted mistakes are red.
+- **No ≈ on the eigenvalue ENTER copies** (G04), since it is exact: VER 0.108 marked it, 0.110 doesn't (abacus #24638).
 - **Decimals typed come back as fractions:** 0.9, 0.2, 0.1 and 0.8 give X=7÷10 and [[1],[1÷2]]. The lesson uses the second
   to say that any length of an eigenvector will do.
 - **CPLX is a switch that stays on**, so the lesson turns it off and presses EIGEN again to show it (R04).

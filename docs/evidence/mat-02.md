@@ -1,6 +1,6 @@
 # mat-02 evidence
 
-## Expected values (2026-12-16, core 2454e31, VER 0.108)
+## Expected values (2026-12-16, core 5545ec7, VER 0.110)
 
 The oracle is docs/evidence/mat-02.py, run as `python3 -I docs/evidence/mat-02.py`. It works determinants by cofactors,
 inverses by turning the cofactors, and cross products from 2 by 2 determinants, in exact fractions, with no Casimir.
@@ -22,9 +22,10 @@ corner pieces. Its 36 `ID | expectation` lines equal vectors.txt's.
 ## The calculator
 
 - **STU mode only**, as mat-01.
-- **No ≈ on DET's, DOT's and NORM's numbers.** They are exact. Firmware 2454e31 marks them ≈ all the same, and VER 0.110
-  stops that (abacus #24638), so the lesson is judged on 0.110. On 2454e31 the only failures are the ≈ on D01, D02, B01,
-  C02, C03, E01, E02 and E04. With the marks put back in a copy, the check passes and its 5 planted mistakes are red.
+- **No ≈ on DET's, DOT's and NORM's numbers**, since they are exact. VER 0.108 marked them ≈ all the same; 0.110 doesn't
+  (abacus #24638).
+- **C02 recalls its vector with RCL, not LASTx.** In STU mode LASTx brings a value back marked ≈ even when it is exact (a
+  firmware fault, abacus #24720), so the dot product of 0 showed as ≈0.00.
 - **A determinant of fractions stays a fraction:** X shows 1÷10, not 0.10 (I02).
 - **SINGULAR stays until C is pressed** (S02). The first draft went straight on to the next example, and the keys failed.
 - **The figure sets the lessons can draw have no parallelogram**, so the area is argued in words.

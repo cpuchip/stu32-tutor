@@ -6,8 +6,8 @@ Every claim about the calculator below was checked against the firmware at c8ec2
 this was written.
 
 **Since then (T375, 2026-12-16):** the matrix screen is built (T371, firmware unit 107, 0.108), so the four matrix lessons
-are written too, mat-01 to mat-04. They are drafts on a branch. They wait for firmware 0.110, for abacus's reading and for
-Michael's word before they go live. What changed from the outline:
+are written too, mat-01 to mat-04. They are drafts on a branch. They are checked on firmware 0.110 and read by
+abacus, and they wait for Michael's word before they go live. What changed from the outline:
 
 - The keys are on three pages past CAS: NEW EDIT DET TRN INV, then RANK RREF LSOLV DOT CROSS, then NORM PROJ EIGEN EIGVC
   CPLX. They work in STU mode only.
