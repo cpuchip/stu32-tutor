@@ -56,3 +56,8 @@ the loop's row as 20 + 2k; all red.
 Accepted at 789ac73, every value recomputed in exact fractions (2 × 0.75⁵ = 243/512 = 1.5 × 0.75⁴). (1) the
 pairing, (2) (r − 1)S = a(rⁿ − 1) with r = 1 handled, (3) the n − 1 against exp-01, (4) exercise 2's first
 term: true.
+
+## The ≈ on firmware 0.115 (2026-12-16, core 463a8d8)
+
+STU no longer marks a program's exact answer ≈ (stu32-firmware unit 114, abacus #24913). P02 lost the mark: 510, the
+sum of whole numbers.

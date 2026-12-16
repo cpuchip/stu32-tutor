@@ -60,3 +60,8 @@ not the same on both sides of 1 (the 34th digit is the 10⁻³³ place above 1 a
 closer to 1 than the 34th digit is just 1" was false from below (1 − 10⁻³⁴ is 0.999…9, 34 nines, probed by
 abacus); now "1 + 10⁻³⁴ would need a 35th digit, and it is just 1". The "( )" question: not intended;
 EQN LIST's bar is full, and abacus is giving soroban a unit to let an equation start with a bracket.
+
+## The ≈ on firmware 0.115 (2026-12-16, core 463a8d8)
+
+STU no longer marks a program's exact answer ≈ (stu32-firmware unit 114, abacus #24913). L01 to L06 lost the mark.
+Worked again line by line in exact fractions: each is $x + 1$ exactly.

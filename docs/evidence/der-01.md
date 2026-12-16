@@ -92,3 +92,8 @@ The arithmetic is all correct (the expansion, V's 15 lines, every value). Taken:
 
 Not taken: "(eq-01, fn-02)" was read as pointing at a lesson not yet done. fn-02 is unit 3 of this
 course, long before; the brief to the reader listed only some earlier lessons.
+
+## The ≈ on firmware 0.115 (2026-12-16, core 463a8d8)
+
+STU no longer marks a program's exact answer ≈ (stu32-firmware unit 114, abacus #24913). D01, D02, D02B and D03 lost
+the mark. Worked again line by line in exact fractions: each is $4a + 2h$ exactly.

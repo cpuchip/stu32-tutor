@@ -62,3 +62,8 @@ the keyboard and in program entry (probed: XEQ F shows XEQ F___; ENTER runs it, 
 records XEQ F001). 3 keys blocks gained a `mode=35s,STU` variant with the ENTER, and "Before you
 start" says so in those modes; 33s is unchanged.
 `make check` passes in all three modes.
+
+## The ≈ on firmware 0.115 (2026-12-16, core 463a8d8)
+
+STU no longer marks a program's exact answer ≈ (stu32-firmware unit 114, abacus #24913). P02, P03 and E02 lost the
+mark. Worked again line by line in exact fractions: 1, −14 and 0.125, no step rounded.

@@ -59,3 +59,9 @@ FIX n (3 × 10⁻⁴ at FIX 4, 3 × 10⁻⁸ at FIX 8; core/calc.c above integ_c
 integrator's own error estimate (Gauss-Kronrod), not a proven bound, so "That is a bound" became "That is a
 cautious estimate, meant to be on the safe side, not the actual error: the true error is usually far
 smaller". (1), (3), (4), (5) true; the counter is current.fffii, step 1 when ii is 00.
+
+## The ≈ on firmware 0.115 (2026-12-16, core 463a8d8)
+
+STU no longer marks a program's exact answer ≈ (stu32-firmware unit 114, abacus #24913). A01 and A02 lost the mark.
+A03 keeps it: the total is exactly 9.04505, and FIX 4 rounds it to 9.0451. I01C, the integral's own figure for how far
+off it might be, gained the mark: since unit 114 everything a list integral leaves counts as rounded.

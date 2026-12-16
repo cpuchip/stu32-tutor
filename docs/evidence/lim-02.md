@@ -58,3 +58,9 @@ Accepted at ef4e250; all 14 values modelled in 34-digit decimal, half even, and 
 to 1. (1), (3), (4), (5) true. (2) nearly: "From there the arithmetic is exact" was not quite, since squaring
 1 + 10⁻³³ rounds away 10⁻⁶⁶; now "From there nothing else matters … (the square drops only 10⁻⁶⁶, far
 below)". The subtraction itself is exact, as the lesson says.
+
+## The ≈ on firmware 0.115 (2026-12-16, core 463a8d8)
+
+STU no longer marks a program's exact answer ≈ (stu32-firmware unit 114, abacus #24913). D01, D02, D03 and D03B lost
+the mark. Worked again line by line in exact fractions: each is $4 + 2h$ exactly. D04, D05, D06 and E01 round on the
+way, and they keep it, so the sentence after D04 stays true.

@@ -75,3 +75,8 @@ Accepted at d3a2dcf, every value rechecked by hand (the market by summing the th
 (1) linear, (2) the 0 for a missing unknown, (4) no solvers in 33s mode: true. (3) MULT SOLUTION as one
 line: true for these cases; the edge, should a lesson ever generalize, is 0x + 0y = 0 twice, MULT with
 the whole plane. An EQTOP vector token is asked of soroban, so the keys can open the list with NEW.
+
+## The ≈ on firmware 0.115 (2026-12-16, core 463a8d8)
+
+STU marks each of the built-in solvers' answers by its own division (stu32-firmware unit 114, abacus #24913). T03 and T04
+lost the mark: $x$ is exactly 8, and $2 × 8 + 3 × 7$ is exactly 37.
