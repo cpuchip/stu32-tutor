@@ -737,7 +737,7 @@ CONTROLS_FOR["lim-01-approaching-a-limit"] = [
      "D-N04: the prose shows '1.0000'"),
     ("sin(x)/x quoted at FIX 4, hiding the approach", "lesson.md", 'v="S02" m="33s,35s">0.999983333<', 'v="S02" m="33s,35s">1.0000<', {},
      "D-S02: the prose shows '1.0000'"),
-    ("the limit from below quoted as from above", "lesson.md", 'v="L04" m="33s,35s">1.9000<', 'v="L04" m="33s,35s">2.1000<', {},
+    ("the limit from below quoted as from above", "lesson.md", 'v="L04">1.9000<', 'v="L04">2.1000<', {},
      "D-L04: the prose shows '2.1000'"),
 ]
 CONTROLS_FOR["lim-02-rates-of-change"] = [
@@ -774,7 +774,7 @@ CONTROLS_FOR["int-01-area-under-a-curve"] = [
      "GOLD LBL B RCL I BLUE POW IP 3 × RCL N ÷ GOLD x² 3 × RCL N ÷ STO + T BLUE ISG I GOLD GTO B RCL T",
      "GOLD LBL B RCL I BLUE POW IP 1 − 3 × RCL N ÷ GOLD x² 3 × RCL N ÷ STO + T BLUE ISG I GOLD GTO B RCL T", {},
      "P01A: printed keys and vector disagree in 33s mode"),
-    ("three rectangles quoted as the true area", "lesson.md", 'v="A01" m="33s,35s">14.0000<', 'v="A01" m="33s,35s">9.0000<', {},
+    ("three rectangles quoted as the true area", "lesson.md", 'v="A01">14.0000<', 'v="A01">9.0000<', {},
      "D-A01: the prose shows '9.0000'"),
     ("the integral's limits the wrong way round", "lesson.md", "GOLD EQN 0 ENTER 3 GOLD EQN GOLD ∫ X",
      "GOLD EQN 3 ENTER 0 GOLD EQN GOLD ∫ X", {}, "I01B: printed keys and vector disagree in 33s mode"),
@@ -1021,7 +1021,7 @@ CONTROLS_FOR["der-01-the-derivative"] = [
      "item DR1T1 works the same operands as DR1M1"),
     ("d(a) in program V not doubled", "lesson.md", "RCL A GOLD x² 2 × − RCL H", "RCL A GOLD x² − RCL H", {},
      "V01A: printed keys and vector disagree in 33s mode"),
-    ("the speed at t = 3 quoted as exactly 12", "lesson.md", '<disp v="D01" m="33s,35s">12.0020<', '<disp v="D01" m="33s,35s">12.0000<', {},
+    ("the speed at t = 3 quoted as exactly 12", "lesson.md", '<disp v="D01">12.0020<', '<disp v="D01">12.0000<', {},
      "D-D01: the prose shows '12.0000'"),
     ("h from below keyed with − instead of +/−", "lesson.md", "```keys D02 after=D01\n0.001 +/− XEQ V\n",
      "```keys D02 after=D01\n0.001 − XEQ V\n", {}, "D02: printed keys and vector disagree in 33s mode"),
