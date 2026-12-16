@@ -201,17 +201,18 @@ Each of its numbers is a 2×2 determinant. Write [1, 2, 2] above [2, 1, −2]. F
 $2 × (−2) − 2 × 1 = −6$. For the second, take the third column and then the first: $2 × 2 − 1 × (−2) = 6$. For the third,
 cover the third column: $1 × 1 − 2 × 2 = −3$.
 
-On the calculator, type each vector as a matrix with one row. CROSS is on the next page of matrix keys:
+On the calculator, type each vector as a matrix with one row, and store the second in V for a check later. CROSS is on
+the next page of matrix keys:
 
 ```keys C01
-GOLD EQN CAS ▸ ▸ ▸ NEW 1 3 1 ENTER 2 ENTER 2 ENTER NEW 1 3 2 ENTER 1 ENTER 2 +/− ENTER ▸ CROSS
+GOLD EQN CAS ▸ ▸ ▸ NEW 1 3 1 ENTER 2 ENTER 2 ENTER NEW 1 3 2 ENTER 1 ENTER 2 +/− ENTER STO V ▸ CROSS
 ```
 
 X shows <disp v="C01" kind="drawn">[[-6,6,-3]]</disp>. Two vectors at right angles have a dot product of 0, as in vec-02.
-Store the answer in C, bring back the second vector with LASTx, and take the dot product with DOT:
+Store the answer in C, bring back the second vector, and take the dot product with DOT:
 
 ```keys C02 after=C01
-STO C GOLD LASTx ▸ DOT
+STO C RCL V ▸ DOT
 ```
 
 X shows <disp v="C02">0.00</disp>, so the two are at right angles. The length of a vector is NORM, one page further on:
