@@ -320,8 +320,8 @@ def maths_matrix(tex, i):
     rows, cell = [[]], []
 
     def close():
-        if "{,}" in "".join(cell):
-            raise shape("cell takes no thousands comma: [[10,000]] would read as two entries")
+        if "," in "".join(cell):
+            raise shape("cell takes no comma, {,} or plain: [[1, 2]] is the reading of 1 & 2 (abacus #24628)")
         text = maths_text("".join(cell).strip(), top=False)
         if not text.strip():
             raise shape("has an empty cell, or a \\\\ or a & with nothing after it")

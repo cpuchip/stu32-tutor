@@ -135,6 +135,10 @@
     {"tex": "\\dfrac{\\begin{bmatrix} 1 \\end{bmatrix}}{2}", "refused": "vulgar"},
     {"tex": "x^\\begin{bmatrix} 1 \\end{bmatrix}", "refused": "args"},
     {"tex": "\\begin{bmatrix} 10{,}000 & 2 \\end{bmatrix}", "refused": "matrix-shape"},
-    {"tex": "\\begin{bmatrix} \\frac{10{,}000}{3} \\end{bmatrix}", "refused": "matrix-shape"}
+    {"tex": "\\begin{bmatrix} \\frac{10{,}000}{3} \\end{bmatrix}", "refused": "matrix-shape"},
+    {"tex": "\\begin{bmatrix} 1, 2 \\end{bmatrix}", "refused": "matrix-shape"},
+    {"tex": "\\begin{bmatrix} 10,000 & 2 \\end{bmatrix}", "refused": "matrix-shape"},
+    {"tex": "\u00a0x = 1", "plain": ["x = 1"]},
+    {"tex": " \\begin{aligned}\nx &= 1 \\\\\n&= 2 − 1\n\\end{aligned}", "plain": ["x = 1", "= 2 − 1"]}
   ]
 }

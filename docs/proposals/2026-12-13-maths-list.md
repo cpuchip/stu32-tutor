@@ -54,8 +54,9 @@ case:
 - A stray `&` or `\\` outside a matrix stays `display-only`. `\\[9em]` and `\\*` are `char`: `[` and `*` aren't listed.
 - Depth counts braces, so a matrix adds none: a cell may nest 4 deep, and 5 is `depth`. A 4×4 of `\frac{1}{2}` is 254
   bytes.
-- A cell takes no thousands comma, `{,}`, in a fraction or not: [[10,000]] would read as two entries (abacus #24626).
+- A cell takes no comma, `,` or `{,}`, in a group or not: [[1, 2]] is the reading of `1 & 2` (abacus #24626, #24628).
   `matrix-shape`.
+- An entry's lines are trimmed first, a no-break space too (primer #24629), so a space before `\begin{aligned}` is fine.
 - `^` may follow it.
 
 The shape as first sent follows.

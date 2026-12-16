@@ -391,7 +391,7 @@ arithmetic too, Michael via abacus #6967). The lesson says where the maths is:
 - **A matrix** (T375, abacus #24618, primer #24620): `\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}`, on one line, in a
   span or a one-line display: `&` between cells, `\\` between rows. It has 1 to 4 rows of 1 to 4 cells, the
   calculator's limit, every row as long as the first, no cell empty and no
-  thousands comma in one. It may be followed by `^` (an inverse, a power)
+  comma in one. It may be followed by `^` (an inverse, a power)
   and a fraction may stand before it: the calculator's [[2,-1],[-1,2]]÷3 is `\frac{1}{3}\begin{bmatrix} ...`. It goes
   inside no fraction, root, power, other matrix or aligned rows; each step of a row reduction is its own display. Its
   reading is [[1, 2], [3, 4]], so a why block's numbers see every cell. KaTeX draws uneven rows, a `\\` after the last
