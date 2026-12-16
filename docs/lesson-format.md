@@ -386,7 +386,15 @@ arithmetic too, Michael via abacus #6967). The lesson says where the maths is:
   every voice, so a `<voice>` span holds none.
 - **Working step under step** (T305, A224; docs/proposals/equations.md): `\begin{aligned}` on the fence's first
   line, `\end{aligned}` on its last, and one row a line between, each but the last ending in `\\`. `&` marks where
-  the rows line up. These four go nowhere else. check.py reads each row as its own line of plain text.
+  the rows line up. These four go nowhere else, but for a matrix's own `\\` and `&`. check.py reads each row as its own line of plain
+  text.
+- **A matrix** (T375, abacus #24618, primer #24620): `\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}`, on one line, in a
+  span or a one-line display: `&` between cells, `\\` between rows. It has 1 to 4 rows of 1 to 4 cells, the
+  calculator's limit, every row as long as the first and no cell empty. It may be followed by `^` (an inverse, a power)
+  and a fraction may stand before it: the calculator's [[2,-1],[-1,2]]÷3 is `\frac{1}{3}\begin{bmatrix} ...`. It goes
+  inside no fraction, root, power, other matrix or aligned rows; each step of a row reduction is its own display. Its
+  reading is [[1, 2], [3, 4]], so a why block's numbers see every cell. KaTeX draws uneven rows, a `\\` after the last
+  row (which it drops) and `\\[9em]` with no error, so the list is the only guard (primer measured it).
 - **A numbered equation:** the fence's opening line takes an id and a name,
   ```` ```math ball-speed name="the ball's speed at time t, the derivative of its distance" ````. The id is
   lower-case words joined by hyphens, the author's, unique across every lesson, and never changed. The number shown
@@ -405,12 +413,12 @@ arithmetic too, Michael via abacus #6967). The lesson says where the maths is:
 - **Inside a span, TeX** over a closed list: `^2` or `^{…}`, `\frac{a}{b}`, `\sqrt{…}`, `'` and `''`, and `\times
   \div \le \ge \pm \neq \cdot \pi \theta \infty \, \left \right \% \angle` (the last two by abacus #7218), and
   `\operatorname{LCM}` and `\operatorname{GCF}`, so those names set upright (abacus #7227), and `\sin \cos \tan
-  \log \ln` (abacus #7263), whose following space the reader keeps ("sin x"); a thousands comma is `10{,}000`; a
+  \log \ln` (abacus #7263) and `\det` (T375), whose following space the reader keeps ("sin x"); a thousands comma is `10{,}000`; a
   sum's ellipsis is `\dots` (its following space kept too: "1 + 2 + \dots + 10"); ½ ¼ ¾ are `\dfrac{1}{2}` and the
   like (KaTeX refuses the characters). The
   calculator's key names (SIN, COS, TAN, LOG, LN, ABS) are refused inside a span: a key is plain. Other
   characters are taken as written if the list has them: letters, digits, the space, `! ( ) + , - . / < = > |`,
-  and ° ± · × ÷ θ π − ≠ ≤ ≥, so those may be written as they are. Anything else is refused, `_ $ # ~` among
+  and ° ± · × ÷ θ λ π − ≠ ≤ ≥, so those may be written as they are. Anything else is refused, `_ $ # ~` among
   them. A bare `%` is refused: TeX takes it as a comment and drops the rest of the span.
 - **The list is one file, data/maths-list.json** (T305 step 3, docs/proposals/2026-12-13-maths-list.md).
   check.py and primer's page both read it, and a student's own equation on the sheet is held to it too. A span
@@ -460,7 +468,7 @@ check.py refuses:
 - a span written before the word "key";
 - a ```` ```math ```` fence that is not one line of TeX or an aligned display as above (no `\end{aligned}`, one
   inside another, a row not ended by `\\`, or a `\\` on the last);
-- `&`, `\\`, `\begin` or `\end` anywhere else;
+- `&`, `\\`, `\begin` or `\end` anywhere else, and a matrix whose shape or place breaks the rule above;
 - a ```` ```math ```` display inside a `<voice>` span;
 - a numbered equation with no name, a name with no id, an id not in lower-case words, or an id used twice in the
   lessons;

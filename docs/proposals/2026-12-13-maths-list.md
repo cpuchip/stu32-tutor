@@ -41,6 +41,20 @@ changed from the shape below:
     refuses \def, \gdef, \newcommand and every other way to make a macro, and it has the 300-byte and depth-4 bounds.
     maxExpand does not do that job.
 
+**2026-12-16 (T375), for the matrix lessons:** a matrix, `\det` and λ, agreed by abacus (#24618) and primer (#24620).
+The file gains `"matrix": {environment, row, cell, rows, cols}` and the code `matrix-shape`. The rules, each with a
+case:
+- `\begin{bmatrix}`, 1 to 4 rows with `\\` between them, 1 to 4 filled cells a row with `&` between them, every row as
+  long, `\end{bmatrix}`, all on one line. Any other environment is `off-list` (`aligned` outside its place stays
+  `display-only`), and `\begin` with no `{...}` is `args`.
+- `matrix-shape`: uneven rows, an empty cell, a `\\` after the last row or a trailing `&`, past 4, no `\end`, an `\end`
+  alone, and a matrix inside `\frac`, `\sqrt`, `^{...}`, another matrix or an aligned row. `\text` and `\dfrac` refuse
+  their argument first, as `text` and `vulgar`.
+- A stray `&` or `\\` outside a matrix stays `display-only`. `\\[9em]` and `\\*` are `char`: `[` and `*` aren't listed.
+- Depth counts braces, so a matrix adds none: a cell may nest 4 deep, and 5 is `depth`. A 4×4 of `\frac{1}{2}` is 254
+  bytes.
+- `^` may follow it.
+
 The shape as first sent follows.
 
 equations.md §6 says the student's sheet takes a student's own TeX "typed as TeX in a box, with a preview", and that

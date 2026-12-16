@@ -12,8 +12,10 @@ import argparse
 import copy
 import json
 import os
+import re
 import sys
 import tempfile
+from decimal import Decimal
 
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -22,6 +24,10 @@ sys.path.insert(0, HERE)
 import check  # noqa: E402
 
 CASES_PATH = os.path.join(ROOT, "data", "maths-cases.json")
+# numbers_in's reading (T375), by hand: a comma is a thousands comma only before three digits.
+NUMBER_CASES = (("10,000 and 2.5", ("10000", "2.5")), ("[[1,2],[3,4]]", ("1", "2", "3", "4")),
+                ("[3.00,4.00]", ("3", "4")), ("[[1, 2], [−3, 1/2]]", ("1", "2", "3")), ("1,234,567.5", ("1234567.5",)),
+                ("[[12,34]]", ("12", "34")), ("12.0000", ("12",)), ("1,2345", ("1", "2345")))
 ENTRY_CODES = tuple(c for c in check.MATHS_CODES if c != "fence-info")   # an entry has no ```math opening line
 
 
@@ -52,6 +58,8 @@ def coverage(data, cases):
     out += [f"the operator {o} is in no ok case" for o in data["operators"] if "{" + o + "}" not in ok_tex]
     out += [f"the pair \\dfrac{{{k.split('/')[0]}}}{{{k.split('/')[1]}}} is in no ok case" for k in data["vulgar"]
             if "\\dfrac{%s}{%s}" % tuple(k.split("/")) not in ok_tex]
+    if "\\begin{" + data["matrix"]["environment"] + "}" not in ok_tex:
+        out.append("the matrix is in no ok case")
     codes = {c["refused"] for c in cases if "refused" in c}
     out += [f"the code {k} is in no refused case" for k in ENTRY_CODES if k not in codes]
     out += [f"a case expects {k}, which the list's reasons do not have" for k in codes if k not in data["reasons"]]
@@ -92,6 +100,30 @@ def with_list(data, fn):
         check.load_maths_list()
 
 
+def with_reader(name, reader, fn):
+    """fn() with one of check.py's readers replaced: a planted reader, which the cases must catch."""
+    real = getattr(check, name)
+    setattr(check, name, reader(real))
+    try:
+        return fn()
+    finally:
+        setattr(check, name, real)
+
+
+def drops_last_row(real):
+    """TeX's own way: a \\\\ just before \\end{bmatrix} is dropped (abacus #24618)."""
+    def reader(tex, i):
+        short = tex[:i] + re.sub(r"\\\\\s*(\\end\{bmatrix\})", r"\1", tex[i:])
+        text, j = real(short, i)
+        return text, j + len(tex) - len(short)
+    return reader
+
+
+def number_problems():
+    return [f"numbers_in({t!r}) is {sorted(check.numbers_in(t))}, by hand {want}" for t, want in NUMBER_CASES
+            if check.numbers_in(t) != {Decimal(w) for w in want}]
+
+
 def lesson_problems(folder):
     body = open(os.path.join(ROOT, "lessons", folder, "lesson.md"), encoding="utf-8").read()
     return check.check_maths(body)
@@ -128,6 +160,22 @@ def selftest():
     d["functions"].remove("ln")
     plants.append(("\\ln taken out of the functions", d, lambda: judge(cases), "'\\ln x': the table says ok"))
 
+    d = copy.deepcopy(real)
+    d["matrix"]["rows"] = 5
+    plants.append(("the matrix let past 4 rows in the list alone", d, lambda: [], "refused to load"))
+    d = copy.deepcopy(real)
+    d["chars"] = d["chars"].replace("λ", "")
+    plants.append(("λ taken out of the characters", d, lambda: judge(cases), "'λ^{2} − 4λ + 3 = 0': the table says ok"))
+    plants.append(("a reader that drops the empty row after a last \\\\, as TeX does", real,
+                   lambda: with_reader("maths_matrix", drops_last_row, lambda: judge(cases)),
+                   "the table says refused 'matrix-shape', check.py gives ok ['[[1, 2], [3, 4]]']"))
+    plants.append(("a reader that takes a matrix inside a fraction", real,
+                   lambda: with_reader("maths_text", lambda f: lambda tex, top=True: f(tex, True), lambda: judge(cases)),
+                   "'\\frac{\\begin{bmatrix} 1 \\end{bmatrix}}{2': the table says refused"))
+    plants.append(("a number reader that drops every comma", real,
+                   lambda: with_reader("numbers_in", lambda f: lambda t: f(t.replace(",", "")), number_problems),
+                   "numbers_in('[[1,2],[3,4]]')"))
+
     red = 0
     for name, data, fn, want in plants:
         got = with_list(data, fn)
@@ -150,7 +198,7 @@ def selftest():
     red += caught
 
     total = len(plants) + 2
-    clean = judge(cases) + coverage(real, cases)
+    clean = judge(cases) + coverage(real, cases) + number_problems()
     print(f"{red}/{total} maths-list controls red as planted" + ("" if not clean else f"; the clean list FAILS: {clean[:3]}"))
     return 0 if red == total and not clean else 1
 

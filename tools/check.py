@@ -212,7 +212,8 @@ MATHS_TAG = re.compile(r"</?(?:voice|mode|entry|disp|eq)\b[^>]*>")
 # on its opening line, ```math derivative-from-average name="the speed at time a". The id is the author's, unique
 # across every lesson, and never changes; the number shown is worked out, the equation's place among its lesson's
 # numbered ones. <eq ref="id"> in prose refers to one; the page draws its number as a link. A fence may hold working
-# set out step under step, one row a line inside \begin{aligned} ... \end{aligned}, the only place & and \\ go.
+# set out step under step, one row a line inside \begin{aligned} ... \end{aligned}. Besides a matrix (T375), that
+# is the only place & and \\ go.
 EQ_ID = r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*"
 MATHS_INFO = re.compile(rf'(?:[ \t]+(?P<id>{EQ_ID}))?(?:[ \t]+name="(?P<name>[^"]+)")?[ \t]*')
 EQ_REF = re.compile(rf'<eq ref="({EQ_ID})">')
@@ -232,9 +233,13 @@ SUP = str.maketrans(SUP_CHARS, SUP_FORMS)
 MATHS_LIST_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "maths-list.json")
 MATHS_READERS = {r"\frac": 2, r"\dfrac": 2, r"\sqrt": 1, r"\text": 1, r"\operatorname": 1}   # maths_text reads these
 MATHS_DISPLAY_ONLY = {"environment": "aligned", "row": "\\\\", "align": "&"}
+# A matrix (T375, abacus #24618): \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}, read as [[1, 2], [3, 4]]; 4 by 4 at
+# most, the calculator's limit. It stands in a span, a one-line display or a student's entry, and never inside a group,
+# another matrix or aligned rows. ^ may follow it.
+MATHS_MATRIX = {"environment": "bmatrix", "row": "\\\\", "cell": "&", "rows": 4, "cols": 4}
 MATHS_CODES = ("off-list", "char", "bare-percent", "bare-brace", "args", "sqrt-index", "vulgar", "operator", "text",
-               "display-only", "aligned-shape", "fence-info", "length", "depth")
-MATHS_KEY_NAMES = ("SIN", "COS", "TAN", "LOG", "LN", "ABS", "ASIN", "ACOS", "ATAN")   # keys: never in a span
+               "display-only", "aligned-shape", "matrix-shape", "fence-info", "length", "depth")
+MATHS_KEY_NAMES = ("SIN", "COS", "TAN", "LOG", "LN", "ABS", "ASIN", "ACOS", "ATAN", "DET")   # keys: never in a span
 
 
 def load_maths_list(path=MATHS_LIST_PATH):
@@ -245,7 +250,7 @@ def load_maths_list(path=MATHS_LIST_PATH):
         MATHS_DEPTH, MATHS_REASONS
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
-    for key, want in (("groups", MATHS_READERS), ("display_only", MATHS_DISPLAY_ONLY)):
+    for key, want in (("groups", MATHS_READERS), ("display_only", MATHS_DISPLAY_ONLY), ("matrix", MATHS_MATRIX)):
         if data.get(key) != want:
             raise SystemExit(f"{path}: its {key} {data.get(key)} are not the ones check.py reads ({want})")
     if sorted(data.get("reasons", {})) != sorted(MATHS_CODES):
@@ -306,11 +311,62 @@ def maths_wrap(s):
     return s if re.fullmatch(r"[\w.]+", s) else f"({s})"
 
 
-def maths_text(tex):
+def maths_matrix(tex, i):
+    """(the matrix's reading, the index after its \\end{bmatrix}), for the cells that start at i, after
+    \\begin{bmatrix}. The text is read a token at a time: a {...} group is taken whole, so a & or a \\\\ inside one is
+    the cell's own fault, and a \\\\ after the last row starts an empty row, which is refused (TeX would drop it)."""
+    def shape(why):
+        return MathsRefused(f"a matrix {why}", "matrix-shape")
+    rows, cell = [[]], []
+
+    def close():
+        text = maths_text("".join(cell).strip(), top=False)
+        if not text.strip():
+            raise shape("has an empty cell, or a \\\\ or a & with nothing after it")
+        rows[-1].append(text.strip())
+        cell.clear()
+    while i < len(tex):
+        c = tex[i]
+        if c == "{":
+            body, j = maths_group(tex, i)
+            cell.append(tex[i:j])
+            i = j
+        elif c == "&":
+            close()
+            i += 1
+        elif c == "\\":
+            m = re.match(r"\\([A-Za-z]+|.)", tex[i:], re.S)
+            name = m.group(0) if m else c
+            if name == r"\end":
+                if not tex.startswith(r"\end{bmatrix}", i):
+                    raise shape("ends with \\end{bmatrix}")
+                close()
+                wide = {len(r) for r in rows}
+                if len(wide) != 1:
+                    raise shape(f"has rows of different lengths: {[len(r) for r in rows]}")
+                if len(rows) > MATHS_MATRIX["rows"] or wide.pop() > MATHS_MATRIX["cols"]:
+                    raise shape(f"is at most {MATHS_MATRIX['rows']} by {MATHS_MATRIX['cols']}")
+                return "[" + ", ".join("[" + ", ".join(r) + "]" for r in rows) + "]", i + len(r"\end{bmatrix}")
+            if name == r"\begin" and tex.startswith(r"\begin{bmatrix}", i):
+                raise shape("never goes inside another")
+            if name == "\\\\":
+                close()
+                rows.append([])
+            else:
+                cell.append(name)
+            i += len(name)
+        else:
+            cell.append(c)
+            i += 1
+    raise shape("has no \\end{bmatrix}")
+
+
+def maths_text(tex, top=True):
     """A maths span's TeX read as the plain text the lessons write: ^2 as ², ^{r × t} as ^(r × t), ^{2.5} as ^2.5,
     \\frac{1}{4} as 1/4, \\frac{1 + 3}{4 + 8} as (1 + 3)/(4 + 8), \\sqrt{x} as √x, ' as ′, \\operatorname{LCM} as LCM
     (MATHS_OPERATORS only), and MATHS_COMMANDS as their symbols. A character on the list (MATHS_CHARS) is taken as
-    written. A command off the list, a character off it, a bare brace or a missing argument is refused
+    written. A matrix reads as [[1, 2], [3, 4]], at the top of a text only: top is False inside a group or a cell.
+    A command off the list, a character off it, a bare brace or a missing argument is refused
     (MathsRefused, with its code). A command is read as a tokenizer reads it: \\ and then either letters, the whole
     run of them one name (\\hrefx is not \\href), or one other character."""
     out, i = [], 0
@@ -333,12 +389,12 @@ def maths_text(tex):
             if name == r"\frac":
                 a, i = maths_group(tex, i)
                 b, i = maths_group(tex, i)
-                out.append(f"{maths_wrap(maths_text(a))}/{maths_wrap(maths_text(b))}")
+                out.append(f"{maths_wrap(maths_text(a, False))}/{maths_wrap(maths_text(b, False))}")
             elif name == r"\sqrt":
                 if tex[i:i + 1] == "[":
                     raise MathsRefused(r"\sqrt[n] is not on the list", "sqrt-index")
                 a, i = maths_group(tex, i)
-                out.append("√" + maths_wrap(maths_text(a)))
+                out.append("√" + maths_wrap(maths_text(a, False)))
             elif name == r"\dfrac":
                 a, i = maths_group(tex, i)
                 b, i = maths_group(tex, i)
@@ -359,16 +415,29 @@ def maths_text(tex):
             elif name in MATHS_COMMANDS:
                 out.append(MATHS_COMMANDS[name])
             elif name == "\\\\":
-                raise MathsRefused(r"\\ (a new row) goes only between the rows of a ```math fence's \begin{aligned}",
-                                   "display-only")
+                raise MathsRefused(r"\\ (a new row) goes only between the rows of a ```math fence's \begin{aligned} "
+                                   r"or of a matrix", "display-only")
             elif name in (r"\begin", r"\end"):
-                raise MathsRefused(f"{name}: \\begin{{aligned}} and \\end{{aligned}} are a ```math fence's first and "
-                                   f"last lines, and go nowhere else", "display-only")
+                a, i = maths_group(tex, i) if tex[i:i + 1] == "{" else (None, i)
+                if a is None:
+                    raise MathsRefused(f"{name} is missing its {{...}}", "args")
+                if a == MATHS_DISPLAY_ONLY["environment"]:
+                    raise MathsRefused(f"{name}: \\begin{{aligned}} and \\end{{aligned}} are a ```math fence's first and "
+                                       f"last lines, and go nowhere else", "display-only")
+                if a != MATHS_MATRIX["environment"]:
+                    raise MathsRefused(f"{name}{{{a}}} is not on the list; a matrix is \\begin{{bmatrix}}", "off-list")
+                if name == r"\end":
+                    raise MathsRefused(r"a matrix's \end{bmatrix} with no \begin{bmatrix}", "matrix-shape")
+                if not top:
+                    raise MathsRefused("a matrix never goes inside a fraction, a root, a power or another matrix",
+                                       "matrix-shape")
+                a, i = maths_matrix(tex, i)
+                out.append(a)
             else:
                 raise MathsRefused(f"{name} is not on the list", "off-list")
         elif c == "^":
             a, i = maths_group(tex, i + 1)
-            body = maths_text(a)
+            body = maths_text(a, False)
             plain = body.replace("−", "-")
             if plain and all(ch in SUP_CHARS for ch in plain):
                 out.append(plain.translate(SUP))
@@ -390,7 +459,8 @@ def maths_text(tex):
         elif c == "%":
             raise MathsRefused(r"a bare % (TeX takes it as a comment and drops the rest of the span): write \%", "bare-percent")
         elif c == "&":
-            raise MathsRefused(r"a & (it lines up the rows of a ```math fence's \begin{aligned}, and goes nowhere else)", "display-only")
+            raise MathsRefused(r"a & (it lines up the rows of a ```math fence's \begin{aligned}, or parts a matrix's cells, and "
+                               r"goes nowhere else)", "display-only")
         elif c not in MATHS_CHARS:
             raise MathsRefused(f"the character {c} (U+{ord(c):04X}) is not on the list", "char")
         else:
@@ -460,6 +530,8 @@ def fence_rows(tex):
     rows = []
     for k, row in enumerate(lines[1:-1]):
         last = k == len(lines) - 3
+        if r"\begin{bmatrix}" in row or r"\end{bmatrix}" in row:
+            raise MathsRefused(f"a matrix inside aligned rows: '{row}'; give each step its own display", "matrix-shape")
         if r"\begin" in row or r"\end" in row:
             raise MathsRefused(f"an aligned display inside another: '{row}'", "aligned-shape")
         if row.endswith("\\\\") == last:
@@ -731,9 +803,11 @@ def maths_plain(text):
 
 
 def numbers_in(text):
-    """The numbers written in a text, as values (commas dropped), so 12 and 12.0000 are one number."""
+    """The numbers written in a text, as values, so 12 and 12.0000 are one number. A comma is a thousands comma only
+    before three digits (10,000); any other parts two numbers, as in the screen's [[1,2],[3,4]] and [3.00,4.00]
+    (T375: read until then as 12, 34 and nothing)."""
     out = set()
-    for n in re.findall(r"\d+(?:[.,]\d+)*", text):
+    for n in re.findall(r"\d{1,3}(?:,\d{3})+(?!\d)(?:\.\d+)?|\d+(?:\.\d+)?", text):
         try:
             out.add(Decimal(n.replace(",", "")))
         except InvalidOperation:

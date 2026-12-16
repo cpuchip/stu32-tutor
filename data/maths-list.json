@@ -23,7 +23,8 @@
     "cos",
     "tan",
     "log",
-    "ln"
+    "ln",
+    "det"
   ],
   "operators": [
     "LCM",
@@ -42,12 +43,19 @@
     "\\operatorname": 1
   },
   "text": "^[A-Za-z]+( [A-Za-z]+)*$",
-  "chars": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 !()+,-./<=>|°±·×÷θπ−≠≤≥",
+  "chars": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 !()+,-./<=>|°±·×÷θλπ−≠≤≥",
   "braces": "a group { } follows ^ or is a command's argument; {,} is the thousands comma; any other brace is bare",
   "display_only": {
     "environment": "aligned",
     "row": "\\\\",
     "align": "&"
+  },
+  "matrix": {
+    "environment": "bmatrix",
+    "row": "\\\\",
+    "cell": "&",
+    "rows": 4,
+    "cols": 4
   },
   "bounds": {
     "bytes": 300,
@@ -63,8 +71,9 @@
     "vulgar": "\\dfrac writes ½ ¼ ¾ only; a fraction is \\frac",
     "operator": "\\operatorname takes LCM or GCF only",
     "text": "\\text holds letters and single spaces only",
-    "display-only": "\\begin{aligned}, \\\\ and & belong inside a display's aligned rows only",
+    "display-only": "\\begin{aligned} belongs on a display's first line, and \\\\ and & between aligned rows or in a matrix",
     "aligned-shape": "a display is one line, or \\begin{aligned}, one row a line, and \\end{aligned}",
+    "matrix-shape": "a matrix is \\begin{bmatrix}, 1 to 4 rows with \\\\ between them, 1 to 4 filled cells a row with & between them, every row as long, and \\end{bmatrix}; it never goes inside a fraction, a root, a power, another matrix or aligned rows",
     "fence-info": "a ```math fence's opening line takes an id and a name, or nothing",
     "length": "longer than the list allows",
     "depth": "braces nested deeper than the list allows"
