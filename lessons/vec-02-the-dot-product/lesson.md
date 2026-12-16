@@ -165,7 +165,9 @@ X shows <disp v="P02">[3.12,4.16]</disp>. What is left over, [2, 5] minus that, 
 p = \frac{u \cdot v}{|v|} \times \frac{v}{|v|}
 ```
 
-The calculator has no cross product, the other way of multiplying two vectors in space.
+There is another way of multiplying two vectors in space, the cross product. × doesn't give it. In STU mode the
+calculator has a key for it, CROSS, on its matrix menus. CROSS takes vectors typed as matrices, not the ones typed
+with [ as here.
 
 ## Exercises
 

@@ -20,8 +20,10 @@ vectors.txt's. The core's ACOS gave the oracle's value to the last digit in each
 
 - **× of two vectors is the dot product** in 35s and STU (firmware 010's M07; help: "Two vectors: dot."). ACOS is
   gold on COS (layout/stu32-v0.json).
-- **No cross product on the keys.** Casimir's CROSS( is in its matrix call only, which no key reaches at c8ec2e9
-  (T364's outline), so the lesson says the calculator has none.
+- **The cross product.** At c8ec2e9 no key reached Casimir's CROSS( (T364's outline), and the lesson said the calculator
+  had none. The matrix screen at 2454e31 (STU only) has the key, so the lesson was changed (2026-12-16). Pressed there:
+  CROSS of [[1,2,3]] and [[4,5,6]] gives [[-3,6,-3]], and as columns [[-3],[6],[-3]]; of [1,2,3] and [4,5,6], typed
+  with [, it gives NOT A NUMBER. × of two stack vectors is still the dot product.
 - **The projection** is keyed as the length along (the dot over |v|) times the direction (v over |v|, vec-01's
   vector of length 1). The outline's claim 6, "dot ÷ ABS² × the vector", was flagged as unrun. It is the same
   vector, and these keys are the ones run.
