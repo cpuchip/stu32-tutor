@@ -1,0 +1,46 @@
+# mat-04 eigenvalues and eigenvectors: key vectors (the firmware's format). Every example is ours. Each starts MODE33
+# FIX2 (the setup; the lesson is STU's alone, which replaces MODE33). EQN opens the list, and CAS and the ▸ keys are
+# menus, so no token; MATNEW is NEW, MATEIGEN EIGEN, MATEIGVC EIGVC, CASCPLX CPLX (on, then off), SST ▼. %CASROW is the
+# report's row on the screen, %STEP EIGVC's page. %XEXPR is X's matrix as STU's text, %XDRAWN as drawn. Values from
+# docs/evidence/mat-04.py.
+V01 | A stored; the arrow to (1, 0) turns | MODE33 FIX2 EQN MATNEW 2 2 4 ENTER 1 ENTER 2 ENTER 3 ENTER STO:A MATNEW 2 1 1 ENTER 0 ENTER * | %XEXPR=[[4],[2]] %XDRAWN=[[4],[2]]
+V02 | continues V01: the arrow to (1, 1) is only stretched | MODE33 FIX2 EQN MATNEW 2 2 4 ENTER 1 ENTER 2 ENTER 3 ENTER STO:A MATNEW 2 1 1 ENTER 0 ENTER * RCL:A MATNEW 2 1 1 ENTER 1 ENTER * | %XEXPR=[[5],[5]] %XDRAWN=[[5],[5]]
+G01 | EIGEN: the report, its status row | MODE33 FIX2 EQN MATNEW 2 2 4 ENTER 1 ENTER 2 ENTER 3 ENTER MATEIGEN | %CASROW=SOLVED
+G02 | continues G01: the first eigenvalue | MODE33 FIX2 EQN MATNEW 2 2 4 ENTER 1 ENTER 2 ENTER 3 ENTER MATEIGEN SST | %CASROW=X=2
+G03 | continues G02: the second | MODE33 FIX2 EQN MATNEW 2 2 4 ENTER 1 ENTER 2 ENTER 3 ENTER MATEIGEN SST SST | %CASROW=X=5
+G04 | continues G03: ENTER copies it, the matrix in Y | MODE33 FIX2 EQN MATNEW 2 2 4 ENTER 1 ENTER 2 ENTER 3 ENTER MATEIGEN SST SST ENTER | X=5 %YEXPR=[[4,1],[2,3]]
+P01 | EIGVC: page 1, the eigenvalues | MODE33 FIX2 EQN MATNEW 2 2 4 ENTER 1 ENTER 2 ENTER 3 ENTER MATEIGVC | %STEPK=1 %STEP=SOLVED:_X=2;_X=5
+P02 | continues P01: 2's page, ENTER its vector | MODE33 FIX2 EQN MATNEW 2 2 4 ENTER 1 ENTER 2 ENTER 3 ENTER MATEIGVC SST ENTER | %XEXPR=[[1],[-2]] %XDRAWN=[[1],[-2]] %YEXPR=[[4,1],[2,3]]
+P03 | continues P02: A times it, twice the vector | MODE33 FIX2 EQN MATNEW 2 2 4 ENTER 1 ENTER 2 ENTER 3 ENTER MATEIGVC SST ENTER * | %XEXPR=[[2],[-4]] %XDRAWN=[[2],[-4]]
+P04 | 5's page, ENTER its vector | MODE33 FIX2 EQN MATNEW 2 2 4 ENTER 1 ENTER 2 ENTER 3 ENTER MATEIGVC SST SST ENTER | %XEXPR=[[1],[1]] %XDRAWN=[[1],[1]] %YEXPR=[[4,1],[2,3]]
+R01 | a quarter turn: no real eigenvalue | MODE33 FIX2 EQN MATNEW 2 2 0 ENTER 1 CHS ENTER 1 ENTER 0 ENTER MATEIGEN | %CASREP=NO_REAL_ROOTS._MATRIX3_CPLX_ON
+R02 | continues R01: C, CPLX on, EIGEN again, the first | MODE33 FIX2 EQN MATNEW 2 2 0 ENTER 1 CHS ENTER 1 ENTER 0 ENTER MATEIGEN C CASCPLX MATEIGEN SST | %CASROW=X=-0i1
+R03 | continues R02: the second | MODE33 FIX2 EQN MATNEW 2 2 0 ENTER 1 CHS ENTER 1 ENTER 0 ENTER MATEIGEN C CASCPLX MATEIGEN SST SST | %CASROW=X=0i1
+R04 | continues R03: C, CPLX off, and EIGEN says so | MODE33 FIX2 EQN MATNEW 2 2 0 ENTER 1 CHS ENTER 1 ENTER 0 ENTER MATEIGEN C CASCPLX MATEIGEN SST SST C CASCPLX MATEIGEN | %CASREP=NO_REAL_ROOTS._MATRIX3_CPLX_ON
+L01 | continues R04: C; the bakeries, a week from 300 at North | MODE33 FIX2 EQN MATNEW 2 2 0 ENTER 1 CHS ENTER 1 ENTER 0 ENTER MATEIGEN C CASCPLX MATEIGEN SST SST C CASCPLX MATEIGEN C EQN MATNEW 2 2 0.9 ENTER 0.2 ENTER 0.1 ENTER 0.8 ENTER STO:M MATNEW 2 1 300 ENTER 0 ENTER * | %XEXPR=[[270],[30]] %XDRAWN=[[270],[30]]
+L02 | continues L01: a second week | MODE33 FIX2 EQN MATNEW 2 2 0 ENTER 1 CHS ENTER 1 ENTER 0 ENTER MATEIGEN C CASCPLX MATEIGEN SST SST C CASCPLX MATEIGEN C EQN MATNEW 2 2 0.9 ENTER 0.2 ENTER 0.1 ENTER 0.8 ENTER STO:M MATNEW 2 1 300 ENTER 0 ENTER * RCL:M XY * | %XEXPR=[[249],[51]] %XDRAWN=[[249],[51]]
+L03 | the bakeries' eigenvalues | MODE33 FIX2 EQN MATNEW 2 2 0.9 ENTER 0.2 ENTER 0.1 ENTER 0.8 ENTER MATEIGVC | %STEPK=1 %STEP=SOLVED:_X=7÷10;_X=1
+L04 | continues L03: 1's page, ENTER its vector | MODE33 FIX2 EQN MATNEW 2 2 0.9 ENTER 0.2 ENTER 0.1 ENTER 0.8 ENTER MATEIGVC SST SST ENTER | %XEXPR=[[1],[1÷2]] %XDRAWN=[[1],[1÷2]] %YEXPR=[[0.9,0.2],[0.1,0.8]]
+E01 | exercise 1: the eigenvalues | MODE33 FIX2 EQN MATNEW 2 2 2 ENTER 1 ENTER 1 ENTER 2 ENTER MATEIGVC | %STEPK=1 %STEP=SOLVED:_X=1;_X=3
+E01B | continues E01: 1's eigenvector | MODE33 FIX2 EQN MATNEW 2 2 2 ENTER 1 ENTER 1 ENTER 2 ENTER MATEIGVC SST ENTER | %XEXPR=[[1],[-1]] %XDRAWN=[[1],[-1]] %YEXPR=[[2,1],[1,2]]
+E02 | exercise 2: a product, 5 times the arrow | MODE33 FIX2 EQN MATNEW 2 2 1 ENTER 2 ENTER 4 ENTER 3 ENTER MATNEW 2 1 1 ENTER 2 ENTER * | %XEXPR=[[5],[10]] %XDRAWN=[[5],[10]]
+E03 | exercise 3: every direction turns | MODE33 FIX2 EQN MATNEW 2 2 1 ENTER 2 CHS ENTER 2 ENTER 1 ENTER MATEIGEN | %CASREP=NO_REAL_ROOTS._MATRIX3_CPLX_ON
+E04 | continues E03: C, then exercise 4's 3x3 | MODE33 FIX2 EQN MATNEW 2 2 1 ENTER 2 CHS ENTER 2 ENTER 1 ENTER MATEIGEN C EQN MATNEW 3 3 2 ENTER 1 ENTER 0 ENTER 1 ENTER 2 ENTER 0 ENTER 0 ENTER 0 ENTER 5 ENTER MATEIGVC | %STEPK=1 %STEP=SOLVED:_X=1;_X=3;_X=5
+# The items: each answer typed, its working, and the slips'.
+MA4F1 | from before: the larger root, typed | MODE33 FIX2 3 | X=3
+MA4F1W | its working | MODE33 FIX2 5 ENTER 1 + 2 / | X=3
+MA4F1A | slip: the smaller one | MODE33 FIX2 5 ENTER 1 - 2 / | X=2
+MA4F2 | from before: a product's top entry, typed | MODE33 FIX2 3 | X=3
+MA4F2W | its working | MODE33 FIX2 2 ENTER 1 * 1 ENTER 1 * + | X=3
+MA4F2A | slip: the first product only | MODE33 FIX2 2 ENTER 1 * | X=2
+MA4M1 | mixed review: an eigenvalue from [1,2] to [5,10], typed | MODE33 FIX2 5 | X=5
+MA4M1W | its working | MODE33 FIX2 10 ENTER 2 / | X=5
+MA4M1A | slip: read the second number | MODE33 FIX2 10 | X=10
+MA4M2 | mixed review: the other eigenvalue, typed | MODE33 FIX2 2 | X=2
+MA4M2W | its working | MODE33 FIX2 6 ENTER 1 + 5 - | X=2
+MA4M2A | slip: the diagonal's product | MODE33 FIX2 6 ENTER 1 * 5 / | X=1.2
+MA4M3 | mixed review: i squared, typed | MODE33 FIX2 1 CHS | X=-1
+MA4M3A | slip: lost the minus | MODE33 FIX2 1 | X=1
+MA4M4 | mixed review: x + y = 2, x - y = 6, x typed | MODE33 FIX2 4 | X=4
+MA4M4W | its working | MODE33 FIX2 2 ENTER 6 + 2 / | X=4
+MA4M4A | slip: stopped at 2x | MODE33 FIX2 2 ENTER 6 + | X=8

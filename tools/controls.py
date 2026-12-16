@@ -678,6 +678,18 @@ CONTROLS_FOR["mat-03-solving-systems-with-matrices"] = [
     ("x and y read the wrong way round", "lesson.md", 'v="R01" kind="drawn">[[1,0,8],[0,1,7]]<',
      'v="R01" kind="drawn">[[1,0,7],[0,1,8]]<', {}, "R01: the device's glass shows '[[1,0,8],[0,1,7]]' (drawn)"),
 ]
+CONTROLS_FOR["mat-04-eigenvalues"] = [
+    ("the eigenvalues read off the diagonal", "lesson.md", 'v="G03" kind="message">X=5<', 'v="G03" kind="message">X=4<', {},
+     "G03: the device's X line shows 'X=5' (message)"),
+    ("the other eigenvalue's page copied", "lesson.md", "```keys P02 after=P01\n▼ ENTER\n", "```keys P02 after=P01\n▼ ▼ ENTER\n", {},
+     "P02: printed keys and vector disagree in STU mode"),
+    ("the week's matrix multiplied on the wrong side", "lesson.md", "```keys L02 after=L01\nRCL M x↔y ×\n", "```keys L02 after=L01\nRCL M ×\n", {},
+     "L02: printed keys and vector disagree in STU mode"),
+    ("an eigenvector with its sign lost", "vectors.txt", "MATEIGVC SST ENTER | %XEXPR=[[1],[-2]] %XDRAWN=[[1],[-2]]",
+     "MATEIGVC SST ENTER | %XEXPR=[[1],[2]] %XDRAWN=[[1],[2]]", {}, "P02"),
+    ("complex answers looked for with CPLX left off", "lesson.md", "C ▸ ▸ CPLX EIGEN ▼\n", "C ▸ ▸ EIGEN ▼\n", {},
+     "R02: printed keys and vector disagree in STU mode"),
+]
 CONTROLS_FOR["seq-01-sequences-and-sums"] = [
     ("the nth term with n steps, not n - 1", "lesson.md", "```keys A01\n20 ENTER 14 ENTER 2 × +\n",
      "```keys A01\n20 ENTER 15 ENTER 2 × +\n", {}, "A01: printed keys and vector disagree in 33s mode"),

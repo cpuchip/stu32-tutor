@@ -274,6 +274,13 @@ row-reduction | Row reduction: three moves, and RREF | mat-03@STU | Row reductio
 reduced-none-many | No solution or every solution, read from the last row | mat-03@STU | No solution, or every solution
 rank | The rank: rows that say something new; RANK | mat-03@STU | The rank
 
+# mat-04 Eigenvalues and eigenvectors
+eigenvector | An arrow a matrix only stretches | mat-04@STU | A direction that doesn't turn
+eigenvalue | The stretch, from det(A − λI) = 0; EIGEN | mat-04@STU | Finding the eigenvalues
+eigenvector-find | Finding the eigenvectors by hand, and EIGVC's pages | mat-04@STU | Finding the eigenvectors
+eigen-complex | No real eigenvalue: every direction turns; CPLX | mat-04@STU | When every direction turns
+long-run | A matrix used again and again: the eigenvalue 1 | mat-04@STU | The long run
+
 # seq-01 Sequences and sums
 sequence | A sequence and its terms | seq-01 | -
 arithmetic-sequence | Arithmetic sequences: the nth term | seq-01 | Arithmetic sequences

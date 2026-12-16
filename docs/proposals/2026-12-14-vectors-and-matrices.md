@@ -2,10 +2,23 @@
 
 **Status:** Michael, A282 (T364 seq 8): write the vector lessons now; the matrix lessons wait for the matrix screen,
 T371. The two vector lessons are written and accepted: vec-01 (abacus #24252) and vec-02 (#24268).
-Every claim about the calculator is checked against the firmware at c8ec2e9 (Casimir 1.21.0), which is what learn and
-calc run.
+Every claim about the calculator below was checked against the firmware at c8ec2e9 (Casimir 1.21.0), as it was when
+this was written.
 
-## What the calculator can do today, and what it can't
+**Since then (T375, 2026-12-16):** the matrix screen is built (T371, firmware unit 107, 0.108), so the four matrix lessons
+are written too, mat-01 to mat-04. They are drafts on a branch. They wait for firmware 0.110, for abacus's reading and for
+Michael's word before they go live. What changed from the outline:
+
+- The keys are on three pages past CAS: NEW EDIT DET TRN INV, then RANK RREF LSOLV DOT CROSS, then NORM PROJ EIGEN EIGVC
+  CPLX. They work in STU mode only.
+- mat-04 teaches eigenvectors as well as eigenvalues (Michael, A295: "Yes, teach eigenvectors in mat-04"), since EIGVC
+  shows them.
+- vec-02 said that the calculator has no cross product. It has one now, CROSS, for vectors typed as matrices, and vec-02
+  says so.
+- A matrix shows no line before its last column, so mat-03 says in words that the last column holds the totals.
+- No figure the lessons can draw shows a parallelogram, so mat-02 argues its area in words.
+
+## What the calculator could do on 2026-12-14, and what it couldn't
 
 - **On the keys now: vectors on the stack, from the HP 35s.** A vector has up to 3 numbers, typed `[ 3 , 4`. A fourth
   number isn't refused: `[ 1 , 2 , 3 , 4` gives [1,2,34], with its digits joined to the third, so the lesson warns

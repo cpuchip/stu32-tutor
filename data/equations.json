@@ -270,6 +270,36 @@
   ]
  },
  {
+  "id": "eigenvalue-equation",
+  "lesson": "mat-04",
+  "folder": "mat-04-eigenvalues",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 1,
+  "label": "mat-04.1",
+  "name": "the equation for a matrix's eigenvalues",
+  "tex": "\\det(A − λI) = 0",
+  "plain": [
+   "det(A − λI) = 0"
+  ]
+ },
+ {
+  "id": "eigenvalue-quadratic",
+  "lesson": "mat-04",
+  "folder": "mat-04-eigenvalues",
+  "courses": [
+   "algebra-to-calculus"
+  ],
+  "number": 2,
+  "label": "mat-04.2",
+  "name": "the eigenvalue equation of a 2 by 2 matrix",
+  "tex": "λ^{2} − (a + d)λ + (ad − bc) = 0",
+  "plain": [
+   "λ² − (a + d)λ + (ad − bc) = 0"
+  ]
+ },
+ {
   "id": "parallax-distance",
   "lesson": "par-01",
   "folder": "par-01-parallax",
