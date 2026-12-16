@@ -201,7 +201,7 @@ it asks for T, and 3 then R/S answers:</mode>
 XEQ 3 R/S
 ```
 
-<mode m="STU">X shows <disp v="B02">≈12.0000</disp>: $d'(3)$, the speed the program closed in on.</mode>
+<mode m="STU">X shows <disp v="B02">12.0000</disp>: $d'(3)$, the speed the program closed in on.</mode>
 
 ## Exercises
 

@@ -140,7 +140,7 @@ XEQ works it out at $x = 2$:</mode>
 XEQ 2 R/S
 ```
 
-<mode m="STU">X shows <disp v="B02">≈8.0000</disp>. XEQ also leaves Equation mode, so the next number
+<mode m="STU">X shows <disp v="B02">8.0000</disp>. XEQ also leaves Equation mode, so the next number
 typed is a number again.</mode>
 
 ## Beyond whole powers

@@ -131,7 +131,7 @@ The screen shows <disp v="F01A" kind="eqn" m="35s">2*2 lin. solve</disp><disp v=
 GOLD SOLVE
 ```
 
-It asks <disp v="F01B" kind="prompt">A?</disp>, and X shows <disp v="F01B" m="35s">2.0000</disp><disp v="F01B" m="STU">≈2.0000</disp>, the A of
+It asks <disp v="F01B" kind="prompt">A?</disp>, and X shows <disp v="F01B">2.0000</disp>, the A of
 the tickets. R/S on its own keeps the number shown, as SOLVE's prompts did. Here $D$ and $E$ are
 1 and 1, as the tickets' were, so R/S alone keeps them:
 
