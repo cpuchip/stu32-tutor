@@ -75,7 +75,7 @@ Now run L at values of $x$ closer and closer to 1, from above. Carrying on:
 1.1 XEQ L ENTER
 ```
 
-X shows <disp v="L01" m="33s,35s">2.1000</disp><disp v="L01" m="STU">≈2.1000</disp>.
+X shows <disp v="L01">2.1000</disp>.
 
 ```keys L02 after=L01
 1.01 XEQ L
@@ -84,7 +84,7 @@ X shows <disp v="L01" m="33s,35s">2.1000</disp><disp v="L01" m="STU">≈2.1000</
 1.01 XEQ L ENTER
 ```
 
-X shows <disp v="L02" m="33s,35s">2.0100</disp><disp v="L02" m="STU">≈2.0100</disp>.
+X shows <disp v="L02">2.0100</disp>.
 
 ```keys L03 after=L02
 1.001 XEQ L
@@ -93,7 +93,7 @@ X shows <disp v="L02" m="33s,35s">2.0100</disp><disp v="L02" m="STU">≈2.0100</
 1.001 XEQ L ENTER
 ```
 
-X shows <disp v="L03" m="33s,35s">2.0010</disp><disp v="L03" m="STU">≈2.0010</disp>. And from below:
+X shows <disp v="L03">2.0010</disp>. And from below:
 
 ```keys L04 after=L03
 0.9 XEQ L
@@ -102,7 +102,7 @@ X shows <disp v="L03" m="33s,35s">2.0010</disp><disp v="L03" m="STU">≈2.0010</
 0.9 XEQ L ENTER
 ```
 
-X shows <disp v="L04" m="33s,35s">1.9000</disp><disp v="L04" m="STU">≈1.9000</disp>,
+X shows <disp v="L04">1.9000</disp>,
 
 ```keys L05 after=L04
 0.99 XEQ L
@@ -111,7 +111,7 @@ X shows <disp v="L04" m="33s,35s">1.9000</disp><disp v="L04" m="STU">≈1.9000</
 0.99 XEQ L ENTER
 ```
 
-<disp v="L05" m="33s,35s">1.9900</disp><disp v="L05" m="STU">≈1.9900</disp>, and
+<disp v="L05">1.9900</disp>, and
 
 ```keys L06 after=L05
 0.999 XEQ L
@@ -120,7 +120,7 @@ X shows <disp v="L04" m="33s,35s">1.9000</disp><disp v="L04" m="STU">≈1.9000</
 0.999 XEQ L ENTER
 ```
 
-<disp v="L06" m="33s,35s">1.9990</disp><disp v="L06" m="STU">≈1.9990</disp>. From both sides the values close in on 2. (At 1 itself, L would stop on its
+<disp v="L06">1.9990</disp>. From both sides the values close in on 2. (At 1 itself, L would stop on its
 ÷ with a division by 0; if you try it, C clears the message and GOLD GTO . . frees the program, as
 before.)
 

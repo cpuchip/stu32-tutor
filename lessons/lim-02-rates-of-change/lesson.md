@@ -114,7 +114,7 @@ Carrying on, $h = 0.1$:
 0.1 XEQ D ENTER
 ```
 
-X shows <disp v="D01" m="33s,35s">4.2000</disp><disp v="D01" m="STU">≈4.2000</disp>. Carrying on, $h = 0.01$:
+X shows <disp v="D01">4.2000</disp>. Carrying on, $h = 0.01$:
 
 ```keys D02 after=D01
 0.01 XEQ D
@@ -123,7 +123,7 @@ X shows <disp v="D01" m="33s,35s">4.2000</disp><disp v="D01" m="STU">≈4.2000</
 0.01 XEQ D ENTER
 ```
 
-X shows <disp v="D02" m="33s,35s">4.0200</disp><disp v="D02" m="STU">≈4.0200</disp>, and carrying on, $h = 0.001$:
+X shows <disp v="D02">4.0200</disp>, and carrying on, $h = 0.001$:
 
 ```keys D03 after=D02
 0.001 XEQ D
@@ -132,7 +132,7 @@ X shows <disp v="D02" m="33s,35s">4.0200</disp><disp v="D02" m="STU">≈4.0200</
 0.001 XEQ D ENTER
 ```
 
-<disp v="D03" m="33s,35s">4.0020</disp><disp v="D03" m="STU">≈4.0020</disp>. And carrying on, from below, $h = −0.001$:
+<disp v="D03">4.0020</disp>. And carrying on, from below, $h = −0.001$:
 
 ```keys D03B after=D03
 0.001 +/− XEQ D
@@ -141,7 +141,7 @@ X shows <disp v="D02" m="33s,35s">4.0200</disp><disp v="D02" m="STU">≈4.0200</
 0.001 +/− XEQ D ENTER
 ```
 
-X shows <disp v="D03B" m="33s,35s">3.9980</disp><disp v="D03B" m="STU">≈3.9980</disp>. From both sides the averages close in on 4. The algebra says why.
+X shows <disp v="D03B">3.9980</disp>. From both sides the averages close in on 4. The algebra says why.
 $(1 + h)^{2}$ is $1 + 2h + h^{2}$, so $2(1 + h)^{2}$ is $2 + 4h + 2h^{2}$, and $d(1 + h) − d(1)$ is $4h + 2h^{2}$. Divided by $h$,
 for any $h$ that is not 0, that is $4 + 2h$, and as $h$ shrinks from either side, $4 + 2h$ comes as near to 4 as
 you like. So at $t = 1$ the ball is going 4 metres a second. This rate at an instant is called the

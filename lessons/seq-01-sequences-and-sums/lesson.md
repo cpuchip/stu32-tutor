@@ -168,7 +168,7 @@ XEQ Z
 XEQ Z ENTER
 ```
 
-X shows <disp v="P02" m="33s,35s">510.0000</disp><disp v="P02" m="STU">≈510.0000</disp>, the sum the formula gave.
+X shows <disp v="P02">510.0000</disp>, the sum the formula gave.
 
 ```why
 ask: Why is a loop that adds the rows one by one a real check on the formula?

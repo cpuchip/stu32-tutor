@@ -86,7 +86,7 @@ Carrying on, 3 strips, each 1 wide:
 3 XEQ A ENTER
 ```
 
-X shows <disp v="A01" m="33s,35s">14.0000</disp><disp v="A01" m="STU">≈14.0000</disp>: $1 + 4 + 9$, the three rectangles of heights $1^{2}$, $2^{2}$ and $3^{2}$. $x^{2}$ rises
+X shows <disp v="A01">14.0000</disp>: $1 + 4 + 9$, the three rectangles of heights $1^{2}$, $2^{2}$ and $3^{2}$. $x^{2}$ rises
 from 0 to 3, so each rectangle, as tall as the curve at its right end, sticks out above the curve, and
 14 is too much. Carrying on, 30 strips:
 
@@ -97,7 +97,7 @@ from 0 to 3, so each rectangle, as tall as the curve at its right end, sticks ou
 30 XEQ A ENTER
 ```
 
-X shows <disp v="A02" m="33s,35s">9.4550</disp><disp v="A02" m="STU">≈9.4550</disp>, and carrying on, 300:
+X shows <disp v="A02">9.4550</disp>, and carrying on, 300:
 
 ```keys A03 after=A02
 300 XEQ A
@@ -159,7 +159,7 @@ leaves the view and x↔y brings that figure down:
 C x↔y
 ```
 
-X shows <disp v="I01C">0.0003</disp>. That is a cautious estimate, meant to be on the safe side, not the
+X shows <disp v="I01C" m="33s,35s">0.0003</disp><disp v="I01C" m="STU">≈0.0003</disp>. That is a cautious estimate, meant to be on the safe side, not the
 actual error: the true error is usually far smaller, and here the 9 is exactly right. With more places showing, run ∫ again and the figure shrinks:
 at FIX 8 it is three hundred-millionths.
 
