@@ -73,6 +73,9 @@ eigenvalue. The eigenvalue is written λ, the Greek letter lambda. So for an eig
 A × v = λv
 ```
 
+"Stretched" covers more than longer. If λ is between 0 and 1 the arrow gets shorter, and if λ is negative it points the
+opposite way along the same line. It is still an eigenvector, because it stays on its line.
+
 The arrow of length 0 goes to itself under every matrix, so it doesn't count.
 
 ## Finding the eigenvalues
@@ -80,8 +83,8 @@ The arrow of length 0 goes to itself under every matrix, so it doesn't count.
 Trying arrows one at a time would take all day. There is a way to find λ first.
 
 Multiplying by λ is the same as multiplying by λ times the identity matrix, which is written $I$. So $A × v = λv$ says
-that the matrix $A − λI$ sends $v$ to 0. A matrix that has an inverse can't do that: the inverse would have to bring $v$
-back from 0. So $A − λI$ has no inverse, and its determinant is 0:
+that the matrix $A − λI$ sends $v$ to 0. A matrix that has an inverse can't do that. The inverse would have to bring $v$ back
+from 0, but every matrix sends 0 to 0, and $v$ is not 0. So $A − λI$ has no inverse, and its determinant is 0:
 
 ```math eigenvalue-equation name="the equation for a matrix's eigenvalues"
 \det(A − λI) = 0
@@ -207,8 +210,8 @@ The first answer is <disp v="R02" kind="message">X=-0i1</disp>, which is $−i$.
 ▼
 ```
 
-<disp v="R03" kind="message">X=0i1</disp> is $i$. They are a conjugate pair, like the complex roots in poly-04. Complex
-eigenvalues are the sign that a matrix turns every direction. Close the report, press CPLX again to turn it off, and ask
+<disp v="R03" kind="message">X=0i1</disp> is $i$. They are a conjugate pair, like the complex roots in poly-04. For a 2×2
+matrix of real numbers, complex eigenvalues are the sign that it turns every direction. Close the report, press CPLX again to turn it off, and ask
 once more to be sure:
 
 ```keys R04 after=R03
