@@ -73,7 +73,7 @@ question is which of those things is its steepness.
 
 **The same difference.** Ramp B's run is 4 $m$ more than its rise, so a ramp 5 $m$ high with the same difference
 runs $5 + 4 = 9$ $m$. Test the idea on a tall ramp: one rising 100 $m$ over a run of 104 $m$ has the same difference
-of 4, but it is almost a wall. For each metre along, it rises:
+of 4, but it is much steeper than ramp B. For each metre along, it rises:
 
 ```keys W01
 100 ENTER 104 ÷
@@ -173,7 +173,7 @@ With the point (3, 9) and the slope in M, that is $b = 9 − m × 3$. Start it:
 9 RCL M 3
 ```
 
-The stack now holds three numbers. The 9 lifted when RCL M brought $m$ into X, and lifted again when
+Three numbers on the stack matter now. The 9 lifted when RCL M brought $m$ into X, and lifted again when
 you started typing 3: 9 is in Z, $m$ in Y, and X shows <disp v="L03A" kind="entry">3_</disp>. Now ×
 multiplies $m$ by 3, and the stack drops, so 9 comes down to Y. − then takes $m × 3$ from 9. Keep the
 result in B:
