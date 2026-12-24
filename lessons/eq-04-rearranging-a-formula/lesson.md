@@ -2,7 +2,8 @@
 id: eq-04
 title: Rearranging a formula
 modes: STU
-modes_reason: Casimir, the algebra system that rearranges a formula, is STU mode's alone (CAS 004, 038)
+modes_reason: it uses Casimir, the calculator's algebra system, to rearrange formulas, and only STU mode has Casimir
+# record, CAS 004 and 038
 requires: setup shift-keys soft-keys sto rcl clear-message eqn-typing xeq-check equation-list eqn-last-viewed solve solve-any-letter mult-before-add fraction-bar
 status: draft prose (accuracy: not yet in lessons/ACCEPTED; not yet read by Michael)
 setup: BLUE MODE {mode} GOLD DISP FIX 4

@@ -935,8 +935,8 @@ CONTROLS_FOR["bin-01-counting-in-two-symbols"] = [
     ("an em-dash in a lesson with no device", "lesson.md", "That is: \"This", "That is — \"This", {},
      "em-dash(es) in lesson.md"),
 ]
-FRAC01_REASON = ("modes_reason: algebraic entry, this course's default, is STU mode's alone (firmware 029); RPN is "
-                 "offered in STU mode too\n")
+FRAC01_REASON = ("modes_reason: it uses ALG, which lets you type a calculation the way it is written, and only STU mode has ALG\n"
+                 "# record, algebraic entry is STU mode's alone (firmware 029), and RPN is offered in STU mode too\n")
 CONTROLS_FOR["frac-01-equivalent-fractions"] = [
     # Since abacus #12198 a lesson in every mode may offer alg in STU, so the plant takes STU away.
     ("algebraic entry offered in the 33s and 35s modes alone, which refuse ALG", "lesson.md", "modes: STU\n",

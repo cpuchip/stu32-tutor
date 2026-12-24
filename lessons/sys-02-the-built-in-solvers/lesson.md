@@ -4,7 +4,8 @@ title: The built-in solvers
 requires: setup shift-keys soft-keys stack-levels change-sign rcl letter-keys view clear-message equation-list eqn-last-viewed solve-prompts system check-pair elimination no-or-every-solution
 status: draft prose (accuracy: lessons/ACCEPTED; not yet read by Michael)
 modes: 35s STU
-modes_reason: In 33s mode, as on an HP 33s, the equation list has no built-in solvers (firmware 041).
+modes_reason: 33s mode has no solvers in its equation list, so choose 35s or STU
+# record, firmware 041
 setup: BLUE MODE {mode} GOLD DISP FIX 4
 display: FIX 4
 ---

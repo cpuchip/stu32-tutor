@@ -4,7 +4,8 @@ title: The dot product
 requires: setup shift-keys soft-keys stack-levels enter-copies change-sign angle-unit inverse-trig vector-entry vector-scale vector-length
 status: draft prose (accuracy: lessons/ACCEPTED; not yet read by Michael)
 modes: 35s STU
-modes_reason: In 33s mode, as on an HP 33s, there are no vectors (firmware 041).
+modes_reason: 33s mode has no vectors, so choose 35s or STU
+# record, firmware 041
 setup: BLUE MODE {mode} GOLD DISP FIX 2 BLUE ∡MODE DEG
 display: FIX 2
 ---

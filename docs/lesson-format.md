@@ -148,7 +148,9 @@ display: FIX 4
   `status:`, `requires:` and `tools:` lines are bookkeeping and may change without holding it; any
   other change does (`accepted.py --selftest`, in `make controls`, plants both kinds).
 - `modes:` lists the modes the lesson offers, by the MODE menu's labels (`33s 35s STU`, the
-  default). A lesson that offers fewer says why in `modes_reason:`. The page opens in the link's
+  default). A lesson that offers fewer says why in `modes_reason:`. A learner who taps a grey mode reads that line after
+  "33s: not in this lesson: ", so it is one plain sentence with no full stop (the page adds it) and no unit number; the
+  record goes in a `#` line under it, with no colon in it. The page opens in the link's
   mode, else the reader's remembered one, else STU, else `default:`, else the first offered
   (docs/proposals/mode-variants.md).
 - `entries:` lists the entries the lesson offers, `rpn` and `alg`, the default first (`entries: alg

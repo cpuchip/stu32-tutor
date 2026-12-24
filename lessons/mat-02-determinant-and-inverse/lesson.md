@@ -4,7 +4,8 @@ title: The determinant and the inverse
 requires: setup shift-keys soft-keys stack-levels change-sign last-x sto rcl clear-message equation-list cas-key slope no-or-every-solution perpendicular vector-length matrix-entry matrix-product matrix-sizes
 status: draft prose (accuracy: lessons/ACCEPTED; not yet read by Michael)
 modes: STU
-modes_reason: The calculator's matrix keys are STU mode's alone (firmware unit 107's matrix screen); in 33s and 35s modes they say STU ONLY.
+modes_reason: it uses the matrix keys on the CAS menu, and only STU mode has that menu
+# record, the matrix screen is firmware unit 107
 setup: BLUE MODE {mode} GOLD DISP FIX 2
 display: FIX 2
 ---

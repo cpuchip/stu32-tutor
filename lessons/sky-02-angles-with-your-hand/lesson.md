@@ -2,7 +2,8 @@
 id: sky-02
 title: Angles with your hand
 modes: STU
-modes_reason: algebraic entry, this course's default, is STU mode's alone (firmware 029); RPN is offered in STU mode too
+modes_reason: it uses ALG, which lets you type a calculation the way it is written, and only STU mode has ALG
+# record, algebraic entry is STU mode's alone (firmware 029), and RPN is offered in STU mode too
 entries: alg rpn
 requires: degrees angle-kinds partial-products long-division
 status: pilot, draft prose (accuracy: lessons/ACCEPTED; not yet read by Michael)

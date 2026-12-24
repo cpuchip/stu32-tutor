@@ -2,7 +2,8 @@
 id: poly-05
 title: An expression you can hold
 modes: STU
-modes_reason: →X and →EQN are STU mode's alone (firmware 082: in 33s and 35s modes EQN LIST has no EQN MORE)
+modes_reason: it uses the soft keys →X and →EQN, and only STU mode has them
+# record, EQN MORE is STU mode's alone (firmware 082)
 requires: setup shift-keys soft-keys stack-levels enter-copies swap-roll sto rcl clear-message eqn-typing xeq-check equation-list eqn-last-viewed polynomial expression eqn-power
 status: draft prose (accuracy: not yet in lessons/ACCEPTED; not yet read by Michael)
 setup: BLUE MODE {mode} GOLD DISP FIX 4

@@ -2,7 +2,8 @@
 id: factor-02
 title: Common factors and multiples
 modes: STU
-modes_reason: algebraic entry, this course's default, is STU mode's alone (firmware 029); RPN is offered in STU mode too
+modes_reason: it uses ALG, which lets you type a calculation the way it is written, and only STU mode has ALG
+# record, algebraic entry is STU mode's alone (firmware 029), and RPN is offered in STU mode too
 entries: alg rpn
 requires: calc-setup calc-shift-keys calc-soft-keys calc-first-calculation quotient-remainder divides prime prime-factorization
 status: draft prose (accuracy: lessons/ACCEPTED; not yet read by Michael; Thornwick and its names are stand-ins, lore/WORLD.md)
