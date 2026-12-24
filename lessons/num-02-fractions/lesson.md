@@ -125,8 +125,9 @@ still on, add $\frac{1}{2}$ and $\frac{1}{3}$:
 
 X shows <disp v="G04" m="33s,35s">0 5/6</disp><disp v="G04" m="STU">≈0 5/6</disp>, and the status band shows <disp v="G04" kind="status">▼</disp>.
 The $\frac{1}{3}$ was stored as 0.3333... to 34 digits, a hair less than a third, so the sum is a hair less
-than $\frac{5}{6}$. The ▼ says the number is below the fraction shown; a ▲ would say it is above. Either way
-the difference is in the 34th digit, far too small to matter in a measurement.
+than $\frac{5}{6}$. The ▼ says the number is below the fraction shown; a ▲ would say it is above. (For a negative number,
+the arrows compare the sizes, without the minus signs.) Here
+the difference is at the end of the 34 digits, far too small to matter in a measurement.
 
 Turn fraction display off again before the exercises:
 
