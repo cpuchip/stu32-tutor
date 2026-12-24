@@ -97,9 +97,10 @@ SOLVE and XEQ need the equation showing; STO and the guesses need Equation mode 
 ## Inequalities
 
 An inequality says one side is less than or greater than the other: $2x + 3 < 11$. The $x$ where the
-two sides are equal is the boundary: $2x + 3 = 11$ at $x = 4$, as you found before. This equation has one
-answer, so the $x$ that make the inequality true lie all on one side of 4. (An inequality whose
-equation has two answers, like $|x − 3| < 5$, is true between them, from −2 to 8.)
+two sides are equal is the boundary: $2x + 3 = 11$ at $x = 4$, as you found before. As $x$ grows, $2x + 3$
+grows, so the $x$ that make the inequality true lie all on one side of 4. (The equation $|x − 3| = 5$
+has two answers, −2 and 8, so $|x − 3| < 5$ and $|x − 3| > 5$ have two boundaries. The first is true between
+them, the second outside them.)
 
 The XEQ check tells you which side a value is on. XEQ works out left minus right, and if that
 is negative, the left side is smaller. This example starts fresh. Type the boundary equation and
