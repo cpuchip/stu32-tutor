@@ -144,7 +144,8 @@ The X line shows <disp v="U02" m="33s,35s">1.3450</disp><disp v="U02" m="STU">�
 0.74072 1/x
 ```
 
-The X line shows <disp v="U03" m="33s,35s">1.3500</disp><disp v="U03" m="STU">≈1.3500</disp>. So the star is between 1.345 and 1.350 parsecs away.
+The X line shows <disp v="U03" m="33s,35s">1.3500</disp><disp v="U03" m="STU">≈1.3500</disp>. So this measurement puts the star between 1.345 and 1.350 parsecs away.
+The ± is a standard error, the usual size of the error and not a limit, so the true distance can lie outside that.
 
 ```why
 ask: Why does the smallest parallax in the range give the largest distance?
@@ -178,7 +179,7 @@ because: The distance is one divided by p, and one divided by a smaller number i
    0.37763 1/x
    ```
 
-   The X line shows <disp v="E01C" m="33s,35s">2.6481</disp><disp v="E01C" m="STU">≈2.6481</disp>. Sirius is between 2.626 and 2.648 parsecs away.
+   The X line shows <disp v="E01C" m="33s,35s">2.6481</disp><disp v="E01C" m="STU">≈2.6481</disp>. The uncertainty puts Sirius between 2.626 and 2.648 parsecs away.
 
 2. Parsecs times light-years to a parsec:
 
