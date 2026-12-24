@@ -161,8 +161,18 @@ C x↔y
 ```
 
 X shows <disp v="I01C" m="33s,35s">0.0003</disp><disp v="I01C" m="STU">≈0.0003</disp>. That is a cautious estimate, meant to be on the safe side, not the
-actual error: the true error is usually far smaller, and here the 9 is exactly right. With more places showing, run ∫ again and the figure shrinks:
-at FIX 8 it is three hundred-millionths.
+actual error: the true error is usually far smaller, and here the 9 is exactly right. With more places showing the figure shrinks. Carrying on, set FIX 8, put 0
+and 3 on the stack again, show the expression with EQN, and press ∫ X, then C x↔y:
+
+```keys I01D after=I01C
+GOLD DISP FIX 8 0 ENTER 3 GOLD EQN GOLD ∫ X C x↔y
+```
+
+X shows <disp v="I01D" m="33s,35s">0.00000003</disp><disp v="I01D" m="STU">≈0.00000003</disp>. Set FIX 4 again before you go on:
+
+```keys I01E after=I01D
+GOLD DISP FIX 4
+```
 
 Now the area under $y = x^{2}$ from 1 to 4: type the expression again, put the ends on the stack, and
 integrate the same way.
@@ -177,7 +187,7 @@ The integral is 21.
 
 Where the curve is below the $x$ axis, its rectangles have negative heights, so height × width is
 negative, and the integral counts that area as negative. $y = x$ from −1 to 1 has a triangle below the
-axis from −1 to 0 and a mirror image of it, of the same size, above the axis from 0 to 1. Type $x$ as an
+axis from −1 to 0 and another of the same size above the axis from 0 to 1. Type $x$ as an
 expression, put −1 and 1 on the stack, and integrate:
 
 ```keys S01
