@@ -106,11 +106,11 @@ $\frac{9}{10}$.
 
 The screen shows <disp v="A02">0 9/10</disp>.
 
-The LCM earns its keep when neither bottom divides the other. $\frac{1}{4} + \frac{1}{6}$: multiplying the bottoms gives
+The LCM earns its keep when the two bottoms share a prime factor and neither divides the other. $\frac{1}{4} + \frac{1}{6}$: multiplying the bottoms gives
 24, but the LCM is 12 ($4 = 2 × 2$ and $6 = 2 × 3$, so two 2s and a 3). $\frac{1}{4} = \frac{3}{12}$ and $\frac{1}{6} = \frac{2}{12}$, so the
 sum is $\frac{5}{12}$. (Over 24 it would be $\frac{6}{24} + \frac{4}{24} = \frac{10}{24}$, which then simplifies to $\frac{5}{12}$: the same answer,
-with more work.) $\frac{5}{12}$ does not come out as an ending decimal (it is 0.41666…), so this one stays a hand
-example.
+with more work.) $\frac{5}{12}$ does not come out as an ending decimal (it is 0.41666…), so if you check it in fraction
+display, a small arrow, ▲, at the top of the screen says that the number is a hair off the fraction.
 
 ## Taking away
 
