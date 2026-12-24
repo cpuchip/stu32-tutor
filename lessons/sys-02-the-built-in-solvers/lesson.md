@@ -113,7 +113,7 @@ X shows <disp v="T04">37.0000</disp>, the first equation's right side.
 
 ```why
 ask: Why is getting 37 back a real check on the solver?
-because: It puts the solver's $x$ and $y$ into $2x + 3y$ by hand, as the last lesson checked a guess. A wrong pair would not make the first equation come to its right side.
+because: It puts the solver's $x$ and $y$ into $2x + 3y$ by hand, as the last lesson checked a guess. A wrong pair fails at least one of the two equations, so check the second, $x + y$, too.
 ```
 
 ## Keeping a number
