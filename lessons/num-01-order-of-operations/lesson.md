@@ -177,18 +177,18 @@ ask: Where does the wrong 19 come from?
 because: The extra ENTER left a copy of the 1 in Y, so the first + added 1 and 1, the × found the 4, and the last + found the 3: $(1 + 1)^{2} × 4 + 3$ is 19.
 ```
 
-The other way is to start from the inside, the ($4 + 1$), and work outward. It never needs more than
-two levels:
+The other way is to start from the inside, the ($4 + 1$), and work outward. This one never needs more
+than two levels:
 
 ```keys N09
 4 ENTER 1 + GOLD x² 3 × 2 +
 ```
 
-X holds 77 again. Working from the inside out does not depend on how many numbers the stack can
-hold, so it is the habit to build.
+X holds 77 again. Working from the inside out keeps few numbers waiting on the stack, so it is the
+habit to build.
 
 ```why
-ask: Why does working from the inside out never need more than two levels?
+ask: Why does working from the inside out need only two levels here?
 because: Each step finishes a result before the next number is typed, so the stack holds only that result and the one new number it waits for.
 ```
 
