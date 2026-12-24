@@ -11,7 +11,7 @@ display: FIX 2
 
 # Eigenvalues and eigenvectors
 
-A matrix moves every point of a picture, and most arrows drawn on the picture end up pointing a new way. But a few
+A matrix moves the points of a picture, and as a rule most arrows drawn on the picture end up pointing a new way. But a few
 special directions may not turn at all. Along those, the matrix only stretches. They are the simplest way to see what a
 matrix does, and they tell you what happens when it is used again and again.
 
@@ -105,7 +105,7 @@ With letters, for any 2×2 matrix:
 λ^{2} − (a + d)λ + (ad − bc) = 0
 ```
 
-The middle number is the sum of the diagonal, and the last is the determinant. They give a quick check: the two
+The middle number is the sum of the diagonal with its sign changed, and the last is the determinant. They give a quick check: the two
 eigenvalues add to $a + d$ and multiply to the determinant. Here $2 + 5 = 7$ and $2 × 5 = 10$.
 
 EIGEN finds them. Its answer is a report, like the one SOLVE gives:
@@ -142,8 +142,8 @@ Put each eigenvalue back, and look for the arrow that goes to 0. Take λ = 5 fir
 \begin{bmatrix} 4 − 5 & 1 \\ 2 & 3 − 5 \end{bmatrix} × \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}
 ```
 
-The rows say $−x + y = 0$ and $2x − 2y = 0$. Both say $y = x$. The second row never says anything new, because the
-determinant is 0. So any arrow with $y = x$ will do, and the simplest is [1, 1], the one found by trying.
+The rows say $−x + y = 0$ and $2x − 2y = 0$. Both say $y = x$. The second row says nothing new: the determinant is
+0, so one row is a multiple of the other. So any arrow with $y = x$ will do, and the simplest is [1, 1], the one found by trying.
 
 Now λ = 2. The rows say $2x + y = 0$, twice. So $y = −2x$, and the simplest arrow is [1, −2].
 
