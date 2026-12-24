@@ -11,7 +11,7 @@ display: FIX 4
 
 # Angles with your hand
 
-How far apart are two stars? Not in kilometers: from the ground there is no way to tell how far away either one
+How far apart are two stars? Not in kilometers: by eye there is no way to tell how far away either one
 is. But you can say how far apart they look, as an angle, the turn your eye makes from one to the other, in degrees
 (angle-01). Astronomers measure those angles with fine instruments. You can measure them, roughly, with your hand.
 How?
