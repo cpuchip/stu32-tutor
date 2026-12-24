@@ -10,7 +10,7 @@ display: FIX 4
 # A table of values
 
 A table of values lists a function's outputs for a run of inputs, side by side. It is the first
-picture of a function: from it you can see where the function is zero, where it is smallest, and
+picture of a function: from it you can get an idea of where the function is zero, where it is smallest, and
 how it rises and falls. A short program that loops builds one, and the graph is drawn from it by
 hand.<mode m="STU"> At the end, STU mode's TABLE and GRAPH do both for you.</mode>
 
@@ -58,7 +58,7 @@ GOLD PRGM PRGM GOLD LBL Q ENTER ENTER GOLD x² x↔y 4 × − 3 + BLUE RTN
 ```
 
 The X line shows <disp v="Q01A" kind="program">Q011 RTN</disp>: eleven lines, from LBL Q to RTN. If
-the number differs, a key went in twice or not at all; step back with ← and fix it.
+the number differs, a key went in twice or not at all; press ← back to the slip (it deletes each line it passes), then type the rest again from there.
 Turn program entry off:
 
 ```keys Q01 after=Q01A
@@ -201,10 +201,11 @@ X shows <disp v="G01">-0.7500</disp>.
 2.5 XEQ Q ENTER
 ```
 
-X shows <disp v="G02">-0.7500</disp> too. Both are above −1 and below 0, and equal, so the curve is
-rounded at the bottom, and its two sides mirror each other about the vertical line $x = 2$. Join the
+X shows <disp v="G02">-0.7500</disp> too. Straight lines between the rows would give −0.5 at both places. The curve is lower there, so it is
+rounded at the bottom. The two values are equal, as the table's are at 1 and 3 and at 0 and 4: the two sides
+mirror each other about the vertical line $x = 2$. Join the
 points with a smooth curve, not straight lines. The graph of any function of the form $ax^{2} + bx + c$,
-with a not zero, has this shape, which is called a parabola.
+with a not zero, has this shape, called a parabola, or the same shape upside down, when $a$ is negative.
 
 ```why
 ask: Why do the inputs a half either side of 2 give the same value?
