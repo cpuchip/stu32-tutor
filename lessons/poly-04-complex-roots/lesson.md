@@ -117,7 +117,7 @@ calculator: no
 slip: CX1T1A | i times i taken as 1 | $5 × 5$ is 25, and $i × i$ is −1, so the product is $25 × (−1)$.
 ```
 
-<mode m="35s,STU">The calculator will not take that square root for you. √x on a complex number:
+<mode m="35s,STU">√x will not take the square root of a negative number for you, not even one typed as a complex number:
 
 ```keys V01
 16 +/− BLUE CMPLX i 0 √x
@@ -143,7 +143,7 @@ C
 ```
 
 </mode><mode m="33s">√x and x² work on the number in X alone, a real number, and there is no complex
-square root key, so the calculator will not take that square root for you.</mode> So work out
+square root key, so √x will not take the square root of a negative number for you.</mode> So work out
 $\sqrt{−d}$ as $\sqrt{d} × i$ yourself, and type it as a complex number.
 
 ## The roots of x² + 2x + 5
@@ -178,7 +178,7 @@ and Y holds −2</mode>: $−1 − 2i$.
 The two roots differ only in the sign of their imaginary part. Such a pair is called a complex
 conjugate pair. For a quadratic with real coefficients and a negative discriminant this always
 happens: $−b ÷ (2a)$ is real, $\sqrt{D}$ is a real number times $i$, and the ± adds and subtracts it, giving
-a pair of the form $p + qi$ and $p − qi$. (The complex roots of any polynomial with real coefficients come in conjugate
+a pair of the form $p + qi$ and $p − qi$. (In any polynomial with real coefficients, the roots that are not real come in conjugate
 pairs; that needs more than the formula to show.)
 
 ```why
