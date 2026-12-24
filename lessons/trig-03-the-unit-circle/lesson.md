@@ -102,11 +102,11 @@ x axis sine is negative.
 
 ## cos²θ + sin²θ = 1
 
-For any angle, O, P and the point on the x axis straight below or above P make a right triangle,
+For any angle whose arm is not on an axis, O, P and the point on the x axis straight below or above P make a right triangle,
 whatever side of the axes P is on. Its sides are as long as the across and the up, without their
 signs, and its hypotenuse is the arm, 1. Pythagoras' rule (the last lesson used it the other way round) says
 that in a right triangle the two shorter sides squared add up to the longest squared. So, writing
-$\sin^{2}θ$ for $(\sin θ)^{2}$, $\cos^{2}θ + \sin^{2}θ = 1$, for every angle: squaring removes the signs. Check it at 200
+$\sin^{2}θ$ for $(\sin θ)^{2}$, $\cos^{2}θ + \sin^{2}θ = 1$, for every angle: squaring removes the signs, and on an axis one of the two squares is 1 and the other 0. Check it at 200
 degrees, with x² (gold above √x) squaring each:
 
 ```keys U05
@@ -117,7 +117,7 @@ X shows <disp v="U05" m="33s,35s">1.0000</disp><disp v="U05" m="STU">≈1.0000</
 
 ```why
 ask: Why does the check work at 200 degrees, where the sine and cosine are both negative?
-because: x² squares each one, and a negative number squared is positive, so the signs drop out and only the sides' lengths are added.
+because: x² squares each one, and a negative number squared is positive, so the signs drop out and the squares of the sides' lengths are added.
 ```
 
 ## Around again
@@ -175,7 +175,7 @@ slip: AS1T1A | cosine's mirror | 360 minus the angle is the mirror across the x 
 slip: AS1T1B | 180 added | 180 plus the angle is across the middle, below the x axis, where the sine has the other sign.
 ```
 
-Cosine has its own mirror: across the x axis. The point at $−θ$, or $360 − θ$, is straight below the
+Cosine has its own mirror: across the x axis. The point at $−θ$, or $360 − θ$, is straight below or above the
 point at θ, the same distance across. So the other angle with the same cosine is 360 minus the one
 ACOS gives, and ACOS always answers between 0 and 180. (At $\cos θ = 1$ or −1, at 0 and 180 degrees,
 the point is on the x axis and is its own mirror.) The "180 minus" rule is sine's only.
