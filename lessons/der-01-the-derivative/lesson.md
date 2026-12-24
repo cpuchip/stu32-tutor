@@ -117,7 +117,7 @@ said. Carrying on, from below:
 0.001 +/− XEQ V ENTER
 ```
 
-X shows <disp v="D02">11.9980</disp>, $2h$ below 12 this time. Carrying on, a ten times smaller $h$:
+X shows <disp v="D02">11.9980</disp>, 0.002 below 12 this time. Carrying on, a ten times smaller $h$:
 
 ```keys D02B after=D02
 0.0001 XEQ V
@@ -162,13 +162,13 @@ On a graph of $d$, the average speed from $a$ to $a + h$ is the slope (lin-01) o
 the two points ($a$, $d(a)$) and ($a + h$, $d(a + h)$). As $h$ shrinks, the second point slides along the curve
 toward the first, and the lines through them close in on one line through ($a$, $d(a)$), as the averages
 close in on a number. That line is the tangent line at $a$, and its slope is the number the averages
-close in on, $d'(a)$. No line through two points ever is the tangent, since $h$ is never 0; the tangent is
+close in on, $d'(a)$. On this curve no line through two points is the tangent at $a$, since $h$ is never 0; the tangent is
 their limit. So the derivative is two things at once: the rate of change at a moment, and the slope of
 the curve at a point.
 
 The curve below is $d$, with $t$ along the bottom, and the point at $t = 1$. Slide $h$ toward 0 and watch the line
 through the two points turn into the tangent. Its slope starts at <disp v="W01" kind="widget" k="slope">6.0000</disp>,
-the average speed from 1 to 2, and closes in on 4. The button sends $h$ to the other side of 1, where the slopes
+the average speed from 1 to 2, and closes in on 4. The button makes $h$ negative, with the second point on the other side of 1, where the slopes
 close in on 4 from below.
 
 ```widget W01 secant-tangent
