@@ -179,7 +179,8 @@ because: −7 is not a multiple of 2, so the calculator steps left to the multip
 
 ## Exercises
 
-Work out the sign first, then the size (the number without its sign), then check.
+For × and ÷, work out the sign first, then the size (the number without its sign). For INT÷ and Rmdr, use
+the number line, as above. Then check.
 
 1. $(−6) × 5$.
 2. $(−8) × (−3)$.
