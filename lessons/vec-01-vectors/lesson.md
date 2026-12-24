@@ -66,7 +66,7 @@ BLUE CMPLX [ 2 GOLD , 3 +/− GOLD , 6 ENTER
 
 X shows <disp v="V02">[2.00,-3.00,6.00]</disp>.
 
-Three numbers is the most a vector holds. A fourth comma is not refused, though: it is skipped, and the next
+Three numbers is the most a vector holds. A third comma is not refused, though: it is skipped, and the next
 digits join the third number. Typing [1, 2, 3, 4]:
 
 ```keys V03
@@ -102,7 +102,7 @@ BLUE CMPLX [ 6 GOLD , 2 ENTER BLUE CMPLX [ 1 GOLD , 5 −
 
 X shows <disp v="A02">[5.00,-3.00]</disp>: 5 across and 3 down.
 
-Only vectors of the same length can be added. A move on the ground and a move in space don't match number for number:
+Only vectors with the same count of numbers can be added. A move on the ground and a move in space don't match number for number:
 
 ```keys A03
 BLUE CMPLX [ 1 GOLD , 2 ENTER BLUE CMPLX [ 1 GOLD , 2 GOLD , 3 +
@@ -132,7 +132,7 @@ Times −1 turns a vector round: the same length, the opposite direction.
 BLUE CMPLX [ 3 GOLD , 4 ENTER 1 +/− ×
 ```
 
-X shows <disp v="S02">[-3.00,-4.00]</disp>. Dividing by a number shrinks a vector the same way:
+X shows <disp v="S02">[-3.00,-4.00]</disp>. Dividing a vector by a number divides each of its numbers, so dividing by 2 halves it:
 
 ```keys S03
 BLUE CMPLX [ 6 GOLD , 8 ENTER 2 ÷
@@ -170,7 +170,7 @@ ask: Why is the length of [2, 3, 6] exactly 7?
 because: 2 squared, 3 squared and 6 squared add up to 7 squared, so the square root of their sum is 7 exactly.
 ```
 
-A vector divided by its own length keeps its direction and has length 1. Keep a copy of the vector with ENTER, take
+Any vector whose numbers are not all 0, divided by its own length, keeps its direction and has length 1. Keep a copy of the vector with ENTER, take
 the length of the copy, and divide:
 
 ```keys L03
