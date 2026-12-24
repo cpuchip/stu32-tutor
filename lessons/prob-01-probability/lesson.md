@@ -116,7 +116,7 @@ because: $4 × \frac{1}{6}$ counts a run with two or more 6s more than once, and
 
 A hand of 5 cards from 52 can be dealt in $C(52, 5)$ ways, and when the deck is well shuffled
 every hand is equally likely. The hands that are all hearts are the ways to choose 5 of the 13 hearts:
-$C(13, 5)$. So the chance of a hand of five hearts is $C(13, 5) ÷ C(52, 5)$. $C(13, 5)$ waits in Y while
+$C(13, 5)$. So the chance of a hand of five hearts is $C(13, 5) ÷ C(52, 5)$. $C(13, 5)$ waits on the stack while
 $C(52, 5)$ is worked out:
 
 ```keys H01
@@ -160,7 +160,7 @@ per play comes out close to the 17 cents lost. The chance of a six is fair, 1 in
 player is the payout. A fair game would pay 6 dollars on a six, and its expected value would be 0. A
 game of pure chance run to make money from its players' bets has to take in more than it pays out, so
 its expected value for the player is below 0: that is what "the odds are against you" means. In total,
-what the people who run it take in, before their own costs, is what the players lose. People play
+what the people who run it keep after paying the prizes, before their own costs, is what the players lose. People play
 anyway because one play buys a chance at a prize; the expected value is what that chance costs, on
 average, every time.
 
@@ -191,7 +191,7 @@ the POW menu, blue above yˣ (fn-02). And 1 more is a die's face, 1 to 6. Carryi
 X shows a whole number from 1 to 6. Press GOLD RAND and then 6 × BLUE POW IP 1 + again, as many times as
 you like, and keep a tally: over many rolls, each face comes up about one time in six. Play the game
 of the last section with it, counting 5 dollars for each six and 1 dollar paid each time, and watch
-the total drift down.
+the total drift down over many plays, though a short run can end ahead.
 
 The numbers are not truly random: the calculator works each one out from a hidden number it keeps and
 moves on every time. SEED, blue above −, sets that hidden number from X. The same seed gives the same
