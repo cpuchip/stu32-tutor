@@ -88,7 +88,8 @@ $(d(1 + h) − d(1)) ÷ h$. Then make $h$ smaller and smaller, from both sides, 
 and see what number the averages close in on. That limit is the rate of change at an instant, or at a
 point when $x$ is not a time: here, the ball's speed at that moment.
 
-Program D works the average out for any $h$. With $h$ in X, it keeps $h$ in H, adds 1, squares, doubles to get
+Program D works the average out for the $h$ you give it, any $h$ but 0. (Far too small an $h$ goes wrong,
+as you will see below.) With $h$ in X, it keeps $h$ in H, adds 1, squares, doubles to get
 $d(1 + h) = 2(1 + h)^{2}$, takes away $d(1) = 2$, recalls $h$ and divides. First GOLD GTO . . (fn-03) moves to the
 top of program memory, so that D cannot land inside a program left stopped. D is on the yˣ key and H on
 RCL. (If you have entered D before, the calculator refuses a second LBL D, as fn-01 showed; it is
@@ -176,7 +177,7 @@ The digits have started to run out, too far down to see. Carrying on, $h = 10^{-
 1 E 34 +/− XEQ D ENTER
 ```
 
-X shows <disp v="D05" m="33s,35s">0.0000</disp><disp v="D05" m="STU">≈0.0000</disp>. Near 1, 34 digits step by $10^{-33}$, and a sum that falls between two
+X shows <disp v="D05" m="33s,35s">0.0000</disp><disp v="D05" m="STU">≈0.0000</disp>. Just above 1, 34 digits step by $10^{-33}$, and a sum that falls between two
 steps is rounded to the nearer one. $1 + 10^{-34}$ is less than halfway to the next step, so it rounds to
 1, as in the last lesson; $d(1 + h)$ is then exactly $d(1)$, and their difference is 0. Carrying on, $h = 6 × 10^{-34}$:
 
@@ -193,7 +194,7 @@ else matters: $d(1 + 10^{-33}) − d(1)$ is $4 × 10^{-33}$ (the square drops on
 $4 × 10^{-33} ÷ (6 × 10^{-34})$ is $40 ÷ 6$. The
 subtraction lost nothing itself; what it did was leave only the one digit in which the two values
 differ, so the small rounding of $1 + h$ became the whole answer. A subtraction of two nearly equal
-numbers, which leaves only the digits where they differ so that any earlier rounding becomes all of the
+numbers, which leaves only the digits where they differ so that any earlier rounding becomes a much larger part of the
 result, is called cancellation. So on the calculator, make $h$ small enough to see the limit, and
 no smaller. Here 0.001 already suggested 4.
 
@@ -266,7 +267,7 @@ topics: instant-rate
 answer: type
 calculator: no
 working: none
-slip: LM2M3A | the last average | Each is nearer 6, and none stops short of it: the rate at 3 is the limit, 6.
+slip: LM2M3A | the last average | Each is nearer 6, and a smaller step comes nearer still: the rate at 3 is the limit, 6.
 ```
 
 ```item LM2M4
