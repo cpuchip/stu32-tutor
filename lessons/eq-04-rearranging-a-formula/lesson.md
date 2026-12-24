@@ -20,7 +20,7 @@ In an electric circuit, the voltage, $V$, the current, $I$, and the resistance, 
 V = I × R
 ```
 
-Rearranged for $R$, it says how to find the resistance from any voltage and any current.
+Rearranged for $R$, it says how to find the resistance from any voltage and any current but 0.
 
 ## From before
 
@@ -90,11 +90,11 @@ The screen shows <disp v="C02" kind="message">R=V÷I</disp>, the rule found by h
 ```
 
 The screen shows <disp v="C03" kind="message">I≠0</disp>: $I$ is not 0. The answer holds only where that is
-true. Each row after the answer is a condition like this one.
+true. This row is a condition, not another answer.
 
 ## Checking the rule
 
-The report's answer can check itself. C closes the report, and C again closes the list. Store the
+The report's answer can be checked against the one worked by hand. C closes the report, and C again closes the list. Store the
 numbers from before:
 
 ```keys K01 after=C03
@@ -193,7 +193,7 @@ EVAL
 
 X shows <disp v="F03">≈100.0000</disp>. By hand, $(212 − 32) ÷ 1.8 = 180 ÷ 1.8 = 100$: the boiling point of
 water, both ways. Two answers that look different can be one rule. Putting the same numbers into both is a
-quick way to see it.
+quick check: if the results differ by more than rounding, the rules differ. One match is not proof. The algebra above is.
 
 ## When Casimir says no
 
