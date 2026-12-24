@@ -23,7 +23,8 @@ BLUE MODE {mode} GOLD DISP FIX 2
 ```
 
 Each variable's letter is printed small at the lower right of a key. After STO, RCL or VIEW, the
-calculator waits for a variable, and the next key you press means only its letter. Some letters
+calculator waits for a variable, and the next key you press means its letter (after STO or RCL,
++, −, × and ÷ keep their own meaning, as you will see). Some letters
 sit on keys that usually do something else: W is on the 5 key, L on TAN, and G on STO itself. So
 STO G is STO pressed twice.
 
