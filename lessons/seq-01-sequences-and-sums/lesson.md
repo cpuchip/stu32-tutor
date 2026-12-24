@@ -154,8 +154,8 @@ GOLD LBL W RCL I BLUE POW IP 2 × 18 + STO + T BLUE ISG I GOLD GTO W ENTER RCL T
 ```
 
 The X line shows <disp v="P01B" kind="program">W012 RTN</disp>: W's twelfth line. If it shows another
-number, a key was missed or doubled; step back with ← and fix the line. Turn program entry
-off and run it:
+number, a key was missed or doubled. Each ← deletes the line showing, so press it back to the slip, then type
+the rest again from there. Turn program entry off and run it:
 
 ```keys P01 after=P01B
 GOLD PRGM PRGM
