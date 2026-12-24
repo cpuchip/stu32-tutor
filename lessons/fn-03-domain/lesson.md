@@ -99,7 +99,7 @@ all numbers except 0.
 
 ```why
 ask: Why can no number stand for $1 ÷ 0$, not even a very large one?
-because: A very large number times 0 is still 0, never 1. And 1 divided by numbers closer and closer to 0 grows without end, so there is no number for it to settle on.
+because: A very large number times 0 is still 0, never 1. And 1 divided by positive numbers closer and closer to 0 grows without end, so there is no number for it to settle on.
 ```
 
 Press C to clear the message:
@@ -230,7 +230,7 @@ The X line shows <disp v="S08" kind="program">PRGM TOP</disp>. Turn program entr
 GOLD PRGM PRGM
 ```
 
-So before you key in a new program after an error, press GOLD GTO . . first. (Running any program to
+So before you key in a new program after an error, press C to clear the message, then GOLD GTO . . first. (Running any program to
 its end does the same: the pointer goes back to the top when a program finishes.)
 
 ## Exercises
@@ -279,7 +279,12 @@ its end does the same: the pointer goes back to the top when a program finishes.
    ```
 
    X shows <disp v="E03B">-0.0100</disp>: $1.99 − 2$, the negative number the square root refused. S
-   is stopped at its √x again, so press GOLD GTO . . before you key in a new program.
+   is stopped at its √x again, so press GOLD GTO . . before you key in a new program, now that C has cleared the
+   message:
+
+   ```keys E03C after=E03B
+   GOLD GTO . .
+   ```
 
 ## Mixed review
 
@@ -297,7 +302,7 @@ prompt: Work out $2^{-1} + 2^{0}$.
 topics: neg-frac-powers
 answer: type
 calculator: no
-slip: FN3M2A | read the powers as numbers to add | $2^{-1}$ is $1 ÷ 2$, and any number to the power 0 is 1.
+slip: FN3M2A | read the powers as numbers to add | $2^{-1}$ is $1 ÷ 2$, and any number but 0, to the power 0, is 1.
 ```
 
 ```item FN3M3
