@@ -81,7 +81,7 @@ two angles between them on one side add to less than 180°, those two lines meet
 it he proved that corresponding angles are equal (his Book I, proposition 29).
 Corresponding angles are equal when the lines are parallel.
 
-So at every crossing on the coast road the angles are the same. The road meets Harbour Street at
+So wherever the coast road crosses a street parallel to Harbour Street, the angles are the same. The road meets Harbour Street at
 $q = 65°$, so $u = 65°$ too. The angle beside $q$ on the straight street, $p$, is $180 − 65$:
 
 ```keys A01 entry=alg
@@ -114,7 +114,7 @@ because: At each crossing the angles are that one and the angle beside it on a s
 ```
 
 ```item PA1T1
-prompt: A street parallel to Harbour Street meets the coast road at 48°, in the same place as $q$. What is the angle in the place of $p$, beside it?
+prompt: Another straight road crosses the same two streets. It meets Harbour Street at 48°, in the same place as $q$. What is the angle in the place of $p$, beside it?
 twin: A01
 topics: corresponding-angles
 answer: type
@@ -131,8 +131,8 @@ since parallel streets would make the same angle, and the two streets will meet 
 
 ## Alternate angles
 
-The angles between the two streets, on opposite sides of the road, are called alternate: $s$ and $u$,
-and $r$ and $t$. They are equal too, and now there is a reason, made of two steps already known:
+Two angles between the streets, one at each crossing and on opposite sides of the road, are called
+alternate: $s$ and $u$, and $r$ and $t$. They are equal too, and now there is a reason, made of two steps already known:
 - First, $s = q$, because they are vertically opposite.
 - Then $q = u$, because they are corresponding.
 - So $s = u$. In the same way, $r = t$.
