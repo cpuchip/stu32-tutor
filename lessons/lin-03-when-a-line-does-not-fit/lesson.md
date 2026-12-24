@@ -9,7 +9,8 @@ display: FIX 4
 
 # When a line does not fit
 
-The calculator finds the best line for any data you give it, even data no line suits. $r$, from
+The calculator finds the best line for any data with at least two different $x$ values, even data no
+line suits. $r$, from
 lin-02, measures one thing only: how well a sloping line fits. Given points that follow a rule
 exactly, the table of $q$ from fn-02, $r$ finds no sloping line in them. Then come points on one sloping
 line, points on a flat line, and points a line fits well by $r$ but describes badly.
@@ -80,9 +81,8 @@ BLUE L.R. b
 
 X shows <disp v="Q04">1.0000</disp>. The best line is flat, $y = 1$, and 1 is the average of the five
 values: $(3 + 0 − 1 + 0 + 3) ÷ 5$. The points mirror each other about $x = 2$: the left half falls just
-as the right half rises. Tilting the line up would bring it nearer the right half exactly as much as
-it took it away from the left half, and tilting it down the same the other way, so the best line
-does not tilt. It lies flat, and fits neither half. Ask it for $x = 2$:
+as the right half rises. Tilt the line about $x = 2$, up or down, and for each pair of mirror points the two
+squared distances add up to more than before. So the best line does not tilt. It lies flat, and fits neither half. Ask it for $x = 2$:
 
 ```keys Q05 after=Q04
 2 BLUE L.R. ŷ
