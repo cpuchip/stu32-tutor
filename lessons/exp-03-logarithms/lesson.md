@@ -56,8 +56,8 @@ X shows <disp v="L01">3.0000</disp>. Most numbers are not whole powers of 10. Th
 2 GOLD LOG
 ```
 
-X shows <disp v="L02" m="33s,35s">0.3010</disp><disp v="L02" m="STU">≈0.3010</disp>, rounded to four places: 10 to the power 0.30102999…, all 34
-digits of it, is 2. 10ˣ from num-03 (gold above eˣ) raises 10 to the power in X, so it undoes LOG.
+X shows <disp v="L02" m="33s,35s">0.3010</disp><disp v="L02" m="STU">≈0.3010</disp>, rounded to four places: 10 to the power 0.30102999… is 2, and
+the calculator keeps 34 digits of it. 10ˣ from num-03 (gold above eˣ) raises 10 to the power in X, so it undoes LOG.
 Carry on, with the full value still in X:
 
 ```keys L03 after=L02
