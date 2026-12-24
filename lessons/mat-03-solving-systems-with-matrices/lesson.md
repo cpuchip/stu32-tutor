@@ -224,8 +224,8 @@ So the two ranks decide every system:
 - If the ranks are equal but smaller than the number of unknowns, there are endlessly many.
 
 ```why
-ask: Why does a rank equal to the number of unknowns give one solution?
-because: Row reduction then leaves a row for each unknown, and the other unknowns are gone from that row. So each row gives one unknown its value.
+ask: Why do two equal ranks, as big as the number of unknowns, give one solution?
+because: Row reduction then leaves a row for each unknown, and the other unknowns are gone from that row. So each of those rows gives one unknown its value, and with equal ranks no row says something impossible.
 ```
 
 ## Exercises
