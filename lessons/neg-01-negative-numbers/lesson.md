@@ -116,7 +116,7 @@ into that same number. The mistake is typing 8, +/−, then 5:
 ```
 
 The screen shows <disp v="S01">-85.0000</disp>: not −8 and 5, but one number, −85. To get −8 and then 5,
-finish the −8 first, with an operation key (as in the example above) or, in RPN, with ENTER.
+finish the −8 first, <entry e="alg">with an operation key.</entry><entry e="rpn">with ENTER.</entry>
 
 ```why
 ask: Why did the screen show −85, not −8 and 5?
