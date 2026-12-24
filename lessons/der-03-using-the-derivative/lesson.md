@@ -190,7 +190,7 @@ SOLVE, so it too is a very close number, not a rule:</mode>
 
 <mode m="STU">The readout shows <disp v="G03" kind="readout">EXTRM: 2.0000</disp>, and the trace has moved
 to it. Carrying on, SLOPE gives the slope at the trace. It works it out from the heights just either
-side, the way program V's averages did, so in general it too is a very close number. (On a parabola
+side, where program V used the point and one side, so in general it too is a very close number. (On a parabola
 the average from the two sides is exactly the slope, so here it is exact.)</mode>
 
 ```keys G04 after=G03 mode=STU
