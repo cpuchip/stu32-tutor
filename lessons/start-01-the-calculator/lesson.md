@@ -89,8 +89,8 @@ The bakery has 100 boxes, and each of the 24 pies takes one. How many boxes are 
 $100 − 24 = 76$. This time the last answer comes second.
 <entry e="alg">Pressing − first would start the line with ANS and work out $24 − 100$. Instead type 100,
 then −, then ANS. In ALG, the key with LASTx printed in gold above ENTER types ANS:</entry>
-<entry e="rpn">Type 100. Now 100 is in X and 24 is in Y. − takes X away from Y, which would work out
-$24 − 100$, so first the x↔y key swaps X and Y:</entry>
+<entry e="rpn">When you type 100, it goes in X and 24 moves up to Y. − takes X away from Y, which would work out
+$24 − 100$, so the x↔y key swaps X and Y first. Here are all the keys:</entry>
 
 ```keys C03 entry=alg after=C02
 100 − GOLD LASTx ENTER
@@ -140,7 +140,7 @@ BLUE →FRAC
 
 The screen shows <disp v="F02">2 1/2</disp>: a whole number, a space, and then the fraction. The
 fraction is always in its simplest form, the smallest numbers that name it: $\frac{4}{8}$ shows as $\frac{1}{2}$.
-Fraction display stays on until you press BLUE →FRAC again.
+Fraction display stays on until you press BLUE →FRAC again or choose a display format such as FIX 4.
 
 Now share 1 pie equally among 3 people:
 
