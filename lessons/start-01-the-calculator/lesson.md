@@ -23,7 +23,8 @@ ledger by hand, then checks them on the calculator, which is how this course wor
 ## Before you start
 
 Some keys have two more jobs, printed above them in gold and in blue. To use a gold one, press the
-gold key first and then the key it is printed above; blue works the same way. So BLUE MODE means: the
+plain gold key first (at the left edge, beside 4), let go, and then press the key it is printed above.
+Blue works the same way, with the plain blue key just under the gold one. So BLUE MODE means: the
 blue key, then the key with MODE printed above it in blue (that is ENTER).
 
 Some keys open a menu. Its choices appear along the bottom of the screen, and the six blank keys

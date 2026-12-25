@@ -100,8 +100,8 @@ the point are not the remainder: 0.5556 is a part of one box, rounded, and its 5
 ever. <voice v="story">Tobin cannot carry part of a box.</voice><voice v="plain">Only full boxes count here.</voice> Two keys give the whole number of boxes and the remainder,
 both printed on the ÷ key. INT÷, in gold, gives the quotient:
 <entry e="alg">on the algebraic line it types IDIV(, short for whole-number divide, and waits for two
-numbers: the number to divide first, then a comma (gold, above the point key), then the divisor. ▶
-closes the bracket:</entry><entry e="rpn">the number to divide, ENTER, the divisor, then GOLD INT÷:</entry>
+numbers: the number to divide first, then a comma (gold, above the point key), then the divisor. ▶,
+the second soft key under the screen, closes the bracket:</entry><entry e="rpn">the number to divide, ENTER, the divisor, then GOLD INT÷:</entry>
 
 ```keys D02 entry=alg
 GOLD INT÷ 59 GOLD , 9 ▶ ENTER

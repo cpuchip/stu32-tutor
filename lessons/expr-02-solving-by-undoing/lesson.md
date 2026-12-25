@@ -373,7 +373,7 @@ slip: EP2M2A | took away first | Multiplying comes before taking away: $3 × 4$ 
 ```
 
 ```item EP2M3
-prompt: Is $n = 7$ a solution of $3n − 2 = 19$? Put it back: what is $3 × 7 − 2$?
+prompt: To see whether $n = 7$ is a solution of $3n − 2 = 19$, put it back. What is $3 × 7 − 2$?
 operands: 7, 3, 2, 19
 topics: check-by-putting-back
 answer: type

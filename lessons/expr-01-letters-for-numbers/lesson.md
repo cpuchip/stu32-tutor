@@ -89,8 +89,9 @@ $3 × 4 + 5 = 17$.
 ## Letting the calculator hold the number
 
 The calculator can keep a number under a letter. STO stores the number showing, and RCL recalls it.
-After STO or RCL the calculator waits for a letter, and the next key you press means only the letter
-printed small at its lower right. N is on the x↔y key. The calculator's letters do not have to match
+STO and RCL are side by side at the left edge, just above ENTER. After either one the calculator waits
+for a letter, and the next key you press means only the letter printed small at its lower right. N is
+on the x↔y key, beside ENTER. The calculator's letters do not have to match
 the ones on paper, but matching them is easier to follow.
 
 Store 4 under N:
