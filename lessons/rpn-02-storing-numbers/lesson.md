@@ -124,13 +124,13 @@ the last purchase. The view stays until your next key, and that key also does it
 ```
 
 The two exceptions are ← and C (the bottom left key), which only clear the view and change nothing
-else:
+else. Carry on with the 5 still in X: view B again, then press ←:
 
-```keys V06C
-0 STO B 12.5 STO + B 7.25 STO + B 30 STO + B GOLD VIEW B ←
+```keys V06C after=V06B
+GOLD VIEW B ←
 ```
 
-X still holds 30.
+X still holds 5.
 
 ## Using stored numbers more than once
 

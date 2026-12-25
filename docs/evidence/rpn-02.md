@@ -80,3 +80,11 @@ key as an op and the core applies the same rule inside ab_do_arg. Before the fix
 (DIFF: the vector's backspace op had no match on the key path; with the backspace dropped from
 the vector, the state differed instead). tools/trace.c now also wraps ab_view_key and logs a key
 it takes as that key's op; V06C then passes on ops and on state, in both modes.
+
+## V06C, worked in order (2026-12-25)
+
+A walk of the live lesson found B at 99.75 after V06C, not 49.75. V06B ends on a typed 5, still open, and V06C began with
+0: the two joined to 50, and 50 went into B. X still held 30, as the lesson said, so the student run saw nothing. V06C now
+carries on from V06B (VIEW B, then ←; X still holds 5). check.py runs every vector in lesson order as well: of the lessons'
+2,393 blocks, counted in every mode and entry, V06C was the only one wrong. The 5 it now leaves is closed: V07 types 3.5
+after it and gives 42.00.

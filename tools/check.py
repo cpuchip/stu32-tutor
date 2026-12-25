@@ -145,6 +145,8 @@ SHOWS = re.compile(r"\b(shows?|showed|showing|shown|displays?|displayed|screen|r
 FENCE = re.compile(r"^[ \t]*(```|~~~)(.*)$", re.M)
 # A used calculator: every variable A-Z holds 7, RAD, the stack full, lift enabled, LAST x 6.
 DIRTY = " ".join(["RAD"] + [f"7 STO:{v}" for v in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"] + "9 ENTER 8 ENTER 7 ENTER 6 SQRT".split())
+# What a lesson's setup presses after the display setting, and the vector token for it.
+SETUP_EXTRA = {"BLUE →FRAC": "FDISP", "BLUE ∡MODE DEG": "DEG"}
 DEVICE_WIDTH = "w=21"                           # the X line's width on the device (screen.c FMT_WIDTH)
 MAX_EXPECT = 64                                # the runner keeps no more than this per vector
 EM_DASH = ("—", "&mdash;", "&#8212;", "&#x2014;", "&#X2014;")
@@ -1861,6 +1863,58 @@ class Lesson:
             self.bad(f"lesson id {pid} written as a possessive ({pid}'s): the page renders it as a title; "
                      f"write 'the … from {pid}'")
 
+    def vectors_in_order(self, found, byid, md, entry, setup, mode):
+        """Everything a block's vector names, judged by the firmware's own runner with the keys of every block before
+        it pressed first (abacus #31183). The student run compares the stack and what the lesson quotes; a variable
+        left wrong shows in neither: rpn-02's V06C put 50 in B while X still held its 30 (agy-xo #31173)."""
+        blocks = [f for f in found if f[0] in byid]
+        if not blocks:
+            return
+        extra = [tok for keys, tok in SETUP_EXTRA.items() if setup.endswith(keys)]
+        done, prev, lines, bare = [], [], [], set()
+        for bid, _, _, _, _, after in blocks:
+            parts = variant(byid[bid][1], md, False, entry).split(" | ")
+            toks = parts[2].split()
+            n = 3 if entry else 2                       # the mode, the entry and the display setting: the setup's
+            head = toks[:n] + extra
+            if toks[n:n + len(extra)] == extra:
+                n += len(extra)
+            if after and toks[:len(prev)] != prev:
+                self.bad(f"{bid} continues {after}, but its vector does not begin with {after}'s keys ({mode})")
+                return
+            done = (done or head) + toks[len(prev) if after else n:]
+            prev = toks
+            # Errors are counted below, block by block. The equations kept and the program's lines are totals that
+            # rightly grow through a lesson.
+            want = [e for e in parts[3].split() if e != "ERR" and not e.startswith(("%EQN=", "%LINES="))]
+            if not want:
+                bare.add(bid)
+                want = ["X=0"]                          # the runner needs one; what it says of it is not read
+            lines.append(" | ".join([bid, "in order", " ".join(done), " ".join(want)]))
+        r = self.run_vectors(lines)
+        out = r.stdout.splitlines()
+        if not out or " vectors, " not in out[-1]:
+            self.bad(f"the vectors in order did not run in {mode} mode:\n{r.stdout}{r.stderr}")
+            return
+        errors = {}
+        for line in out[:-1]:
+            m = re.match(r"FAIL ([^:]+): (?:(\d+) operation\(s\) returned an error|(.*))$", line)
+            if not m:
+                self.bad(f"the vectors in order say what this check cannot read ({mode}): {line}")
+            elif m.group(2):
+                errors[m.group(1)] = int(m.group(2))
+            elif m.group(1) not in bare:
+                self.bad(f"{m.group(1)}: working through in order, its vector fails: {m.group(3)} ({mode})")
+        before = 0
+        for bid, _, _, _, _, after in blocks:
+            now = errors.get(bid, 0)
+            meant = "ERR" in byid[bid][1][3].split()
+            if now > before and not meant:
+                self.bad(f"{bid}: working through in order, a key is refused that its vector does not expect ({mode})")
+            if meant and not after and now == before:
+                self.bad(f"{bid}: working through in order, the error its vector expects does not come ({mode})")
+            before = now
+
     def check_mode(self, md, entry, meta, body, all_vectors, fmts, settings, setup_t):
         # md is the mode; `mode` names the mode and entry in messages ("33s", or "STU alg").
         mode = md if entry is None else f"{md} {entry}"
@@ -2195,6 +2249,12 @@ class Lesson:
                 seq_graph[p[1]] = dict(zip(GRAPH_KINDS, p[2:8]))
         if r.returncode != 0:
             self.bad(f"a student working through in {mode} mode cannot press the keys in order: {r.stdout.strip()}")
+        # A block that starts typing while the block before it left a number open joins the two: 5 and then 0 is 50.
+        for (pid, _, _, _, _, _), (bid, own, _, _, _, after) in zip(found, found[1:]):
+            if not after and types_on(seq_x.get(pid, ("", "")), seq_y.get(pid, ("", "")), own):
+                self.bad(f"{bid} starts by typing {own.split()[0]}, but {pid} ends with a number still open: "
+                         f"worked in order, the two join ({mode})")
+        self.vectors_in_order(found, byid, md, entry, setup, mode)
         # Every example's exact X, Y, Z and T expectations, not only the quoted displays: the
         # prose says "X holds 23" and "Y holds 2" too.
         for bid, _, _, _ in blocks:
@@ -2246,6 +2306,15 @@ class Lesson:
                 elif qkind in ("eqn", "drawn", "value") and vid in seq_drawn:
                     kind, stext, where = "drawn", seq_drawn[vid], "the glass"
                 self.bad(f"{vid}: working through in order, {where} shows '{stext}' ({kind}), the prose '{shown_text}' ({mode})")
+
+
+def types_on(xline, yline, keys):
+    """Would these keys go on typing the number (or the algebraic line) the screen still has open? xline and yline
+    are keyrun's (kind, text) of X's line and the line above it."""
+    first = keys.split()[0] if keys.split() else ""
+    typing = first[:1] in tuple("0123456789.") or first in ("E", "+/−", "←")
+    open_line = yline[0] == "eqn" and yline[1].endswith("_") and yline[1].strip() != "_"
+    return typing and (xline[0] == "entry" or open_line)
 
 
 def level_same(got, want):

@@ -279,6 +279,10 @@ GREENS = [
 
 # Controls that need a lesson's own content (rpn-02's VIEW line). A lesson not named here gets the
 # lists above, which are anchored on rpn-01.
+V06C_PLANT = [
+    ("lesson.md", "```keys V06C after=V06B\nGOLD VIEW B ←\n```\n\nX still holds 5.",
+     "```keys V06C\n0 STO B 12.5 STO + B 7.25 STO + B 30 STO + B GOLD VIEW B ←\n```\n\nX still holds 30."),
+    ("vectors.txt", "VIEW:B 5 VIEW:B BKSP | X=5 Y=30 @B=49.75", "VIEW:B BKSP | X=30 @B=49.75")]
 CONTROLS_FOR = {
     "rpn-02-storing-numbers": [
         ("a quoted VIEW line the screen does not show", "lesson.md", 'kind="view">B=49.75<', 'kind="view">B=49.70<', {},
@@ -291,6 +295,18 @@ CONTROLS_FOR = {
          {}, "D-V01: the prose shows '0.0825'"),
         ("a variable key that is not the letter's", "lesson.md", "0.0825 STO A 40 RCL × A\n", "0.0825 STO A 40 RCL × B\n", {},
          "V03: printed keys and vector disagree in 33s mode: DIFF"),
+        # The lesson as it was until 2026-12-25 (agy-xo #31173): V06B's open 5 and V06C's 0 made 50, stored in B, while
+        # X still held its 30. Red for the variable, and for the open number even when no vector names the variable.
+        ("a variable left wrong only when the lesson is worked in order", V06C_PLANT, None, None, {},
+         "V06C: working through in order, its vector fails: expected @B=49.75"),
+        ("a block that types on into the number the block before left open", [(f, a, b.replace("BKSP | X=30 @B=49.75", "BKSP | X=30"))
+         for f, a, b in V06C_PLANT], None, None, {}, "V06C starts by typing 0, but V06B ends with a number still open"),
+        # no number open: V06B adds to a B it never set to 0, right from a fresh start (B empty), wrong after V06
+        ("a sum that leans on an empty variable, in order", [("lesson.md", "```keys V06B\n0 STO B 12.5", "```keys V06B\n12.5"),
+         ("vectors.txt", "the stack lifts | MODE33 FIX2 0 STO:B 12.5", "the stack lifts | MODE33 FIX2 12.5"),
+         ("vectors.txt", "clears the view (33s manual p.3-3; abacus #4268) | MODE33 FIX2 0 STO:B 12.5",
+          "clears the view (33s manual p.3-3; abacus #4268) | MODE33 FIX2 12.5")], None, None, {},
+         "V06B: working through in order, its vector fails: expected @B=49.75"),
     ],
 }
 CONTROLS_FOR["rpn-03-the-display"] = [

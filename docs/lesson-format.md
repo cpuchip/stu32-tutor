@@ -754,6 +754,11 @@ step below runs once per mode and entry), on that mode's view of it (its blocks,
    an example inherits from the one before it: a display setting, Fraction display, a number still
    being typed. (It found five such breaks in four lessons the first time it ran, three of them
    already accepted.)
+   Two more, since the walk of 2026-12-25 found B holding 99.75 in rpn-02 where the lesson said 49.75, with X as
+   promised. Each block's vector is also run by the firmware's own runner with the keys of every block before it
+   pressed first, so everything the vector names must hold in order: a variable, a message, an error that comes or
+   does not (only the count of equations kept and of program lines may grow). And a block may not start with a key
+   that types on (a digit, the point, E, +/−, ←) while the block before it leaves a number open: 5 and then 0 is 50.
 6. In Fraction display, a display vector's trailing indicator (` v` below, ` ^` above) must match
    the device's status band arrow (▼, ▲), and an exact fraction must show no arrow.
 7. No em-dash in lesson.md, as a character or an HTML entity, front matter included. A fence that
