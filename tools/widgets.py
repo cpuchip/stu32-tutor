@@ -622,6 +622,9 @@ def grid_rule(params, shows, ctx=None):
         out.append("two points with the same letter or in the same place")
     if params.get("labels") == "names" and len(letters) < len(pts):
         out.append("labels: names, and a point with no letter")
+    if params.get("labels") == "names":     # a pair left to read must be readable: both numbers on grid lines (primer #32426)
+        out += [f"labels: names, and {n} {point_text(x, y)} lies between the grid's lines, where nobody can read it"
+                for n, x, y in pts if n and v[2] > 0 and v[5] > 0 and (x % v[2] or y % v[5])]
     if params.get("labels") == "dots" and letters:
         out.append(f"labels: dots prints no letter, so {letters[0]} would be lost")
     if lines and "names" in params and len(set(params["names"].split())) != len(lines):
@@ -636,11 +639,13 @@ def grid_rule(params, shows, ctx=None):
                 out.append("meet: shown, and the lines meet nowhere on the grid")
             elif None in (grid_number(meet[0]), grid_number(meet[1])):
                 out.append("meet: shown, at a place that needs more than one decimal")
-        elif meet and params.get("labels") in ("pairs", "dots") and meet in [p[1:] for p in pts]:
+        elif meet and meet in [p[1:] for p in pts]:        # whatever its label: a letter marks the spot too (primer #32426)
             out.append("meet: hidden, and a point gives the meeting place away")
     out += [f"the line {a} {b} has fewer than two whole points on the grid that the words can name" for a, b in lines
             if len(grid_whole_points((a, b), box, meet)) < 2]
     if params.get("drag") == "on":
+        if params.get("labels") != "pairs":                 # its words say where the point is as it moves (primer #32426)
+            out.append(f"drag: on takes labels: pairs, not {params.get('labels')!r}")
         if len(pts) != 1 or lines:
             out.append("drag: on moves one point, alone on its grid")
         elif not all(-6 <= c <= 6 for c in pts[0][1:]):
@@ -1342,6 +1347,10 @@ def selftest():
         ("a meeting place in thirds", price.replace("4 6, 2 14", "3 6, 0 10"), "more than one decimal"),
         ("a hidden meeting place in a shows line", hide.replace("drag: off", "drag: off\nshows: meet | (4, 22)"), "it prints no meet"),
         ("a hidden meeting place given away by a point", hide.replace("lines:", "points: M 4 22\nlabels: pairs\nlines:"), "gives the meeting place away"),
+        ("a hidden meeting place marked by a letter", hide.replace("lines:", "points: M 4 22\nlabels: names\nlines:"), "gives the meeting place away"),
+        ("a point to read that lies between the grid's lines", price.replace("lines: 4 6, 2 14\nnames: first second\nmeet: shown", "points: A 3 7\nlabels: names")
+         .replace("shows: meet | (4, 22)\n", ""), "lies between the grid's lines"),
+        ("a dragged point whose pair is hidden", move.replace("labels: pairs", "labels: names"), "drag: on takes labels: pairs"),
         ("a still grid that shows a moving point", town.replace("drag: off", "drag: off\nshows: point | (3, 2)"), "it prints no point"),
         ("a dragged point with company", move.replace("P 3 2", "P 3 2, Q 1 1"), "alone on its grid"),
         ("a dragged point that opens outside its reach", move.replace("xhi: 6", "xhi: 8").replace("P 3 2", "P 7 2").replace("(3, 2)", "(7, 2)"),

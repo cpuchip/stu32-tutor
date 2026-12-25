@@ -171,11 +171,11 @@ grid | param | ylo | number -100 0 | its lower end
 grid | param | yhi | number 0 100 | its upper end; at most 16 steps from the lower end
 grid | param | ystep | number 1 50 | the numbers between two grid lines
 grid | param | points | points 7 | up to seven points, each a capital letter or a dot for no letter, then across and up, as A 3 2, B -4 1; may be left out
-grid | param | labels | one-of pairs names dots | pairs: each point's pair is printed beside it; names: its letter only, and the pair is given nowhere; dots: a bare dot, its pair only in the words; given exactly when there are points
+grid | param | labels | one-of pairs names dots | pairs: each point's pair is printed beside it; names: its letter only, and the pair is given nowhere, so both its numbers lie on grid lines; dots: a bare dot, its pair only in the words; given exactly when there are points
 grid | param | lines | lines 2 | one or two lines y = a x + b, each as a b in whole numbers, as 4 6, 2 14; may be left out
 grid | param | names | words | one word for each line, printed beside it, as first second; given exactly when there are lines
 grid | param | meet | one-of shown hidden | shown: the place where the two lines meet is marked and its pair printed; hidden: neither; given exactly when there are two lines
-grid | param | drag | one-of off on | on: the one point moves on whole numbers from -6 to 6, by drag, by arrow keys and by buttons
+grid | param | drag | one-of off on | on: the one point, with labels pairs, moves on whole numbers from -6 to 6, by drag, by arrow keys and by buttons
 grid | shows | point | with drag on, the point's pair with the lesson's minus, as (−4, 1)
 grid | shows | meet | with meet shown, the pair where the lines meet, as (4, 22) or (2.5, 6)
 grid | control | x | number -6 6 | the point moves across
