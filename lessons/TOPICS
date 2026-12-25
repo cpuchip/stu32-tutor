@@ -503,6 +503,11 @@ minus-bracket | A minus sign before brackets: 10 − 2(x − 3) | sol-02 | A min
 no-solution | Equations with no solution, or with every number | sol-02 | No number, or every number
 answer-zero | An equation whose solution is 0 | sol-02 | When the answer is 0
 
+# sol-03 Fractions in an equation (pre-algebra unit 9)
+clear-fractions | Every part times the least common multiple of the bottoms | sol-03 | Clearing the fractions
+fractions-both-sides | Fractions with the letter on both sides | sol-03 | With the letter on both sides
+clear-decimals | Decimals in an equation: every part times 10 or 100 | sol-03 | Decimals
+
 # angle-01 Points, lines and angles (geometry unit 1)
 point-line | Points, lines, segments and rays | angle-01 | Points and lines
 angle | An angle: two rays from one point, and the turn between them | angle-01 | Angles

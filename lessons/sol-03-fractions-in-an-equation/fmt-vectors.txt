@@ -1,0 +1,13 @@
+# sol-03 display vectors: D-ID is what X shows after vector ID, the same in both entries (a trailing v is the arrow ▼).
+D-A01 | after A01 | 24 | FIX 4 | w=21 | 24.0000
+D-A02 | after A02 | 14 | FIX 4 | w=21 | 14.0000
+D-A03 | after A03 | 1.166666666666666666666666666666667 | FIX 4 | w=21 | 1.1667
+D-B01 | after B01 | 20 | FIX 4 | w=21 | 20.0000
+D-B02 | after B02 | 4 | FIX 4 | w=21 | 4.0000
+D-B03 | after B03 | 4 | FIX 4 | w=21 | 4.0000
+D-C01 | after C01 | 3.7 | FIX 4 | w=21 | 3.7000
+D-E01 | after E01 | 15 | FIX 4 | w=21 | 15.0000
+D-E02 | after E02 | 6 | FIX 4 | w=21 | 6.0000
+D-E02B | after E02B | 6 | FIX 4 | w=21 | 6.0000
+D-E03 | after E03 | 2.1 | FIX 4 | w=21 | 2.1000
+D-E04 | after E04 | 5 | FIX 4 | w=21 | 5.0000

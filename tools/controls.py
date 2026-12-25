@@ -1376,6 +1376,13 @@ CONTROLS_FOR["sol-02-brackets-in-an-equation"] = [
     ("an equation with no solution quoted with two equal sides", "lesson.md", '<disp v="G03">25.0000<', '<disp v="G03">23.0000<', {},
      "D-G03: the prose shows '23.0000'"),
 ]
+CONTROLS_FOR["sol-03-fractions-in-an-equation"] = [
+    ("x ÷ 4 keyed as x ÷ 3 again", "lesson.md", "```keys A02 entry=rpn after=A01\nRCL X 3 ÷ RCL X 4 ÷ +\n", "```keys A02 entry=rpn after=A01\nRCL X 3 ÷ RCL X 3 ÷ +\n", {},
+     "A02: printed keys and vector disagree in STU rpn mode"),
+    ("the wrong x = 2 quoted as if it fitted", "lesson.md", '<disp v="A03" e="alg">1.1667<', '<disp v="A03" e="alg">14.0000<', {}, "D-A03: the prose shows '14.0000'"),
+    ("the 6 left out of the check", "lesson.md", "```keys B02 entry=alg after=B01\nRCL X ÷ 2 − 6 ENTER\n", "```keys B02 entry=alg after=B01\nRCL X ÷ 2 ENTER\n", {},
+     "B02: printed keys and vector disagree in STU alg mode"),
+]
 CONTROLS_FOR["angle-01-points-lines-and-angles"] = [
     ("the wrong scale's reading quoted as the angle", "lesson.md", '<disp v="P01">130.0000<', '<disp v="P01">50.0000<', {},
      "D-P01: the prose shows '50.0000'"),
