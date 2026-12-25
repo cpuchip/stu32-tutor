@@ -949,11 +949,12 @@ def check_key_places(body, keys):
     # (every fence matched whole, so that a why block's end is never read as the start of the next)
     body = re.sub(r"(?ms)^[ \t]*```(\w*)(.*?)^[ \t]*```", lambda m: m[2] if m[1] in ("why", "item") else " ", body)
     text = " ".join(re.sub(f"<[^>]*>|[{MATHS_KEEP}{MATHS_END}]", " ", body).split())
+    low = {f.lower(): k for f, k in keys.items()}       # "above the sin key" is the SIN key
     face = "|".join(map(re.escape, sorted(list(keys) + ["decimal point", "point"], key=len, reverse=True)))
     out = []
     for s in re.split(r"(?<=[.:?!])\s+(?=[(A-Z%∡→])", text):
         for m in re.finditer(rf"(?:\b(gold|blue)\b,? )?(?:above|then) (?:the )?({face})(?= key\b)", s, re.I):
-            k = keys["." if m[2].lower().endswith("point") else m[2]]
+            k = low["." if m[2].lower().endswith("point") else m[2].lower()]
             if m[0].lower().startswith("then") or re.search(r"\bpress $", s[:m.start()], re.I):
                 continue                                # "then the 3 key", "Press blue, then the point key": a key to press, not a place
             want = [k.get(c) for c in ([m[1].lower()] if m[1] else ["gold", "blue"]) if k.get(c)]
