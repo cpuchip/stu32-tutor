@@ -18,6 +18,7 @@ import math
 import os
 import re
 import sys
+from fractions import Fraction
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import exprs  # noqa: E402  (T249 batch 1: a widget's function of x)
@@ -511,6 +512,150 @@ def point_text(x, y):
     return f"({signed(x)}, {signed(y)})"
 
 
+# grid (pre-algebra unit 10, abacus #32419): points and straight lines on two axes.
+def grid_points(text):
+    """[(letter or "", across, up)] from `A 3 2, B -4 1, . 0 5`, or None if it is not in that form."""
+    out = []
+    for part in text.split(","):
+        m = re.fullmatch(r"\s*([A-Z]|\.) (-?\d+) (-?\d+)\s*", part)
+        if not m:
+            return None
+        out.append((m.group(1).strip("."), int(m.group(2)), int(m.group(3))))
+    return out
+
+
+def grid_lines(text):
+    """[(a, b)] for y = a x + b from `4 6, 2 14`, or None if it is not in that form."""
+    out = []
+    for part in text.split(","):
+        m = re.fullmatch(r"\s*(-?\d+) (-?\d+)\s*", part)
+        if not m:
+            return None
+        out.append((int(m.group(1)), int(m.group(2))))
+    return out
+
+
+def grid_meet(lines):
+    """Where two lines meet, exactly, or None if they never do (or are one line drawn twice)."""
+    (a, b), (c, d) = lines
+    if a == c:
+        return None
+    x = Fraction(d - b, a - c)
+    return x, a * x + b
+
+
+def grid_number(q):
+    """A coordinate as the lesson writes it: a whole number, or one with one decimal place; None if it needs more."""
+    q = Fraction(q)
+    if (q * 10).denominator != 1:
+        return None
+    size = abs(q)
+    text = str(size.numerator) if size.denominator == 1 else f"{size.numerator // size.denominator}.{int(size * 10) % 10}"
+    return ("−" if q < 0 else "") + text
+
+
+def grid_whole_points(line, box, skip=None):
+    """The points of a line inside the grid whose two numbers are whole, left to right, without the one to be skipped."""
+    a, b = line
+    xlo, xhi, ylo, yhi = box
+    return [(x, a * x + b) for x in range(xlo, xhi + 1) if ylo <= a * x + b <= yhi and (x, a * x + b) != skip]
+
+
+def grid_text(params):
+    """The words for a reader who can't see the figure (abacus #32419 b): the axes, the points and the lines. What the
+    drawing leaves for the reader to find (a pair with labels: names, a meeting place with meet: hidden) is not in them."""
+    box = _whole(params, "xlo", "xhi", "ylo", "yhi")
+    pts, lines = grid_points(params["points"]) if "points" in params else [], grid_lines(params["lines"]) if "lines" in params else []
+    out = [f"A grid. Across: {params['across']}, from {signed(box[0])} to {signed(box[1])}. "
+           f"Up: {params['up']}, from {signed(box[2])} to {signed(box[3])}."]
+    if params.get("drag") == "on":
+        out.append(f"One point you can move, now at {point_text(*pts[0][1:])}.")
+    elif params.get("labels") == "names":
+        out += [f"Point {n} is marked; its two numbers are for you to read." for n, x, y in pts]
+    else:
+        out += [f"Point {n} is at {point_text(x, y)}." for n, x, y in pts if n]
+        bare = [point_text(x, y) for n, x, y in pts if not n]
+        if bare:
+            out.append(f"{'A dot' if len(bare) == 1 else 'Dots'} at {', '.join(bare)}.")
+    meet = grid_meet(lines) if len(lines) == 2 else None
+    for i, line in enumerate(lines):
+        ends = grid_whole_points(line, box, meet)
+        out.append(f"A {'dashed' if i else 'solid'} straight line, {params['names'].split()[i]}, through "
+                   f"{point_text(*ends[0])} and {point_text(*ends[-1])}.")
+    if params.get("meet") == "shown":
+        out.append(f"The lines meet at ({grid_number(meet[0])}, {grid_number(meet[1])}).")
+    return " ".join(out)
+
+
+def grid_rule(params, shows, ctx=None):
+    """grid (pre-algebra unit 10, abacus #32419): axes in whole steps that cross at 0, at most 16 steps each way (a phone's
+    width); every point on the grid; each line with two whole points the words can name; two lines that are different, and
+    a meeting place that is printed only where the fence says so. A dragged point stands alone on a grid that holds its
+    whole reach."""
+    v = _whole(params, "xlo", "xhi", "xstep", "ylo", "yhi", "ystep")
+    if v is None:
+        return ["the ends and steps of both axes are whole numbers"]
+    out = []
+    for name, lo, hi, step in (("across", *v[:3]), ("up", *v[3:])):
+        if not lo <= 0 <= hi or lo == hi or step < 1:
+            out.append(f"the axis {name} runs {lo} to {hi} by {step}: it holds 0, and has a length and a step")
+        elif lo % step or hi % step:
+            out.append(f"the axis {name} runs {lo} to {hi}, which are not whole steps of {step} from 0")
+        elif (hi - lo) // step > 16:
+            out.append(f"the axis {name} has {(hi - lo) // step} steps: at most 16")
+    pts = grid_points(params["points"]) if "points" in params else []
+    lines = grid_lines(params["lines"]) if "lines" in params else []
+    if out or pts is None or lines is None:         # a points or lines line in another form is named by its type
+        return out
+    box = (v[0], v[1], v[3], v[4])
+    inside = lambda x, y: box[0] <= x <= box[1] and box[2] <= y <= box[3]
+    if not pts and not lines:
+        out.append("a grid with no points and no lines")
+    if len(pts) > 7 or len(lines) > 2:
+        out.append(f"{len(pts)} points and {len(lines)} lines: at most 7 and 2")
+    for key, there, what in (("labels", bool(pts), "points"), ("names", bool(lines), "lines"), ("meet", len(lines) == 2, "two lines")):
+        if there != (key in params):
+            out.append(f"{key}: is given exactly when there are {what}")
+    out += [f"point {n or '(a dot)'} {point_text(x, y)} is off the grid" for n, x, y in pts if not inside(x, y)]
+    letters = [n for n, x, y in pts if n]
+    if len(set(letters)) < len(letters) or len({p[1:] for p in pts}) < len(pts):
+        out.append("two points with the same letter or in the same place")
+    if params.get("labels") == "names" and len(letters) < len(pts):
+        out.append("labels: names, and a point with no letter")
+    if params.get("labels") == "dots" and letters:
+        out.append(f"labels: dots prints no letter, so {letters[0]} would be lost")
+    if lines and "names" in params and len(set(params["names"].split())) != len(lines):
+        out.append(f"names: is one word for each line, all different ({params['names']!r} for {len(lines)})")
+    meet = None
+    if len(lines) == 2:
+        if lines[0] == lines[1]:
+            out.append("the two lines are one line")
+        meet = grid_meet(lines)
+        if params.get("meet") == "shown":
+            if meet is None or not inside(*meet):
+                out.append("meet: shown, and the lines meet nowhere on the grid")
+            elif None in (grid_number(meet[0]), grid_number(meet[1])):
+                out.append("meet: shown, at a place that needs more than one decimal")
+        elif meet and params.get("labels") in ("pairs", "dots") and meet in [p[1:] for p in pts]:
+            out.append("meet: hidden, and a point gives the meeting place away")
+    out += [f"the line {a} {b} has fewer than two whole points on the grid that the words can name" for a, b in lines
+            if len(grid_whole_points((a, b), box, meet)) < 2]
+    if params.get("drag") == "on":
+        if len(pts) != 1 or lines:
+            out.append("drag: on moves one point, alone on its grid")
+        elif not all(-6 <= c <= 6 for c in pts[0][1:]):
+            out.append(f"the point opens at {point_text(*pts[0][1:])}, outside its controls' reach (-6 to 6)")
+        if v[2] != 1 or v[5] != 1 or not (inside(-6, -6) and inside(6, 6)):
+            out.append("drag: on needs a grid of steps of 1 that holds -6 to 6 both ways")
+    want = {}
+    if params.get("drag") == "on" and pts:
+        want["point"] = point_text(*pts[0][1:])
+    if params.get("meet") == "shown" and meet:
+        want["meet"] = f"({grid_number(meet[0])}, {grid_number(meet[1])})"
+    out += [f"it prints no {k}, so it takes no shows {k}" for k in shows if k not in want]
+    return out + _exact(shows, want)
+
+
 # T249, the first six controls (A222; docs/proposals/2026-12-11-figures-controls.md, abacus #22253). Each widget with
 # control rows has a state function: given its parameters with the controls' values laid over them, (its readouts,
 # what its drawing must show). walk() calls it at every state the controls reach and holds each readout exact, and
@@ -548,7 +693,12 @@ def dice_state(st):
     return {"count": f"{len(cells)} of 36"}, {"cells": [list(c) for c in cells]}
 
 
-STATES = {"protractor": protractor_state, "angle-arms": arms_state, "crossing": crossing_state,
+def grid_state(st):
+    x, y = int(st["x"]), int(st["y"])
+    return {"point": point_text(x, y)}, {"across": x, "up": y}
+
+
+STATES = {"grid": grid_state, "protractor": protractor_state, "angle-arms": arms_state, "crossing": crossing_state,
           "right-triangle": triangle_state, "polar-point": polar_state, "dice-grid": dice_state}
 # A state the controls never stop on: polar-point's O, which has no angle.
 NEVER = {"polar-point": lambda st: int(st["x"]) == 0 and int(st["y"]) == 0}
@@ -556,9 +706,9 @@ EXACT = re.compile(r"(?:−?\d+°|\d+ of 36|\((?:−?\d+), (?:−?\d+)\)|acute|r
 
 
 def controlled(name, params):
-    """Whether a fence's controls apply: polar-point's only with drag: on (its still points stay still), and none on a
+    """Whether a fence's controls apply: polar-point's and grid's only with drag: on (its still points stay still), and none on a
     names-only figure (A226: a still, with no number to read)."""
-    return (name != "polar-point" or params.get("drag") == "on") and params.get("marks") != "names"
+    return (name not in ("polar-point", "grid") or params.get("drag") == "on") and params.get("marks") != "names"
 
 
 def needed(name, params, key):
@@ -567,6 +717,8 @@ def needed(name, params, key):
     if name == "number-line" and params.get("op") == "none" and key in ("start", "step"):
         return False
     if name == "right-triangle" and params.get("marks") == "names" and key in ("hyp", "unit"):
+        return False
+    if name == "grid" and key in ("points", "labels", "lines", "names", "meet"):       # grid_rule says when each is due
         return False
     return True
 
@@ -625,6 +777,14 @@ def second_reading(name, st, shows, drawn):
         if drawn.get("twin") != (st.get("twin") == "atan" and x < 0):
             out.append(f"at ({x}, {y}) the twin is {'drawn' if drawn.get('twin') else 'not drawn'}: it is drawn exactly "
                        f"left of the y axis")
+    elif name == "grid":
+        x, y = int(st["x"]), int(st["y"])
+        read = re.fullmatch(r"\((−?\d+), (−?\d+)\)", shows.get("point", ""))
+        if not read or [int(t.replace("−", "-")) for t in read.groups()] != [x, y]:
+            out.append(f"at {x} across and {y} up the point reads {shows.get('point')!r}: across first, then up, with "
+                       f"the lesson's −")
+        if (drawn.get("across"), drawn.get("up")) != (x, y):
+            out.append(f"at {x} across and {y} up the point is drawn at {drawn.get('across')} across and {drawn.get('up')} up")
     elif name == "dice-grid":
         e = st["event"]
         n = {"double-six": 1, "even-first": 18}.get(e) or (6 - abs(int(e[4:]) - 7) if e.startswith("sum-") else None)
@@ -669,6 +829,18 @@ def export_states(root=ROOT):
     return out
 
 
+def export_texts(root=ROOT):
+    """--texts: every grid in lessons/ with the words its page must give, word for word, for primer's probe (abacus #32419)."""
+    out = []
+    for d in sorted(os.listdir(os.path.join(root, "lessons"))):
+        path = os.path.join(root, "lessons", d, "lesson.md")
+        for wid, name, body in WIDGET.findall(open(path, encoding="utf-8").read()) if os.path.exists(path) else []:
+            if name == "grid":
+                params = {k.strip(): v.strip() for k, _, v in (l.partition(":") for l in body.splitlines()) if k.strip() != "shows"}
+                out.append({"lesson": d, "id": wid, "widget": name, "params": params, "text": grid_text(params)})
+    return out
+
+
 # A widget whose parameters limit each other: its rule, given the block's parameters, its shows: lines and the
 # lesson's context (the display's FIX digits), names what is wrong.
 RULES = {"binary-counter": counter_rule, "secant-tangent": secant_rule, "riemann": riemann_rule,
@@ -676,7 +848,7 @@ RULES = {"binary-counter": counter_rule, "secant-tangent": secant_rule, "riemann
          "fraction-pies": pies_rule, "compounding": compounding_rule, "closing-in": closing_rule,
          "protractor": protractor_rule, "crossing": crossing_rule, "transversal": transversal_rule,
          "right-triangle": triangle_rule, "polar-point": polar_rule, "choice-tree": tree_rule, "dice-grid": dice_rule,
-         "split-angle": split_rule, "factor-tree": factor_rule}
+         "split-angle": split_rule, "factor-tree": factor_rule, "grid": grid_rule}
 # The widgets whose readouts are the calculator's own text, keyed by check.py's widget_keyrun: only they take a
 # mark: line, and check.py holds each readout's XMARK on keyrun to the fence's mark (none when it has no line).
 KEYED = ("secant-tangent", "riemann", "unit-circle", "two-points", "compounding", "closing-in")
@@ -758,7 +930,7 @@ def problems(text, widgets, stars, other_ids=(), keys_ids=(), digits=None, modes
             for k in outside:
                 bad.append(f"widget {wid}: {k} '{params[k]}' is outside its control's reach "
                            f"({' '.join(spec['controls'][k][1])}): the control opens on the lesson's numbers")
-            if not outside and name in STATES and all(k in params for k in spec["params"]):
+            if not outside and name in STATES and all(k in params or not needed(name, params, k) for k in spec["params"]):
                 found = walk(name, params, spec["controls"])
                 bad += [f"widget {wid}: {p}" for p in found[:5]]
         for key, (typ, args) in spec["params"].items():
@@ -791,7 +963,11 @@ def problems(text, widgets, stars, other_ids=(), keys_ids=(), digits=None, modes
                 bad.append(f"widget {wid}: {key} is '{val}', not whole numbers from {args[0]} to {args[1]}")
             elif typ == "words" and not all(re.fullmatch(r"[a-z]+", x) for x in val.split()):
                 bad.append(f"widget {wid}: {key} is '{val}', not lower-case words")
-            elif typ not in ("number", "one-of", "star", "block", "expr", "numbers", "words"):
+            elif typ == "points" and grid_points(val) is None:
+                bad.append(f"widget {wid}: {key} is '{val}', not points in the form A 3 2, B -4 1 (a dot for no letter)")
+            elif typ == "lines" and grid_lines(val) is None:
+                bad.append(f"widget {wid}: {key} is '{val}', not lines in the form 4 6, 2 14 (a and b of y = a x + b)")
+            elif typ not in ("number", "one-of", "star", "block", "expr", "numbers", "words", "points", "lines"):
                 bad.append(f"widget {wid}: {key}'s type '{typ}' in tools/WIDGETS is not one widgets.py checks")
         blocks[wid] = shows
         marks_of[wid] = marks
@@ -1122,6 +1298,58 @@ def selftest():
         ("a numbered triangle with no hypotenuse", tri.replace("hyp: 5\n", ""), "no hyp: line"),
         ("a crossing with no marks line", cross.replace("marks: numbers\n", ""), "no marks: line"),
     ]
+    # grid (pre-algebra unit 10, abacus #32419)
+    town = ("```widget W27 grid\nacross: x\nxlo: -6\nxhi: 6\nxstep: 1\nup: y\nylo: -6\nyhi: 6\nystep: 1\n"
+            "points: A 3 2, B -4 1, C 0 4\nlabels: pairs\ndrag: off\n```\n")
+    move = town.replace("A 3 2, B -4 1, C 0 4", "P 3 2").replace("drag: off", "drag: on\nshows: point | (3, 2)")
+    square = town.replace("ylo: -6\nyhi: 6", "ylo: 0\nyhi: 9").replace("A 3 2, B -4 1, C 0 4\nlabels: pairs",
+                                                                     ". -3 9, . -2 4, . -1 1, . 0 0, . 1 1, . 2 4, . 3 9\nlabels: dots")
+    price = ("```widget W28 grid\nacross: kilometres\nxlo: 0\nxhi: 6\nxstep: 1\nup: coins\nylo: 0\nyhi: 30\nystep: 2\n"
+             "lines: 4 6, 2 14\nnames: first second\nmeet: shown\ndrag: off\nshows: meet | (4, 22)\n```\n")
+    half = price.replace("ystep: 2", "ystep: 5").replace("4 6, 2 14", "2 1, 0 6").replace("(4, 22)", "(2.5, 6)")
+    hide = price.replace("meet: shown", "meet: hidden").replace("shows: meet | (4, 22)\n", "")
+    never = hide.replace("4 6, 2 14", "2 3, 2 5")
+    has_grid = "grid" in widgets
+    greens += [] if not has_grid else [town, move, square, price, half, hide, never, town.replace("labels: pairs", "labels: names"),
+                                       price.replace("lines: 4 6, 2 14\nnames: first second\nmeet: shown", "lines: 4 6\nnames: price")
+                                       .replace("shows: meet | (4, 22)\n", "")]
+    plants += [] if not has_grid else [
+        ("a grid's point with no second number", town.replace("A 3 2", "A 3"), "not points in the form"),
+        ("a grid's point off the whole numbers", town.replace("A 3 2", "A 3.5 2"), "not points in the form"),
+        ("a grid's point off the grid", town.replace("A 3 2", "A 7 2"), "point A (7, 2) is off the grid"),
+        ("two points with one letter", town.replace("B -4 1", "A -4 1"), "the same letter"),
+        ("two points in one place", town.replace("B -4 1", "B 3 2"), "in the same place"),
+        ("eight points", square.replace(". 3 9", ". 3 9, . 5 5"), "8 points"),
+        ("a letter that dots would lose", square.replace(". 0 0", "O 0 0"), "O would be lost"),
+        ("a named point with no letter", town.replace("labels: pairs", "labels: names").replace("C 0 4", ". 0 4"), "a point with no letter"),
+        ("points with no labels line", town.replace("labels: pairs\n", ""), "labels: is given exactly when there are points"),
+        ("an axis that misses 0", town.replace("xlo: -6", "xlo: 1"), "not a number from -100 to 0"),
+        ("an axis of no length", town.replace("ylo: -6\nyhi: 6", "ylo: 0\nyhi: 0"), "it holds 0, and has a length"),
+        ("an axis that ends between its steps", price.replace("yhi: 30\nystep: 2", "yhi: 30\nystep: 4"), "not whole steps of 4"),
+        ("an axis too fine for a phone", price.replace("ystep: 2", "ystep: 1"), "has 30 steps: at most 16"),
+        ("a step that is not whole", price.replace("ystep: 2", "ystep: 2.5"), "are whole numbers"),
+        ("an axis's name with a capital", price.replace("up: coins", "up: Coins"), "not lower-case words"),
+        ("a grid with nothing on it", town.replace("points: A 3 2, B -4 1, C 0 4\nlabels: pairs\n", ""), "no points and no lines"),
+        ("a line with a fraction in its rule", price.replace("4 6, 2 14", "4 6, 2.5 14"), "not lines in the form"),
+        ("three lines", price.replace("4 6, 2 14", "4 6, 2 14, 0 6"), "3 lines: at most 7 and 2"),
+        ("a line off the grid", price.replace("4 6, 2 14", "4 6, 2 40"), "the line 2 40 has fewer than two whole points"),
+        ("one name for two lines", price.replace("names: first second", "names: first"), "one word for each line"),
+        ("one line drawn twice", hide.replace("4 6, 2 14", "4 6, 4 6"), "the two lines are one line"),
+        ("two lines that say nothing of their meeting", hide.replace("meet: hidden\n", ""), "meet: is given exactly when there are two lines"),
+        ("a meeting place shown for lines that never meet", price.replace("4 6, 2 14", "2 3, 2 5"), "meet nowhere on the grid"),
+        ("a meeting place with its two numbers changed round", price.replace("(4, 22)", "(22, 4)"),
+         "shows meet '(22, 4)', but it shows '(4, 22)'"),
+        ("a meeting place in thirds", price.replace("4 6, 2 14", "3 6, 0 10"), "more than one decimal"),
+        ("a hidden meeting place in a shows line", hide.replace("drag: off", "drag: off\nshows: meet | (4, 22)"), "it prints no meet"),
+        ("a hidden meeting place given away by a point", hide.replace("lines:", "points: M 4 22\nlabels: pairs\nlines:"), "gives the meeting place away"),
+        ("a still grid that shows a moving point", town.replace("drag: off", "drag: off\nshows: point | (3, 2)"), "it prints no point"),
+        ("a dragged point with company", move.replace("P 3 2", "P 3 2, Q 1 1"), "alone on its grid"),
+        ("a dragged point that opens outside its reach", move.replace("xhi: 6", "xhi: 8").replace("P 3 2", "P 7 2").replace("(3, 2)", "(7, 2)"),
+         "outside its controls' reach"),
+        ("a dragged point on a grid smaller than its reach", move.replace("xhi: 6", "xhi: 5"), "holds -6 to 6 both ways"),
+        ("a dragged point's pair the wrong way round", move.replace("point | (3, 2)", "point | (2, 3)"),
+         "shows point '(2, 3)', but it shows '(3, 2)'"),
+    ]
     clean = [p for g in greens for p in problems(g, widgets, stars, keys_ids=("S01",), digits=4)]
     ok = not clean
     print(f"{'ok  ' if ok else 'FAIL'} the clean widgets pass" + ("" if ok else f": {clean}"))
@@ -1140,6 +1368,23 @@ def selftest():
     hit = (2, 1) in cells and (1, 2) not in cells
     print(f"{'ok  ' if hit else 'FAIL'} even-first marks (2, 1), the first die even, and not (1, 2)")
     ok &= hit
+    if has_grid:            # the words of a grid: whole, and silent about what the reader is to find
+        words = lambda f: grid_text({k.strip(): v.strip() for k, _, v in (l.partition(":") for l in WIDGET.search(f).group(3).splitlines())
+                                     if k.strip() != "shows"})
+        told = [
+            (words(town), "A grid. Across: x, from −6 to 6. Up: y, from −6 to 6. Point A is at (3, 2). Point B is at (−4, 1). "
+                          "Point C is at (0, 4)."),
+            (words(price), "A grid. Across: kilometres, from 0 to 6. Up: coins, from 0 to 30. A solid straight line, first, through "
+                           "(0, 6) and (6, 30). A dashed straight line, second, through (0, 14) and (6, 26). The lines meet at (4, 22)."),
+            (words(half)[-28:], "The lines meet at (2.5, 6).")]
+        hit = all(a.endswith(b) for a, b in told)
+        print(f"{'ok  ' if hit else 'FAIL'} a grid's words" + ("" if hit else f": {[a for a, b in told if not a.endswith(b)]}"))
+        ok &= hit
+        named, ends = words(town.replace("labels: pairs", "labels: names")), words(hide.replace("xhi: 6", "xhi: 4"))
+        hit = "(" not in named and "Point B is marked" in named and "(4, 22)" not in ends and "(3, 18)" in ends and "meet" not in ends
+        print(f"{'ok  ' if hit else 'FAIL'} a grid's words give away no pair and no meeting place left to find, also where a "
+              f"line ends at it" + ("" if hit else f": {named} / {ends}"))
+        ok &= hit
     red = 0
     for name, text, why in plants:
         got = problems(text, widgets, stars, other_ids=("W01",) if "keys block" in name else (), keys_ids=("S01",),
@@ -1160,10 +1405,12 @@ def walk_selftest(widgets):
     c = {n: widgets[n]["controls"] for n in STATES}
     P = {"protractor": {"angle": "50"}, "angle-arms": {"angle": "40"}, "crossing": {"b": "70"},
          "right-triangle": {"hyp": "5", "angle": "70", "unit": "m", "from": "a"},
-         "polar-point": {"x": "3", "y": "4", "twin": "atan", "drag": "on"}, "dice-grid": {"event": "double-six"}}
+         "polar-point": {"x": "3", "y": "4", "twin": "atan", "drag": "on"}, "dice-grid": {"event": "double-six"},
+         "grid": {"points": "P 3 2", "drag": "on"}}
     ok = True
     sizes = {n: len(reach(c[n], P[n], NEVER.get(n))) for n in STATES}
-    want = {"protractor": 360, "angle-arms": 358, "crossing": 179, "right-triangle": 122, "polar-point": 168, "dice-grid": 13}
+    want = {"protractor": 360, "angle-arms": 358, "crossing": 179, "right-triangle": 122, "polar-point": 168, "dice-grid": 13,
+            "grid": 169}
     hit = sizes == want
     print(f"{'ok  ' if hit else 'FAIL'} the reach: {sizes}" + ("" if hit else f", not {want}"))
     ok &= hit
@@ -1177,7 +1424,7 @@ def walk_selftest(widgets):
     ok &= ends
     clean = [p for n in STATES for p in walk(n, P[n], c[n])]
     hit = not clean
-    print(f"{'ok  ' if hit else 'FAIL'} every state of the six walks clean" + ("" if hit else f": {clean[:3]}"))
+    print(f"{'ok  ' if hit else 'FAIL'} every state of the seven walks clean" + ("" if hit else f": {clean[:3]}"))
     ok &= hit
     at180 = protractor_state({"angle": "180", "flip": "off"})[0]
     hit = at180 == {"angle": "180°", "other": "0°", "kind": "straight"}
@@ -1227,6 +1474,12 @@ def walk_selftest(widgets):
         ("a point with a hyphen for its minus", "polar-point", None,
          mut(polar_state, lambda st: st["x"] == "-2", lambda st: {"point": f"(-2, {signed(int(st['y']))})"}), None,
          "not a hyphen"),
+        ("a grid's point read up first, then across", "grid", None,
+         mut(grid_state, lambda st: True, lambda st: {"point": point_text(int(st["y"]), int(st["x"]))}), None, "across first, then up"),
+        ("a grid's point drawn on the wrong side", "grid", None,
+         mut(grid_state, lambda st: int(st["x"]) < 0, lambda st: {"across": -int(st["x"])}, 1), None, "the point is drawn at"),
+        ("a grid's point with a hyphen for its minus", "grid", None,
+         mut(grid_state, lambda st: st["x"] == "-2", lambda st: {"point": f"(-2, {signed(int(st['y']))})"}), None, "is not exact"),
         ("a sum of 8 counted one short", "dice-grid", None,
          mut(dice_state, lambda st: st["event"] == "sum-8", lambda st: {"count": "4 of 36"}), None,
          "sum-8 reads '4 of 36': it is 5 of 36"),
@@ -1242,6 +1495,11 @@ def walk_selftest(widgets):
 
 
 if __name__ == "__main__":
+    if "--texts" in sys.argv:
+        import json
+        sys.stdout.reconfigure(encoding="utf-8")
+        print(json.dumps(export_texts(), ensure_ascii=False, indent=1))
+        sys.exit(0)
     if "--states" in sys.argv:
         import json
         sys.stdout.reconfigure(encoding="utf-8")

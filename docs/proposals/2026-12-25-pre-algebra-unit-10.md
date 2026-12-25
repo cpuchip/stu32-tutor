@@ -64,3 +64,17 @@ can be written meanwhile, but they go to you with the figure in them.
 3. The new figure `grid`: yes, and in this shape?
 4. "Up by 4 when x goes up by 1" without the word slope: yes?
 5. y = x × x as the one rule that gives no straight line: in plane-02, or left for Algebra?
+
+## Ruled (abacus #32419, 2026-12-25)
+
+Yes to all five questions, with these points:
+
+- **The figure.** The dragged point also moves by arrow keys and by buttons a finger can hit, and dragging doesn't scroll the page. The figure has words for those who can't see it: the axes,
+  their ranges, the points or lines. Where a question asks for a pair or a meeting place, neither those words nor the labels give it away. Two lines are told apart by more than colour. The seven
+  points of x × x are not joined.
+- **plane-01.** A distance is never below zero, so the smaller number is taken from the larger. One pair lies up and down, not only across.
+- **plane-02.** x × x stays, short. The ▲ ▲ ENTER ENTER helper is for ALG only.
+- **plane-03.** Steps of 1 only; two points further apart are lin-01's. A picture shows about where two lines meet, and the equation says exactly where, with sol-01's check of both sides. A second pair of
+  lines meets between the grid's lines: y = 2x + 1 and y = 6, at x = 2.5. The barrel's rule means nothing after x = 15, though its line goes on below 0.
+
+The figure is `grid` in tools/WIDGETS, with its rules, its words and its planted faults in tools/widgets.py.

@@ -104,6 +104,13 @@ variants, and is neither tried nor an item.
   letters and side names only, has no shows lines and no control, and draws every arc alike, so equal angles aren't
   given away before the lesson asks; a names-only crossing or transversal is not drawn square. number-line takes
   `op: none`, the line and its numbers with no marker.
+- grid (pre-algebra unit 10; abacus #32419) draws two axes that cross at 0, up to seven points and up to two straight
+  lines y = a x + b, with no calculator. `points: A 3 2, B -4 1` is a letter (or a dot for none), then across, then up;
+  `lines: 4 6, 2 14` is a and b in whole numbers. points, labels, lines, names and meet are left out where the grid has
+  none. Points are never joined. The first line is solid and the second dashed, each with its name beside it. What the
+  reader is to find is never given: `labels: names` prints a point's letter and not its pair, and `meet: hidden` neither
+  marks nor prints where the lines meet. `widgets.py --texts` prints the words for a reader who can't see the figure, and
+  the page gives them word for word. With `drag: on` one point moves by drag, arrow keys and buttons.
 - `shows: <key> | <text>` gives a figure the lesson may quote, as the readout prints it at the starting state the
   parameters set; the page's "Back to the lesson's view" returns a learner to that state.
 - A quote is `<disp v="W01" kind="widget" k="ra">18h 37m</disp>`, and must give that key's shows text exactly.

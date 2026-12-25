@@ -159,3 +159,24 @@ split-angle | shows | angle | the angle, as 70°
 split-angle | shows | other | whole − angle, as 110°
 factor-tree | param | n | number 4 999 | a whole number that is not prime, split by its smallest prime at each step, the primes ringed
 factor-tree | shows | primes | its prime factors, smallest first, as 2 × 2 × 3 × 7
+# grid (pre-algebra unit 10; docs/proposals/2026-12-25-pre-algebra-unit-10.md, abacus #32419): points and straight lines on
+# two axes that cross at 0. No calculator. The points are never joined. The first line is drawn solid and the second dashed.
+# widgets.py --texts prints the words a reader who can't see the figure gets, and the page gives them word for word.
+grid | param | across | words | the axis that runs across, as x or kilometres
+grid | param | xlo | number -100 0 | its left end, a whole number of steps from 0
+grid | param | xhi | number 0 100 | its right end, the same way; at most 16 steps from the left end
+grid | param | xstep | number 1 50 | the numbers between two grid lines
+grid | param | up | words | the axis that runs up, as y or coins
+grid | param | ylo | number -100 0 | its lower end
+grid | param | yhi | number 0 100 | its upper end; at most 16 steps from the lower end
+grid | param | ystep | number 1 50 | the numbers between two grid lines
+grid | param | points | points 7 | up to seven points, each a capital letter or a dot for no letter, then across and up, as A 3 2, B -4 1; may be left out
+grid | param | labels | one-of pairs names dots | pairs: each point's pair is printed beside it; names: its letter only, and the pair is given nowhere; dots: a bare dot, its pair only in the words; given exactly when there are points
+grid | param | lines | lines 2 | one or two lines y = a x + b, each as a b in whole numbers, as 4 6, 2 14; may be left out
+grid | param | names | words | one word for each line, printed beside it, as first second; given exactly when there are lines
+grid | param | meet | one-of shown hidden | shown: the place where the two lines meet is marked and its pair printed; hidden: neither; given exactly when there are two lines
+grid | param | drag | one-of off on | on: the one point moves on whole numbers from -6 to 6, by drag, by arrow keys and by buttons
+grid | shows | point | with drag on, the point's pair with the lesson's minus, as (−4, 1)
+grid | shows | meet | with meet shown, the pair where the lines meet, as (4, 22) or (2.5, 6)
+grid | control | x | number -6 6 | the point moves across
+grid | control | y | number -6 6 | the point moves up and down

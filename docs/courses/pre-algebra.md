@@ -41,7 +41,7 @@ percent, the properties of numbers, linear equations, measurement and geometry, 
 | P7 | Percent and proportion | percent as per hundred; percent of, percent change; proportions | num-04's % and %CHG; a proportion as an equation |
 | P8 | The properties of numbers | commutative, associative, distributive; identity and inverse; rational and irrational | why the stack order matters for − and ÷; √2 to 34 digits never ending |
 | P9 | Linear equations | one and two steps; variables on both sides; fractions and decimals in an equation | the check by putting the answer in, on both sides; SOLVE is left to eq-01, since ALG answers RPN ONLY to it |
-| P10 | The coordinate plane | points, axes, plotting from a table | a table from a rule (by hand, then fn-02's loop or STU's TABLE) |
+| P10 | The coordinate plane | points, axes, plotting from a table | a table from a rule, by hand; in ALG ▲ ▲ ENTER brings the rule back for the next x; TABLE and GRAPH are left to fn-02, since they need an equation typed in RPN |
 
 Keys named here that no lesson uses yet (INT÷ and Rmdr, x̄, STU's algebraic entry) come from the
 layout (abacus layout/stu32-v0.json) and the firmware's unit list; each is probed on the pinned
