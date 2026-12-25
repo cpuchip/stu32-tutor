@@ -1,0 +1,103 @@
+# dist-01 Multiplying a sum (pre-algebra unit 8): ID@alg is the expression line (the result is ANS, N=; %LINE= the line as the
+# core writes it), ID@rpn the stack. Written by docs/evidence/pre-algebra-unit-8.py, which works each value out by hand.
+A01@alg | 6 x 98: 600 less 12 | MODE33 FIX4 6 * () 100 - 2 > ENTER | N=588 %LINE=6×(100-2)
+A01@rpn | 6 x 98: 600 less 12 | MODE33 FIX4 6 ENTER 100 ENTER 2 - * | X=588
+A02@alg | part by part | MODE33 FIX4 6 * 100 - 6 * 2 ENTER | N=588 %LINE=6×100-6×2
+A02@rpn | part by part | MODE33 FIX4 6 ENTER 100 * 6 ENTER 2 * - | X=588
+A03@alg | the 2 taken away once | MODE33 FIX4 6 * 100 - 2 ENTER | N=598 %LINE=6×100-2
+A03@rpn | the 2 taken away once | MODE33 FIX4 6 ENTER 100 * 2 - | X=598
+B01@alg | 20 eights | MODE33 FIX4 8 * 17 + 8 * 3 ENTER | N=160 %LINE=8×17+8×3
+B01@rpn | 20 eights | MODE33 FIX4 8 ENTER 17 * 8 ENTER 3 * + | X=160
+C01@alg | 5 stored under X | MODE33 FIX4 5 STO:X | N=5 %LINE=5
+C01@rpn | 5 stored under X | MODE33 FIX4 5 STO:X | X=5
+C02@alg | 4(x + 3) at 5: 4 eights | MODE33 FIX4 5 STO:X 4 * () RCL:X + 3 > ENTER | N=32 %LINE=4×(X+3)
+C02@rpn | 4(x + 3) at 5: 4 eights | MODE33 FIX4 5 STO:X 4 ENTER RCL:X 3 + * | X=32
+C03@alg | 4x + 12 at 5 | MODE33 FIX4 5 STO:X 4 * () RCL:X + 3 > ENTER 4 * RCL:X + 12 ENTER | N=32 %LINE=4×X+12
+C03@rpn | 4x + 12 at 5 | MODE33 FIX4 5 STO:X 4 ENTER RCL:X 3 + * 4 ENTER RCL:X * 12 + | X=32
+C04@alg | 4x + 3 at 5 | MODE33 FIX4 5 STO:X 4 * () RCL:X + 3 > ENTER 4 * RCL:X + 12 ENTER 4 * RCL:X + 3 ENTER | N=23 %LINE=4×X+3
+C04@rpn | 4x + 3 at 5 | MODE33 FIX4 5 STO:X 4 ENTER RCL:X 3 + * 4 ENTER RCL:X * 12 + 4 ENTER RCL:X * 3 + | X=23
+D01@alg | 4 stored under X | MODE33 FIX4 4 STO:X | N=4 %LINE=4
+D01@rpn | 4 stored under X | MODE33 FIX4 4 STO:X | X=4
+D02@alg | 3x + 5x at 4: eight 4s | MODE33 FIX4 4 STO:X 3 * RCL:X + 5 * RCL:X ENTER | N=32 %LINE=3×X+5×X
+D02@rpn | 3x + 5x at 4: eight 4s | MODE33 FIX4 4 STO:X 3 ENTER RCL:X * 5 ENTER RCL:X * + | X=32
+D03@alg | 3x + 5 at 4 | MODE33 FIX4 4 STO:X 3 * RCL:X + 5 * RCL:X ENTER 3 * RCL:X + 5 ENTER | N=17 %LINE=3×X+5
+D03@rpn | 3x + 5 at 4 | MODE33 FIX4 4 STO:X 3 ENTER RCL:X * 5 ENTER RCL:X * + 3 ENTER RCL:X * 5 + | X=17
+E01@alg | exercise 1: 900 - 9 | MODE33 FIX4 9 * 99 ENTER | N=891 %LINE=9×99
+E01@rpn | exercise 1: 900 - 9 | MODE33 FIX4 9 ENTER 99 * | X=891
+E02@alg | exercise 2: 12 x 50 | MODE33 FIX4 12 * 46 + 12 * 4 ENTER | N=600 %LINE=12×46+12×4
+E02@rpn | exercise 2: 12 x 50 | MODE33 FIX4 12 ENTER 46 * 12 ENTER 4 * + | X=600
+E03@alg | exercise 3: 5 nines | MODE33 FIX4 5 * () 2 + 7 > ENTER | N=45 %LINE=5×(2+7)
+E03@rpn | exercise 3: 5 nines | MODE33 FIX4 5 ENTER 2 ENTER 7 + * | X=45
+E04@alg | exercise 4: 8 x 10 + 2 | MODE33 FIX4 7 * 10 + 10 + 2 ENTER | N=82 %LINE=7×10+10+2
+E04@rpn | exercise 4: 8 x 10 + 2 | MODE33 FIX4 7 ENTER 10 * 10 + 2 + | X=82
+# Items: each answer typed, its working, and the slips'.
+DS1F1@alg | from before: 7 x 14, typed | MODE33 FIX4 98 ENTER | N=98 %LINE=98
+DS1F1@rpn | from before: 7 x 14, typed | MODE33 FIX4 98 ENTER | X=98
+DS1F1W@alg | its working | MODE33 FIX4 7 * 14 ENTER | N=98 %LINE=7×14
+DS1F1W@rpn | its working | MODE33 FIX4 7 ENTER 14 * | X=98
+DS1F1A@alg | slip: only the 10 multiplied | MODE33 FIX4 7 * 10 + 4 ENTER | N=74 %LINE=7×10+4
+DS1F1A@rpn | slip: only the 10 multiplied | MODE33 FIX4 7 ENTER 10 * 4 + | X=74
+DS1F2@alg | from before: 3n + 5 at 7, typed | MODE33 FIX4 26 ENTER | N=26 %LINE=26
+DS1F2@rpn | from before: 3n + 5 at 7, typed | MODE33 FIX4 26 ENTER | X=26
+DS1F2W@alg | its working | MODE33 FIX4 3 * 7 + 5 ENTER | N=26 %LINE=3×7+5
+DS1F2W@rpn | its working | MODE33 FIX4 3 ENTER 7 * 5 + | X=26
+DS1F2A@alg | slip: added first | MODE33 FIX4 3 * () 7 + 5 > ENTER | N=36 %LINE=3×(7+5)
+DS1F2A@rpn | slip: added first | MODE33 FIX4 3 ENTER 7 ENTER 5 + * | X=36
+DS1T1@alg | twin of A02: 4 x 97, typed | MODE33 FIX4 388 ENTER | N=388 %LINE=388
+DS1T1@rpn | twin of A02: 4 x 97, typed | MODE33 FIX4 388 ENTER | X=388
+DS1T1W@alg | its working | MODE33 FIX4 4 * 97 ENTER | N=388 %LINE=4×97
+DS1T1W@rpn | its working | MODE33 FIX4 4 ENTER 97 * | X=388
+DS1T1A@alg | slip: the 3 taken once | MODE33 FIX4 4 * 100 - 3 ENTER | N=397 %LINE=4×100-3
+DS1T1A@rpn | slip: the 3 taken once | MODE33 FIX4 4 ENTER 100 * 3 - | X=397
+DS1T2@alg | twin of B01: 40 sevens, typed | MODE33 FIX4 280 ENTER | N=280 %LINE=280
+DS1T2@rpn | twin of B01: 40 sevens, typed | MODE33 FIX4 280 ENTER | X=280
+DS1T2W@alg | its working | MODE33 FIX4 7 * 36 + 7 * 4 ENTER | N=280 %LINE=7×36+7×4
+DS1T2W@rpn | its working | MODE33 FIX4 7 ENTER 36 * 7 ENTER 4 * + | X=280
+DS1T2A@alg | slip: 40 fourteens | MODE33 FIX4 14 * 40 ENTER | N=560 %LINE=14×40
+DS1T2A@rpn | slip: 40 fourteens | MODE33 FIX4 14 ENTER 40 * | X=560
+DS1T3@alg | twin of C03: 6(x + 2) = 6x + 12, typed | MODE33 FIX4 12 ENTER | N=12 %LINE=12
+DS1T3@rpn | twin of C03: 6(x + 2) = 6x + 12, typed | MODE33 FIX4 12 ENTER | X=12
+DS1T3W@alg | its working | MODE33 FIX4 6 * 2 ENTER | N=12 %LINE=6×2
+DS1T3W@rpn | its working | MODE33 FIX4 6 ENTER 2 * | X=12
+DS1T3A@alg | slip: the 2 left | MODE33 FIX4 2 ENTER | N=2 %LINE=2
+DS1T3A@rpn | slip: the 2 left | MODE33 FIX4 2 ENTER | X=2
+DS1T3B@alg | slip: 6 + 2 | MODE33 FIX4 6 + 2 ENTER | N=8 %LINE=6+2
+DS1T3B@rpn | slip: 6 + 2 | MODE33 FIX4 6 ENTER 2 + | X=8
+DS1T4@alg | twin of D02: 2x + 7x at 3, typed | MODE33 FIX4 27 ENTER | N=27 %LINE=27
+DS1T4@rpn | twin of D02: 2x + 7x at 3, typed | MODE33 FIX4 27 ENTER | X=27
+DS1T4W@alg | its working | MODE33 FIX4 2 * 3 + 7 * 3 ENTER | N=27 %LINE=2×3+7×3
+DS1T4W@rpn | its working | MODE33 FIX4 2 ENTER 3 * 7 ENTER 3 * + | X=27
+DS1T4A@alg | slip: 2 x 7 x 3 x 3 | MODE33 FIX4 2 * 7 * 3 * 3 ENTER | N=126 %LINE=2×7×3×3
+DS1T4A@rpn | slip: 2 x 7 x 3 x 3 | MODE33 FIX4 2 ENTER 7 * 3 * 3 * | X=126
+DS1T4B@alg | slip: 2x + 7 | MODE33 FIX4 2 * 3 + 7 ENTER | N=13 %LINE=2×3+7
+DS1T4B@rpn | slip: 2x + 7 | MODE33 FIX4 2 ENTER 3 * 7 + | X=13
+DS1M5@alg | mixed review: 6x + x, typed | MODE33 FIX4 7 ENTER | N=7 %LINE=7
+DS1M5@rpn | mixed review: 6x + x, typed | MODE33 FIX4 7 ENTER | X=7
+DS1M5W@alg | its working | MODE33 FIX4 6 + 1 ENTER | N=7 %LINE=6+1
+DS1M5W@rpn | its working | MODE33 FIX4 6 ENTER 1 + | X=7
+DS1M5A@alg | slip: the single x not counted | MODE33 FIX4 6 ENTER | N=6 %LINE=6
+DS1M5A@rpn | slip: the single x not counted | MODE33 FIX4 6 ENTER | X=6
+DS1M1@alg | mixed review: 3 x 205, typed | MODE33 FIX4 615 ENTER | N=615 %LINE=615
+DS1M1@rpn | mixed review: 3 x 205, typed | MODE33 FIX4 615 ENTER | X=615
+DS1M1W@alg | its working | MODE33 FIX4 3 * 205 ENTER | N=615 %LINE=3×205
+DS1M1W@rpn | its working | MODE33 FIX4 3 ENTER 205 * | X=615
+DS1M1A@alg | slip: only the 200 | MODE33 FIX4 3 * 200 + 5 ENTER | N=605 %LINE=3×200+5
+DS1M1A@rpn | slip: only the 200 | MODE33 FIX4 3 ENTER 200 * 5 + | X=605
+DS1M2@alg | mixed review: 62 + 19 + 38, typed | MODE33 FIX4 119 ENTER | N=119 %LINE=119
+DS1M2@rpn | mixed review: 62 + 19 + 38, typed | MODE33 FIX4 119 ENTER | X=119
+DS1M2W@alg | its working | MODE33 FIX4 62 + 19 + 38 ENTER | N=119 %LINE=62+19+38
+DS1M2W@rpn | its working | MODE33 FIX4 62 ENTER 19 + 38 + | X=119
+DS1M2A@alg | slip: a carry lost | MODE33 FIX4 90 + 19 ENTER | N=109 %LINE=90+19
+DS1M2A@rpn | slip: a carry lost | MODE33 FIX4 90 ENTER 19 + | X=109
+DS1M3@alg | mixed review: 4x + 9x at 2, typed | MODE33 FIX4 26 ENTER | N=26 %LINE=26
+DS1M3@rpn | mixed review: 4x + 9x at 2, typed | MODE33 FIX4 26 ENTER | X=26
+DS1M3W@alg | its working | MODE33 FIX4 4 * 2 + 9 * 2 ENTER | N=26 %LINE=4×2+9×2
+DS1M3W@rpn | its working | MODE33 FIX4 4 ENTER 2 * 9 ENTER 2 * + | X=26
+DS1M3A@alg | slip: 4x + 9 | MODE33 FIX4 4 * 2 + 9 ENTER | N=17 %LINE=4×2+9
+DS1M3A@rpn | slip: 4x + 9 | MODE33 FIX4 4 ENTER 2 * 9 + | X=17
+DS1M4@alg | mixed review: 5n - 4 = 26, typed | MODE33 FIX4 6 ENTER | N=6 %LINE=6
+DS1M4@rpn | mixed review: 5n - 4 = 26, typed | MODE33 FIX4 6 ENTER | X=6
+DS1M4W@alg | its working | MODE33 FIX4 () 26 + 4 > / 5 ENTER | N=6 %LINE=(26+4)÷5
+DS1M4W@rpn | its working | MODE33 FIX4 26 ENTER 4 + 5 / | X=6
+DS1M4A@alg | slip: took away 4 | MODE33 FIX4 () 26 - 4 > / 5 ENTER | N=4.4 %LINE=(26-4)÷5
+DS1M4A@rpn | slip: took away 4 | MODE33 FIX4 26 ENTER 4 - 5 / | X=4.4

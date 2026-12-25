@@ -1,0 +1,16 @@
+# dist-01 display vectors: D-ID is what X shows after vector ID, the same in both entries (a trailing v is the arrow ▼).
+D-A01 | after A01 | 588 | FIX 4 | w=21 | 588.0000
+D-A02 | after A02 | 588 | FIX 4 | w=21 | 588.0000
+D-A03 | after A03 | 598 | FIX 4 | w=21 | 598.0000
+D-B01 | after B01 | 160 | FIX 4 | w=21 | 160.0000
+D-C01 | after C01 | 5 | FIX 4 | w=21 | 5.0000
+D-C02 | after C02 | 32 | FIX 4 | w=21 | 32.0000
+D-C03 | after C03 | 32 | FIX 4 | w=21 | 32.0000
+D-C04 | after C04 | 23 | FIX 4 | w=21 | 23.0000
+D-D01 | after D01 | 4 | FIX 4 | w=21 | 4.0000
+D-D02 | after D02 | 32 | FIX 4 | w=21 | 32.0000
+D-D03 | after D03 | 17 | FIX 4 | w=21 | 17.0000
+D-E01 | after E01 | 891 | FIX 4 | w=21 | 891.0000
+D-E02 | after E02 | 600 | FIX 4 | w=21 | 600.0000
+D-E03 | after E03 | 45 | FIX 4 | w=21 | 45.0000
+D-E04 | after E04 | 82 | FIX 4 | w=21 | 82.0000

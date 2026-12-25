@@ -1340,6 +1340,14 @@ CONTROLS_FOR["order-01-any-order-any-grouping"] = [
      "D02: printed keys and vector disagree in STU alg mode"),
     ("15 − 9 + 6 quoted as 0", "lesson.md", '<disp v="F01">12.0000<', '<disp v="F01">0.0000<', {}, "D-F01: the prose shows '0.0000'"),
 ]
+CONTROLS_FOR["dist-01-multiplying-a-sum"] = [
+    ("only the first part multiplied", "lesson.md", "```keys A02 entry=alg\n6 × 100 − 6 × 2 ENTER\n", "```keys A02 entry=alg\n6 × 100 − 2 ENTER\n", {},
+     "A02: printed keys and vector disagree in STU alg mode"),
+    ("4x + 3 quoted as the same as 4(x + 3)", "lesson.md", '<disp v="C04">23.0000<', '<disp v="C04">32.0000<', {},
+     "D-C04: the prose shows '32.0000'"),
+    ("the second x dropped in RPN", "lesson.md", "```keys D02 entry=rpn after=D01\n3 ENTER RCL X × 5 ENTER RCL X × +\n",
+     "```keys D02 entry=rpn after=D01\n3 ENTER RCL X × 5 +\n", {}, "D02: printed keys and vector disagree in STU rpn mode"),
+]
 CONTROLS_FOR["angle-01-points-lines-and-angles"] = [
     ("the wrong scale's reading quoted as the angle", "lesson.md", '<disp v="P01">130.0000<', '<disp v="P01">50.0000<', {},
      "D-P01: the prose shows '50.0000'"),

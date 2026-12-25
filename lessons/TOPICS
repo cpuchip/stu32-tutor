@@ -469,6 +469,12 @@ any-order-times | Multiplying in any order and any groups | order-01 | Multiplyi
 left-to-right | − and ÷: from left to right, and the order matters | order-01 | Not for taking away, and not for dividing
 minus-travels | A minus sign travels with its number | order-01 | A minus sign travels with its number
 
+# dist-01 Multiplying a sum (pre-algebra unit 8)
+multiply-sum | The distributive rule: every part is multiplied | dist-01 | Every part gets multiplied
+shared-factor | A number two products share, taken out | dist-01 | Backwards: a number they share
+expand-letter | 4(x + 3) = 4x + 12 | dist-01 | With a letter
+like-terms | Like terms: 3x + 5x = 8x, and x is 1x | dist-01 | Putting like terms together
+
 # angle-01 Points, lines and angles (geometry unit 1)
 point-line | Points, lines, segments and rays | angle-01 | Points and lines
 angle | An angle: two rays from one point, and the turn between them | angle-01 | Angles
