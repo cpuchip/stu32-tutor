@@ -193,7 +193,7 @@ point, and it is never exactly 2.
 A number that can be written as a fraction, a whole number over a whole number that isn't 0, with or without a minus sign, is called **rational**. 3 is rational, since it is $\frac{3}{1}$. So are $−8$, and 0.25, which is $\frac{1}{4}$.
 
 What does a fraction look like as a decimal? Divide the top by the bottom. Once you are past the point, you bring down only 0s, and each step leaves a remainder smaller than the bottom. So there are only so many
-remainders. Either one of them is 0, and the decimal ends, or one comes back, and from there the digits repeat. So 0.3333…, with 3s for ever, is rational: it is $\frac{1}{3}$. So a decimal that never ends can still be a fraction.
+remainders. Either one of them is 0, and the decimal ends, or one comes back, and from there the digits repeat. So 0.3333…, with 3s for ever, is rational: it is $\frac{1}{3}$. A decimal that never ends can still be a fraction.
 
 It works the other way round too: every decimal that ends or repeats is a fraction.
 
