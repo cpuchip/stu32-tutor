@@ -526,6 +526,14 @@ points-make-line | The pairs of a rule as points, and the line through them | pl
 on-the-line | Is a point on the line? The rule decides | plane-02 | Is a point on the line?
 not-straight | y = x × x: points that lie on a curve | plane-02 | A rule that gives no straight line
 
+# plane-03 What a line tells you (pre-algebra unit 10)
+start-and-step | Where a line starts, and how much y goes up when x grows by 1 | plane-03 | The start and the step
+rule-from-line | The rule of a line from two of its points, one step apart | plane-03 | The rule from the picture
+line-down | A line that goes down, and where it reaches 0 | plane-03 | A line that goes down
+lines-meet | The x where two lines meet is the solution of an equation | plane-03 | Where two lines meet
+about-and-exact | The picture shows about where, the equation exactly where | plane-03 | About where, and exactly where
+lines-apart | Lines that never meet, and one line drawn twice | plane-03 | Lines that never meet
+
 # angle-01 Points, lines and angles (geometry unit 1)
 point-line | Points, lines, segments and rays | angle-01 | Points and lines
 angle | An angle: two rays from one point, and the turn between them | angle-01 | Angles

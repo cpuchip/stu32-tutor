@@ -1403,6 +1403,12 @@ CONTROLS_FOR["plane-02-from-a-rule-to-a-picture"] = [
     ("−3 times itself quoted below zero", "lesson.md", '<disp v="D02">9.0000<', '<disp v="D02">-9.0000<', {}, "D-D02: the prose shows '-9.0000'"),
     ("a point off the line quoted as on it", "lesson.md", '<disp v="C01">-7.0000<', '<disp v="C01">-9.0000<', {}, "D-C01: the prose shows '-9.0000'"),
 ]
+CONTROLS_FOR["plane-03-what-a-line-tells-you"] = [
+    ("the start and the step changed round", "lesson.md", "```keys A01 entry=rpn\n4 ENTER 3 × 6 +\n", "```keys A01 entry=rpn\n6 ENTER 3 × 4 +\n", {},
+     "A01: printed keys and vector disagree in STU rpn mode"),
+    ("a carrier's line drawn from another rule", "lesson.md", "lines: 4 6, 2 14", "lines: 6 4, 2 14", {}, "shows meet '(4, 22)', but it shows '(2.5, 19)'"),
+    ("the meeting place quoted the wrong way round", "lesson.md", 'k="meet">(4, 22)<', 'k="meet">(22, 4)<', {}, "the prose quotes '(22, 4)'"),
+]
 CONTROLS_FOR["angle-01-points-lines-and-angles"] = [
     ("the wrong scale's reading quoted as the angle", "lesson.md", '<disp v="P01">130.0000<', '<disp v="P01">50.0000<', {},
      "D-P01: the prose shows '50.0000'"),

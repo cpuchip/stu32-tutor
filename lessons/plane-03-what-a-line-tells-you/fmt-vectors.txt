@@ -1,0 +1,12 @@
+# plane-03 display vectors: D-ID is what X shows after vector ID, the same in both entries (a trailing v is the arrow ▼).
+D-A01 | after A01 | 18 | FIX 4 | w=21 | 18.0000
+D-B01 | after B01 | 11 | FIX 4 | w=21 | 11.0000
+D-C01 | after C01 | 0 | FIX 4 | w=21 | 0.0000
+D-D01 | after D01 | 22 | FIX 4 | w=21 | 22.0000
+D-D02 | after D02 | 22 | FIX 4 | w=21 | 22.0000
+D-F01 | after F01 | 6 | FIX 4 | w=21 | 6.0000
+D-E01 | after E01 | 26 | FIX 4 | w=21 | 26.0000
+D-E02 | after E02 | 19 | FIX 4 | w=21 | 19.0000
+D-E03 | after E03 | 0 | FIX 4 | w=21 | 0.0000
+D-E04 | after E04 | 13 | FIX 4 | w=21 | 13.0000
+D-E04B | after E04B | 13 | FIX 4 | w=21 | 13.0000
