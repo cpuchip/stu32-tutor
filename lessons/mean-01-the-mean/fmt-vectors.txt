@@ -1,0 +1,11 @@
+# mean-01 display vectors: D-ID is what X shows after vector ID, the same in both entries (a trailing v is the arrow ▼).
+D-A01 | after A01 | 26 | FIX 4 | w=21 | 26.0000
+D-A02 | after A02 | 6.5 | FIX 4 | w=21 | 6.5000
+D-A03 | after A03 | 19.25 | FIX 4 | w=21 | 19.2500
+D-B01 | after B01 | 5.2 | FIX 4 | w=21 | 5.2000
+D-C01 | after C01 | 11.5 | FIX 4 | w=21 | 11.5000
+D-D01 | after D01 | 39 | FIX 4 | w=21 | 39.0000
+D-D02 | after D02 | 8 | FIX 4 | w=21 | 8.0000
+D-E01 | after E01 | 14 | FIX 4 | w=21 | 14.0000
+D-E02 | after E02 | 2.5 | FIX 4 | w=21 | 2.5000
+D-E03 | after E03 | 11 | FIX 4 | w=21 | 11.0000

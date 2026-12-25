@@ -1,0 +1,93 @@
+# mean-01 The mean (pre-algebra unit 6): ID@alg is the expression line (the result is ANS, N=; %LINE= the line as the
+# core writes it), ID@rpn the stack. Written by docs/evidence/pre-algebra-unit-6.py, which works each value out by hand.
+A01@alg | the four days together | MODE33 FIX4 3 + 8 + 6 + 9 ENTER | N=26 %LINE=3+8+6+9
+A01@rpn | the four days together | MODE33 FIX4 3 ENTER 8 + 6 + 9 + | X=26
+A02@alg | shared among 4 days | MODE33 FIX4 3 + 8 + 6 + 9 ENTER / 4 ENTER | N=6.5 %LINE=ANS÷4
+A02@rpn | shared among 4 days | MODE33 FIX4 3 ENTER 8 + 6 + 9 + 4 / | X=6.5
+A03@alg | the slip: only the 9 divided | MODE33 FIX4 3 + 8 + 6 + 9 / 4 ENTER | N=19.25 %LINE=3+8+6+9÷4
+A03@rpn | the slip: only the 9 divided | MODE33 FIX4 3 ENTER 8 + 6 + 9 ENTER 4 / + | X=19.25
+B01@alg | five days, one of them 0 | MODE33 FIX4 3 + 8 + 6 + 9 + 0 ENTER / 5 ENTER | N=5.2 %LINE=ANS÷5
+B01@rpn | five days, one of them 0 | MODE33 FIX4 3 ENTER 8 + 6 + 9 + 0 + 5 / | X=5.2
+C01@alg | one big day: 46 among 4 | MODE33 FIX4 3 + 8 + 6 + 29 ENTER / 4 ENTER | N=11.5 %LINE=ANS÷4
+C01@rpn | one big day: 46 among 4 | MODE33 FIX4 3 ENTER 8 + 6 + 29 + 4 / | X=11.5
+D01@alg | the total for 6 days: 65 tenths times 6 | MODE33 FIX4 6.5 * 6 ENTER | N=39 %LINE=6.5×6
+D01@rpn | the total for 6 days: 65 tenths times 6 | MODE33 FIX4 6.5 ENTER 6 * | X=39
+D02@alg | the missing day: 35 less 27 | MODE33 FIX4 5 * 7 - 27 ENTER | N=8 %LINE=5×7-27
+D02@rpn | the missing day: 35 less 27 | MODE33 FIX4 5 ENTER 7 * 27 - | X=8
+E01@alg | exercise 1: 56 among 4 | MODE33 FIX4 12 + 15 + 9 + 20 ENTER / 4 ENTER | N=14 %LINE=ANS÷4
+E01@rpn | exercise 1: 56 among 4 | MODE33 FIX4 12 ENTER 15 + 9 + 20 + 4 / | X=14
+E02@alg | exercise 2: 12.5 among 5 | MODE33 FIX4 0 + 4.5 + 0 + 3 + 5 ENTER / 5 ENTER | N=2.5 %LINE=ANS÷5
+E02@rpn | exercise 2: 12.5 among 5 | MODE33 FIX4 0 ENTER 4.5 + 0 + 3 + 5 + 5 / | X=2.5
+E03@alg | exercise 3: 32 less 21 | MODE33 FIX4 4 * 8 - 21 ENTER | N=11 %LINE=4×8-21
+E03@rpn | exercise 3: 32 less 21 | MODE33 FIX4 4 ENTER 8 * 21 - | X=11
+# Items: each answer typed, its working, and the slips'.
+MN1F1@alg | from before: 20 + 12 / 4, typed | MODE33 FIX4 23 ENTER | N=23 %LINE=23
+MN1F1@rpn | from before: 20 + 12 / 4, typed | MODE33 FIX4 23 ENTER | X=23
+MN1F1W@alg | its working | MODE33 FIX4 20 + 12 / 4 ENTER | N=23 %LINE=20+12÷4
+MN1F1W@rpn | its working | MODE33 FIX4 20 ENTER 12 ENTER 4 / + | X=23
+MN1F1A@alg | slip: added first | MODE33 FIX4 20 + 12 ENTER / 4 ENTER | N=8 %LINE=ANS÷4
+MN1F1A@rpn | slip: added first | MODE33 FIX4 20 ENTER 12 + 4 / | X=8
+MN1F2@alg | from before: 4x = 34, typed | MODE33 FIX4 8.5 ENTER | N=8.5 %LINE=8.5
+MN1F2@rpn | from before: 4x = 34, typed | MODE33 FIX4 8.5 ENTER | X=8.5
+MN1F2W@alg | its working: 34 / 4 | MODE33 FIX4 34 / 4 ENTER | N=8.5 %LINE=34÷4
+MN1F2W@rpn | its working: 34 / 4 | MODE33 FIX4 34 ENTER 4 / | X=8.5
+MN1F2A@alg | slip: took away 4 | MODE33 FIX4 34 - 4 ENTER | N=30 %LINE=34-4
+MN1F2A@rpn | slip: took away 4 | MODE33 FIX4 34 ENTER 4 - | X=30
+MN1T1@alg | twin of A02: the mean of 5, 11, 2, 8, 9, typed | MODE33 FIX4 7 ENTER | N=7 %LINE=7
+MN1T1@rpn | twin of A02: the mean of 5, 11, 2, 8, 9, typed | MODE33 FIX4 7 ENTER | X=7
+MN1T1W@alg | its working: 35 / 5 | MODE33 FIX4 5 + 11 + 2 + 8 + 9 ENTER / 5 ENTER | N=7 %LINE=ANS÷5
+MN1T1W@rpn | its working: 35 / 5 | MODE33 FIX4 5 ENTER 11 + 2 + 8 + 9 + 5 / | X=7
+MN1T1A@alg | slip: only the 9 divided | MODE33 FIX4 5 + 11 + 2 + 8 + 9 / 5 ENTER | N=27.8 %LINE=5+11+2+8+9÷5
+MN1T1A@rpn | slip: only the 9 divided | MODE33 FIX4 5 ENTER 11 + 2 + 8 + 9 ENTER 5 / + | X=27.8
+MN1T1B@alg | slip: divided by 4 | MODE33 FIX4 5 + 11 + 2 + 8 + 9 ENTER / 4 ENTER | N=8.75 %LINE=ANS÷4
+MN1T1B@rpn | slip: divided by 4 | MODE33 FIX4 5 ENTER 11 + 2 + 8 + 9 + 4 / | X=8.75
+MN1M1@alg | mixed review: 5 numbers with mean 6.4, typed | MODE33 FIX4 32 ENTER | N=32 %LINE=32
+MN1M1@rpn | mixed review: 5 numbers with mean 6.4, typed | MODE33 FIX4 32 ENTER | X=32
+MN1M1W@alg | its working: 5 x 6.4 | MODE33 FIX4 5 * 6.4 ENTER | N=32 %LINE=5×6.4
+MN1M1W@rpn | its working: 5 x 6.4 | MODE33 FIX4 5 ENTER 6.4 * | X=32
+MN1M1A@alg | slip: divided again | MODE33 FIX4 6.4 / 5 ENTER | N=1.28 %LINE=6.4÷5
+MN1M1A@rpn | slip: divided again | MODE33 FIX4 6.4 ENTER 5 / | X=1.28
+MN1M2@alg | mixed review: 9 coins for 6 kg, typed | MODE33 FIX4 1.5 ENTER | N=1.5 %LINE=1.5
+MN1M2@rpn | mixed review: 9 coins for 6 kg, typed | MODE33 FIX4 1.5 ENTER | X=1.5
+MN1M2W@alg | its working: 9 / 6 | MODE33 FIX4 9 / 6 ENTER | N=1.5 %LINE=9÷6
+MN1M2W@rpn | its working: 9 / 6 | MODE33 FIX4 9 ENTER 6 / | X=1.5
+MN1M2A@alg | slip: took away | MODE33 FIX4 9 - 6 ENTER | N=3 %LINE=9-6
+MN1M2A@rpn | slip: took away | MODE33 FIX4 9 ENTER 6 - | X=3
+MN1M3@alg | mixed review: the mean of 10, 0, 2, typed | MODE33 FIX4 4 ENTER | N=4 %LINE=4
+MN1M3@rpn | mixed review: the mean of 10, 0, 2, typed | MODE33 FIX4 4 ENTER | X=4
+MN1M3W@alg | its working: 12 / 3 | MODE33 FIX4 10 + 0 + 2 ENTER / 3 ENTER | N=4 %LINE=ANS÷3
+MN1M3W@rpn | its working: 12 / 3 | MODE33 FIX4 10 ENTER 0 + 2 + 3 / | X=4
+MN1M3A@alg | slip: the 0 left out | MODE33 FIX4 10 + 2 ENTER / 2 ENTER | N=6 %LINE=ANS÷2
+MN1M3A@rpn | slip: the 0 left out | MODE33 FIX4 10 ENTER 2 + 2 / | X=6
+MN1M4@alg | mixed review: -3.45 to one place, typed | MODE33 FIX4 3.5 CHS ENTER | N=-3.5 %LINE=-3.5
+MN1M4@rpn | mixed review: -3.45 to one place, typed | MODE33 FIX4 3.5 CHS | X=-3.5
+MN1M4A@alg | slip: toward zero | MODE33 FIX4 3.4 CHS ENTER | N=-3.4 %LINE=-3.4
+MN1M4A@rpn | slip: toward zero | MODE33 FIX4 3.4 CHS | X=-3.4
+CPP6A@alg | checkpoint: the bottom of 0.24 in simplest form, typed | MODE33 FIX4 25 ENTER | N=25 %LINE=25
+CPP6A@rpn | checkpoint: the bottom of 0.24 in simplest form, typed | MODE33 FIX4 25 ENTER | X=25
+CPP6AW@alg | its working: 100 / 4 | MODE33 FIX4 100 / 4 ENTER | N=25 %LINE=100÷4
+CPP6AW@rpn | its working: 100 / 4 | MODE33 FIX4 100 ENTER 4 / | X=25
+CPP6A1@alg | slip: not simplified | MODE33 FIX4 100 ENTER | N=100 %LINE=100
+CPP6A1@rpn | slip: not simplified | MODE33 FIX4 100 ENTER | X=100
+CPP6A2@alg | slip: halved once | MODE33 FIX4 100 / 2 ENTER | N=50 %LINE=100÷2
+CPP6A2@rpn | slip: halved once | MODE33 FIX4 100 ENTER 2 / | X=50
+CPP6B@alg | checkpoint: 3.0849 to two places, typed | MODE33 FIX4 3.08 ENTER | N=3.08 %LINE=3.08
+CPP6B@rpn | checkpoint: 3.0849 to two places, typed | MODE33 FIX4 3.08 ENTER | X=3.08
+CPP6B1@alg | slip: rounded twice | MODE33 FIX4 3.09 ENTER | N=3.09 %LINE=3.09
+CPP6B1@rpn | slip: rounded twice | MODE33 FIX4 3.09 ENTER | X=3.09
+CPP6B2@alg | slip: one place | MODE33 FIX4 3.1 ENTER | N=3.1 %LINE=3.1
+CPP6B2@rpn | slip: one place | MODE33 FIX4 3.1 ENTER | X=3.1
+CPP6C@alg | checkpoint: 32 coins for 20 kg, typed | MODE33 FIX4 1.6 ENTER | N=1.6 %LINE=1.6
+CPP6C@rpn | checkpoint: 32 coins for 20 kg, typed | MODE33 FIX4 1.6 ENTER | X=1.6
+CPP6CW@alg | its working: 32 / 20 | MODE33 FIX4 32 / 20 ENTER | N=1.6 %LINE=32÷20
+CPP6CW@rpn | its working: 32 / 20 | MODE33 FIX4 32 ENTER 20 / | X=1.6
+CPP6C1@alg | slip: kilograms per coin | MODE33 FIX4 20 / 32 ENTER | N=0.625 %LINE=20÷32
+CPP6C1@rpn | slip: kilograms per coin | MODE33 FIX4 20 ENTER 32 / | X=0.625
+CPP6D@alg | checkpoint: the mean of 7, 0, 12, 5, typed | MODE33 FIX4 6 ENTER | N=6 %LINE=6
+CPP6D@rpn | checkpoint: the mean of 7, 0, 12, 5, typed | MODE33 FIX4 6 ENTER | X=6
+CPP6DW@alg | its working: 24 / 4 | MODE33 FIX4 7 + 0 + 12 + 5 ENTER / 4 ENTER | N=6 %LINE=ANS÷4
+CPP6DW@rpn | its working: 24 / 4 | MODE33 FIX4 7 ENTER 0 + 12 + 5 + 4 / | X=6
+CPP6D1@alg | slip: the 0 left out | MODE33 FIX4 7 + 12 + 5 ENTER / 3 ENTER | N=8 %LINE=ANS÷3
+CPP6D1@rpn | slip: the 0 left out | MODE33 FIX4 7 ENTER 12 + 5 + 3 / | X=8
+CPP6D2@alg | slip: only the 5 divided | MODE33 FIX4 7 + 0 + 12 + 5 / 4 ENTER | N=20.25 %LINE=7+0+12+5÷4
+CPP6D2@rpn | slip: only the 5 divided | MODE33 FIX4 7 ENTER 0 + 12 + 5 ENTER 4 / + | X=20.25

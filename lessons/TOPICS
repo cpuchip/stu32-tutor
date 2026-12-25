@@ -435,6 +435,12 @@ equal-ratios | Equal ratios: both numbers multiplied alike | rate-01 | Equal rat
 unit-rate | A rate, and a unit rate: coins per kilogram | rate-01 | A rate
 use-a-rate | Using a unit rate | rate-01 | Using a rate
 
+# mean-01 The mean (pre-algebra unit 6)
+mean | The mean: the sum shared equally | mean-01 | Equal shares
+mean-zero | A 0 counts in a mean | mean-01 | A day of 0
+mean-pull | One number far from the others pulls the mean | mean-01 | One big day
+mean-total | From the mean back to the total, or to a missing number | mean-01 | From the mean back to the total
+
 # angle-01 Points, lines and angles (geometry unit 1)
 point-line | Points, lines, segments and rays | angle-01 | Points and lines
 angle | An angle: two rays from one point, and the turn between them | angle-01 | Angles

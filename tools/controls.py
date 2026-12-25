@@ -1280,6 +1280,14 @@ CONTROLS_FOR["rate-01-ratio-and-rate"] = [
     ("the 8 minutes divided, not multiplied", "lesson.md", "```keys D02 entry=rpn after=D01\n8 ×\n",
      "```keys D02 entry=rpn after=D01\n8 ÷\n", {}, "D02: printed keys and vector disagree in STU rpn mode"),
 ]
+CONTROLS_FOR["mean-01-the-mean"] = [
+    ("the unfinished sum quoted as the mean", "lesson.md", '<disp v="A02">6.5000<', '<disp v="A02">19.2500<', {},
+     "D-A02: the prose shows '19.2500'"),
+    ("the day of 0 left out of the count", "lesson.md", "```keys B01 entry=alg\n3 + 8 + 6 + 9 + 0 ENTER ÷ 5 ENTER\n",
+     "```keys B01 entry=alg\n3 + 8 + 6 + 9 + 0 ENTER ÷ 4 ENTER\n", {}, "B01: printed keys and vector disagree in STU alg mode"),
+    ("the last + left out in RPN", "lesson.md", "```keys A01 entry=rpn\n3 ENTER 8 + 6 + 9 +\n",
+     "```keys A01 entry=rpn\n3 ENTER 8 + 6 + 9\n", {}, "A01: printed keys and vector disagree in STU rpn mode"),
+]
 CONTROLS_FOR["angle-01-points-lines-and-angles"] = [
     ("the wrong scale's reading quoted as the angle", "lesson.md", '<disp v="P01">130.0000<', '<disp v="P01">50.0000<', {},
      "D-P01: the prose shows '50.0000'"),
