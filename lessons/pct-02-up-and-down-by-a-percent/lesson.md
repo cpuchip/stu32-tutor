@@ -228,7 +228,7 @@ By hand first, then check.
 
 1. A rent of 90 coins goes up by 30%. What is it now?
 2. A hat costs 56 coins, and today it is 25% less. What does it cost today?
-3. A herd grows from 160 sheep to 200, and then shrinks to 160 again. By what percent does it grow, and by what percent does it
+3. A flock grows from 160 sheep to 200, and then shrinks to 160 again. By what percent does it grow, and by what percent does it
    shrink?
 4. After a rise of 25%, a barrel costs 85 coins. What did it cost before?
 
