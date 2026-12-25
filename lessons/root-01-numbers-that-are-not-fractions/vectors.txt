@@ -1,0 +1,109 @@
+# root-01 Numbers that are not fractions (pre-algebra unit 8): ID@alg is the expression line (the result is ANS, N=; %LINE= the line as the
+# core writes it), ID@rpn the stack. Written by docs/evidence/pre-algebra-unit-8.py, which works each value out by hand.
+S01@alg | 15 fifteens | MODE33 FIX4 15 * 15 ENTER | N=225 %LINE=15×15
+S01@rpn | 15 fifteens | MODE33 FIX4 15 ENTER 15 * | X=225
+A01@alg | 3 x 3 is 9 | MODE33 FIX4 SQRT 9 ENTER | N=3 %LINE=SQRT(9)
+A01@rpn | 3 x 3 is 9 | MODE33 FIX4 9 SQRT | X=3
+B01@alg | the root of 20, by isqrt | MODE33 FIX4 SQRT 20 ENTER | N=4.472135954999579392818347337462552 %LINE=SQRT(20)
+B01@rpn | the root of 20, by isqrt | MODE33 FIX4 20 SQRT | X=4.472135954999579392818347337462552
+C01@alg | the root of 2, by isqrt | MODE33 FIX4 SQRT 2 ENTER | N=1.414213562373095048801688724209698 %LINE=SQRT(2)
+C01@rpn | the root of 2, by isqrt | MODE33 FIX4 2 SQRT | X=1.414213562373095048801688724209698
+C02@alg | 14142 x 14142 is 199996164 | MODE33 FIX4 1.4142 * 1.4142 ENTER | N=1.99996164 %LINE=1.4142×1.4142
+C02@rpn | 14142 x 14142 is 199996164 | MODE33 FIX4 1.4142 ENTER 1.4142 * | X=1.99996164
+C03@alg | the same, every digit | MODE33 FIX4 1.4142 * 1.4142 ENTER ALL | N=1.99996164 %LINE=1.4142×1.4142
+C03@rpn | the same, every digit | MODE33 FIX4 1.4142 ENTER 1.4142 * ALL | X=1.99996164
+C04@alg | four places again | MODE33 FIX4 1.4142 * 1.4142 ENTER ALL FIX4 | N=1.99996164 %LINE=1.4142×1.4142
+C04@rpn | four places again | MODE33 FIX4 1.4142 ENTER 1.4142 * ALL FIX4 | X=1.99996164
+E01@alg | exercise 1: 12 twelves | MODE33 FIX4 12 * 12 ENTER | N=144 %LINE=12×12
+E01@rpn | exercise 1: 12 twelves | MODE33 FIX4 12 ENTER 12 * | X=144
+E02@alg | exercise 2: 9 x 9 is 81 | MODE33 FIX4 SQRT 81 ENTER | N=9 %LINE=SQRT(81)
+E02@rpn | exercise 2: 9 x 9 is 81 | MODE33 FIX4 81 SQRT | X=9
+E03@alg | exercise 3: the root of 70, by isqrt | MODE33 FIX4 SQRT 70 ENTER | N=8.366600265340755479781720257851875 %LINE=SQRT(70)
+E03@rpn | exercise 3: the root of 70, by isqrt | MODE33 FIX4 70 SQRT | X=8.366600265340755479781720257851875
+# Items: each answer typed, its working, and the slips'.
+RO1F1@alg | from before: 1.3 x 1.3, typed | MODE33 FIX4 1.69 ENTER | N=1.69 %LINE=1.69
+RO1F1@rpn | from before: 1.3 x 1.3, typed | MODE33 FIX4 1.69 ENTER | X=1.69
+RO1F1W@alg | its working | MODE33 FIX4 1.3 * 1.3 ENTER | N=1.69 %LINE=1.3×1.3
+RO1F1W@rpn | its working | MODE33 FIX4 1.3 ENTER 1.3 * | X=1.69
+RO1F1A@alg | slip: 169 tenths | MODE33 FIX4 169 / 10 ENTER | N=16.9 %LINE=169÷10
+RO1F1A@rpn | slip: 169 tenths | MODE33 FIX4 169 ENTER 10 / | X=16.9
+RO1F2@alg | from before: -6 x (-6), typed | MODE33 FIX4 36 ENTER | N=36 %LINE=36
+RO1F2@rpn | from before: -6 x (-6), typed | MODE33 FIX4 36 ENTER | X=36
+RO1F2W@alg | its working | MODE33 FIX4 6 CHS * 6 CHS ENTER | N=36 %LINE=-6×-6
+RO1F2W@rpn | its working | MODE33 FIX4 6 CHS ENTER 6 CHS * | X=36
+RO1F2A@alg | slip: the sign kept | MODE33 FIX4 36 CHS ENTER | N=-36 %LINE=-36
+RO1F2A@rpn | slip: the sign kept | MODE33 FIX4 36 CHS | X=-36
+RO1F3@alg | from before: the 2s in 24 = 2 x 2 x 2 x 3, typed | MODE33 FIX4 3 ENTER | N=3 %LINE=3
+RO1F3@rpn | from before: the 2s in 24 = 2 x 2 x 2 x 3, typed | MODE33 FIX4 3 ENTER | X=3
+RO1F3A@alg | slip: 4 x 6, the 4 left | MODE33 FIX4 2 ENTER | N=2 %LINE=2
+RO1F3A@rpn | slip: 4 x 6, the 4 left | MODE33 FIX4 2 ENTER | X=2
+RO1T1@alg | twin of S01: 7 squared, typed | MODE33 FIX4 49 ENTER | N=49 %LINE=49
+RO1T1@rpn | twin of S01: 7 squared, typed | MODE33 FIX4 49 ENTER | X=49
+RO1T1W@alg | its working | MODE33 FIX4 7 * 7 ENTER | N=49 %LINE=7×7
+RO1T1W@rpn | its working | MODE33 FIX4 7 ENTER 7 * | X=49
+RO1T1A@alg | slip: 7 x 2 | MODE33 FIX4 7 * 2 ENTER | N=14 %LINE=7×2
+RO1T1A@rpn | slip: 7 x 2 | MODE33 FIX4 7 ENTER 2 * | X=14
+RO1T2@alg | twin of A01: the root of 36, typed | MODE33 FIX4 6 ENTER | N=6 %LINE=6
+RO1T2@rpn | twin of A01: the root of 36, typed | MODE33 FIX4 6 ENTER | X=6
+RO1T2W@alg | its working | MODE33 FIX4 SQRT 36 ENTER | N=6 %LINE=SQRT(36)
+RO1T2W@rpn | its working | MODE33 FIX4 36 SQRT ENTER | X=6
+RO1T2A@alg | slip: halved | MODE33 FIX4 36 / 2 ENTER | N=18 %LINE=36÷2
+RO1T2A@rpn | slip: halved | MODE33 FIX4 36 ENTER 2 / | X=18
+RO1T3@alg | twin of B01: the root of 30, 25 below and 36 above, 5.5 x 5.5 = 30.25, typed | MODE33 FIX4 5 ENTER | N=5 %LINE=5
+RO1T3@rpn | twin of B01: the root of 30, 25 below and 36 above, 5.5 x 5.5 = 30.25, typed | MODE33 FIX4 5 ENTER | X=5
+RO1T3A@alg | slip: halved | MODE33 FIX4 30 / 2 ENTER | N=15 %LINE=30÷2
+RO1T3A@rpn | slip: halved | MODE33 FIX4 30 ENTER 2 / | X=15
+RO1M5@alg | mixed review: how many irrational: the root of 5 alone, typed | MODE33 FIX4 1 ENTER | N=1 %LINE=1
+RO1M5@rpn | mixed review: how many irrational: the root of 5 alone, typed | MODE33 FIX4 1 ENTER | X=1
+RO1M5A@alg | slip: 0.3333... too | MODE33 FIX4 2 ENTER | N=2 %LINE=2
+RO1M5A@rpn | slip: 0.3333... too | MODE33 FIX4 2 ENTER | X=2
+RO1M5B@alg | slip: and the root of 4 | MODE33 FIX4 3 ENTER | N=3 %LINE=3
+RO1M5B@rpn | slip: and the root of 4 | MODE33 FIX4 3 ENTER | X=3
+RO1M1@alg | mixed review: 9 squared, typed | MODE33 FIX4 81 ENTER | N=81 %LINE=81
+RO1M1@rpn | mixed review: 9 squared, typed | MODE33 FIX4 81 ENTER | X=81
+RO1M1W@alg | its working | MODE33 FIX4 9 * 9 ENTER | N=81 %LINE=9×9
+RO1M1W@rpn | its working | MODE33 FIX4 9 ENTER 9 * | X=81
+RO1M1A@alg | slip: 9 x 2 | MODE33 FIX4 9 * 2 ENTER | N=18 %LINE=9×2
+RO1M1A@rpn | slip: 9 x 2 | MODE33 FIX4 9 ENTER 2 * | X=18
+RO1M2@alg | mixed review: 0 / 6, typed | MODE33 FIX4 0 ENTER | N=0 %LINE=0
+RO1M2@rpn | mixed review: 0 / 6, typed | MODE33 FIX4 0 ENTER | X=0
+RO1M2W@alg | its working | MODE33 FIX4 0 / 6 ENTER | N=0 %LINE=0÷6
+RO1M2W@rpn | its working | MODE33 FIX4 0 ENTER 6 / | X=0
+RO1M2A@alg | slip: the 0 taken as changing nothing | MODE33 FIX4 6 ENTER | N=6 %LINE=6
+RO1M2A@rpn | slip: the 0 taken as changing nothing | MODE33 FIX4 6 ENTER | X=6
+RO1M3@alg | mixed review: the root of 64, typed | MODE33 FIX4 8 ENTER | N=8 %LINE=8
+RO1M3@rpn | mixed review: the root of 64, typed | MODE33 FIX4 8 ENTER | X=8
+RO1M3W@alg | its working | MODE33 FIX4 SQRT 64 ENTER | N=8 %LINE=SQRT(64)
+RO1M3W@rpn | its working | MODE33 FIX4 64 SQRT ENTER | X=8
+RO1M3A@alg | slip: halved | MODE33 FIX4 64 / 2 ENTER | N=32 %LINE=64÷2
+RO1M3A@rpn | slip: halved | MODE33 FIX4 64 ENTER 2 / | X=32
+RO1M4@alg | mixed review: 5 x 104, typed | MODE33 FIX4 520 ENTER | N=520 %LINE=520
+RO1M4@rpn | mixed review: 5 x 104, typed | MODE33 FIX4 520 ENTER | X=520
+RO1M4W@alg | its working | MODE33 FIX4 5 * 104 ENTER | N=520 %LINE=5×104
+RO1M4W@rpn | its working | MODE33 FIX4 5 ENTER 104 * | X=520
+RO1M4A@alg | slip: only the 100 | MODE33 FIX4 5 * 100 + 4 ENTER | N=504 %LINE=5×100+4
+RO1M4A@rpn | slip: only the 100 | MODE33 FIX4 5 ENTER 100 * 4 + | X=504
+CPP8A@alg | checkpoint: 20 - 8 - 5, typed | MODE33 FIX4 7 ENTER | N=7 %LINE=7
+CPP8A@rpn | checkpoint: 20 - 8 - 5, typed | MODE33 FIX4 7 ENTER | X=7
+CPP8AW@alg | its working | MODE33 FIX4 20 - 8 - 5 ENTER | N=7 %LINE=20-8-5
+CPP8AW@rpn | its working | MODE33 FIX4 20 ENTER 8 - 5 - | X=7
+CPP8A1@alg | slip: 8 - 5 first | MODE33 FIX4 20 - () 8 - 5 > ENTER | N=17 %LINE=20-(8-5)
+CPP8A1@rpn | slip: 8 - 5 first | MODE33 FIX4 20 ENTER 8 ENTER 5 - - | X=17
+CPP8B@alg | checkpoint: 2/5 times what is 1, typed | MODE33 FIX4 2.5 ENTER | N=2.5 %LINE=2.5
+CPP8B@rpn | checkpoint: 2/5 times what is 1, typed | MODE33 FIX4 2.5 ENTER | X=2.5
+CPP8BW@alg | its working | MODE33 FIX4 5 / 2 ENTER | N=2.5 %LINE=5÷2
+CPP8BW@rpn | its working | MODE33 FIX4 5 ENTER 2 / | X=2.5
+CPP8B1@alg | slip: the opposite | MODE33 FIX4 0.4 CHS ENTER | N=-0.4 %LINE=-0.4
+CPP8B1@rpn | slip: the opposite | MODE33 FIX4 0.4 CHS | X=-0.4
+CPP8B2@alg | slip: not turned over | MODE33 FIX4 2 / 5 ENTER | N=0.4 %LINE=2÷5
+CPP8B2@rpn | slip: not turned over | MODE33 FIX4 2 ENTER 5 / | X=0.4
+CPP8C@alg | checkpoint: 5(x - 3) at 20, typed | MODE33 FIX4 85 ENTER | N=85 %LINE=85
+CPP8C@rpn | checkpoint: 5(x - 3) at 20, typed | MODE33 FIX4 85 ENTER | X=85
+CPP8CW@alg | its working | MODE33 FIX4 5 * () 20 - 3 > ENTER | N=85 %LINE=5×(20-3)
+CPP8CW@rpn | its working | MODE33 FIX4 5 ENTER 20 ENTER 3 - * | X=85
+CPP8C1@alg | slip: 5x - 3 | MODE33 FIX4 5 * 20 - 3 ENTER | N=97 %LINE=5×20-3
+CPP8C1@rpn | slip: 5x - 3 | MODE33 FIX4 5 ENTER 20 * 3 - | X=97
+CPP8D@alg | checkpoint: the root of 50, 49 below and 64 above, typed | MODE33 FIX4 7 ENTER | N=7 %LINE=7
+CPP8D@rpn | checkpoint: the root of 50, 49 below and 64 above, typed | MODE33 FIX4 7 ENTER | X=7
+CPP8D1@alg | slip: halved | MODE33 FIX4 50 / 2 ENTER | N=25 %LINE=50÷2
+CPP8D1@rpn | slip: halved | MODE33 FIX4 50 ENTER 2 / | X=25

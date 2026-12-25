@@ -482,6 +482,14 @@ reciprocal-number | A number and its reciprocal multiply to 1 | inv-01 | Recipro
 undo-fraction | Undoing a fraction before the letter, by its reciprocal | inv-01 | Undoing makes a 0, and then a 1
 zero-below | Why nothing can be divided by 0 | inv-01 | Dividing by 0
 
+# root-01 Numbers that are not fractions (pre-algebra unit 8)
+squaring | A number times itself, written with a raised 2 | root-01 | Squares
+square-root-meaning | The square root: which number times itself? | root-01 | Square roots
+root-between | A root between two whole numbers | root-01 | Between two whole numbers
+root-of-two | √2: the screen's 2.0000 is not 2 | root-01 | The side of the plot
+irrational | Rational and irrational numbers | root-01 | Rational and irrational
+root-two-proof | Why √2 is not a fraction | root-01 | Why √2 is not a fraction
+
 # angle-01 Points, lines and angles (geometry unit 1)
 point-line | Points, lines, segments and rays | angle-01 | Points and lines
 angle | An angle: two rays from one point, and the turn between them | angle-01 | Angles

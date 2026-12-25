@@ -1356,6 +1356,13 @@ CONTROLS_FOR["inv-01-zero-one-and-undoing"] = [
     ("multiplied by 2/3 again, not by its reciprocal", "lesson.md", "```keys C01 entry=rpn\n10 ENTER 3 × 2 ÷\n", "```keys C01 entry=rpn\n10 ENTER 2 × 3 ÷\n", {},
      "C01: printed keys and vector disagree in STU rpn mode"),
 ]
+CONTROLS_FOR["root-01-numbers-that-are-not-fractions"] = [
+    ("the kept number quoted as exactly 2", "lesson.md", '<disp v="C03">1.99996164<', '<disp v="C03">2<', {}, "D-C03: the prose shows '2'"),
+    ("the root keyed as a half", "lesson.md", "```keys B01 entry=rpn\n20 √x\n", "```keys B01 entry=rpn\n20 ENTER 2 ÷\n", {},
+     "B01: printed keys and vector disagree in STU rpn mode"),
+    ("√2 quoted in RPN without its ≈", "lesson.md", '<disp v="C01" e="rpn">≈1.4142<', '<disp v="C01" e="rpn">1.4142<', {},
+     "D-C01"),
+]
 CONTROLS_FOR["angle-01-points-lines-and-angles"] = [
     ("the wrong scale's reading quoted as the angle", "lesson.md", '<disp v="P01">130.0000<', '<disp v="P01">50.0000<', {},
      "D-P01: the prose shows '50.0000'"),
