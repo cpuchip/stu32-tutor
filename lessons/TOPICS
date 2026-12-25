@@ -441,6 +441,10 @@ mean-zero | A 0 counts in a mean | mean-01 | A day of 0
 mean-pull | One number far from the others pulls the mean | mean-01 | One big day
 mean-total | From the mean back to the total, or to a missing number | mean-01 | From the mean back to the total
 
+# dec-03 Multiplying and dividing decimals (pre-algebra unit 7)
+multiply-decimals | Multiplying two decimals: count the pieces | dec-03 | Any two decimals
+divide-decimals | Dividing by a decimal: both numbers times 10 or 100 | dec-03 | Dividing by a decimal
+
 # angle-01 Points, lines and angles (geometry unit 1)
 point-line | Points, lines, segments and rays | angle-01 | Points and lines
 angle | An angle: two rays from one point, and the turn between them | angle-01 | Angles

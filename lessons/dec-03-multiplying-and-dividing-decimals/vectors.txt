@@ -1,0 +1,73 @@
+# dec-03 Multiplying and dividing decimals (pre-algebra unit 7): ID@alg is the expression line (the result is ANS, N=; %LINE= the line as the
+# core writes it), ID@rpn the stack. Written by docs/evidence/pre-algebra-unit-7.py, which works each value out by hand.
+A01@alg | 3 tenths times 2 tenths | MODE33 FIX4 0.3 * 0.2 ENTER | N=0.06 %LINE=0.3×0.2
+A01@rpn | 3 tenths times 2 tenths | MODE33 FIX4 0.3 ENTER 0.2 * | X=0.06
+B01@alg | 25 tenths times 14 tenths | MODE33 FIX4 2.5 * 1.4 ENTER | N=3.5 %LINE=2.5×1.4
+B01@rpn | 25 tenths times 14 tenths | MODE33 FIX4 2.5 ENTER 1.4 * | X=3.5
+B02@alg | 12 tenths times 35 hundredths | MODE33 FIX4 1.2 * 0.35 ENTER | N=0.42 %LINE=1.2×0.35
+B02@rpn | 12 tenths times 35 hundredths | MODE33 FIX4 1.2 ENTER 0.35 * | X=0.42
+C01@alg | 72 tenths among 3 | MODE33 FIX4 7.2 / 3 ENTER | N=2.4 %LINE=7.2÷3
+C01@rpn | 72 tenths among 3 | MODE33 FIX4 7.2 ENTER 3 / | X=2.4
+D01@alg | 45 tenths in pieces of 5 tenths | MODE33 FIX4 4.5 / 0.5 ENTER | N=9 %LINE=4.5÷0.5
+D01@rpn | 45 tenths in pieces of 5 tenths | MODE33 FIX4 4.5 ENTER 0.5 / | X=9
+D02@alg | 360 hundredths in pieces of 24 | MODE33 FIX4 3.6 / 0.24 ENTER | N=15 %LINE=3.6÷0.24
+D02@rpn | 360 hundredths in pieces of 24 | MODE33 FIX4 3.6 ENTER 0.24 / | X=15
+E01@alg | exercise 1: 6 x 4 hundredths | MODE33 FIX4 0.6 * 0.4 ENTER | N=0.24 %LINE=0.6×0.4
+E01@rpn | exercise 1: 6 x 4 hundredths | MODE33 FIX4 0.6 ENTER 0.4 * | X=0.24
+E02@alg | exercise 2: 35 x 22 hundredths | MODE33 FIX4 3.5 * 2.2 ENTER | N=7.7 %LINE=3.5×2.2
+E02@rpn | exercise 2: 35 x 22 hundredths | MODE33 FIX4 3.5 ENTER 2.2 * | X=7.7
+E03@alg | exercise 3: 28 / 7 | MODE33 FIX4 2.8 / 0.7 ENTER | N=4 %LINE=2.8÷0.7
+E03@rpn | exercise 3: 28 / 7 | MODE33 FIX4 2.8 ENTER 0.7 / | X=4
+E04@alg | exercise 4: 600 / 75 | MODE33 FIX4 6 / 0.75 ENTER | N=8 %LINE=6÷0.75
+E04@rpn | exercise 4: 600 / 75 | MODE33 FIX4 6 ENTER 0.75 / | X=8
+# Items: each answer typed, its working, and the slips'.
+DC3F1@alg | from before: the bottom of 3/10 x 7/10, typed | MODE33 FIX4 100 ENTER | N=100 %LINE=100
+DC3F1@rpn | from before: the bottom of 3/10 x 7/10, typed | MODE33 FIX4 100 ENTER | X=100
+DC3F1W@alg | its working: 10 x 10 | MODE33 FIX4 10 * 10 ENTER | N=100 %LINE=10×10
+DC3F1W@rpn | its working: 10 x 10 | MODE33 FIX4 10 ENTER 10 * | X=100
+DC3F1A@alg | slip: the bottoms added | MODE33 FIX4 10 + 10 ENTER | N=20 %LINE=10+10
+DC3F1A@rpn | slip: the bottoms added | MODE33 FIX4 10 ENTER 10 + | X=20
+DC3F1B@alg | slip: the bottom kept | MODE33 FIX4 10 ENTER | N=10 %LINE=10
+DC3F1B@rpn | slip: the bottom kept | MODE33 FIX4 10 ENTER | X=10
+DC3F2@alg | from before: 24 x 15, typed | MODE33 FIX4 360 ENTER | N=360 %LINE=360
+DC3F2@rpn | from before: 24 x 15, typed | MODE33 FIX4 360 ENTER | X=360
+DC3F2W@alg | its working | MODE33 FIX4 24 * 15 ENTER | N=360 %LINE=24×15
+DC3F2W@rpn | its working | MODE33 FIX4 24 ENTER 15 * | X=360
+DC3F2A@alg | slip: 24 x 1 + 24 x 5 | MODE33 FIX4 24 * 1 + 24 * 5 ENTER | N=144 %LINE=24×1+24×5
+DC3F2A@rpn | slip: 24 x 1 + 24 x 5 | MODE33 FIX4 24 ENTER 1 * 24 ENTER 5 * + | X=144
+DC3T1@alg | twin of A01: 0.4 x 0.7, typed | MODE33 FIX4 0.28 ENTER | N=0.28 %LINE=0.28
+DC3T1@rpn | twin of A01: 0.4 x 0.7, typed | MODE33 FIX4 0.28 ENTER | X=0.28
+DC3T1W@alg | its working | MODE33 FIX4 0.4 * 0.7 ENTER | N=0.28 %LINE=0.4×0.7
+DC3T1W@rpn | its working | MODE33 FIX4 0.4 ENTER 0.7 * | X=0.28
+DC3T1A@alg | slip: 28 tenths | MODE33 FIX4 28 / 10 ENTER | N=2.8 %LINE=28÷10
+DC3T1A@rpn | slip: 28 tenths | MODE33 FIX4 28 ENTER 10 / | X=2.8
+DC3T2@alg | twin of D01: 5.6 / 0.8, typed | MODE33 FIX4 7 ENTER | N=7 %LINE=7
+DC3T2@rpn | twin of D01: 5.6 / 0.8, typed | MODE33 FIX4 7 ENTER | X=7
+DC3T2W@alg | its working | MODE33 FIX4 5.6 / 0.8 ENTER | N=7 %LINE=5.6÷0.8
+DC3T2W@rpn | its working | MODE33 FIX4 5.6 ENTER 0.8 / | X=7
+DC3T2A@alg | slip: 5.6 / 8 | MODE33 FIX4 5.6 / 8 ENTER | N=0.7 %LINE=5.6÷8
+DC3T2A@rpn | slip: 5.6 / 8 | MODE33 FIX4 5.6 ENTER 8 / | X=0.7
+DC3T2B@alg | slip: 56 / 0.8 | MODE33 FIX4 56 / 0.8 ENTER | N=70 %LINE=56÷0.8
+DC3T2B@rpn | slip: 56 / 0.8 | MODE33 FIX4 56 ENTER 0.8 / | X=70
+DC3M1@alg | mixed review: 0.5 x 0.09, typed | MODE33 FIX4 0.045 ENTER | N=0.045 %LINE=0.045
+DC3M1@rpn | mixed review: 0.5 x 0.09, typed | MODE33 FIX4 0.045 ENTER | X=0.045
+DC3M1W@alg | its working | MODE33 FIX4 0.5 * 0.09 ENTER | N=0.045 %LINE=0.5×0.09
+DC3M1W@rpn | its working | MODE33 FIX4 0.5 ENTER 0.09 * | X=0.045
+DC3M1A@alg | slip: 45 hundredths | MODE33 FIX4 45 / 100 ENTER | N=0.45 %LINE=45÷100
+DC3M1A@rpn | slip: 45 hundredths | MODE33 FIX4 45 ENTER 100 / | X=0.45
+DC3M2@alg | mixed review: 5 to 8, 40 below, typed | MODE33 FIX4 25 ENTER | N=25 %LINE=25
+DC3M2@rpn | mixed review: 5 to 8, 40 below, typed | MODE33 FIX4 25 ENTER | X=25
+DC3M2W@alg | its working: 40 / 8 x 5 | MODE33 FIX4 40 / 8 * 5 ENTER | N=25 %LINE=40÷8×5
+DC3M2W@rpn | its working: 40 / 8 x 5 | MODE33 FIX4 40 ENTER 8 / 5 * | X=25
+DC3M2A@alg | slip: 32 added to both | MODE33 FIX4 5 + 32 ENTER | N=37 %LINE=5+32
+DC3M2A@rpn | slip: 32 added to both | MODE33 FIX4 5 ENTER 32 + | X=37
+DC3M3@alg | mixed review: 3.2 / 0.4, typed | MODE33 FIX4 8 ENTER | N=8 %LINE=8
+DC3M3@rpn | mixed review: 3.2 / 0.4, typed | MODE33 FIX4 8 ENTER | X=8
+DC3M3W@alg | its working | MODE33 FIX4 3.2 / 0.4 ENTER | N=8 %LINE=3.2÷0.4
+DC3M3W@rpn | its working | MODE33 FIX4 3.2 ENTER 0.4 / | X=8
+DC3M3A@alg | slip: 3.2 / 4 | MODE33 FIX4 3.2 / 4 ENTER | N=0.8 %LINE=3.2÷4
+DC3M3A@rpn | slip: 3.2 / 4 | MODE33 FIX4 3.2 ENTER 4 / | X=0.8
+DC3M4@alg | mixed review: 5.0647 to two places, typed | MODE33 FIX4 5.06 ENTER | N=5.06 %LINE=5.06
+DC3M4@rpn | mixed review: 5.0647 to two places, typed | MODE33 FIX4 5.06 ENTER | X=5.06
+DC3M4A@alg | slip: rounded twice | MODE33 FIX4 5.07 ENTER | N=5.07 %LINE=5.07
+DC3M4A@rpn | slip: rounded twice | MODE33 FIX4 5.07 ENTER | X=5.07

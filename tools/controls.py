@@ -1295,6 +1295,14 @@ CONTROLS_FOR["mean-01-the-mean"] = [
     ("the last + left out in RPN", "lesson.md", "```keys A01 entry=rpn\n3 ENTER 8 + 6 + 9 +\n",
      "```keys A01 entry=rpn\n3 ENTER 8 + 6 + 9\n", {}, "A01: printed keys and vector disagree in STU rpn mode"),
 ]
+CONTROLS_FOR["dec-03-multiplying-and-dividing-decimals"] = [
+    ("tenths times tenths quoted as tenths", "lesson.md", '<disp v="A01">0.0600<', '<disp v="A01">0.6000<', {},
+     "D-A01: the prose shows '0.6000'"),
+    ("only one number moved by a place", "lesson.md", "```keys D01 entry=alg\n4.5 ÷ 0.5 ENTER\n", "```keys D01 entry=alg\n4.5 ÷ 5 ENTER\n",
+     {}, "D01: printed keys and vector disagree in STU alg mode"),
+    ("the ribbon divided into the piece in RPN", "lesson.md", "```keys D02 entry=rpn\n3.6 ENTER 0.24 ÷\n", "```keys D02 entry=rpn\n0.24 ENTER 3.6 ÷\n",
+     {}, "D02: printed keys and vector disagree in STU rpn mode"),
+]
 CONTROLS_FOR["angle-01-points-lines-and-angles"] = [
     ("the wrong scale's reading quoted as the angle", "lesson.md", '<disp v="P01">130.0000<', '<disp v="P01">50.0000<', {},
      "D-P01: the prose shows '50.0000'"),
