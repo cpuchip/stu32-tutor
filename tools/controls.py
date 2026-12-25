@@ -407,6 +407,8 @@ CONTROLS_FOR["num-04-percent-and-powers-of-ten"] = [
      "C01: printed keys and vector disagree in 33s mode"),
 ]
 CONTROLS_FOR["eq-02-formulas"] = [
+    ("the letter C put on the TAN key", "lesson.md", "F is on the Σ+ key and C on LN", "F is on the Σ+ key and C on TAN", {},
+     "the text puts the letter C on the TAN key, and it isn't there"),
     ("a SOLVE root's view under the wrong letter", "lesson.md", 'kind="view">W=3.5000<', 'kind="view">A=3.5000<', {},
      "S01: the device's X line shows 'W=3.5000' (view)"),
     ("a SOLVE root quoted as a plain value (before firmware 035)", "lesson.md",
@@ -1320,6 +1322,8 @@ CONTROLS_FOR["pct-02-up-and-down-by-a-percent"] = [
      "DIVIDE BY 0"),
     ("the %CHG key's two numbers swapped", "lesson.md", "BLUE %CHG 75 GOLD , 90 ENTER", "BLUE %CHG 90 GOLD , 75 ENTER", {},
      "K03: printed keys and vector disagree in STU alg mode"),
+    ("the comma's key named wrongly, as a reader found it on 12-25", "lesson.md", "a comma between them (gold, above the point key)",
+     "a comma between them (gold, then the 3 key)", {}, "the text puts something gold, then the 3 key, where only RADIX is printed"),
 ]
 CONTROLS_FOR["prop-01-proportion"] = [
     ("the recipe's ratio turned round", "lesson.md", "```keys A01 entry=alg\n5 ÷ 8 × 12 ENTER\n", "```keys A01 entry=alg\n8 ÷ 5 × 12 ENTER\n", {},

@@ -457,6 +457,9 @@ arithmetic too, Michael via abacus #6967). The lesson says where the maths is:
 - **No block names**: the page prints no block's or vector's name (A01, FR2T1), so "as L04 showed it" points at nothing.
   Say what it was ("the first total"). check.py refuses a name in words the learner reads: the prose, a table, an
   item's prompt, a slip's hint, a why block.
+- **Where a key is**: a key list finds a key by its legend, so no run sees a sentence that names the wrong place. check.py reads
+  "DISP (above the 2 key)", "a comma (gold, above the point key)" and "F is on the Σ+ key" against the core's layout file, and refuses
+  one that isn't so. Any other wording ("the fifth key in the top row") is for a reader to check.
 - **An absolute value** is `$|x − 3|$`, the bars with no space inside (a table row is never read as bars), and a
   **factorial** is `$5!$`, the `!` after a digit or a bracket only. A `|` may not sit in a span on a slip line,
   where `|` separates the fields: check.py refuses it. tools/maths_convert.py applies them a course at a time.

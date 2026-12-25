@@ -934,6 +934,40 @@ def check_block_names(body, ids):
     return out
 
 
+def key_layout(core):
+    """{face: {"gold": legend, "blue": legend, "letter": letter}} from the core's own keyboard layout file."""
+    with open(os.path.join(core, "layout", "stu32-v0.json"), encoding="utf-8") as f:
+        rows = json.load(f)["rows"]
+    return {k["face"]: k for r in rows for k in r["keys"] if k["face"]}
+
+
+def check_key_places(body, keys):
+    """Problems: a sentence that says where a legend or a letter is, and is wrong. A key list finds a key by its legend, so
+    no run sees "the comma (gold, then the 3 key)" when the comma is above the point key (a reader found it, 12-25).
+    Read: "above the K key" and "(gold, then the K key)", where one of K's shifted legends (of that colour, if one is named)
+    must stand in the same sentence; and "F is on the K key", where F must be K's letter."""
+    # (every fence matched whole, so that a why block's end is never read as the start of the next)
+    body = re.sub(r"(?ms)^[ \t]*```(\w*)(.*?)^[ \t]*```", lambda m: m[2] if m[1] in ("why", "item") else " ", body)
+    text = " ".join(re.sub(f"<[^>]*>|[{MATHS_KEEP}{MATHS_END}]", " ", body).split())
+    face = "|".join(map(re.escape, sorted(list(keys) + ["decimal point", "point"], key=len, reverse=True)))
+    out = []
+    for s in re.split(r"(?<=[.:?!])\s+(?=[(A-Z%∡→])", text):
+        for m in re.finditer(rf"(?:\b(gold|blue)\b,? )?(?:above|then) (?:the )?({face})(?= key\b)", s, re.I):
+            k = keys["." if m[2].lower().endswith("point") else m[2]]
+            if m[0].lower().startswith("then") or re.search(r"\bpress $", s[:m.start()], re.I):
+                continue                                # "then the 3 key", "Press blue, then the point key": a key to press, not a place
+            want = [k.get(c) for c in ([m[1].lower()] if m[1] else ["gold", "blue"]) if k.get(c)]
+            words = s.replace("comma", ",") if re.search(r"\bcomma\b", s) else re.sub(r",(?= |$)", " ", s)
+            if not any(re.search(rf"(?<![\w→]){re.escape(w)}(?!\w)", words) for w in want):
+                out.append(f"the text puts something {m[0]} key, where only {' and '.join(want) or 'nothing'} is printed: '{s[:90]}'")
+        for m in re.finditer(rf"\b([A-Z]) (?:is )?\(?on (?:the )?({face})(?=[ ,.;:)]|$)", s):
+            if m[2].isdigit() and s[:m.start()].endswith("Try "):
+                continue                                # "Try R on 4": a program and a number
+            if keys["." if m[2].endswith("point") else m[2]].get("letter") != m[1]:
+                out.append(f"the text puts the letter {m[1]} on the {m[2]} key, and it isn't there: '{s[:90]}'")
+    return out
+
+
 SHIFTS = ("GOLD", "BLUE")                             # a shift and its key are one keystroke for fading
 FADE_WORDS = {"×": ("multiply", "times", "multiplied"), "÷": ("divide", "divided"), "+": ("add", "plus", "added"),
               "−": ("subtract", "minus", "away", "subtracted"), "ENTER": ("enter",)}   # a key named in words
@@ -1734,6 +1768,8 @@ class Lesson:
             self.bad(p)
         body = maths_read(body)
         for p in check_block_names(body, {v[0].split("@")[0] for v in read_vectors(vec_path, 4)}):
+            self.bad(p)
+        for p in check_key_places(body, key_layout(self.core)):
             self.bad(p)
         # A lesson with no device (T65, the computer science course): its own checks, tools/nodevice.py, and the
         # voice rules every lesson keeps. None of the calculator's checks below applies to it.
