@@ -517,8 +517,9 @@ docs/proposals/worked-examples.md, approved by abacus (#7299) with primer's page
   unchanged. The paragraph above a faded block gives the reason, not the hidden keys: it may not name them in
   order, by legend or by word (× as multiply or times, + as add), or the learner copies instead of finding them
   (abacus #7321).
-- After an attempt the page replays the student run to the end of the block, so every later block starts from the
-  full keys (primer #7300).
+- Showing a twin's or a faded block's keys leaves the calculator as the learner left it, so they can compare, and
+  doesn't count as trying the example. Try it then replays the student run to the end of the block, as for any
+  block (primer #7300, #31467; abacus #31470).
 
 check.py refuses each break of these rules, with red controls in rpn-01's set (keys twins and fades) and
 whole-02's (item twins).
