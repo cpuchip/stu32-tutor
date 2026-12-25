@@ -1,0 +1,15 @@
+# rate-01 display vectors: D-ID is what X shows after vector ID, the same in both entries (a trailing v is the arrow ▼).
+D-A01 | after A01 | 0.4 | FRAC 4095 P | w=21 | 0 2/5
+D-A02 | after A02 | 0.4 | FIX 2 | w=21 | 0.40
+D-B01 | after B01 | 14 | FIX 2 | w=21 | 14.00
+D-C01 | after C01 | 2.5 | FIX 2 | w=21 | 2.50
+D-C02 | after C02 | 2.3 | FIX 2 | w=21 | 2.30
+D-C03 | after C03 | 0.4 | FIX 2 | w=21 | 0.40
+D-C04 | after C04 | 0.4347826086956521739130434782608696 | FIX 2 | w=21 | 0.43
+D-D01 | after D01 | 7.5 | FIX 2 | w=21 | 7.50
+D-D02 | after D02 | 60 | FIX 2 | w=21 | 60.00
+D-E01 | after E01 | 0.75 | FRAC 4095 P | w=21 | 0 3/4
+D-E01B | after E01B | 0.75 | FIX 2 | w=21 | 0.75
+D-E02 | after E02 | 2.2 | FIX 2 | w=21 | 2.20
+D-E02B | after E02B | 2.25 | FIX 2 | w=21 | 2.25
+D-E03 | after E03 | 45 | FIX 2 | w=21 | 45.00

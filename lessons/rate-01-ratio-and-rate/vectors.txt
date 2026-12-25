@@ -1,0 +1,85 @@
+# rate-01 Ratio and rate (pre-algebra unit 6): ID@alg is the expression line (the result is ANS, N=; %LINE= the line as the
+# core writes it), ID@rpn the stack. Written by docs/evidence/pre-algebra-unit-6.py, which works each value out by hand.
+A01@alg | 8 to 20 is 2 to 5 | MODE33 FIX2 FDISP 8 / 20 ENTER | N=0.4 %LINE=8÷20
+A01@rpn | 8 to 20 is 2 to 5 | MODE33 FIX2 FDISP 8 ENTER 20 / | X=0.4
+A02@alg | the same as a decimal | MODE33 FIX2 FDISP 8 / 20 ENTER FDISP | N=0.4 %LINE=8÷20
+A02@rpn | the same as a decimal | MODE33 FIX2 FDISP 8 ENTER 20 / FDISP | X=0.4
+B01@alg | water for 35 cups of flour: 7 times 2 | MODE33 FIX2 35 / 5 * 2 ENTER | N=14 %LINE=35÷5×2
+B01@rpn | water for 35 cups of flour: 7 times 2 | MODE33 FIX2 35 ENTER 5 / 2 * | X=14
+C01@alg | 30 coins for 12 kg | MODE33 FIX2 30 / 12 ENTER | N=2.5 %LINE=30÷12
+C01@rpn | 30 coins for 12 kg | MODE33 FIX2 30 ENTER 12 / | X=2.5
+C02@alg | 46 coins for 20 kg | MODE33 FIX2 46 / 20 ENTER | N=2.3 %LINE=46÷20
+C02@rpn | 46 coins for 20 kg | MODE33 FIX2 46 ENTER 20 / | X=2.3
+C03@alg | kilograms for one coin, the first sack | MODE33 FIX2 12 / 30 ENTER | N=0.4 %LINE=12÷30
+C03@rpn | kilograms for one coin, the first sack | MODE33 FIX2 12 ENTER 30 / | X=0.4
+C04@alg | and the second | MODE33 FIX2 12 / 30 ENTER 20 / 46 ENTER | N=0.4347826086956521739130434782608696 %LINE=20÷46
+C04@rpn | and the second | MODE33 FIX2 12 ENTER 30 / 20 ENTER 46 / | X=0.4347826086956521739130434782608696
+D01@alg | 45 kg in 6 minutes, for one minute | MODE33 FIX2 45 / 6 ENTER | N=7.5 %LINE=45÷6
+D01@rpn | 45 kg in 6 minutes, for one minute | MODE33 FIX2 45 ENTER 6 / | X=7.5
+D02@alg | in 8 minutes: 75 tenths times 8 | MODE33 FIX2 45 / 6 ENTER * 8 ENTER | N=60 %LINE=ANS×8
+D02@rpn | in 8 minutes: 75 tenths times 8 | MODE33 FIX2 45 ENTER 6 / 8 * | X=60
+E01@alg | exercise 1: 18 to 24 is 3 to 4 | MODE33 FIX2 FDISP 18 / 24 ENTER | N=0.75 %LINE=18÷24
+E01@rpn | exercise 1: 18 to 24 is 3 to 4 | MODE33 FIX2 FDISP 18 ENTER 24 / | X=0.75
+E01B@alg | and fraction display off | MODE33 FIX2 FDISP 18 / 24 ENTER FDISP | N=0.75 %LINE=18÷24
+E01B@rpn | and fraction display off | MODE33 FIX2 FDISP 18 ENTER 24 / FDISP | X=0.75
+E02@alg | exercise 2: 33 coins for 15 kg | MODE33 FIX2 33 / 15 ENTER | N=2.2 %LINE=33÷15
+E02@rpn | exercise 2: 33 coins for 15 kg | MODE33 FIX2 33 ENTER 15 / | X=2.2
+E02B@alg | and 18 coins for 8 kg | MODE33 FIX2 18 / 8 ENTER | N=2.25 %LINE=18÷8
+E02B@rpn | and 18 coins for 8 kg | MODE33 FIX2 18 ENTER 8 / | X=2.25
+E03@alg | exercise 3: 45 tenths times 10 | MODE33 FIX2 27 / 6 ENTER * 10 ENTER | N=45 %LINE=ANS×10
+E03@rpn | exercise 3: 45 tenths times 10 | MODE33 FIX2 27 ENTER 6 / 10 * | X=45
+# Items: each answer typed, its working, and the slips'.
+RA1F1@alg | from before: the top of 16/24 in simplest form, typed | MODE33 FIX2 2 ENTER | N=2 %LINE=2
+RA1F1@rpn | from before: the top of 16/24 in simplest form, typed | MODE33 FIX2 2 ENTER | X=2
+RA1F1W@alg | its working: 16 / 8 | MODE33 FIX2 16 / 8 ENTER | N=2 %LINE=16÷8
+RA1F1W@rpn | its working: 16 / 8 | MODE33 FIX2 16 ENTER 8 / | X=2
+RA1F1A@alg | slip: divided by 4 only | MODE33 FIX2 16 / 4 ENTER | N=4 %LINE=16÷4
+RA1F1A@rpn | slip: divided by 4 only | MODE33 FIX2 16 ENTER 4 / | X=4
+RA1F2@alg | from before: 9/4, typed | MODE33 FIX2 2.25 ENTER | N=2.25 %LINE=2.25
+RA1F2@rpn | from before: 9/4, typed | MODE33 FIX2 2.25 ENTER | X=2.25
+RA1F2W@alg | its working: 9 / 4 | MODE33 FIX2 9 / 4 ENTER | N=2.25 %LINE=9÷4
+RA1F2W@rpn | its working: 9 / 4 | MODE33 FIX2 9 ENTER 4 / | X=2.25
+RA1F2A@alg | slip: the remainder as a tenth, 2 + 0.1 | MODE33 FIX2 2 + 0.1 ENTER | N=2.1 %LINE=2+0.1
+RA1F2A@rpn | slip: the remainder as a tenth, 2 + 0.1 | MODE33 FIX2 2 ENTER 0.1 + | X=2.1
+RA1T1@alg | twin of A01: 9 to 12 is 3 to 4, typed | MODE33 FIX2 4 ENTER | N=4 %LINE=4
+RA1T1@rpn | twin of A01: 9 to 12 is 3 to 4, typed | MODE33 FIX2 4 ENTER | X=4
+RA1T1W@alg | its working: 12 / 3 | MODE33 FIX2 12 / 3 ENTER | N=4 %LINE=12÷3
+RA1T1W@rpn | its working: 12 / 3 | MODE33 FIX2 12 ENTER 3 / | X=4
+RA1T1A@alg | slip: 9 to 21, everything | MODE33 FIX2 9 + 12 ENTER / 3 ENTER | N=7 %LINE=ANS÷3
+RA1T1A@rpn | slip: 9 to 21, everything | MODE33 FIX2 9 ENTER 12 + 3 / | X=7
+RA1T2@alg | twin of B01: water for 45 cups of flour, typed | MODE33 FIX2 18 ENTER | N=18 %LINE=18
+RA1T2@rpn | twin of B01: water for 45 cups of flour, typed | MODE33 FIX2 18 ENTER | X=18
+RA1T2W@alg | its working: 45 / 5 x 2 | MODE33 FIX2 45 / 5 * 2 ENTER | N=18 %LINE=45÷5×2
+RA1T2W@rpn | its working: 45 / 5 x 2 | MODE33 FIX2 45 ENTER 5 / 2 * | X=18
+RA1T2A@alg | slip: 40 added to both | MODE33 FIX2 2 + 40 ENTER | N=42 %LINE=2+40
+RA1T2A@rpn | slip: 40 added to both | MODE33 FIX2 2 ENTER 40 + | X=42
+RA1T2B@alg | slip: turned round | MODE33 FIX2 45 / 2 * 5 ENTER | N=112.5 %LINE=45÷2×5
+RA1T2B@rpn | slip: turned round | MODE33 FIX2 45 ENTER 2 / 5 * | X=112.5
+RA1T3@alg | twin of C02: 20 coins for 16 kg, typed | MODE33 FIX2 1.25 ENTER | N=1.25 %LINE=1.25
+RA1T3@rpn | twin of C02: 20 coins for 16 kg, typed | MODE33 FIX2 1.25 ENTER | X=1.25
+RA1T3W@alg | its working: 20 / 16 | MODE33 FIX2 20 / 16 ENTER | N=1.25 %LINE=20÷16
+RA1T3W@rpn | its working: 20 / 16 | MODE33 FIX2 20 ENTER 16 / | X=1.25
+RA1T3A@alg | slip: kilograms per coin | MODE33 FIX2 16 / 20 ENTER | N=0.8 %LINE=16÷20
+RA1T3A@rpn | slip: kilograms per coin | MODE33 FIX2 16 ENTER 20 / | X=0.8
+RA1M1@alg | mixed review: 13 coins for 5 kg, typed | MODE33 FIX2 2.6 ENTER | N=2.6 %LINE=2.6
+RA1M1@rpn | mixed review: 13 coins for 5 kg, typed | MODE33 FIX2 2.6 ENTER | X=2.6
+RA1M1W@alg | its working: 13 / 5 | MODE33 FIX2 13 / 5 ENTER | N=2.6 %LINE=13÷5
+RA1M1W@rpn | its working: 13 / 5 | MODE33 FIX2 13 ENTER 5 / | X=2.6
+RA1M1A@alg | slip: took away | MODE33 FIX2 13 - 5 ENTER | N=8 %LINE=13-5
+RA1M1A@rpn | slip: took away | MODE33 FIX2 13 ENTER 5 - | X=8
+RA1M2@alg | mixed review: 2.347 to two places, typed | MODE33 FIX2 2.35 ENTER | N=2.35 %LINE=2.35
+RA1M2@rpn | mixed review: 2.347 to two places, typed | MODE33 FIX2 2.35 ENTER | X=2.35
+RA1M2A@alg | slip: cut off | MODE33 FIX2 2.34 ENTER | N=2.34 %LINE=2.34
+RA1M2A@rpn | slip: cut off | MODE33 FIX2 2.34 ENTER | X=2.34
+RA1M3@alg | mixed review: blue for 28 white, typed | MODE33 FIX2 21 ENTER | N=21 %LINE=21
+RA1M3@rpn | mixed review: blue for 28 white, typed | MODE33 FIX2 21 ENTER | X=21
+RA1M3W@alg | its working: 28 / 4 x 3 | MODE33 FIX2 28 / 4 * 3 ENTER | N=21 %LINE=28÷4×3
+RA1M3W@rpn | its working: 28 / 4 x 3 | MODE33 FIX2 28 ENTER 4 / 3 * | X=21
+RA1M3A@alg | slip: 24 added to both | MODE33 FIX2 3 + 24 ENTER | N=27 %LINE=3+24
+RA1M3A@rpn | slip: 24 added to both | MODE33 FIX2 3 ENTER 24 + | X=27
+RA1M4@alg | mixed review: 7/8, typed | MODE33 FIX2 0.875 ENTER | N=0.875 %LINE=0.875
+RA1M4@rpn | mixed review: 7/8, typed | MODE33 FIX2 0.875 ENTER | X=0.875
+RA1M4W@alg | its working: 7 / 8 | MODE33 FIX2 7 / 8 ENTER | N=0.875 %LINE=7÷8
+RA1M4W@rpn | its working: 7 / 8 | MODE33 FIX2 7 ENTER 8 / | X=0.875
+RA1M4A@alg | slip: the digits after a point | MODE33 FIX2 0.78 ENTER | N=0.78 %LINE=0.78
+RA1M4A@rpn | slip: the digits after a point | MODE33 FIX2 0.78 ENTER | X=0.78

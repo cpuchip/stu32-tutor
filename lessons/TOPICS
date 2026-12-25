@@ -429,6 +429,12 @@ round-once | Round once, from the number you started with | dec-02 | Round once
 round-negative | Rounding a negative: the size, then the sign | dec-02 | Rounding a negative
 fix-keeps | FIX changes what you see, not the number kept: round at the end | dec-02 | What the calculator keeps
 
+# rate-01 Ratio and rate (pre-algebra unit 6)
+ratio | A ratio, its order, and its simplest form | rate-01 | A ratio
+equal-ratios | Equal ratios: both numbers multiplied alike | rate-01 | Equal ratios
+unit-rate | A rate, and a unit rate: coins per kilogram | rate-01 | A rate
+use-a-rate | Using a unit rate | rate-01 | Using a rate
+
 # angle-01 Points, lines and angles (geometry unit 1)
 point-line | Points, lines, segments and rays | angle-01 | Points and lines
 angle | An angle: two rays from one point, and the turn between them | angle-01 | Angles

@@ -1272,6 +1272,14 @@ CONTROLS_FOR["dec-02-rounding-decimals"] = [
     ("the kept number swapped for the rounded one", "lesson.md", "```keys D03 entry=alg after=D02\n0.13 × 8 ENTER\n",
      "```keys D03 entry=alg after=D02\n0.125 × 8 ENTER\n", {}, "D03: printed keys and vector disagree in STU alg mode"),
 ]
+CONTROLS_FOR["rate-01-ratio-and-rate"] = [
+    ("the water compared with the whole dough", "lesson.md", "```keys A01 entry=alg\nBLUE →FRAC 8 ÷ 20 ENTER\n",
+     "```keys A01 entry=alg\nBLUE →FRAC 8 ÷ 28 ENTER\n", {}, "A01: printed keys and vector disagree in STU alg mode"),
+    ("kilograms per coin quoted as coins per kilogram", "lesson.md", '<disp v="C01">2.50<', '<disp v="C01">0.40<', {},
+     "D-C01: the prose shows '0.40'"),
+    ("the 8 minutes divided, not multiplied", "lesson.md", "```keys D02 entry=rpn after=D01\n8 ×\n",
+     "```keys D02 entry=rpn after=D01\n8 ÷\n", {}, "D02: printed keys and vector disagree in STU rpn mode"),
+]
 CONTROLS_FOR["angle-01-points-lines-and-angles"] = [
     ("the wrong scale's reading quoted as the angle", "lesson.md", '<disp v="P01">130.0000<', '<disp v="P01">50.0000<', {},
      "D-P01: the prose shows '50.0000'"),
