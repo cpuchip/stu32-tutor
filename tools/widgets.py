@@ -561,9 +561,16 @@ def grid_whole_points(line, box, skip=None):
     return [(x, a * x + b) for x in range(xlo, xhi + 1) if ylo <= a * x + b <= yhi and (x, a * x + b) != skip]
 
 
+def grid_way(x, y, xstep, ystep):
+    """Where a point to be read off lies, as an eye counts it: grid lines from the origin, never the pair and never a sign."""
+    ways = [f"{abs(n) // step} {way[n < 0]}" for n, step, way in ((x, xstep, ("to the right", "to the left")), (y, ystep, ("up", "down"))) if n]
+    return " and ".join(ways) or "none"
+
+
 def grid_text(params):
     """The words for a reader who can't see the figure (abacus #32419 b): the axes, the points and the lines. What the
-    drawing leaves for the reader to find (a pair with labels: names, a meeting place with meet: hidden) is not in them."""
+    drawing leaves for the reader to find (a pair with labels: names, a meeting place with meet: hidden) is not in them; a
+    point with labels: names is placed by its grid lines, or its question couldn't be answered without sight."""
     box = _whole(params, "xlo", "xhi", "ylo", "yhi")
     pts, lines = grid_points(params["points"]) if "points" in params else [], grid_lines(params["lines"]) if "lines" in params else []
     out = [f"A grid. Across: {params['across']}, from {signed(box[0])} to {signed(box[1])}. "
@@ -571,7 +578,8 @@ def grid_text(params):
     if params.get("drag") == "on":
         out.append(f"One point you can move, now at {point_text(*pts[0][1:])}.")
     elif params.get("labels") == "names":
-        out += [f"Point {n} is marked; its two numbers are for you to read." for n, x, y in pts]
+        steps = _whole(params, "xstep", "ystep")
+        out += [f"Point {n} is marked. Grid lines from the origin: {grid_way(x, y, *steps)}." for n, x, y in pts]
     else:
         out += [f"Point {n} is at {point_text(x, y)}." for n, x, y in pts if n]
         bare = [point_text(x, y) for n, x, y in pts if not n]
@@ -1390,7 +1398,7 @@ def selftest():
         print(f"{'ok  ' if hit else 'FAIL'} a grid's words" + ("" if hit else f": {[a for a, b in told if not a.endswith(b)]}"))
         ok &= hit
         named, ends = words(town.replace("labels: pairs", "labels: names")), words(hide.replace("xhi: 6", "xhi: 4"))
-        hit = "(" not in named and "Point B is marked" in named and "(4, 22)" not in ends and "(3, 18)" in ends and "meet" not in ends
+        hit = "(" not in named and "Point B is marked. Grid lines from the origin: 4 to the left and 1 up." in named and "origin: 4 up." in named and "(4, 22)" not in ends and "(3, 18)" in ends and "meet" not in ends
         print(f"{'ok  ' if hit else 'FAIL'} a grid's words give away no pair and no meeting place left to find, also where a "
               f"line ends at it" + ("" if hit else f": {named} / {ends}"))
         ok &= hit

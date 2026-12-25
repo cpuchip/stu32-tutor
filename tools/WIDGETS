@@ -171,7 +171,7 @@ grid | param | ylo | number -100 0 | its lower end
 grid | param | yhi | number 0 100 | its upper end; at most 16 steps from the lower end
 grid | param | ystep | number 1 50 | the numbers between two grid lines
 grid | param | points | points 7 | up to seven points, each a capital letter or a dot for no letter, then across and up, as A 3 2, B -4 1; may be left out
-grid | param | labels | one-of pairs names dots | pairs: each point's pair is printed beside it; names: its letter only, and the pair is given nowhere, so both its numbers lie on grid lines; dots: a bare dot, its pair only in the words; given exactly when there are points
+grid | param | labels | one-of pairs names dots | pairs: each point's pair is printed beside it; names: its letter only, and the pair is given nowhere, so both its numbers lie on grid lines, and the words count those lines from the origin; dots: a bare dot, its pair only in the words; given exactly when there are points
 grid | param | lines | lines 2 | one or two lines y = a x + b, each as a b in whole numbers, as 4 6, 2 14; may be left out
 grid | param | names | words | one word for each line, printed beside it, as first second; given exactly when there are lines
 grid | param | meet | one-of shown hidden | shown: the place where the two lines meet is marked and its pair printed; hidden: neither; given exactly when there are two lines
