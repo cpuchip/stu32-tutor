@@ -415,6 +415,13 @@ over-a-whole | Fractions over 1, and fraction display's whole number | frac-02 |
 multiply-fractions | Multiplying fractions: tops times tops, bottoms times bottoms | frac-03 | Multiplying
 divide-fractions | Dividing by a fraction: how many fit, and multiplying by it flipped | frac-03 | Dividing
 
+# dec-01 Decimals and fractions (pre-algebra unit 6)
+decimal-places | Decimal places: tenths, hundredths, thousandths | dec-01 | Tenths and hundredths
+decimal-compare | Comparing decimals, place by place | dec-01 | Which is more?
+decimal-arithmetic | Adding decimals, and multiplying one by a whole number | dec-01 | Adding, and multiplying by a whole number
+decimal-to-fraction | A decimal as a fraction | dec-01 | From a decimal to a fraction
+fraction-to-decimal | A fraction as a decimal, by dividing past the point | dec-01 | From a fraction to a decimal
+
 # angle-01 Points, lines and angles (geometry unit 1)
 point-line | Points, lines, segments and rays | angle-01 | Points and lines
 angle | An angle: two rays from one point, and the turn between them | angle-01 | Angles

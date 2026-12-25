@@ -1252,6 +1252,16 @@ CONTROLS_FOR["frac-03-multiplying-fractions"] = [
     ("the bracket's line misquoted", "lesson.md", 'kind="line">3÷4÷(3÷8)<', 'kind="line">3÷4÷3÷8<', {},
      "the prose '3÷4÷3÷8' (line) (STU alg)"),
 ]
+CONTROLS_FOR["dec-01-decimals-and-fractions"] = [
+    ("five hundredths quoted as five tenths", "lesson.md", '<disp v="A01">0.0500<', '<disp v="A01">0.5000<', {},
+     "D-A01: the prose shows '0.5000'"),
+    ("the fraction of 2.35 left in hundredths", "lesson.md", '<disp v="C01">2 7/20<', '<disp v="C01">2 35/100<', {},
+     "D-C01: the prose shows '2 35/100'"),
+    ("a fraction divided upside down", "lesson.md", "```keys D01 entry=rpn\n3 ENTER 8 ÷\n", "```keys D01 entry=rpn\n8 ENTER 3 ÷\n",
+     {}, "D01: printed keys and vector disagree in STU rpn mode"),
+    ("the two bags' point misplaced: 24, not 2.4", "lesson.md", "```keys B01 entry=alg\n2.35 + 2.4 ENTER\n",
+     "```keys B01 entry=alg\n2.35 + 24 ENTER\n", {}, "B01: printed keys and vector disagree in STU alg mode"),
+]
 CONTROLS_FOR["angle-01-points-lines-and-angles"] = [
     ("the wrong scale's reading quoted as the angle", "lesson.md", '<disp v="P01">130.0000<', '<disp v="P01">50.0000<', {},
      "D-P01: the prose shows '50.0000'"),
