@@ -99,9 +99,9 @@ The screen shows <disp v="D01" e="alg">6.5556</disp><disp v="D01" e="rpn">≈6.5
 the point are not the remainder: 0.5556 is a part of one box, rounded, and its 5s really go on for
 ever. <voice v="story">Tobin cannot carry part of a box.</voice><voice v="plain">Only full boxes count here.</voice> Two keys give the whole number of boxes and the remainder,
 both printed on the ÷ key. INT÷, in gold, gives the quotient:
-<entry e="alg">on the algebraic line it types IDIV(, short for whole-number divide, and waits for two
-numbers: the number to divide first, then a comma (gold, above the point key), then the divisor. ▶,
-the second soft key under the screen, closes the bracket:</entry><entry e="rpn">the number to divide, ENTER, the divisor, then GOLD INT÷:</entry>
+<entry e="alg">on the algebraic line it types IDIV(), short for whole-number divide, and waits between the
+brackets for two numbers: the number to divide first, then a comma (gold, above the point key), then the
+divisor. ▶, the second soft key under the screen, steps past the closing bracket:</entry><entry e="rpn">the number to divide, ENTER, the divisor, then GOLD INT÷:</entry>
 
 ```keys D02 entry=alg
 GOLD INT÷ 59 GOLD , 9 ▶ ENTER
@@ -113,7 +113,7 @@ GOLD INT÷ 59 GOLD , 9 ▶ ENTER
 
 The screen shows <disp v="D02">6.0000</disp>: 6 full boxes.
 <entry e="alg">The line reads <disp v="D02" kind="line">IDIV(59,9)</disp>.</entry>
-Rmdr, in blue on the same ÷ key, gives the remainder.<entry e="alg"> It types RMDR(, and takes its two
+Rmdr, in blue on the same ÷ key, gives the remainder.<entry e="alg"> It types RMDR(), and takes its two
 numbers the same way.</entry>
 
 ```keys D03 entry=alg

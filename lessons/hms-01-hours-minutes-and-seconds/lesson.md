@@ -38,8 +38,8 @@ slip: HM1F2A | took half a turn | A full turn is 360°: a quarter of it is $360 
 ## Before you start
 
 The setup turns the calculator on in your mode and shows four places after the point.
-<entry e="alg">In the algebraic entry the keys below type a function first, then its number, then ▶ to close the
-bracket and ENTER, which works as = here.</entry><entry e="rpn">In RPN the number goes first, then the function.</entry>
+<entry e="alg">In the algebraic entry the keys below type a function first, then its number, then ▶ to step past
+the closing bracket, and last ENTER, which works as = here.</entry><entry e="rpn">In RPN the number goes first, then the function.</entry>
 
 ```keys setup
 BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4

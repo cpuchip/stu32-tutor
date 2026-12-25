@@ -44,8 +44,8 @@ BLUE MODE {mode} GOLD DISP FIX 4
 
 ## Typing it
 
-In Equation mode, eˣ types EXP with its opening bracket, as ABS did in eq-03, and ▶ steps out of
-the bracket when you are done inside it. Type the power, X, then ▶:
+In Equation mode, eˣ types EXP and a pair of brackets, as ABS did in eq-03, and ▶ steps past
+the closing bracket when you are done inside. Type the power, X, then ▶:
 
 ```keys Q01
 GOLD EQN eˣ RCL X ▶ = 3 × RCL X ENTER
