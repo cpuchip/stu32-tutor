@@ -573,12 +573,13 @@ def grid_text(params):
     point with labels: names is placed by its grid lines, or its question couldn't be answered without sight."""
     box = _whole(params, "xlo", "xhi", "ylo", "yhi")
     pts, lines = grid_points(params["points"]) if "points" in params else [], grid_lines(params["lines"]) if "lines" in params else []
-    out = [f"A grid. Across: {params['across']}, from {signed(box[0])} to {signed(box[1])}. "
-           f"Up: {params['up']}, from {signed(box[2])} to {signed(box[3])}."]
+    steps = _whole(params, "xstep", "ystep")
+    every = ["" if n == 1 else f", a grid line every {n}" for n in steps]      # "3 up" says nothing without it (abacus #32436)
+    out = [f"A grid. Across: {params['across']}, from {signed(box[0])} to {signed(box[1])}{every[0]}. "
+           f"Up: {params['up']}, from {signed(box[2])} to {signed(box[3])}{every[1]}."]
     if params.get("drag") == "on":
         out.append(f"One point you can move, now at {point_text(*pts[0][1:])}.")
     elif params.get("labels") == "names":
-        steps = _whole(params, "xstep", "ystep")
         out += [f"Point {n} is marked. Grid lines from the origin: {grid_way(x, y, *steps)}." for n, x, y in pts]
     else:
         out += [f"Point {n} is at {point_text(x, y)}." for n, x, y in pts if n]
@@ -1391,7 +1392,7 @@ def selftest():
         told = [
             (words(town), "A grid. Across: x, from −6 to 6. Up: y, from −6 to 6. Point A is at (3, 2). Point B is at (−4, 1). "
                           "Point C is at (0, 4)."),
-            (words(price), "A grid. Across: kilometres, from 0 to 6. Up: coins, from 0 to 30. A solid straight line, first, through "
+            (words(price), "A grid. Across: kilometres, from 0 to 6. Up: coins, from 0 to 30, a grid line every 2. A solid straight line, first, through "
                            "(0, 6) and (6, 30). A dashed straight line, second, through (0, 14) and (6, 26). The lines meet at (4, 22)."),
             (words(half)[-28:], "The lines meet at (2.5, 6).")]
         hit = all(a.endswith(b) for a, b in told)
