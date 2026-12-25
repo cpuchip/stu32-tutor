@@ -564,7 +564,7 @@ CONTROLS_FOR["exp-01-growth-and-decay"] = [
 ]
 CONTROLS_FOR["exp-02-the-number-e"] = [
     # Readers of 12-24 met block names, which the page never prints, in four lessons (abacus #31910).
-    ("a block's name in the prose, as it stood until 12-25", "lesson.md", "with the factor you worked out first, and",
+    ("a block's name in the prose, as it stood until 12-25", "lesson.md", "with the factor you found for twelve shares, and",
      "with L01's factor, and", {}, "the text names the block L01, a name the page never shows"),
     ("a monthly rate keyed as the yearly one (no ÷ 12)", "lesson.md", "```keys C02\n1000 ENTER 0.06 ENTER 12 ÷ 1 + 12 yˣ ×\n",
      "```keys C02\n1000 ENTER 0.06 1 + 12 yˣ ×\n", {}, "C02: printed keys and vector disagree in 33s mode"),

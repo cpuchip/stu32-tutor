@@ -117,7 +117,7 @@ calculator keeps 34 digits (ALL, from rpn-03, shows more of them), and the two f
 sixth decimal place. Like π, $e$ never ends and never repeats.
 
 The slider below runs $n$ from once a year to a million times, through monthly, daily and hourly. It starts at
-$n = 12$, with the factor you worked out first, and the line above it is $e$. Slide $n$ up and the factor climbs toward
+$n = 12$, with the factor you found for twelve shares, and the line above it is $e$. Slide $n$ up and the factor climbs toward
 the line, by less at each step. At a million it agrees with $e$ in every place shown, and it never passes the line.
 
 ```widget W01 compounding
