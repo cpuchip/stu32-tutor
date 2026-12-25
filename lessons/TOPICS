@@ -513,6 +513,13 @@ words-to-equation | One amount said in two ways makes an equation | sol-04 | Say
 turned-round | "5 less than n" is n − 5 | sol-04 | Words that turn round
 age-problem | Ages: an amount that changes on both sides | sol-04 | An amount that changes
 
+# plane-01 Points on a grid (pre-algebra unit 10)
+coordinates | A point as two numbers on two axes | plane-01 | Two number lines that cross
+pair-order | Across first, then up: (3, 2) is not (2, 3) | plane-01 | The order matters
+four-parts | The signs of the two numbers, and the four parts of the grid | plane-01 | To the left, and down
+on-an-axis | Points on an axis: one of the numbers is 0 | plane-01 | Points on an axis
+grid-distance | How far apart two points on one grid line are | plane-01 | How far apart?
+
 # angle-01 Points, lines and angles (geometry unit 1)
 point-line | Points, lines, segments and rays | angle-01 | Points and lines
 angle | An angle: two rays from one point, and the turn between them | angle-01 | Angles

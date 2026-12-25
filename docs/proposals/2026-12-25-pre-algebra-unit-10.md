@@ -55,7 +55,8 @@ can be written meanwhile, but they go to you with the figure in them.
 | How far is it from (−3, 4) to (5, 4)? | 8 | 2: 5 − 3 |
 | y = 3x − 2. What is y at x = −4? | −14 | 10: the sign lost, 12 − 2 |
 | A straight line goes through (0, 7) and (1, 5). What is y at x = 3? | 1 | 13: up by 2 instead of down |
-| y = 5x + 2 and y = 3x + 12. At which x do the two lines meet? | 5 | 27: the y there |
+| y = 5x + 2 and y = 3x + 16. At which x do the two lines meet? | 7 | 37: the y there |
+| From the origin, 2 down and 6 to the right. The second number of the point? | −2 | 6: the way across; 2: the sign lost |
 
 ## To rule on
 

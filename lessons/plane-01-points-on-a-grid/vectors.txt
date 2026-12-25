@@ -1,0 +1,73 @@
+# plane-01 Points on a grid (pre-algebra unit 10): ID@alg is the expression line (the result is ANS, N=; %LINE= the line as the
+# core writes it), ID@rpn the stack. Written by docs/evidence/pre-algebra-unit-10.py, which works each value out by hand.
+A01@alg | from (-4, 3) to (2, 3) | MODE33 FIX4 2 - 4 CHS ENTER | N=6 %LINE=2--4
+A01@rpn | from (-4, 3) to (2, 3) | MODE33 FIX4 2 ENTER 4 CHS - | X=6
+A02@alg | from (5, -3) to (5, 4) | MODE33 FIX4 4 - 3 CHS ENTER | N=7 %LINE=4--3
+A02@rpn | from (5, -3) to (5, 4) | MODE33 FIX4 4 ENTER 3 CHS - | X=7
+E03@alg | exercise 3: from (-7, -1) to (-2, -1) | MODE33 FIX4 2 CHS - 7 CHS ENTER | N=5 %LINE=-2--7
+E03@rpn | exercise 3: from (-7, -1) to (-2, -1) | MODE33 FIX4 2 CHS ENTER 7 CHS - | X=5
+E04@alg | exercise 4: the side across | MODE33 FIX4 4 - 3 CHS ENTER | N=7 %LINE=4--3
+E04@rpn | exercise 4: the side across | MODE33 FIX4 4 ENTER 3 CHS - | X=7
+E04B@alg | exercise 4: the side up | MODE33 FIX4 3 - 2 CHS ENTER | N=5 %LINE=3--2
+E04B@rpn | exercise 4: the side up | MODE33 FIX4 3 ENTER 2 CHS - | X=5
+# Items: each answer typed, its working, and the slips'.
+PN1F1@alg | from before: 5 - (-2), typed | MODE33 FIX4 7 ENTER | N=7 %LINE=7
+PN1F1@rpn | from before: 5 - (-2), typed | MODE33 FIX4 7 ENTER | X=7
+PN1F1W@alg | its working | MODE33 FIX4 5 - 2 CHS ENTER | N=7 %LINE=5--2
+PN1F1W@rpn | its working | MODE33 FIX4 5 ENTER 2 CHS - | X=7
+PN1F1A@alg | slip: 5 - 2 | MODE33 FIX4 3 ENTER | N=3 %LINE=3
+PN1F1A@rpn | slip: 5 - 2 | MODE33 FIX4 3 ENTER | X=3
+PN1F2@alg | from before: 4 to the left of 1, typed | MODE33 FIX4 3 CHS ENTER | N=-3 %LINE=-3
+PN1F2@rpn | from before: 4 to the left of 1, typed | MODE33 FIX4 3 CHS | X=-3
+PN1F2W@alg | its working | MODE33 FIX4 1 - 4 ENTER | N=-3 %LINE=1-4
+PN1F2W@rpn | its working | MODE33 FIX4 1 ENTER 4 - | X=-3
+PN1F2A@alg | slip: to the right | MODE33 FIX4 5 ENTER | N=5 %LINE=5
+PN1F2A@rpn | slip: to the right | MODE33 FIX4 5 ENTER | X=5
+PN1T1@alg | twin of A01: from (-6, 2) to (3, 2), typed | MODE33 FIX4 9 ENTER | N=9 %LINE=9
+PN1T1@rpn | twin of A01: from (-6, 2) to (3, 2), typed | MODE33 FIX4 9 ENTER | X=9
+PN1T1W@alg | its working | MODE33 FIX4 3 - 6 CHS ENTER | N=9 %LINE=3--6
+PN1T1W@rpn | its working | MODE33 FIX4 3 ENTER 6 CHS - | X=9
+PN1T1A@alg | slip: 6 - 3 | MODE33 FIX4 3 ENTER | N=3 %LINE=3
+PN1T1A@rpn | slip: 6 - 3 | MODE33 FIX4 3 ENTER | X=3
+PN1T2@alg | twin of A02: from (1, -4) to (1, 6), typed | MODE33 FIX4 10 ENTER | N=10 %LINE=10
+PN1T2@rpn | twin of A02: from (1, -4) to (1, 6), typed | MODE33 FIX4 10 ENTER | X=10
+PN1T2W@alg | its working | MODE33 FIX4 6 - 4 CHS ENTER | N=10 %LINE=6--4
+PN1T2W@rpn | its working | MODE33 FIX4 6 ENTER 4 CHS - | X=10
+PN1T2A@alg | slip: 6 - 4 | MODE33 FIX4 2 ENTER | N=2 %LINE=2
+PN1T2A@rpn | slip: 6 - 4 | MODE33 FIX4 2 ENTER | X=2
+PN1T2B@alg | slip: 1 - 1 | MODE33 FIX4 0 ENTER | N=0 %LINE=0
+PN1T2B@rpn | slip: 1 - 1 | MODE33 FIX4 0 ENTER | X=0
+PN1M1@alg | mixed review: K is (-5, 2), typed | MODE33 FIX4 5 CHS ENTER | N=-5 %LINE=-5
+PN1M1@rpn | mixed review: K is (-5, 2), typed | MODE33 FIX4 5 CHS | X=-5
+PN1M1A@alg | slip: the second number | MODE33 FIX4 2 ENTER | N=2 %LINE=2
+PN1M1A@rpn | slip: the second number | MODE33 FIX4 2 ENTER | X=2
+PN1M1B@alg | slip: the sign lost | MODE33 FIX4 5 ENTER | N=5 %LINE=5
+PN1M1B@rpn | slip: the sign lost | MODE33 FIX4 5 ENTER | X=5
+PN1M2@alg | mixed review: 4x + 3 = x + 21, typed | MODE33 FIX4 6 ENTER | N=6 %LINE=6
+PN1M2@rpn | mixed review: 4x + 3 = x + 21, typed | MODE33 FIX4 6 ENTER | X=6
+PN1M2W@alg | its working | MODE33 FIX4 () 21 - 3 > / 3 ENTER | N=6 %LINE=(21-3)÷3
+PN1M2W@rpn | its working | MODE33 FIX4 21 ENTER 3 - 3 / | X=6
+PN1M2A@alg | slip: 5x = 18 | MODE33 FIX4 3.6 ENTER | N=3.6 %LINE=3.6
+PN1M2A@rpn | slip: 5x = 18 | MODE33 FIX4 3.6 ENTER | X=3.6
+PN1M5@alg | mixed review: -9 + 4, typed | MODE33 FIX4 5 CHS ENTER | N=-5 %LINE=-5
+PN1M5@rpn | mixed review: -9 + 4, typed | MODE33 FIX4 5 CHS | X=-5
+PN1M5W@alg | its working | MODE33 FIX4 9 CHS + 4 ENTER | N=-5 %LINE=-9+4
+PN1M5W@rpn | its working | MODE33 FIX4 9 CHS ENTER 4 + | X=-5
+PN1M5A@alg | slip: to the left | MODE33 FIX4 13 CHS ENTER | N=-13 %LINE=-13
+PN1M5A@rpn | slip: to the left | MODE33 FIX4 13 CHS | X=-13
+PN1M3@alg | mixed review: L is (0, -3), typed | MODE33 FIX4 0 ENTER | N=0 %LINE=0
+PN1M3@rpn | mixed review: L is (0, -3), typed | MODE33 FIX4 0 ENTER | X=0
+PN1M3A@alg | slip: the second number | MODE33 FIX4 3 CHS ENTER | N=-3 %LINE=-3
+PN1M3A@rpn | slip: the second number | MODE33 FIX4 3 CHS | X=-3
+PN1M6@alg | mixed review: 4 up and 3 to the left, typed | MODE33 FIX4 3 CHS ENTER | N=-3 %LINE=-3
+PN1M6@rpn | mixed review: 4 up and 3 to the left, typed | MODE33 FIX4 3 CHS | X=-3
+PN1M6A@alg | slip: the way up | MODE33 FIX4 4 ENTER | N=4 %LINE=4
+PN1M6A@rpn | slip: the way up | MODE33 FIX4 4 ENTER | X=4
+PN1M6B@alg | slip: the sign lost | MODE33 FIX4 3 ENTER | N=3 %LINE=3
+PN1M6B@rpn | slip: the sign lost | MODE33 FIX4 3 ENTER | X=3
+PN1M4@alg | mixed review: from (4, -6) to (4, -1), typed | MODE33 FIX4 5 ENTER | N=5 %LINE=5
+PN1M4@rpn | mixed review: from (4, -6) to (4, -1), typed | MODE33 FIX4 5 ENTER | X=5
+PN1M4W@alg | its working | MODE33 FIX4 1 CHS - 6 CHS ENTER | N=5 %LINE=-1--6
+PN1M4W@rpn | its working | MODE33 FIX4 1 CHS ENTER 6 CHS - | X=5
+PN1M4A@alg | slip: 6 + 1 | MODE33 FIX4 7 ENTER | N=7 %LINE=7
+PN1M4A@rpn | slip: 6 + 1 | MODE33 FIX4 7 ENTER | X=7

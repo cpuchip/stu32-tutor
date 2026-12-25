@@ -9,7 +9,7 @@ from decimal import ROUND_HALF_EVEN, ROUND_HALF_UP, Context, Decimal
 from fractions import Fraction as F
 
 C34 = Context(prec=34, rounding=ROUND_HALF_EVEN)
-OPS = {"×": "*", "÷": "/", "−": "-", "+/−": "CHS", "▶": ">", "√x": "SQRT", "1/x": "INV"}
+OPS = {"×": "*", "÷": "/", "−": "-", "+/−": "CHS", "▶": ">", "▲": "HUP", "√x": "SQRT", "1/x": "INV"}
 OPENS = {"()": "(", "PCT": "%(", "PCTCHG": "%CHG(", "SQRT": "SQRT(", "INV": "INV("}     # each opens a bracket in the line
 BLOCK = re.compile(r"^[ \t]*```keys (\S+)((?: [a-z]+=\S+)*)\n(.*?)^[ \t]*```", re.M | re.S)
 QUOTE = re.compile(r'<disp v="(\w+)"(?: e="(\w+)")?(?: kind="message")?>([^<]*)</disp>')
@@ -44,10 +44,16 @@ def tokens(keys):
 
 
 def line(toks):
-    """The algebraic line as the core writes it: what was typed for the last ENTER, ANS first if it opens with a sign."""
-    runs, run = [], []
+    """The algebraic line as the core writes it: what was typed for the last ENTER, ANS first if it opens with a sign. HUP
+    (▲) goes back one line, and ENTER there takes that line up again, for the next ENTER to work out."""
+    runs, run, back = [], [], 0
     for t in toks.split():
-        if t == "ENTER":
+        if t == "HUP":
+            assert not run, "▲ with a line half typed"
+            back += 1
+        elif t == "ENTER" and back:
+            run, back = list(runs[-back]), 0
+        elif t == "ENTER":
             runs.append(run)
             run = []
         elif t.startswith("STO:"):      # the number before it is a line of its own
