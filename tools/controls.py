@@ -563,6 +563,9 @@ CONTROLS_FOR["exp-01-growth-and-decay"] = [
      "D-D01: the prose shows '15.0000'"),
 ]
 CONTROLS_FOR["exp-02-the-number-e"] = [
+    # Readers of 12-24 met block names, which the page never prints, in four lessons (abacus #31910).
+    ("a block's name in the prose, as it stood until 12-25", "lesson.md", "with the factor you worked out first, and",
+     "with L01's factor, and", {}, "the text names the block L01, a name the page never shows"),
     ("a monthly rate keyed as the yearly one (no ÷ 12)", "lesson.md", "```keys C02\n1000 ENTER 0.06 ENTER 12 ÷ 1 + 12 yˣ ×\n",
      "```keys C02\n1000 ENTER 0.06 1 + 12 yˣ ×\n", {}, "C02: printed keys and vector disagree in 33s mode"),
     ("continuous growth keyed with 10ˣ for eˣ", "lesson.md", "```keys G01\n1000 ENTER 0.06 eˣ ×\n",
@@ -786,6 +789,10 @@ CONTROLS_FOR["lim-02-rates-of-change"] = [
      "a why block under A01 names 18, which its example does not show"),
 ]
 CONTROLS_FOR["int-01-area-under-a-curve"] = [
+    ("a block's name in a why block", "lesson.md", "because: Each rectangle is as tall as", "because: As in A02, each rectangle is as tall as",
+     {}, "the text names the block A02, a name the page never shows"),
+    ("a block's name in an item's hint", "lesson.md", "| forgot to halve | Pair the first", "| forgot to halve | As A03 shows, pair the first",
+     {}, "the text names the block A03, a name the page never shows"),
     ("the strips' heights at their left ends (k - 1)", "lesson.md",
      "GOLD LBL B RCL I BLUE POW IP 3 × RCL N ÷ GOLD x² 3 × RCL N ÷ STO + T BLUE ISG I GOLD GTO B RCL T",
      "GOLD LBL B RCL I BLUE POW IP 1 − 3 × RCL N ÷ GOLD x² 3 × RCL N ÷ STO + T BLUE ISG I GOLD GTO B RCL T", {},

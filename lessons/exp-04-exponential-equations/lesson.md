@@ -96,7 +96,7 @@ The X line shows <disp v="S01" kind="view">X=0.6191</disp>.
 
 The X line shows <disp v="S02" kind="view">X=1.5121</disp>. So $e^{x} = 3x$ at $x = 0.6191$ and at
 $x = 1.5121$, to four places. Each root comes to 34 digits, but only the latest is kept: the 1 typed
-for S02's guesses replaced the first root in X. Store a root in a variable (STO) if you need it
+for the second search replaced the first root in X. Store a root in a variable (STO) if you need it
 later.
 
 ```why

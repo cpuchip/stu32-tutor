@@ -907,6 +907,33 @@ def check_why(body):
     return out
 
 
+# The fields of an item the learner never sees: its names, topics and working.
+ITEM_HIDDEN = re.compile(r"^[ \t]*(topics|twin|answer|calculator|keys|working|operands|places)[ \t]*:")
+
+
+def check_block_names(body, ids):
+    """Problems: a block's or a vector's name (A01, FR2T1) in words the learner reads. The names are the author's:
+    the page prints none of them, so "as L04 showed it" points at nothing (found by readers, 12-24, in four lessons).
+    Read: the prose, a table, an item's prompt and hints, a why block. Not read: tags, maths, and the insides of
+    every other fence (keys, widgets, programs)."""
+    names = set(ids) | set(re.findall(r"^[ \t]*```(?:keys|item|widget)[ \t]+(\S+)", body, re.M)) - {"setup"}
+    out, fence = [], None
+    for raw in body.split("\n"):
+        m = re.match(r"[ \t]*```(\w*)", raw)
+        if m:
+            fence = None if fence is not None else m.group(1)
+            continue
+        if fence not in (None, "item", "why") or (fence == "item" and ITEM_HIDDEN.match(raw)):
+            continue
+        # (a slip's name is the author's too: the page shows only its hint)
+        line = re.sub(r"^[ \t]*slip:[^|]*\|[^|]*\|", "", raw) if fence == "item" else raw
+        line = re.sub(f"<[^>]*>|{MATHS_KEEP}.*?{MATHS_END}", " ", line)
+        for w in re.findall(r"(?<![A-Za-z0-9])[A-Z][A-Z0-9]*\d[A-Z0-9]*(?![A-Za-z0-9])", line):
+            if w in names:
+                out.append(f"the text names the block {w}, a name the page never shows: '{re.sub(f'[{MATHS_KEEP}{MATHS_END}]', '', raw).strip()[:80]}'")
+    return out
+
+
 SHIFTS = ("GOLD", "BLUE")                             # a shift and its key are one keystroke for fading
 FADE_WORDS = {"×": ("multiply", "times", "multiplied"), "÷": ("divide", "divided"), "+": ("add", "plus", "added"),
               "−": ("subtract", "minus", "away", "subtracted"), "ENTER": ("enter",)}   # a key named in words
@@ -1706,6 +1733,8 @@ class Lesson:
         for p in plain_fences(body):
             self.bad(p)
         body = maths_read(body)
+        for p in check_block_names(body, {v[0].split("@")[0] for v in read_vectors(vec_path, 4)}):
+            self.bad(p)
         # A lesson with no device (T65, the computer science course): its own checks, tools/nodevice.py, and the
         # voice rules every lesson keeps. None of the calculator's checks below applies to it.
         if "device" in meta:

@@ -454,6 +454,9 @@ arithmetic too, Michael via abacus #6967). The lesson says where the maths is:
   only for a key: yˣ, ˣ√y and 10ˣ always; x², eˣ, 1/x and √x beside "key" or "press", or where tools/maths_hand.txt
   records the place plain ("x² squares the one in X"). check.py refuses any other. Headings and slip names hold no
   spans, so a power there stays plain (the page shows a slip's hint, never its name: primer #7457).
+- **No block names**: the page prints no block's or vector's name (A01, FR2T1), so "as L04 showed it" points at nothing.
+  Say what it was ("the first total"). check.py refuses a name in words the learner reads: the prose, a table, an
+  item's prompt, a slip's hint, a why block.
 - **An absolute value** is `$|x − 3|$`, the bars with no space inside (a table row is never read as bars), and a
   **factorial** is `$5!$`, the `!` after a digit or a bracket only. A `|` may not sit in a span on a slip line,
   where `|` separates the fields: check.py refuses it. tools/maths_convert.py applies them a course at a time.

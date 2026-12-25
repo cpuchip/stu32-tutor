@@ -125,7 +125,7 @@ X shows <disp v="L04">1.9000</disp>,
 before.)
 
 The figure below draws $f$, with a gap at $x = 1$ where it has no value. It starts with the rows at 1.1 and 0.9, with
-the values L01 and L04 gave. Each tap comes ten times closer to 1 from both
+the values that the program gave for them. Each tap comes ten times closer to 1 from both
 sides, down to a millionth, and adds the two rows. The values close in on 2 from above and from below, and the
 points close in on the gap.
 
