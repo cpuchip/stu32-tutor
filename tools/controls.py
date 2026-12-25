@@ -1321,6 +1321,14 @@ CONTROLS_FOR["pct-02-up-and-down-by-a-percent"] = [
     ("the %CHG key's two numbers swapped", "lesson.md", "BLUE %CHG 75 GOLD , 90 ENTER", "BLUE %CHG 90 GOLD , 75 ENTER", {},
      "K03: printed keys and vector disagree in STU alg mode"),
 ]
+CONTROLS_FOR["prop-01-proportion"] = [
+    ("the recipe's ratio turned round", "lesson.md", "```keys A01 entry=alg\n5 ÷ 8 × 12 ENTER\n", "```keys A01 entry=alg\n8 ÷ 5 × 12 ENTER\n", {},
+     "A01: printed keys and vector disagree in STU alg mode"),
+    ("the unknown at the bottom not turned over", "lesson.md", '<disp v="C01">20.0000<', '<disp v="C01">7.2000<', {},
+     "D-C01: the prose shows '7.2000'"),
+    ("RPN multiplying by the map's 2, not dividing", "lesson.md", "```keys B01 entry=rpn\n5 ENTER 2 ÷ 7 ×\n", "```keys B01 entry=rpn\n5 ENTER 2 × 7 ×\n",
+     {}, "B01: printed keys and vector disagree in STU rpn mode"),
+]
 CONTROLS_FOR["angle-01-points-lines-and-angles"] = [
     ("the wrong scale's reading quoted as the angle", "lesson.md", '<disp v="P01">130.0000<', '<disp v="P01">50.0000<', {},
      "D-P01: the prose shows '50.0000'"),

@@ -1,0 +1,99 @@
+# prop-01 Proportion (pre-algebra unit 7): ID@alg is the expression line (the result is ANS, N=; %LINE= the line as the
+# core writes it), ID@rpn the stack. Written by docs/evidence/pre-algebra-unit-7.py, which works each value out by hand.
+A01@alg | 60 / 8 cups of oats | MODE33 FIX4 5 / 8 * 12 ENTER | N=7.5 %LINE=5÷8×12
+A01@rpn | 60 / 8 cups of oats | MODE33 FIX4 5 ENTER 8 / 12 * | X=7.5
+A02@alg | put back: 7.5 to 12 | MODE33 FIX4 7.5 / 12 ENTER | N=0.625 %LINE=7.5÷12
+A02@rpn | put back: 7.5 to 12 | MODE33 FIX4 7.5 ENTER 12 / | X=0.625
+A03@alg | the recipe: 5 to 8 | MODE33 FIX4 5 / 8 ENTER | N=0.625 %LINE=5÷8
+A03@rpn | the recipe: 5 to 8 | MODE33 FIX4 5 ENTER 8 / | X=0.625
+B01@alg | 7 cm at 2.5 km each | MODE33 FIX4 5 / 2 * 7 ENTER | N=17.5 %LINE=5÷2×7
+B01@rpn | 7 cm at 2.5 km each | MODE33 FIX4 5 ENTER 2 / 7 * | X=17.5
+C01@alg | 60 / 3 | MODE33 FIX4 5 * 12 / 3 ENTER | N=20 %LINE=5×12÷3
+C01@rpn | 60 / 3 | MODE33 FIX4 5 ENTER 12 * 3 / | X=20
+E01@alg | exercise 1: 36 / 6 | MODE33 FIX4 4 * 9 / 6 ENTER | N=6 %LINE=4×9÷6
+E01@rpn | exercise 1: 36 / 6 | MODE33 FIX4 4 ENTER 9 * 6 / | X=6
+E02@alg | exercise 2: 12 kg at 1.6 | MODE33 FIX4 8 / 5 * 12 ENTER | N=19.2 %LINE=8÷5×12
+E02@rpn | exercise 2: 12 kg at 1.6 | MODE33 FIX4 8 ENTER 5 / 12 * | X=19.2
+E03@alg | exercise 3: 18 at 2.5 | MODE33 FIX4 10 / 4 * 18 ENTER | N=45 %LINE=10÷4×18
+E03@rpn | exercise 3: 18 at 2.5 | MODE33 FIX4 10 ENTER 4 / 18 * | X=45
+# Items: each answer typed, its working, and the slips'.
+PP1F1@alg | from before: 3 to 7, 12 above, typed | MODE33 FIX4 28 ENTER | N=28 %LINE=28
+PP1F1@rpn | from before: 3 to 7, 12 above, typed | MODE33 FIX4 28 ENTER | X=28
+PP1F1W@alg | its working: 12 / 3 x 7 | MODE33 FIX4 12 / 3 * 7 ENTER | N=28 %LINE=12÷3×7
+PP1F1W@rpn | its working: 12 / 3 x 7 | MODE33 FIX4 12 ENTER 3 / 7 * | X=28
+PP1F1A@alg | slip: 9 added to both | MODE33 FIX4 7 + 9 ENTER | N=16 %LINE=7+9
+PP1F1A@rpn | slip: 9 added to both | MODE33 FIX4 7 ENTER 9 + | X=16
+PP1F2@alg | from before: x/6 = 7, typed | MODE33 FIX4 42 ENTER | N=42 %LINE=42
+PP1F2@rpn | from before: x/6 = 7, typed | MODE33 FIX4 42 ENTER | X=42
+PP1F2W@alg | its working: 7 x 6 | MODE33 FIX4 7 * 6 ENTER | N=42 %LINE=7×6
+PP1F2W@rpn | its working: 7 x 6 | MODE33 FIX4 7 ENTER 6 * | X=42
+PP1F2A@alg | slip: added 6 | MODE33 FIX4 7 + 6 ENTER | N=13 %LINE=7+6
+PP1F2A@rpn | slip: added 6 | MODE33 FIX4 7 ENTER 6 + | X=13
+PP1T1@alg | twin of A01: x/15 = 4/6, typed | MODE33 FIX4 10 ENTER | N=10 %LINE=10
+PP1T1@rpn | twin of A01: x/15 = 4/6, typed | MODE33 FIX4 10 ENTER | X=10
+PP1T1W@alg | its working: 60 / 6 | MODE33 FIX4 4 * 15 / 6 ENTER | N=10 %LINE=4×15÷6
+PP1T1W@rpn | its working: 60 / 6 | MODE33 FIX4 4 ENTER 15 * 6 / | X=10
+PP1T1A@alg | slip: 9 added to both | MODE33 FIX4 4 + 9 ENTER | N=13 %LINE=4+9
+PP1T1A@rpn | slip: 9 added to both | MODE33 FIX4 4 ENTER 9 + | X=13
+PP1T1B@alg | slip: 6/4 of 15 | MODE33 FIX4 6 / 4 * 15 ENTER | N=22.5 %LINE=6÷4×15
+PP1T1B@rpn | slip: 6/4 of 15 | MODE33 FIX4 6 ENTER 4 / 15 * | X=22.5
+PP1T2@alg | twin of C01: 20/x = 4/5, typed | MODE33 FIX4 25 ENTER | N=25 %LINE=25
+PP1T2@rpn | twin of C01: 20/x = 4/5, typed | MODE33 FIX4 25 ENTER | X=25
+PP1T2W@alg | its working: 100 / 4 | MODE33 FIX4 5 * 20 / 4 ENTER | N=25 %LINE=5×20÷4
+PP1T2W@rpn | its working: 100 / 4 | MODE33 FIX4 5 ENTER 20 * 4 / | X=25
+PP1T2A@alg | slip: 4/5 of 20 | MODE33 FIX4 4 / 5 * 20 ENTER | N=16 %LINE=4÷5×20
+PP1T2A@rpn | slip: 4/5 of 20 | MODE33 FIX4 4 ENTER 5 / 20 * | X=16
+PP1Q1@alg | 4 loaves in one oven, typed | MODE33 FIX4 35 ENTER | N=35 %LINE=35
+PP1Q1@rpn | 4 loaves in one oven, typed | MODE33 FIX4 35 ENTER | X=35
+PP1Q1A@alg | slip: 4 x 35 | MODE33 FIX4 4 * 35 ENTER | N=140 %LINE=4×35
+PP1Q1A@rpn | slip: 4 x 35 | MODE33 FIX4 4 ENTER 35 * | X=140
+PP1M1@alg | mixed review: x/35 = 3/5, typed | MODE33 FIX4 21 ENTER | N=21 %LINE=21
+PP1M1@rpn | mixed review: x/35 = 3/5, typed | MODE33 FIX4 21 ENTER | X=21
+PP1M1W@alg | its working: 105 / 5 | MODE33 FIX4 3 * 35 / 5 ENTER | N=21 %LINE=3×35÷5
+PP1M1W@rpn | its working: 105 / 5 | MODE33 FIX4 3 ENTER 35 * 5 / | X=21
+PP1M1A@alg | slip: 30 added to both | MODE33 FIX4 3 + 30 ENTER | N=33 %LINE=3+30
+PP1M1A@rpn | slip: 30 added to both | MODE33 FIX4 3 ENTER 30 + | X=33
+PP1M2@alg | mixed review: 45% of 60, typed | MODE33 FIX4 27 ENTER | N=27 %LINE=27
+PP1M2@rpn | mixed review: 45% of 60, typed | MODE33 FIX4 27 ENTER | X=27
+PP1M2W@alg | its working | MODE33 FIX4 0.45 * 60 ENTER | N=27 %LINE=0.45×60
+PP1M2W@rpn | its working | MODE33 FIX4 0.45 ENTER 60 * | X=27
+PP1M2A@alg | slip: the percent itself | MODE33 FIX4 45 ENTER | N=45 %LINE=45
+PP1M2A@rpn | slip: the percent itself | MODE33 FIX4 45 ENTER | X=45
+PP1M3@alg | mixed review: 21/x = 7/4, typed | MODE33 FIX4 12 ENTER | N=12 %LINE=12
+PP1M3@rpn | mixed review: 21/x = 7/4, typed | MODE33 FIX4 12 ENTER | X=12
+PP1M3W@alg | its working: 84 / 7 | MODE33 FIX4 4 * 21 / 7 ENTER | N=12 %LINE=4×21÷7
+PP1M3W@rpn | its working: 84 / 7 | MODE33 FIX4 4 ENTER 21 * 7 / | X=12
+PP1M3A@alg | slip: 7/4 of 21 | MODE33 FIX4 7 / 4 * 21 ENTER | N=36.75 %LINE=7÷4×21
+PP1M3A@rpn | slip: 7/4 of 21 | MODE33 FIX4 7 ENTER 4 / 21 * | X=36.75
+PP1M4@alg | mixed review: 22 of 55, typed | MODE33 FIX4 40 ENTER | N=40 %LINE=40
+PP1M4@rpn | mixed review: 22 of 55, typed | MODE33 FIX4 40 ENTER | X=40
+PP1M4W@alg | its working | MODE33 FIX4 22 / 55 * 100 ENTER | N=40 %LINE=22÷55×100
+PP1M4W@rpn | its working | MODE33 FIX4 22 ENTER 55 / 100 * | X=40
+PP1M4A@alg | slip: 55 of 22 | MODE33 FIX4 55 / 22 * 100 ENTER | N=250 %LINE=55÷22×100
+PP1M4A@rpn | slip: 55 of 22 | MODE33 FIX4 55 ENTER 22 / 100 * | X=250
+CPP7A@alg | checkpoint: 0.6 x 0.05, typed | MODE33 FIX4 0.03 ENTER | N=0.03 %LINE=0.03
+CPP7A@rpn | checkpoint: 0.6 x 0.05, typed | MODE33 FIX4 0.03 ENTER | X=0.03
+CPP7AW@alg | its working | MODE33 FIX4 0.6 * 0.05 ENTER | N=0.03 %LINE=0.6×0.05
+CPP7AW@rpn | its working | MODE33 FIX4 0.6 ENTER 0.05 * | X=0.03
+CPP7A1@alg | slip: 30 hundredths | MODE33 FIX4 30 / 100 ENTER | N=0.3 %LINE=30÷100
+CPP7A1@rpn | slip: 30 hundredths | MODE33 FIX4 30 ENTER 100 / | X=0.3
+CPP7B@alg | checkpoint: 6% of 150, typed | MODE33 FIX4 9 ENTER | N=9 %LINE=9
+CPP7B@rpn | checkpoint: 6% of 150, typed | MODE33 FIX4 9 ENTER | X=9
+CPP7BW@alg | its working | MODE33 FIX4 0.06 * 150 ENTER | N=9 %LINE=0.06×150
+CPP7BW@rpn | its working | MODE33 FIX4 0.06 ENTER 150 * | X=9
+CPP7B1@alg | slip: 60% | MODE33 FIX4 0.6 * 150 ENTER | N=90 %LINE=0.6×150
+CPP7B1@rpn | slip: 60% | MODE33 FIX4 0.6 ENTER 150 * | X=90
+CPP7C@alg | checkpoint: 240 down to 150, typed | MODE33 FIX4 37.5 ENTER | N=37.5 %LINE=37.5
+CPP7C@rpn | checkpoint: 240 down to 150, typed | MODE33 FIX4 37.5 ENTER | X=37.5
+CPP7CW@alg | its working: 90 of 240 | MODE33 FIX4 90 / 240 * 100 ENTER | N=37.5 %LINE=90÷240×100
+CPP7CW@rpn | its working: 90 of 240 | MODE33 FIX4 90 ENTER 240 / 100 * | X=37.5
+CPP7C1@alg | slip: 90 of 150 | MODE33 FIX4 90 / 150 * 100 ENTER | N=60 %LINE=90÷150×100
+CPP7C1@rpn | slip: 90 of 150 | MODE33 FIX4 90 ENTER 150 / 100 * | X=60
+CPP7C2@alg | slip: the coins | MODE33 FIX4 240 - 150 ENTER | N=90 %LINE=240-150
+CPP7C2@rpn | slip: the coins | MODE33 FIX4 240 ENTER 150 - | X=90
+CPP7D@alg | checkpoint: 8 kg at 7.5 for 3, typed | MODE33 FIX4 20 ENTER | N=20 %LINE=20
+CPP7D@rpn | checkpoint: 8 kg at 7.5 for 3, typed | MODE33 FIX4 20 ENTER | X=20
+CPP7DW@alg | its working: 2.5 each | MODE33 FIX4 7.5 / 3 * 8 ENTER | N=20 %LINE=7.5÷3×8
+CPP7DW@rpn | its working: 2.5 each | MODE33 FIX4 7.5 ENTER 3 / 8 * | X=20
+CPP7D1@alg | slip: 5 added | MODE33 FIX4 7.5 + 5 ENTER | N=12.5 %LINE=7.5+5
+CPP7D1@rpn | slip: 5 added | MODE33 FIX4 7.5 ENTER 5 + | X=12.5

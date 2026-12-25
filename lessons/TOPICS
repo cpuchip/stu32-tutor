@@ -458,6 +458,11 @@ percent-back | Down and back again: two different percents | pct-02 | Down, and 
 percent-before | The price before the change | pct-02 | The price before
 percent-keys | The % and %CHG keys | pct-02 | The two percent keys
 
+# prop-01 Proportion (pre-algebra unit 7)
+proportion | A proportion, solved by undoing | prop-01 | Two equal ratios
+proportion-bottom | A proportion with the unknown at the bottom | prop-01 | When the unknown is at the bottom
+proportion-or-not | Is it a proportion at all? | prop-01 | Is it a proportion at all?
+
 # angle-01 Points, lines and angles (geometry unit 1)
 point-line | Points, lines, segments and rays | angle-01 | Points and lines
 angle | An angle: two rays from one point, and the turn between them | angle-01 | Angles
