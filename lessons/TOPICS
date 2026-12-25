@@ -445,6 +445,12 @@ mean-total | From the mean back to the total, or to a missing number | mean-01 |
 multiply-decimals | Multiplying two decimals: count the pieces | dec-03 | Any two decimals
 divide-decimals | Dividing by a decimal: both numbers times 10 or 100 | dec-03 | Dividing by a decimal
 
+# pct-01 Percent (pre-algebra unit 7)
+percent-hundredths | Percent as hundredths: percent, decimal, fraction | pct-01 | Three names for one number
+percent-of | A percent of a number, by hand | pct-01 | A percent of a number
+what-percent | One number as a percent of another | pct-01 | What percent is it?
+percent-over-100 | More than 100% | pct-01 | More than 100%
+
 # angle-01 Points, lines and angles (geometry unit 1)
 point-line | Points, lines, segments and rays | angle-01 | Points and lines
 angle | An angle: two rays from one point, and the turn between them | angle-01 | Angles

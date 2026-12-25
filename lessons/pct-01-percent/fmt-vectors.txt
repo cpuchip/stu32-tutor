@@ -1,0 +1,12 @@
+# pct-01 display vectors: D-ID is what X shows after vector ID, the same in both entries (a trailing v is the arrow ▼).
+D-A01 | after A01 | 0.35 | FRAC 4095 P | w=21 | 0 7/20
+D-A02 | after A02 | 0.35 | FIX 2 | w=21 | 0.35
+D-B01 | after B01 | 36 | FIX 2 | w=21 | 36.00
+D-B02 | after B02 | 18 | FIX 2 | w=21 | 18.00
+D-C01 | after C01 | 75 | FIX 2 | w=21 | 75.00
+D-D01 | after D01 | 125 | FIX 2 | w=21 | 125.00
+D-E01 | after E01 | 0.55 | FRAC 4095 P | w=21 | 0 11/20
+D-E01B | after E01B | 0.55 | FIX 2 | w=21 | 0.55
+D-E02 | after E02 | 21 | FIX 2 | w=21 | 21.00
+D-E03 | after E03 | 22.5 | FIX 2 | w=21 | 22.50
+D-E04 | after E04 | 54 | FIX 2 | w=21 | 54.00

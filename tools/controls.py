@@ -1303,6 +1303,14 @@ CONTROLS_FOR["dec-03-multiplying-and-dividing-decimals"] = [
     ("the ribbon divided into the piece in RPN", "lesson.md", "```keys D02 entry=rpn\n3.6 ENTER 0.24 ÷\n", "```keys D02 entry=rpn\n0.24 ENTER 3.6 ÷\n",
      {}, "D02: printed keys and vector disagree in STU rpn mode"),
 ]
+CONTROLS_FOR["pct-01-percent"] = [
+    ("8% keyed as 80%", "lesson.md", "```keys B02 entry=alg\n0.08 × 225 ENTER\n", "```keys B02 entry=alg\n0.8 × 225 ENTER\n", {},
+     "B02: printed keys and vector disagree in STU alg mode"),
+    ("a percent above 100 quoted upside down", "lesson.md", '<disp v="D01">125.00<', '<disp v="D01">80.00<', {},
+     "D-D01: the prose shows '80.00'"),
+    ("the times 100 left out in RPN", "lesson.md", "```keys C01 entry=rpn\n18 ENTER 24 ÷ 100 ×\n", "```keys C01 entry=rpn\n18 ENTER 24 ÷\n", {},
+     "C01: printed keys and vector disagree in STU rpn mode"),
+]
 CONTROLS_FOR["angle-01-points-lines-and-angles"] = [
     ("the wrong scale's reading quoted as the angle", "lesson.md", '<disp v="P01">130.0000<', '<disp v="P01">50.0000<', {},
      "D-P01: the prose shows '50.0000'"),
