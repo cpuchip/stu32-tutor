@@ -82,8 +82,8 @@ step: -8
 shows: end | −3
 ```
 
-On the calculator, the − key takes away, and +/− flips the sign of the number being typed: 8 becomes
-−8 (and −8 would become 8 again).
+On the calculator, the − key takes away, and +/−, in the same row as ENTER, flips the sign of the number
+being typed: 8 becomes −8 (and −8 would become 8 again).
 <entry e="alg">On the algebraic line, +/− can come before or after the digits; either way the line
 shows a minus sign in front of the number:</entry><entry e="rpn">Type the number, then +/−, then
 ENTER or an operation key to finish it:</entry>
