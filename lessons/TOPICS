@@ -508,6 +508,11 @@ clear-fractions | Every part times the least common multiple of the bottoms | so
 fractions-both-sides | Fractions with the letter on both sides | sol-03 | With the letter on both sides
 clear-decimals | Decimals in an equation: every part times 10 or 100 | sol-03 | Decimals
 
+# sol-04 From words to an equation (pre-algebra unit 9)
+words-to-equation | One amount said in two ways makes an equation | sol-04 | Say one amount in two ways
+turned-round | "5 less than n" is n − 5 | sol-04 | Words that turn round
+age-problem | Ages: an amount that changes on both sides | sol-04 | An amount that changes
+
 # angle-01 Points, lines and angles (geometry unit 1)
 point-line | Points, lines, segments and rays | angle-01 | Points and lines
 angle | An angle: two rays from one point, and the turn between them | angle-01 | Angles

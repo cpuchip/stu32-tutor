@@ -1383,6 +1383,13 @@ CONTROLS_FOR["sol-03-fractions-in-an-equation"] = [
     ("the 6 left out of the check", "lesson.md", "```keys B02 entry=alg after=B01\nRCL X ÷ 2 − 6 ENTER\n", "```keys B02 entry=alg after=B01\nRCL X ÷ 2 ENTER\n", {},
      "B02: printed keys and vector disagree in STU alg mode"),
 ]
+CONTROLS_FOR["sol-04-from-words-to-an-equation"] = [
+    ("8 less keyed the wrong way round", "lesson.md", "```keys B02 entry=alg\n5 × 4 − 8 ENTER\n", "```keys B02 entry=alg\n8 − 5 × 4 ENTER\n", {},
+     "B02: printed keys and vector disagree in STU alg mode"),
+    ("the second carrier's price quoted as another", "lesson.md", '<disp v="A02">22.0000<', '<disp v="A02">28.0000<', {}, "D-A02: the prose shows '28.0000'"),
+    ("the 6 coins multiplied too", "lesson.md", "```keys A01 entry=rpn\n6 ENTER 4 ENTER 4 × +\n", "```keys A01 entry=rpn\n6 ENTER 4 + 4 ×\n", {},
+     "A01: printed keys and vector disagree in STU rpn mode"),
+]
 CONTROLS_FOR["angle-01-points-lines-and-angles"] = [
     ("the wrong scale's reading quoted as the angle", "lesson.md", '<disp v="P01">130.0000<', '<disp v="P01">50.0000<', {},
      "D-P01: the prose shows '50.0000'"),
