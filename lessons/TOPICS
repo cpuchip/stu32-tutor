@@ -496,6 +496,13 @@ letter-and-numbers | Letters and numbers on both sides: 7x + 4 = 3x + 20 | sol-0
 which-side | Which side to clear, so that no minus sign appears | sol-01 | Which side to clear
 answer-below-zero | A solution below zero, checked on both sides | sol-01 | An answer below zero
 
+# sol-02 Brackets in an equation (pre-algebra unit 9)
+open-brackets | Brackets opened first, then like terms | sol-02 | Open the brackets
+divide-first | Dividing both sides first, when that is shorter | sol-02 | Sometimes, divide first
+minus-bracket | A minus sign before brackets: 10 − 2(x − 3) | sol-02 | A minus sign before the brackets
+no-solution | Equations with no solution, or with every number | sol-02 | No number, or every number
+answer-zero | An equation whose solution is 0 | sol-02 | When the answer is 0
+
 # angle-01 Points, lines and angles (geometry unit 1)
 point-line | Points, lines, segments and rays | angle-01 | Points and lines
 angle | An angle: two rays from one point, and the turn between them | angle-01 | Angles

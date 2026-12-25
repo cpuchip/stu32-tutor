@@ -1369,6 +1369,13 @@ CONTROLS_FOR["sol-01-the-letter-on-both-sides"] = [
     ("the −3 stored without its sign", "lesson.md", "```keys D01\n3 +/− STO X\n", "```keys D01\n3 STO X\n", {}, "D01: printed keys and vector disagree"),
     ("a side below zero quoted without its sign", "lesson.md", '<disp v="D02">-1.0000<', '<disp v="D02">1.0000<', {}, "D-D02: the prose shows '1.0000'"),
 ]
+CONTROLS_FOR["sol-02-brackets-in-an-equation"] = [
+    ("the brackets left out of the check", "lesson.md", "```keys F02 entry=alg after=F01\n10 − 2 × () RCL X − 3 ▶ ENTER\n",
+     "```keys F02 entry=alg after=F01\n10 − 2 × RCL X − 3 ENTER\n", {}, "F02: printed keys and vector disagree in STU alg mode"),
+    ("the wrong x = 0 quoted as if it fitted", "lesson.md", '<disp v="F03">16.0000<', '<disp v="F03">4.0000<', {}, "D-F03: the prose shows '4.0000'"),
+    ("an equation with no solution quoted with two equal sides", "lesson.md", '<disp v="G03">25.0000<', '<disp v="G03">23.0000<', {},
+     "D-G03: the prose shows '23.0000'"),
+]
 CONTROLS_FOR["angle-01-points-lines-and-angles"] = [
     ("the wrong scale's reading quoted as the angle", "lesson.md", '<disp v="P01">130.0000<', '<disp v="P01">50.0000<', {},
      "D-P01: the prose shows '50.0000'"),
