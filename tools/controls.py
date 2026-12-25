@@ -1311,6 +1311,16 @@ CONTROLS_FOR["pct-01-percent"] = [
     ("the times 100 left out in RPN", "lesson.md", "```keys C01 entry=rpn\n18 ENTER 24 ÷ 100 ×\n", "```keys C01 entry=rpn\n18 ENTER 24 ÷\n", {},
      "C01: printed keys and vector disagree in STU rpn mode"),
 ]
+CONTROLS_FOR["pct-02-up-and-down-by-a-percent"] = [
+    ("the rise compared with the new price", "lesson.md", "```keys C01 entry=alg\n() 90 − 75 ▶ ÷ 75 × 100 ENTER\n",
+     "```keys C01 entry=alg\n() 90 − 75 ▶ ÷ 90 × 100 ENTER\n", {}, "C01: printed keys and vector disagree in STU alg mode"),
+    ("up and down by 10% quoted as back where it started", "lesson.md", '<disp v="D03">198.00<', '<disp v="D03">200.00<', {},
+     "D-D03: the prose shows '200.00'"),
+    ("the refused % line quoted with an answer", "lesson.md", '<disp v="K02" kind="message">SYNTAX ERROR<', '<disp v="K02" kind="message">DIVIDE BY 0<', {},
+     "DIVIDE BY 0"),
+    ("the %CHG key's two numbers swapped", "lesson.md", "BLUE %CHG 75 GOLD , 90 ENTER", "BLUE %CHG 90 GOLD , 75 ENTER", {},
+     "K03: printed keys and vector disagree in STU alg mode"),
+]
 CONTROLS_FOR["angle-01-points-lines-and-angles"] = [
     ("the wrong scale's reading quoted as the angle", "lesson.md", '<disp v="P01">130.0000<', '<disp v="P01">50.0000<', {},
      "D-P01: the prose shows '50.0000'"),

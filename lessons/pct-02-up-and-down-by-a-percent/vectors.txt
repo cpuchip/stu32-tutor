@@ -1,0 +1,92 @@
+# pct-02 Up and down by a percent (pre-algebra unit 7): ID@alg is the expression line (the result is ANS, N=; %LINE= the line as the
+# core writes it), ID@rpn the stack. Written by docs/evidence/pre-algebra-unit-7.py, which works each value out by hand.
+A01@alg | 120 and 5% of it | MODE33 FIX2 120 * 1.05 ENTER | N=126 %LINE=120×1.05
+A01@rpn | 120 and 5% of it | MODE33 FIX2 120 ENTER 1.05 * | X=126
+B01@alg | 45 less a fifth | MODE33 FIX2 45 * 0.8 ENTER | N=36 %LINE=45×0.8
+B01@rpn | 45 less a fifth | MODE33 FIX2 45 ENTER 0.8 * | X=36
+C01@alg | a rise of 15 on 75 | MODE33 FIX2 () 90 - 75 > / 75 * 100 ENTER | N=20 %LINE=(90-75)÷75×100
+C01@rpn | a rise of 15 on 75 | MODE33 FIX2 90 ENTER 75 - 75 / 100 * | X=20
+D01@alg | a fall of 25 from 125 | MODE33 FIX2 () 100 - 125 > / 125 * 100 ENTER | N=-20 %LINE=(100-125)÷125×100
+D01@rpn | a fall of 25 from 125 | MODE33 FIX2 100 ENTER 125 - 125 / 100 * | X=-20
+D02@alg | a rise of 25 on 100 | MODE33 FIX2 () 125 - 100 > / 100 * 100 ENTER | N=25 %LINE=(125-100)÷100×100
+D02@rpn | a rise of 25 on 100 | MODE33 FIX2 125 ENTER 100 - 100 / 100 * | X=25
+D03@alg | 200 and 20, less 22 | MODE33 FIX2 200 * 1.1 * 0.9 ENTER | N=198 %LINE=200×1.1×0.9
+D03@rpn | 200 and 20, less 22 | MODE33 FIX2 200 ENTER 1.1 * 0.9 * | X=198
+F01@alg | 63 is 7 tenths of it: 9 a tenth | MODE33 FIX2 63 / 0.7 ENTER | N=90 %LINE=63÷0.7
+F01@rpn | 63 is 7 tenths of it: 9 a tenth | MODE33 FIX2 63 ENTER 0.7 / | X=90
+K01@alg | the % key: 5% of 120 | MODE33 FIX2 PCT 120 , 5 ENTER | N=6 %LINE=%(120,5)
+K01@rpn | the % key: 5% of 120 | MODE33 FIX2 120 ENTER 5 PCT | X=6
+K02@alg | the % typed after the 5: refused | MODE33 FIX2 120 * 5 PCT ENTER | ERR
+K03@alg | the %CHG key: 75 to 90 | MODE33 FIX2 120 * 5 PCT ENTER C C PCTCHG 75 , 90 ENTER | ERR N=20 %LINE=%CHG(75,90)
+K03@rpn | the %CHG key: 75 to 90 | MODE33 FIX2 75 ENTER 90 PCTCHG | X=20
+E01@alg | exercise 1: 90 and 3 tenths of it | MODE33 FIX2 90 * 1.3 ENTER | N=117 %LINE=90×1.3
+E01@rpn | exercise 1: 90 and 3 tenths of it | MODE33 FIX2 90 ENTER 1.3 * | X=117
+E02@alg | exercise 2: 56 less a quarter | MODE33 FIX2 56 * 0.75 ENTER | N=42 %LINE=56×0.75
+E02@rpn | exercise 2: 56 less a quarter | MODE33 FIX2 56 ENTER 0.75 * | X=42
+E03@alg | exercise 3: 40 on 160 | MODE33 FIX2 () 200 - 160 > / 160 * 100 ENTER | N=25 %LINE=(200-160)÷160×100
+E03@rpn | exercise 3: 40 on 160 | MODE33 FIX2 200 ENTER 160 - 160 / 100 * | X=25
+E03B@alg | and 40 from 200 | MODE33 FIX2 () 160 - 200 > / 200 * 100 ENTER | N=-20 %LINE=(160-200)÷200×100
+E03B@rpn | and 40 from 200 | MODE33 FIX2 160 ENTER 200 - 200 / 100 * | X=-20
+E04@alg | exercise 4: 8500 / 125 | MODE33 FIX2 85 / 1.25 ENTER | N=68 %LINE=85÷1.25
+E04@rpn | exercise 4: 8500 / 125 | MODE33 FIX2 85 ENTER 1.25 / | X=68
+# Items: each answer typed, its working, and the slips'.
+PC2F1@alg | from before: 20% of 65, typed | MODE33 FIX2 13 ENTER | N=13 %LINE=13
+PC2F1@rpn | from before: 20% of 65, typed | MODE33 FIX2 13 ENTER | X=13
+PC2F1W@alg | its working | MODE33 FIX2 0.2 * 65 ENTER | N=13 %LINE=0.2×65
+PC2F1W@rpn | its working | MODE33 FIX2 0.2 ENTER 65 * | X=13
+PC2F1A@alg | slip: 2% of 65 | MODE33 FIX2 0.02 * 65 ENTER | N=1.3 %LINE=0.02×65
+PC2F1A@rpn | slip: 2% of 65 | MODE33 FIX2 0.02 ENTER 65 * | X=1.3
+PC2F2@alg | from before: 5x = 45, typed | MODE33 FIX2 9 ENTER | N=9 %LINE=9
+PC2F2@rpn | from before: 5x = 45, typed | MODE33 FIX2 9 ENTER | X=9
+PC2F2W@alg | its working: 45 / 5 | MODE33 FIX2 45 / 5 ENTER | N=9 %LINE=45÷5
+PC2F2W@rpn | its working: 45 / 5 | MODE33 FIX2 45 ENTER 5 / | X=9
+PC2F2A@alg | slip: took away 5 | MODE33 FIX2 45 - 5 ENTER | N=40 %LINE=45-5
+PC2F2A@rpn | slip: took away 5 | MODE33 FIX2 45 ENTER 5 - | X=40
+PC2T1@alg | twin of A01: 140 up 15%, typed | MODE33 FIX2 161 ENTER | N=161 %LINE=161
+PC2T1@rpn | twin of A01: 140 up 15%, typed | MODE33 FIX2 161 ENTER | X=161
+PC2T1W@alg | its working | MODE33 FIX2 140 * 1.15 ENTER | N=161 %LINE=140×1.15
+PC2T1W@rpn | its working | MODE33 FIX2 140 ENTER 1.15 * | X=161
+PC2T1A@alg | slip: only the rise | MODE33 FIX2 140 * 0.15 ENTER | N=21 %LINE=140×0.15
+PC2T1A@rpn | slip: only the rise | MODE33 FIX2 140 ENTER 0.15 * | X=21
+PC2T1B@alg | slip: x 1.5 | MODE33 FIX2 140 * 1.5 ENTER | N=210 %LINE=140×1.5
+PC2T1B@rpn | slip: x 1.5 | MODE33 FIX2 140 ENTER 1.5 * | X=210
+PC2T2@alg | twin of C01: 150 down to 120, typed | MODE33 FIX2 20 ENTER | N=20 %LINE=20
+PC2T2@rpn | twin of C01: 150 down to 120, typed | MODE33 FIX2 20 ENTER | X=20
+PC2T2W@alg | its working: 30 of 150 | MODE33 FIX2 30 / 150 * 100 ENTER | N=20 %LINE=30÷150×100
+PC2T2W@rpn | its working: 30 of 150 | MODE33 FIX2 30 ENTER 150 / 100 * | X=20
+PC2T2A@alg | slip: 30 of 120 | MODE33 FIX2 30 / 120 * 100 ENTER | N=25 %LINE=30÷120×100
+PC2T2A@rpn | slip: 30 of 120 | MODE33 FIX2 30 ENTER 120 / 100 * | X=25
+PC2T2B@alg | slip: the coins | MODE33 FIX2 150 - 120 ENTER | N=30 %LINE=150-120
+PC2T2B@rpn | slip: the coins | MODE33 FIX2 150 ENTER 120 - | X=30
+PC2T3@alg | twin of F01: 108 after 10% off, typed | MODE33 FIX2 120 ENTER | N=120 %LINE=120
+PC2T3@rpn | twin of F01: 108 after 10% off, typed | MODE33 FIX2 120 ENTER | X=120
+PC2T3W@alg | its working: 108 / 0.9 | MODE33 FIX2 108 / 0.9 ENTER | N=120 %LINE=108÷0.9
+PC2T3W@rpn | its working: 108 / 0.9 | MODE33 FIX2 108 ENTER 0.9 / | X=120
+PC2T3A@alg | slip: 108 x 1.1 | MODE33 FIX2 108 * 1.1 ENTER | N=118.8 %LINE=108×1.1
+PC2T3A@rpn | slip: 108 x 1.1 | MODE33 FIX2 108 ENTER 1.1 * | X=118.8
+PC2M1@alg | mixed review: 250 less 4%, typed | MODE33 FIX2 240 ENTER | N=240 %LINE=240
+PC2M1@rpn | mixed review: 250 less 4%, typed | MODE33 FIX2 240 ENTER | X=240
+PC2M1W@alg | its working | MODE33 FIX2 250 * 0.96 ENTER | N=240 %LINE=250×0.96
+PC2M1W@rpn | its working | MODE33 FIX2 250 ENTER 0.96 * | X=240
+PC2M1A@alg | slip: only the 4% | MODE33 FIX2 250 * 0.04 ENTER | N=10 %LINE=250×0.04
+PC2M1A@rpn | slip: only the 4% | MODE33 FIX2 250 ENTER 0.04 * | X=10
+PC2M1B@alg | slip: 4% as 0.4 | MODE33 FIX2 250 * 0.6 ENTER | N=150 %LINE=250×0.6
+PC2M1B@rpn | slip: 4% as 0.4 | MODE33 FIX2 250 ENTER 0.6 * | X=150
+PC2M2@alg | mixed review: 0.7 x 0.08, typed | MODE33 FIX2 0.056 ENTER | N=0.056 %LINE=0.056
+PC2M2@rpn | mixed review: 0.7 x 0.08, typed | MODE33 FIX2 0.056 ENTER | X=0.056
+PC2M2W@alg | its working | MODE33 FIX2 0.7 * 0.08 ENTER | N=0.056 %LINE=0.7×0.08
+PC2M2W@rpn | its working | MODE33 FIX2 0.7 ENTER 0.08 * | X=0.056
+PC2M2A@alg | slip: 56 hundredths | MODE33 FIX2 56 / 100 ENTER | N=0.56 %LINE=56÷100
+PC2M2A@rpn | slip: 56 hundredths | MODE33 FIX2 56 ENTER 100 / | X=0.56
+PC2M3@alg | mixed review: 36 of 45, typed | MODE33 FIX2 80 ENTER | N=80 %LINE=80
+PC2M3@rpn | mixed review: 36 of 45, typed | MODE33 FIX2 80 ENTER | X=80
+PC2M3W@alg | its working | MODE33 FIX2 36 / 45 * 100 ENTER | N=80 %LINE=36÷45×100
+PC2M3W@rpn | its working | MODE33 FIX2 36 ENTER 45 / 100 * | X=80
+PC2M3A@alg | slip: 45 of 36 | MODE33 FIX2 45 / 36 * 100 ENTER | N=125 %LINE=45÷36×100
+PC2M3A@rpn | slip: 45 of 36 | MODE33 FIX2 45 ENTER 36 / 100 * | X=125
+PC2M4@alg | mixed review: 72 after 40% off, typed | MODE33 FIX2 120 ENTER | N=120 %LINE=120
+PC2M4@rpn | mixed review: 72 after 40% off, typed | MODE33 FIX2 120 ENTER | X=120
+PC2M4W@alg | its working: 72 / 0.6 | MODE33 FIX2 72 / 0.6 ENTER | N=120 %LINE=72÷0.6
+PC2M4W@rpn | its working: 72 / 0.6 | MODE33 FIX2 72 ENTER 0.6 / | X=120
+PC2M4A@alg | slip: 72 x 1.4 | MODE33 FIX2 72 * 1.4 ENTER | N=100.8 %LINE=72×1.4
+PC2M4A@rpn | slip: 72 x 1.4 | MODE33 FIX2 72 ENTER 1.4 * | X=100.8

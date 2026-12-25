@@ -451,6 +451,13 @@ percent-of | A percent of a number, by hand | pct-01 | A percent of a number
 what-percent | One number as a percent of another | pct-01 | What percent is it?
 percent-over-100 | More than 100% | pct-01 | More than 100%
 
+# pct-02 Up and down by a percent (pre-algebra unit 7)
+percent-step | Up or down by a percent, in one step | pct-02 | Up by a percent
+percent-from-change | The percent of a change, from the old number | pct-02 | By what percent did it change?
+percent-back | Down and back again: two different percents | pct-02 | Down, and back again
+percent-before | The price before the change | pct-02 | The price before
+percent-keys | The % and %CHG keys | pct-02 | The two percent keys
+
 # angle-01 Points, lines and angles (geometry unit 1)
 point-line | Points, lines, segments and rays | angle-01 | Points and lines
 angle | An angle: two rays from one point, and the turn between them | angle-01 | Angles

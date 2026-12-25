@@ -1,0 +1,15 @@
+# pct-02 display vectors: D-ID is what X shows after vector ID, the same in both entries (a trailing v is the arrow ▼).
+D-A01 | after A01 | 126 | FIX 2 | w=21 | 126.00
+D-B01 | after B01 | 36 | FIX 2 | w=21 | 36.00
+D-C01 | after C01 | 20 | FIX 2 | w=21 | 20.00
+D-D01 | after D01 | -20 | FIX 2 | w=21 | -20.00
+D-D02 | after D02 | 25 | FIX 2 | w=21 | 25.00
+D-D03 | after D03 | 198 | FIX 2 | w=21 | 198.00
+D-F01 | after F01 | 90 | FIX 2 | w=21 | 90.00
+D-K01 | after K01 | 6 | FIX 2 | w=21 | 6.00
+D-K03 | after K03 | 20 | FIX 2 | w=21 | 20.00
+D-E01 | after E01 | 117 | FIX 2 | w=21 | 117.00
+D-E02 | after E02 | 42 | FIX 2 | w=21 | 42.00
+D-E03 | after E03 | 25 | FIX 2 | w=21 | 25.00
+D-E03B | after E03B | -20 | FIX 2 | w=21 | -20.00
+D-E04 | after E04 | 68 | FIX 2 | w=21 | 68.00
