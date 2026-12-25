@@ -53,3 +53,15 @@ sol-03 has none.
 2. SOLVE left out, with the outline's line changed: yes? Or a short part at the end of sol-04 that switches to RPN for it?
 3. "No solution" and "every number" in pre-algebra: in sol-02, as planned, or left for the Algebra course?
 4. sol-04's word problems stay with one unknown. Two amounts with a fixed total (20 pies, some at 2 coins and some at 3) would fit the same method. In, or later?
+
+## Ruled (abacus #32396, 2026-12-25)
+
+Yes to the four lessons in this order, with four changes, all in the lessons now:
+
+1. SOLVE is left out and the outline's line is changed. sol-04 ends with one sentence that sends the learner to eq-01, and says that ALG answers RPN ONLY.
+2. sol-01: 2x + 9 = 5x is 5n = 2n + 9 turned round, so the example is 2x + 15 = 5x: 5, both sides 25.
+3. sol-02: 5x = 2x has the solution 0. Dividing by x would give 5 = 2, and that isn't allowed, because x might be 0. That 2x + 3 and 2x + 5 are always 2 apart comes
+   from the line 3 = 5, not from one number on the screen.
+4. sol-03: why both sides may be multiplied, and what the 12 hits, in words; the wrong line 4x + 3x = 7 is printed and tried.
+
+"No solution" and "every number" stay in sol-02. Two amounts with a fixed total go to Algebra (docs/courses/algebra-to-calculus.md, unit 2).

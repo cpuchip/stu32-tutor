@@ -1363,6 +1363,12 @@ CONTROLS_FOR["root-01-numbers-that-are-not-fractions"] = [
     ("√2 quoted in RPN without its ≈", "lesson.md", '<disp v="C01" e="rpn">≈1.4142<', '<disp v="C01" e="rpn">1.4142<', {},
      "D-C01"),
 ]
+CONTROLS_FOR["sol-01-the-letter-on-both-sides"] = [
+    ("the right side's 20 left out", "lesson.md", "```keys B03 entry=alg after=B02\n3 × RCL X + 20 ENTER\n", "```keys B03 entry=alg after=B02\n3 × RCL X ENTER\n", {},
+     "B03: printed keys and vector disagree in STU alg mode"),
+    ("the −3 stored without its sign", "lesson.md", "```keys D01\n3 +/− STO X\n", "```keys D01\n3 STO X\n", {}, "D01: printed keys and vector disagree"),
+    ("a side below zero quoted without its sign", "lesson.md", '<disp v="D02">-1.0000<', '<disp v="D02">1.0000<', {}, "D-D02: the prose shows '1.0000'"),
+]
 CONTROLS_FOR["angle-01-points-lines-and-angles"] = [
     ("the wrong scale's reading quoted as the angle", "lesson.md", '<disp v="P01">130.0000<', '<disp v="P01">50.0000<', {},
      "D-P01: the prose shows '50.0000'"),

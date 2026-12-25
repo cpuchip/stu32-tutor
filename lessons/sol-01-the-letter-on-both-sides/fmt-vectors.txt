@@ -1,0 +1,19 @@
+# sol-01 display vectors: D-ID is what X shows after vector ID, the same in both entries (a trailing v is the arrow ▼).
+D-A01 | after A01 | 15 | FIX 4 | w=21 | 15.0000
+D-A02 | after A02 | 15 | FIX 4 | w=21 | 15.0000
+D-B01 | after B01 | 4 | FIX 4 | w=21 | 4.0000
+D-B02 | after B02 | 32 | FIX 4 | w=21 | 32.0000
+D-B03 | after B03 | 32 | FIX 4 | w=21 | 32.0000
+D-C01 | after C01 | 25 | FIX 4 | w=21 | 25.0000
+D-C02 | after C02 | 25 | FIX 4 | w=21 | 25.0000
+D-D01 | after D01 | -3 | FIX 4 | w=21 | -3.0000
+D-D02 | after D02 | -1 | FIX 4 | w=21 | -1.0000
+D-D03 | after D03 | -1 | FIX 4 | w=21 | -1.0000
+D-E01 | after E01 | 54 | FIX 4 | w=21 | 54.0000
+D-E01B | after E01B | 54 | FIX 4 | w=21 | 54.0000
+D-E02 | after E02 | 43 | FIX 4 | w=21 | 43.0000
+D-E02B | after E02B | 43 | FIX 4 | w=21 | 43.0000
+D-E03 | after E03 | 24 | FIX 4 | w=21 | 24.0000
+D-E03B | after E03B | 24 | FIX 4 | w=21 | 24.0000
+D-E04 | after E04 | -11 | FIX 4 | w=21 | -11.0000
+D-E04B | after E04B | -11 | FIX 4 | w=21 | -11.0000

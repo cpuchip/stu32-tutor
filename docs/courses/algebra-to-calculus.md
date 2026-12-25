@@ -27,7 +27,7 @@ STU section beside the hand method, which every mode keeps.
 |---|---|---|---|---|
 | 0 | The calculator | the stack and ENTER; storing and recalling; the display | ENTER, x<>y, R-down, LAST x; STO/RCL/VIEW; FIX/SCI/ENG | rpn-01 drafted; rest now |
 | 1 | Numbers | order of operations as the stack does it; fractions; powers and roots; scientific notation; percent | FRAC, y^x, x-root, %, %CHG, E | now |
-| 2 | Equations and inequalities | linear equations; rearranging formulas; absolute value; checking a solution | the equation editor; SOLVE as a checker first, then as a solver | now |
+| 2 | Equations and inequalities | linear equations; rearranging formulas; absolute value; checking a solution; word problems with two amounts and a fixed total (20 pies, some at 2 coins and some at 3), left out of pre-algebra's sol-04 (abacus #32396) | the equation editor; SOLVE as a checker first, then as a solver | now |
 | 3 | Functions | a function as a rule; evaluating; domain; a table of values by hand | a function as a labelled program (LBL ... RTN, XEQ); a loop that prints a table (ISG, VIEW) | now; a TABLE key later would shorten it |
 | 4 | Linear functions | slope and intercept; lines through data | linear regression (slope, intercept, r, predicted x and y) | now |
 | 5 | Polynomials and rational functions | evaluation, roots, the quadratic formula, complex roots (SOLVE finds one root near its guesses, not all: say so, abacus #4340); in STU, an expression held on the stack (poly-05: →X, →EQN) | Horner's method as a 4-level-stack program; SOLVE; CMPLX | now |

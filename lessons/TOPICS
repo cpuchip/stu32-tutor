@@ -490,6 +490,12 @@ root-of-two | √2: the screen's 2.0000 is not 2 | root-01 | The side of the plo
 irrational | Rational and irrational numbers | root-01 | Rational and irrational
 root-two-proof | Why √2 is not a fraction | root-01 | Why √2 is not a fraction
 
+# sol-01 The letter on both sides (pre-algebra unit 9)
+letter-both-sides | Taking the letter off one side: 5n = 2n + 9 | sol-01 | Take the same from both pans
+letter-and-numbers | Letters and numbers on both sides: 7x + 4 = 3x + 20 | sol-01 | Letters and numbers on both sides
+which-side | Which side to clear, so that no minus sign appears | sol-01 | Which side to clear
+answer-below-zero | A solution below zero, checked on both sides | sol-01 | An answer below zero
+
 # angle-01 Points, lines and angles (geometry unit 1)
 point-line | Points, lines, segments and rays | angle-01 | Points and lines
 angle | An angle: two rays from one point, and the turn between them | angle-01 | Angles
