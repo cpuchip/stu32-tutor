@@ -1397,6 +1397,12 @@ CONTROLS_FOR["plane-01-points-on-a-grid"] = [
     ("the moving point's pair up first, then across", "lesson.md", "shows: point | (3, 2)", "shows: point | (2, 3)", {},
      "shows point '(2, 3)', but it shows '(3, 2)'"),
 ]
+CONTROLS_FOR["plane-02-from-a-rule-to-a-picture"] = [
+    ("▲ pressed once, not twice", "lesson.md", "```keys A04 entry=alg after=A03\n▲ ▲ ENTER ENTER\n", "```keys A04 entry=alg after=A03\n▲ ENTER ENTER\n", {},
+     "A04: printed keys and vector disagree in STU alg mode"),
+    ("−3 times itself quoted below zero", "lesson.md", '<disp v="D02">9.0000<', '<disp v="D02">-9.0000<', {}, "D-D02: the prose shows '-9.0000'"),
+    ("a point off the line quoted as on it", "lesson.md", '<disp v="C01">-7.0000<', '<disp v="C01">-9.0000<', {}, "D-C01: the prose shows '-9.0000'"),
+]
 CONTROLS_FOR["angle-01-points-lines-and-angles"] = [
     ("the wrong scale's reading quoted as the angle", "lesson.md", '<disp v="P01">130.0000<', '<disp v="P01">50.0000<', {},
      "D-P01: the prose shows '50.0000'"),

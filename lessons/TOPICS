@@ -520,6 +520,12 @@ four-parts | The signs of the two numbers, and the four parts of the grid | plan
 on-an-axis | Points on an axis: one of the numbers is 0 | plane-01 | Points on an axis
 grid-distance | How far apart two points on one grid line are | plane-01 | How far apart?
 
+# plane-02 From a rule to a picture (pre-algebra unit 10)
+rule-table | A table from a rule, by hand and with the rule brought back | plane-02 | A table
+points-make-line | The pairs of a rule as points, and the line through them | plane-02 | Every pair is a point
+on-the-line | Is a point on the line? The rule decides | plane-02 | Is a point on the line?
+not-straight | y = x × x: points that lie on a curve | plane-02 | A rule that gives no straight line
+
 # angle-01 Points, lines and angles (geometry unit 1)
 point-line | Points, lines, segments and rays | angle-01 | Points and lines
 angle | An angle: two rays from one point, and the turn between them | angle-01 | Angles
