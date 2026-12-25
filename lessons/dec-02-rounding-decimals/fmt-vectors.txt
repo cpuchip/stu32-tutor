@@ -1,0 +1,21 @@
+# dec-02 display vectors: D-ID is what X shows after vector ID, the same in both entries (a trailing v is the arrow ▼).
+D-A01 | after A01 | 0.3333333333333333333333333333333333 | FIX 2 | w=21 | 0.33
+D-A02 | after A02 | 0.6666666666666666666666666666666667 | FIX 2 | w=21 | 0.67
+D-A03 | after A03 | 0.125 | FIX 2 | w=21 | 0.13
+D-A04 | after A04 | 3.996 | FIX 2 | w=21 | 4.00
+D-B01 | after B01 | 1.449 | FIX 1 | w=21 | 1.4
+D-C01 | after C01 | -2.5 | FIX 0 | w=21 | -3
+D-D01 | after D01 | 0.125 | FIX 2 | w=21 | 0.13
+D-D02 | after D02 | 1 | FIX 2 | w=21 | 1.00
+D-D03 | after D03 | 1.04 | FIX 2 | w=21 | 1.04
+D-D04 | after D04 | 0.9999999999999999999999999999999999 | FIX 2 | w=21 | 1.00
+D-D05 | after D05 | 0.99 | FIX 2 | w=21 | 0.99
+D-D06 | after D06 | 0.3333333333333333333333333333333333 | FRAC 4095 P | w=21 | 0 1/3 v
+D-D07 | after D07 | 0.33 | FRAC 4095 P | w=21 | 0 33/100
+D-D08 | after D08 | 0.33 | FIX 4 | w=21 | 0.3300
+D-E01 | after E01 | 0.8333333333333333333333333333333333 | FIX 2 | w=21 | 0.83
+D-E02 | after E02 | 2.0951 | FIX 2 | w=21 | 2.10
+D-E02B | after E02B | 2.0951 | FIX 1 | w=21 | 2.1
+D-E03 | after E03 | -0.75 | FIX 1 | w=21 | -0.8
+D-E04 | after E04 | 2.01 | FIX 2 | w=21 | 2.01
+D-E05 | after E05 | 2.01 | FIX 4 | w=21 | 2.0100

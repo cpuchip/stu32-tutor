@@ -1262,6 +1262,16 @@ CONTROLS_FOR["dec-01-decimals-and-fractions"] = [
     ("the two bags' point misplaced: 24, not 2.4", "lesson.md", "```keys B01 entry=alg\n2.35 + 2.4 ENTER\n",
      "```keys B01 entry=alg\n2.35 + 24 ENTER\n", {}, "B01: printed keys and vector disagree in STU alg mode"),
 ]
+CONTROLS_FOR["dec-02-rounding-decimals"] = [
+    ("two thirds quoted cut off, not rounded", "lesson.md", '<disp v="A02" e="alg">0.67<', '<disp v="A02" e="alg">0.66<', {},
+     "D-A02: the prose shows '0.66'"),
+    ("1.449 quoted as rounded twice", "lesson.md", '<disp v="B01" e="alg">1.4<', '<disp v="B01" e="alg">1.5<', {},
+     "D-B01: the prose shows '1.5'"),
+    ("a negative half quoted as rounded toward zero", "lesson.md", '<disp v="C01" e="alg">-3<', '<disp v="C01" e="alg">-2<', {},
+     "D-C01: the prose shows '-2'"),
+    ("the kept number swapped for the rounded one", "lesson.md", "```keys D03 entry=alg after=D02\n0.13 × 8 ENTER\n",
+     "```keys D03 entry=alg after=D02\n0.125 × 8 ENTER\n", {}, "D03: printed keys and vector disagree in STU alg mode"),
+]
 CONTROLS_FOR["angle-01-points-lines-and-angles"] = [
     ("the wrong scale's reading quoted as the angle", "lesson.md", '<disp v="P01">130.0000<', '<disp v="P01">50.0000<', {},
      "D-P01: the prose shows '50.0000'"),
