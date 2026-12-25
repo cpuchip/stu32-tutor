@@ -20,8 +20,9 @@ underneath as it was.
 BLUE MODE {mode} GOLD DISP FIX 4
 ```
 
-The display settings live in the DISP menu (gold, then 2). Its soft keys are FIX, SCI, ENG and
-ALL. FIX, SCI and ENG each take one digit next.
+The display settings live in the DISP menu (gold, then 2). Its first four soft keys are FIX, SCI, ENG and
+ALL. FIX, SCI and ENG each take one digit next. The other two soft keys, ENG→ and ←ENG, only change how the
+number in X is written, and this lesson doesn't use them.
 
 Changing the setting does not touch the stack. A number you type next behaves just as it would
 have without the change: after ENTER, it still replaces the copy in X.

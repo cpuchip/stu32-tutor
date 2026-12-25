@@ -44,8 +44,8 @@ levels, the screen keeps the numbers you typed and the answers you got, the newe
 X, at the bottom, is the number you are looking at, and it is where every answer lands. With FIX 4, numbers show four
 decimal places, and very large or very small ones switch to scientific form.
 
-You only do this setup once. Work the examples in order. Most start
-fresh and don't depend on what is already on the stack; when one carries on from the example
+You only do this setup once. Work the examples in order. Numbers from earlier examples may still
+be on the stack, and most examples don't use them. When one carries on from the example
 before it, the text says so and its keys are only what you press next.
 
 ## Two numbers, one operation
@@ -57,6 +57,7 @@ To add 7 and 5, type 7, press ENTER, type 5, and press +.
 ```
 
 X shows <disp v="S01">12.0000</disp>, the sum of 7 and 5.
+<mode m="STU">The small + beside X names the operation that gave the 12.</mode>
 
 ENTER copies the 7 up into Y. The 5 you type next replaces the copy left in X, so Y holds 7 and X
 holds 5. The + key then adds Y and X and puts the sum in X.
@@ -225,7 +226,8 @@ times, so all four levels hold 1.05, then press × five times:
 ```
 
 X shows <disp v="S14" m="33s,35s">1.3401</disp><disp v="S14" m="STU">≈1.3401</disp>, which is 1.05 to the sixth power: over six years the price grows
-by about 34%. The first three presses of × use the four 1.05s you filled in. From the fourth press
+by about 34%.<mode m="STU"> Here the ≈ in front says the number on the screen is rounded.</mode>
+The first three presses of × use the four 1.05s you filled in. From the fourth press
 on, each × uses a copy that T dropped down.
 
 ```why
