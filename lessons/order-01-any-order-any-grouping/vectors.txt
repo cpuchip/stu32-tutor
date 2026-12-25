@@ -1,0 +1,91 @@
+# order-01 Any order, any grouping (pre-algebra unit 8): ID@alg is the expression line (the result is ANS, N=; %LINE= the line as the
+# core writes it), ID@rpn the stack. Written by docs/evidence/pre-algebra-unit-8.py, which works each value out by hand.
+A01@alg | 38 and 62 first: 100 + 75 | MODE33 FIX4 38 + 62 + 75 ENTER | N=175 %LINE=38+62+75
+A01@rpn | 38 and 62 first: 100 + 75 | MODE33 FIX4 38 ENTER 62 + 75 + | X=175
+A02@alg | the same in the order given | MODE33 FIX4 38 + 75 + 62 ENTER | N=175 %LINE=38+75+62
+A02@rpn | the same in the order given | MODE33 FIX4 38 ENTER 75 + 62 + | X=175
+B01@alg | 25 x 4 is 100, times 17 | MODE33 FIX4 25 * 17 * 4 ENTER | N=1700 %LINE=25×17×4
+B01@rpn | 25 x 4 is 100, times 17 | MODE33 FIX4 25 ENTER 17 * 4 * | X=1700
+C01@alg | 7 - 12: five below zero | MODE33 FIX4 7 - 12 ENTER | N=-5 %LINE=7-12
+C01@rpn | 7 - 12: five below zero | MODE33 FIX4 7 ENTER 12 - | X=-5
+D01@alg | 12 - 7 - 2 from left to right | MODE33 FIX4 12 - 7 - 2 ENTER | N=3 %LINE=12-7-2
+D01@rpn | 12 - 7 - 2 from left to right | MODE33 FIX4 12 ENTER 7 - 2 - | X=3
+D02@alg | 12 - (7 - 2) | MODE33 FIX4 12 - () 7 - 2 > ENTER | N=7 %LINE=12-(7-2)
+D02@rpn | 12 - (7 - 2) | MODE33 FIX4 12 ENTER 7 ENTER 2 - - | X=7
+D03@alg | 24 / 6 / 2 from left to right | MODE33 FIX4 24 / 6 / 2 ENTER | N=2 %LINE=24÷6÷2
+D03@rpn | 24 / 6 / 2 from left to right | MODE33 FIX4 24 ENTER 6 / 2 / | X=2
+F01@alg | 15 - 9 + 6: 21 - 9 | MODE33 FIX4 15 - 9 + 6 ENTER | N=12 %LINE=15-9+6
+F01@rpn | 15 - 9 + 6: 21 - 9 | MODE33 FIX4 15 ENTER 9 - 6 + | X=12
+E01@alg | exercise 1: 100 + 68 | MODE33 FIX4 57 + 68 + 43 ENTER | N=168 %LINE=57+68+43
+E01@rpn | exercise 1: 100 + 68 | MODE33 FIX4 57 ENTER 68 + 43 + | X=168
+E02@alg | exercise 2: 100 x 19 | MODE33 FIX4 4 * 19 * 25 ENTER | N=1900 %LINE=4×19×25
+E02@rpn | exercise 2: 100 x 19 | MODE33 FIX4 4 ENTER 19 * 25 * | X=1900
+E03@alg | exercise 3: 25 - 5 | MODE33 FIX4 40 - 15 - 5 ENTER | N=20 %LINE=40-15-5
+E03@rpn | exercise 3: 25 - 5 | MODE33 FIX4 40 ENTER 15 - 5 - | X=20
+E04@alg | exercise 4: 20 - 11 | MODE33 FIX4 18 - 11 + 2 ENTER | N=9 %LINE=18-11+2
+E04@rpn | exercise 4: 20 - 11 | MODE33 FIX4 18 ENTER 11 - 2 + | X=9
+# Items: each answer typed, its working, and the slips'.
+OR1F1@alg | from before: 4 + (-9), typed | MODE33 FIX4 5 CHS ENTER | N=-5 %LINE=-5
+OR1F1@rpn | from before: 4 + (-9), typed | MODE33 FIX4 5 CHS | X=-5
+OR1F1W@alg | its working | MODE33 FIX4 4 + 9 CHS ENTER | N=-5 %LINE=4+-9
+OR1F1W@rpn | its working | MODE33 FIX4 4 ENTER 9 CHS + | X=-5
+OR1F1A@alg | slip: the sign lost | MODE33 FIX4 9 - 4 ENTER | N=5 %LINE=9-4
+OR1F1A@rpn | slip: the sign lost | MODE33 FIX4 9 ENTER 4 - | X=5
+OR1F2@alg | from before: 2 + 3 x 4, typed | MODE33 FIX4 14 ENTER | N=14 %LINE=14
+OR1F2@rpn | from before: 2 + 3 x 4, typed | MODE33 FIX4 14 ENTER | X=14
+OR1F2W@alg | its working | MODE33 FIX4 2 + 3 * 4 ENTER | N=14 %LINE=2+3×4
+OR1F2W@rpn | its working | MODE33 FIX4 2 ENTER 3 ENTER 4 * + | X=14
+OR1F2A@alg | slip: added first | MODE33 FIX4 () 2 + 3 > * 4 ENTER | N=20 %LINE=(2+3)×4
+OR1F2A@rpn | slip: added first | MODE33 FIX4 2 ENTER 3 + 4 * | X=20
+OR1T1@alg | twin of A02: 46 + 89 + 54, typed | MODE33 FIX4 189 ENTER | N=189 %LINE=189
+OR1T1@rpn | twin of A02: 46 + 89 + 54, typed | MODE33 FIX4 189 ENTER | X=189
+OR1T1W@alg | its working | MODE33 FIX4 46 + 89 + 54 ENTER | N=189 %LINE=46+89+54
+OR1T1W@rpn | its working | MODE33 FIX4 46 ENTER 89 + 54 + | X=189
+OR1T1A@alg | slip: a carry lost | MODE33 FIX4 90 + 89 ENTER | N=179 %LINE=90+89
+OR1T1A@rpn | slip: a carry lost | MODE33 FIX4 90 ENTER 89 + | X=179
+OR1T1B@alg | slip: stopped at the pair | MODE33 FIX4 46 + 54 ENTER | N=100 %LINE=46+54
+OR1T1B@rpn | slip: stopped at the pair | MODE33 FIX4 46 ENTER 54 + | X=100
+OR1T2@alg | twin of B01: 5 x 13 x 20, typed | MODE33 FIX4 1300 ENTER | N=1300 %LINE=1300
+OR1T2@rpn | twin of B01: 5 x 13 x 20, typed | MODE33 FIX4 1300 ENTER | X=1300
+OR1T2W@alg | its working | MODE33 FIX4 5 * 13 * 20 ENTER | N=1300 %LINE=5×13×20
+OR1T2W@rpn | its working | MODE33 FIX4 5 ENTER 13 * 20 * | X=1300
+OR1T2A@alg | slip: a 0 lost | MODE33 FIX4 10 * 13 ENTER | N=130 %LINE=10×13
+OR1T2A@rpn | slip: a 0 lost | MODE33 FIX4 10 ENTER 13 * | X=130
+OR1T2B@alg | slip: the 13 added | MODE33 FIX4 100 + 13 ENTER | N=113 %LINE=100+13
+OR1T2B@rpn | slip: the 13 added | MODE33 FIX4 100 ENTER 13 + | X=113
+OR1T3@alg | twin of D01: 30 - 12 - 6, typed | MODE33 FIX4 12 ENTER | N=12 %LINE=12
+OR1T3@rpn | twin of D01: 30 - 12 - 6, typed | MODE33 FIX4 12 ENTER | X=12
+OR1T3W@alg | its working | MODE33 FIX4 30 - 12 - 6 ENTER | N=12 %LINE=30-12-6
+OR1T3W@rpn | its working | MODE33 FIX4 30 ENTER 12 - 6 - | X=12
+OR1T3A@alg | slip: 12 - 6 first | MODE33 FIX4 30 - () 12 - 6 > ENTER | N=24 %LINE=30-(12-6)
+OR1T3A@rpn | slip: 12 - 6 first | MODE33 FIX4 30 ENTER 12 ENTER 6 - - | X=24
+OR1T4@alg | twin of F01: 23 - 8 + 7, typed | MODE33 FIX4 22 ENTER | N=22 %LINE=22
+OR1T4@rpn | twin of F01: 23 - 8 + 7, typed | MODE33 FIX4 22 ENTER | X=22
+OR1T4W@alg | its working | MODE33 FIX4 23 - 8 + 7 ENTER | N=22 %LINE=23-8+7
+OR1T4W@rpn | its working | MODE33 FIX4 23 ENTER 8 - 7 + | X=22
+OR1T4A@alg | slip: 8 + 7 first | MODE33 FIX4 23 - () 8 + 7 > ENTER | N=8 %LINE=23-(8+7)
+OR1T4A@rpn | slip: 8 + 7 first | MODE33 FIX4 23 ENTER 8 ENTER 7 + - | X=8
+OR1M1@alg | mixed review: 2 x 37 x 5, typed | MODE33 FIX4 370 ENTER | N=370 %LINE=370
+OR1M1@rpn | mixed review: 2 x 37 x 5, typed | MODE33 FIX4 370 ENTER | X=370
+OR1M1W@alg | its working | MODE33 FIX4 2 * 37 * 5 ENTER | N=370 %LINE=2×37×5
+OR1M1W@rpn | its working | MODE33 FIX4 2 ENTER 37 * 5 * | X=370
+OR1M1A@alg | slip: the 37 added | MODE33 FIX4 10 + 37 ENTER | N=47 %LINE=10+37
+OR1M1A@rpn | slip: the 37 added | MODE33 FIX4 10 ENTER 37 + | X=47
+OR1M2@alg | mixed review: -3 - (-10), typed | MODE33 FIX4 7 ENTER | N=7 %LINE=7
+OR1M2@rpn | mixed review: -3 - (-10), typed | MODE33 FIX4 7 ENTER | X=7
+OR1M2W@alg | its working | MODE33 FIX4 3 CHS - 10 CHS ENTER | N=7 %LINE=-3--10
+OR1M2W@rpn | its working | MODE33 FIX4 3 CHS ENTER 10 CHS - | X=7
+OR1M2A@alg | slip: the wrong way | MODE33 FIX4 3 CHS - 10 ENTER | N=-13 %LINE=-3-10
+OR1M2A@rpn | slip: the wrong way | MODE33 FIX4 3 CHS ENTER 10 - | X=-13
+OR1M3@alg | mixed review: 48 / 8 / 2, typed | MODE33 FIX4 3 ENTER | N=3 %LINE=3
+OR1M3@rpn | mixed review: 48 / 8 / 2, typed | MODE33 FIX4 3 ENTER | X=3
+OR1M3W@alg | its working | MODE33 FIX4 48 / 8 / 2 ENTER | N=3 %LINE=48÷8÷2
+OR1M3W@rpn | its working | MODE33 FIX4 48 ENTER 8 / 2 / | X=3
+OR1M3A@alg | slip: 8 / 2 first | MODE33 FIX4 48 / () 8 / 2 > ENTER | N=12 %LINE=48÷(8÷2)
+OR1M3A@rpn | slip: 8 / 2 first | MODE33 FIX4 48 ENTER 8 ENTER 2 / / | X=12
+OR1M4@alg | mixed review: 20 - 2 x 6, typed | MODE33 FIX4 8 ENTER | N=8 %LINE=8
+OR1M4@rpn | mixed review: 20 - 2 x 6, typed | MODE33 FIX4 8 ENTER | X=8
+OR1M4W@alg | its working | MODE33 FIX4 20 - 2 * 6 ENTER | N=8 %LINE=20-2×6
+OR1M4W@rpn | its working | MODE33 FIX4 20 ENTER 2 ENTER 6 * - | X=8
+OR1M4A@alg | slip: 20 - 2 first | MODE33 FIX4 () 20 - 2 > * 6 ENTER | N=108 %LINE=(20-2)×6
+OR1M4A@rpn | slip: 20 - 2 first | MODE33 FIX4 20 ENTER 2 - 6 * | X=108

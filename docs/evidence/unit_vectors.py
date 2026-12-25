@@ -9,7 +9,8 @@ from decimal import ROUND_HALF_EVEN, ROUND_HALF_UP, Context, Decimal
 from fractions import Fraction as F
 
 C34 = Context(prec=34, rounding=ROUND_HALF_EVEN)
-OPS = {"×": "*", "÷": "/", "−": "-", "+/−": "CHS", "▶": ">"}
+OPS = {"×": "*", "÷": "/", "−": "-", "+/−": "CHS", "▶": ">", "√x": "SQRT", "1/x": "INV"}
+OPENS = {"()": "(", "PCT": "%(", "PCTCHG": "%CHG(", "SQRT": "SQRT(", "INV": "INV("}     # each opens a bracket in the line
 BLOCK = re.compile(r"^[ \t]*```keys (\S+)((?: [a-z]+=\S+)*)\n(.*?)^[ \t]*```", re.M | re.S)
 QUOTE = re.compile(r'<disp v="(\w+)"(?: e="(\w+)")?(?: kind="message")?>([^<]*)</disp>')
 
@@ -22,6 +23,9 @@ def kept(x):
 
 def shown(v, setting):
     """The display text: FIX rounds the size half up; FRAC gives the whole number and the fraction, the nearest bottom up to 4095."""
+    if setting == "ALL":        # every digit; only for a number short enough to show whole
+        assert len(num(v)) <= 20, v
+        return num(v)
     if setting.startswith("FIX"):
         s = f"{abs(v).quantize(Decimal(1).scaleb(-int(setting[4:])), ROUND_HALF_UP):,f}"
         return ("-" if v < 0 and re.search("[1-9]", s) else "") + s
@@ -35,6 +39,7 @@ def tokens(keys):
     keys = " ".join(keys.split()).replace("BLUE →FRAC", "FDISP").replace("GOLD ,", ",")
     keys = keys.replace("GOLD %", "PCT").replace("BLUE %CHG", "PCTCHG")
     keys = re.sub(r"GOLD DISP FIX (\d)", r"FIX\1", keys)
+    keys = re.sub(r"\b(STO|RCL) ([A-Z])\b", r"\1:\2", keys.replace("GOLD DISP ALL", "ALL"))
     return " ".join(OPS.get(k, k) for k in keys.split())
 
 
@@ -45,20 +50,23 @@ def line(toks):
         if t == "ENTER":
             runs.append(run)
             run = []
-        elif not t.startswith("FIX") and t not in ("FDISP", "C"):
+        elif t.startswith("STO:"):      # the number before it is a line of its own
+            runs.append(run)
+            run = []
+        elif not t.startswith("FIX") and t not in ("FDISP", "C", "ALL"):
             run.append(t)
     out, shut = [], 0
     for t in runs[-1]:
         if t == "CHS":
             out[-1] = "-" + out[-1]
-        elif t in ("()", "PCT", "PCTCHG"):
-            out.append({"()": "(", "PCT": "%(", "PCTCHG": "%CHG("}[t])
+        elif t in OPENS:
+            out.append(OPENS[t])
             shut += 1
         elif t == ">":
             out.append(")")
             shut -= 1
         else:
-            out.append({"*": "×", "/": "÷"}.get(t, t))
+            out.append({"*": "×", "/": "÷"}.get(t, t.removeprefix("RCL:")))
     return ("ANS" if out[0] in "×÷+-" else "") + "".join(out) + ")" * shut
 
 
@@ -74,7 +82,7 @@ def build(unit, lid, examples, items):
     script = os.path.basename(sys.argv[0])
     vec = [f"# {lid} {title} ({unit}): ID@alg is the expression line (the result is ANS, N=; %LINE= the line as the",
            f"# core writes it), ID@rpn the stack. Written by docs/evidence/{script}, which works each value out by hand."]
-    full, seen, disp = {}, [], []
+    full, seen, disp, refused = {}, [], [], set()
     for bid, attrs, keys in BLOCK.findall(text):
         if bid == "setup":
             continue
@@ -89,17 +97,20 @@ def build(unit, lid, examples, items):
         k = full[bid, "alg"]
         quotes = [(e, q) for w, e, q in QUOTE.findall(text) if w == bid]
         assert quotes, (lid, bid, "is quoted nowhere")
-        if v is None:       # a line the calculator refuses, in ALG alone
-            assert (bid, "rpn") not in full and quotes == [("", "SYNTAX ERROR")], (lid, bid, quotes)
-            vec.append(f"{bid}@alg | {note} | MODE33 {start} {k} | ERR")
+        if isinstance(v, str):      # a message: the calculator gives no answer
+            assert {q for e, q in quotes} == {v}, (lid, bid, quotes)
+            vec += [f"{bid}@{e} | {note} | MODE33 {start} {full[bid, e]} | ERR" for e in ("alg", "rpn") if (bid, e) in full]
+            refused |= {full[bid, e] for e in ("alg", "rpn") if (bid, e) in full}
             continue
-        err = "ERR " if " C C " in f" {k} " else ""
-        vec += [f"{bid}@alg | {note} | MODE33 {start} {k} | {err}N={num(v)} %LINE={line(k)}",
-                f"{bid}@rpn | {note} | MODE33 {start} {full[bid, 'rpn']} | X={num(v)}"]
+        err = {e: "ERR " if any(full[bid, e].startswith(r + " ") for r in refused) else "" for e in ("alg", "rpn")}
+        vec += [f"{bid}@alg | {note} | MODE33 {start} {k} | {err['alg']}N={num(v)} %LINE={line(k)}",
+                f"{bid}@rpn | {note} | MODE33 {start} {full[bid, 'rpn']} | {err['rpn']}X={num(v)}"]
         setting = before = f"FIX {start[3]}"
         for t in k.split():
             if t.startswith("FIX"):
                 setting = before = f"FIX {t[3:]}"
+            elif t == "ALL":
+                setting = before = t
             elif t == "FDISP":
                 setting = before if setting.startswith("FRAC") else "FRAC 4095 P"
         want = shown(kept(v), setting)

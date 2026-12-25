@@ -463,6 +463,12 @@ proportion | A proportion, solved by undoing | prop-01 | Two equal ratios
 proportion-bottom | A proportion with the unknown at the bottom | prop-01 | When the unknown is at the bottom
 proportion-or-not | Is it a proportion at all? | prop-01 | Is it a proportion at all?
 
+# order-01 Any order, any grouping (pre-algebra unit 8)
+any-order-add | Adding in any order and any groups | order-01 | Adding in any order
+any-order-times | Multiplying in any order and any groups | order-01 | Multiplying in any order
+left-to-right | − and ÷: from left to right, and the order matters | order-01 | Not for taking away, and not for dividing
+minus-travels | A minus sign travels with its number | order-01 | A minus sign travels with its number
+
 # angle-01 Points, lines and angles (geometry unit 1)
 point-line | Points, lines, segments and rays | angle-01 | Points and lines
 angle | An angle: two rays from one point, and the turn between them | angle-01 | Angles

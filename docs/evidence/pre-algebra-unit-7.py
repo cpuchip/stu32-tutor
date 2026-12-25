@@ -22,7 +22,7 @@ EXAMPLES = {
     "pct-02": {
         "A01": ("120 and 5% of it", F(120 + 6)), "B01": ("45 less a fifth", F(45 - 9)), "C01": ("a rise of 15 on 75", F(20)), "D01": ("a fall of 25 from 125", F(-20)),
         "D02": ("a rise of 25 on 100", F(25)), "D03": ("200 and 20, less 22", F(200 + 20 - 22)), "F01": ("63 is 7 tenths of it: 9 a tenth", F(9 * 10)),
-        "K01": ("the % key: 5% of 120", F(6)), "K02": ("the % typed after the 5: refused", None), "K03": ("the %CHG key: 75 to 90", F(20)),
+        "K01": ("the % key: 5% of 120", F(6)), "K02": ("the % typed after the 5: refused", "SYNTAX ERROR"), "K03": ("the %CHG key: 75 to 90", F(20)),
         "E01": ("exercise 1: 90 and 3 tenths of it", F(90 + 27)), "E02": ("exercise 2: 56 less a quarter", F(56 - 14)), "E03": ("exercise 3: 40 on 160", F(25)),
         "E03B": ("and 40 from 200", F(-20)), "E04": ("exercise 4: 8500 / 125", F(68))},
     "prop-01": {

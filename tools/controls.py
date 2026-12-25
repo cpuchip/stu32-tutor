@@ -1333,6 +1333,13 @@ CONTROLS_FOR["prop-01-proportion"] = [
     ("RPN multiplying by the map's 2, not dividing", "lesson.md", "```keys B01 entry=rpn\n5 ENTER 2 ÷ 7 ×\n", "```keys B01 entry=rpn\n5 ENTER 2 × 7 ×\n",
      {}, "B01: printed keys and vector disagree in STU rpn mode"),
 ]
+CONTROLS_FOR["order-01-any-order-any-grouping"] = [
+    ("7 − 12 keyed as 12 − 7", "lesson.md", "```keys C01 entry=alg\n7 − 12 ENTER\n", "```keys C01 entry=alg\n12 − 7 ENTER\n", {},
+     "C01: printed keys and vector disagree in STU alg mode"),
+    ("the brackets left out", "lesson.md", "```keys D02 entry=alg\n12 − () 7 − 2 ▶ ENTER\n", "```keys D02 entry=alg\n12 − 7 − 2 ENTER\n", {},
+     "D02: printed keys and vector disagree in STU alg mode"),
+    ("15 − 9 + 6 quoted as 0", "lesson.md", '<disp v="F01">12.0000<', '<disp v="F01">0.0000<', {}, "D-F01: the prose shows '0.0000'"),
+]
 CONTROLS_FOR["angle-01-points-lines-and-angles"] = [
     ("the wrong scale's reading quoted as the angle", "lesson.md", '<disp v="P01">130.0000<', '<disp v="P01">50.0000<', {},
      "D-P01: the prose shows '50.0000'"),
