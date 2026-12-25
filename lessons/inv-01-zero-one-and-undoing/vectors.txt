@@ -1,0 +1,81 @@
+# inv-01 0, 1 and undoing (pre-algebra unit 8): ID@alg is the expression line (the result is ANS, N=; %LINE= the line as the
+# core writes it), ID@rpn the stack. Written by docs/evidence/pre-algebra-unit-8.py, which works each value out by hand.
+A01@alg | 7 and its opposite | MODE33 FIX4 7 + 7 CHS ENTER | N=0 %LINE=7+-7
+A01@rpn | 7 and its opposite | MODE33 FIX4 7 ENTER 7 CHS + | X=0
+B01@alg | the reciprocal of 8 | MODE33 FIX4 INV 8 ENTER | N=0.125 %LINE=INV(8)
+B01@rpn | the reciprocal of 8 | MODE33 FIX4 8 INV | X=0.125
+B02@alg | times 8 again | MODE33 FIX4 INV 8 ENTER * 8 ENTER | N=1 %LINE=ANS×8
+B02@rpn | times 8 again | MODE33 FIX4 8 INV 8 * | X=1
+C01@alg | 10 x 3/2 | MODE33 FIX4 10 * 3 / 2 ENTER | N=15 %LINE=10×3÷2
+C01@rpn | 10 x 3/2 | MODE33 FIX4 10 ENTER 3 * 2 / | X=15
+D01@alg | 5 / 0: no number times 0 is 5 | MODE33 FIX4 5 / 0 ENTER | ERR
+D01@rpn | 5 / 0: no number times 0 is 5 | MODE33 FIX4 5 ENTER 0 / | ERR
+D02@alg | 0 / 5 | MODE33 FIX4 5 / 0 ENTER C C 0 / 5 ENTER | ERR N=0 %LINE=0÷5
+D02@rpn | 0 / 5 | MODE33 FIX4 5 ENTER 0 / C 0 ENTER 5 / | ERR X=0
+E01@alg | exercise 2: the reciprocal of 4 | MODE33 FIX4 INV 4 ENTER | N=0.25 %LINE=INV(4)
+E01@rpn | exercise 2: the reciprocal of 4 | MODE33 FIX4 4 INV | X=0.25
+E02@alg | exercise 2: 2/5 | MODE33 FIX4 2 / 5 ENTER | N=0.4 %LINE=2÷5
+E02@rpn | exercise 2: 2/5 | MODE33 FIX4 2 ENTER 5 / | X=0.4
+E03@alg | exercise 3: 60 / 3 | MODE33 FIX4 12 * 5 / 3 ENTER | N=20 %LINE=12×5÷3
+E03@rpn | exercise 3: 60 / 3 | MODE33 FIX4 12 ENTER 5 * 3 / | X=20
+# Items: each answer typed, its working, and the slips'.
+IV1F1@alg | from before: n - 8 = 15, typed | MODE33 FIX4 23 ENTER | N=23 %LINE=23
+IV1F1@rpn | from before: n - 8 = 15, typed | MODE33 FIX4 23 ENTER | X=23
+IV1F1W@alg | its working | MODE33 FIX4 15 + 8 ENTER | N=23 %LINE=15+8
+IV1F1W@rpn | its working | MODE33 FIX4 15 ENTER 8 + | X=23
+IV1F1A@alg | slip: took away 8 | MODE33 FIX4 15 - 8 ENTER | N=7 %LINE=15-8
+IV1F1A@rpn | slip: took away 8 | MODE33 FIX4 15 ENTER 8 - | X=7
+IV1F2@alg | from before: 2/3 x 3/5, typed | MODE33 FIX4 0.4 ENTER | N=0.4 %LINE=0.4
+IV1F2@rpn | from before: 2/3 x 3/5, typed | MODE33 FIX4 0.4 ENTER | X=0.4
+IV1F2W@alg | its working | MODE33 FIX4 2 * 3 / 15 ENTER | N=0.4 %LINE=2×3÷15
+IV1F2W@rpn | its working | MODE33 FIX4 2 ENTER 3 * 15 / | X=0.4
+IV1F2A@alg | slip: tops and bottoms added | MODE33 FIX4 5 / 8 ENTER | N=0.625 %LINE=5÷8
+IV1F2A@rpn | slip: tops and bottoms added | MODE33 FIX4 5 ENTER 8 / | X=0.625
+IV1T1@alg | twin of A01: the opposite of -12, typed | MODE33 FIX4 12 ENTER | N=12 %LINE=12
+IV1T1@rpn | twin of A01: the opposite of -12, typed | MODE33 FIX4 12 ENTER | X=12
+IV1T1A@alg | slip: the same number | MODE33 FIX4 12 CHS ENTER | N=-12 %LINE=-12
+IV1T1A@rpn | slip: the same number | MODE33 FIX4 12 CHS | X=-12
+IV1T2@alg | twin of B01: the reciprocal of 5, typed | MODE33 FIX4 0.2 ENTER | N=0.2 %LINE=0.2
+IV1T2@rpn | twin of B01: the reciprocal of 5, typed | MODE33 FIX4 0.2 ENTER | X=0.2
+IV1T2W@alg | its working | MODE33 FIX4 1 / 5 ENTER | N=0.2 %LINE=1÷5
+IV1T2W@rpn | its working | MODE33 FIX4 1 ENTER 5 / | X=0.2
+IV1T2A@alg | slip: the opposite | MODE33 FIX4 5 CHS ENTER | N=-5 %LINE=-5
+IV1T2A@rpn | slip: the opposite | MODE33 FIX4 5 CHS | X=-5
+IV1T2B@alg | slip: the same number | MODE33 FIX4 5 ENTER | N=5 %LINE=5
+IV1T2B@rpn | slip: the same number | MODE33 FIX4 5 ENTER | X=5
+IV1M3@alg | mixed review: 5/8 times what is 1, typed | MODE33 FIX4 1.6 ENTER | N=1.6 %LINE=1.6
+IV1M3@rpn | mixed review: 5/8 times what is 1, typed | MODE33 FIX4 1.6 ENTER | X=1.6
+IV1M3W@alg | its working | MODE33 FIX4 8 / 5 ENTER | N=1.6 %LINE=8÷5
+IV1M3W@rpn | its working | MODE33 FIX4 8 ENTER 5 / | X=1.6
+IV1M3A@alg | slip: the opposite | MODE33 FIX4 0.625 CHS ENTER | N=-0.625 %LINE=-0.625
+IV1M3A@rpn | slip: the opposite | MODE33 FIX4 0.625 CHS | X=-0.625
+IV1M3B@alg | slip: not turned over | MODE33 FIX4 5 / 8 ENTER | N=0.625 %LINE=5÷8
+IV1M3B@rpn | slip: not turned over | MODE33 FIX4 5 ENTER 8 / | X=0.625
+IV1T4@alg | twin of C01: 3/4 n = 6, typed | MODE33 FIX4 8 ENTER | N=8 %LINE=8
+IV1T4@rpn | twin of C01: 3/4 n = 6, typed | MODE33 FIX4 8 ENTER | X=8
+IV1T4W@alg | its working | MODE33 FIX4 6 * 4 / 3 ENTER | N=8 %LINE=6×4÷3
+IV1T4W@rpn | its working | MODE33 FIX4 6 ENTER 4 * 3 / | X=8
+IV1T4A@alg | slip: times 3/4 | MODE33 FIX4 6 * 3 / 4 ENTER | N=4.5 %LINE=6×3÷4
+IV1T4A@rpn | slip: times 3/4 | MODE33 FIX4 6 ENTER 3 * 4 / | X=4.5
+IV1T5@alg | twin of D02: 0 / 8, typed | MODE33 FIX4 0 ENTER | N=0 %LINE=0
+IV1T5@rpn | twin of D02: 0 / 8, typed | MODE33 FIX4 0 ENTER | X=0
+IV1T5W@alg | its working | MODE33 FIX4 0 / 8 ENTER | N=0 %LINE=0÷8
+IV1T5W@rpn | its working | MODE33 FIX4 0 ENTER 8 / | X=0
+IV1T5A@alg | slip: the 0 taken as changing nothing | MODE33 FIX4 8 ENTER | N=8 %LINE=8
+IV1T5A@rpn | slip: the 0 taken as changing nothing | MODE33 FIX4 8 ENTER | X=8
+IV1M1@alg | mixed review: -9 and what make 0, typed | MODE33 FIX4 9 ENTER | N=9 %LINE=9
+IV1M1@rpn | mixed review: -9 and what make 0, typed | MODE33 FIX4 9 ENTER | X=9
+IV1M1A@alg | slip: the same number | MODE33 FIX4 9 CHS ENTER | N=-9 %LINE=-9
+IV1M1A@rpn | slip: the same number | MODE33 FIX4 9 CHS | X=-9
+IV1M2@alg | mixed review: 7 x 103, typed | MODE33 FIX4 721 ENTER | N=721 %LINE=721
+IV1M2@rpn | mixed review: 7 x 103, typed | MODE33 FIX4 721 ENTER | X=721
+IV1M2W@alg | its working | MODE33 FIX4 7 * 103 ENTER | N=721 %LINE=7×103
+IV1M2W@rpn | its working | MODE33 FIX4 7 ENTER 103 * | X=721
+IV1M2A@alg | slip: only the 100 | MODE33 FIX4 7 * 100 + 3 ENTER | N=703 %LINE=7×100+3
+IV1M2A@rpn | slip: only the 100 | MODE33 FIX4 7 ENTER 100 * 3 + | X=703
+IV1M4@alg | mixed review: 2n + 7 = 31, typed | MODE33 FIX4 12 ENTER | N=12 %LINE=12
+IV1M4@rpn | mixed review: 2n + 7 = 31, typed | MODE33 FIX4 12 ENTER | X=12
+IV1M4W@alg | its working | MODE33 FIX4 () 31 - 7 > / 2 ENTER | N=12 %LINE=(31-7)÷2
+IV1M4W@rpn | its working | MODE33 FIX4 31 ENTER 7 - 2 / | X=12
+IV1M4A@alg | slip: added the 7 | MODE33 FIX4 () 31 + 7 > / 2 ENTER | N=19 %LINE=(31+7)÷2
+IV1M4A@rpn | slip: added the 7 | MODE33 FIX4 31 ENTER 7 + 2 / | X=19

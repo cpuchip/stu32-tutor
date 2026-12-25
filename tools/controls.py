@@ -1348,6 +1348,14 @@ CONTROLS_FOR["dist-01-multiplying-a-sum"] = [
     ("the second x dropped in RPN", "lesson.md", "```keys D02 entry=rpn after=D01\n3 ENTER RCL X × 5 ENTER RCL X × +\n",
      "```keys D02 entry=rpn after=D01\n3 ENTER RCL X × 5 +\n", {}, "D02: printed keys and vector disagree in STU rpn mode"),
 ]
+CONTROLS_FOR["inv-01-zero-one-and-undoing"] = [
+    ("the opposite keyed without its sign", "lesson.md", "```keys A01 entry=alg\n7 + 7 +/− ENTER\n", "```keys A01 entry=alg\n7 + 7 ENTER\n", {},
+     "A01: printed keys and vector disagree in STU alg mode"),
+    ("a division by 0 quoted with an answer", "lesson.md", '<disp v="D01" kind="message">DIVIDE BY 0<', '<disp v="D01" kind="message">0.0000<', {},
+     "0.0000"),
+    ("multiplied by 2/3 again, not by its reciprocal", "lesson.md", "```keys C01 entry=rpn\n10 ENTER 3 × 2 ÷\n", "```keys C01 entry=rpn\n10 ENTER 2 × 3 ÷\n", {},
+     "C01: printed keys and vector disagree in STU rpn mode"),
+]
 CONTROLS_FOR["angle-01-points-lines-and-angles"] = [
     ("the wrong scale's reading quoted as the angle", "lesson.md", '<disp v="P01">130.0000<', '<disp v="P01">50.0000<', {},
      "D-P01: the prose shows '50.0000'"),

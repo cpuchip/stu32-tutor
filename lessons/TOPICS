@@ -475,6 +475,13 @@ shared-factor | A number two products share, taken out | dist-01 | Backwards: a 
 expand-letter | 4(x + 3) = 4x + 12 | dist-01 | With a letter
 like-terms | Like terms: 3x + 5x = 8x, and x is 1x | dist-01 | Putting like terms together
 
+# inv-01 0, 1 and undoing (pre-algebra unit 8)
+zero-and-one | Adding 0 and multiplying by 1 change nothing | inv-01 | The numbers that change nothing
+opposite-number | A number and its opposite add to 0 | inv-01 | Opposites add to 0
+reciprocal-number | A number and its reciprocal multiply to 1 | inv-01 | Reciprocals multiply to 1
+undo-fraction | Undoing a fraction before the letter, by its reciprocal | inv-01 | Undoing makes a 0, and then a 1
+zero-below | Why nothing can be divided by 0 | inv-01 | Dividing by 0
+
 # angle-01 Points, lines and angles (geometry unit 1)
 point-line | Points, lines, segments and rays | angle-01 | Points and lines
 angle | An angle: two rays from one point, and the turn between them | angle-01 | Angles
