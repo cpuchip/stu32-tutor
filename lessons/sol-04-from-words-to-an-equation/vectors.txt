@@ -29,12 +29,12 @@ SL4F1W@alg | its working | MODE33 FIX4 5 * 3 + 8 ENTER | N=23 %LINE=5×3+8
 SL4F1W@rpn | its working | MODE33 FIX4 5 ENTER 3 * 8 + | X=23
 SL4F1A@alg | slip: added first | MODE33 FIX4 55 ENTER | N=55 %LINE=55
 SL4F1A@rpn | slip: added first | MODE33 FIX4 55 ENTER | X=55
-SL4F2@alg | from before: 5x + 4 = 2x + 25, typed | MODE33 FIX4 7 ENTER | N=7 %LINE=7
-SL4F2@rpn | from before: 5x + 4 = 2x + 25, typed | MODE33 FIX4 7 ENTER | X=7
-SL4F2W@alg | its working | MODE33 FIX4 () 25 - 4 > / 3 ENTER | N=7 %LINE=(25-4)÷3
-SL4F2W@rpn | its working | MODE33 FIX4 25 ENTER 4 - 3 / | X=7
-SL4F2A@alg | slip: stopped at 3x | MODE33 FIX4 21 ENTER | N=21 %LINE=21
-SL4F2A@rpn | slip: stopped at 3x | MODE33 FIX4 21 ENTER | X=21
+SL4F2@alg | from before: 5x + 4 = 2x + 28, typed | MODE33 FIX4 8 ENTER | N=8 %LINE=8
+SL4F2@rpn | from before: 5x + 4 = 2x + 28, typed | MODE33 FIX4 8 ENTER | X=8
+SL4F2W@alg | its working | MODE33 FIX4 () 28 - 4 > / 3 ENTER | N=8 %LINE=(28-4)÷3
+SL4F2W@rpn | its working | MODE33 FIX4 28 ENTER 4 - 3 / | X=8
+SL4F2A@alg | slip: stopped at 3x | MODE33 FIX4 24 ENTER | N=24 %LINE=24
+SL4F2A@rpn | slip: stopped at 3x | MODE33 FIX4 24 ENTER | X=24
 SL4T1@alg | twin of A02: 5g + 30 = 2g + 54, typed | MODE33 FIX4 8 ENTER | N=8 %LINE=8
 SL4T1@rpn | twin of A02: 5g + 30 = 2g + 54, typed | MODE33 FIX4 8 ENTER | X=8
 SL4T1W@alg | its working | MODE33 FIX4 () 54 - 30 > / 3 ENTER | N=8 %LINE=(54-30)÷3
@@ -71,6 +71,12 @@ SL4M2W@alg | its working | MODE33 FIX4 36 / 3 ENTER | N=12 %LINE=36÷3
 SL4M2W@rpn | its working | MODE33 FIX4 36 ENTER 3 / | X=12
 SL4M2A@alg | slip: 2x + x = 6 | MODE33 FIX4 2 ENTER | N=2 %LINE=2
 SL4M2A@rpn | slip: 2x + x = 6 | MODE33 FIX4 2 ENTER | X=2
+SL4M5@alg | mixed review: 0.4x = 28, typed | MODE33 FIX4 70 ENTER | N=70 %LINE=70
+SL4M5@rpn | mixed review: 0.4x = 28, typed | MODE33 FIX4 70 ENTER | X=70
+SL4M5W@alg | its working | MODE33 FIX4 28 / 0.4 ENTER | N=70 %LINE=28÷0.4
+SL4M5W@rpn | its working | MODE33 FIX4 28 ENTER 0.4 / | X=70
+SL4M5A@alg | slip: 40% of 28 | MODE33 FIX4 11.2 ENTER | N=11.2 %LINE=11.2
+SL4M5A@rpn | slip: 40% of 28 | MODE33 FIX4 11.2 ENTER | X=11.2
 SL4M3@alg | mixed review: 8 - 2(x - 5) = 4, typed | MODE33 FIX4 7 ENTER | N=7 %LINE=7
 SL4M3@rpn | mixed review: 8 - 2(x - 5) = 4, typed | MODE33 FIX4 7 ENTER | X=7
 SL4M3W@alg | its working | MODE33 FIX4 () 18 - 4 > / 2 ENTER | N=7 %LINE=(18-4)÷2
@@ -89,12 +95,12 @@ CPP9AW@alg | its working | MODE33 FIX4 () 20 + 5 > / 5 ENTER | N=5 %LINE=(20+5)�
 CPP9AW@rpn | its working | MODE33 FIX4 20 ENTER 5 + 5 / | X=5
 CPP9A1@alg | slip: 5x = 15 | MODE33 FIX4 3 ENTER | N=3 %LINE=3
 CPP9A1@rpn | slip: 5x = 15 | MODE33 FIX4 3 ENTER | X=3
-CPP9B@alg | checkpoint: 12 - 3(x - 1) = 6, typed | MODE33 FIX4 3 ENTER | N=3 %LINE=3
-CPP9B@rpn | checkpoint: 12 - 3(x - 1) = 6, typed | MODE33 FIX4 3 ENTER | X=3
-CPP9BW@alg | its working | MODE33 FIX4 () 15 - 6 > / 3 ENTER | N=3 %LINE=(15-6)÷3
-CPP9BW@rpn | its working | MODE33 FIX4 15 ENTER 6 - 3 / | X=3
-CPP9B1@alg | slip: 12 - 3x - 3 = 6 | MODE33 FIX4 1 ENTER | N=1 %LINE=1
-CPP9B1@rpn | slip: 12 - 3x - 3 = 6 | MODE33 FIX4 1 ENTER | X=1
+CPP9B@alg | checkpoint: 20 - 3(x + 2) = 5, typed | MODE33 FIX4 3 ENTER | N=3 %LINE=3
+CPP9B@rpn | checkpoint: 20 - 3(x + 2) = 5, typed | MODE33 FIX4 3 ENTER | X=3
+CPP9BW@alg | its working | MODE33 FIX4 () 14 - 5 > / 3 ENTER | N=3 %LINE=(14-5)÷3
+CPP9BW@rpn | its working | MODE33 FIX4 14 ENTER 5 - 3 / | X=3
+CPP9B1@alg | slip: 20 - 3x + 6 = 5 | MODE33 FIX4 7 ENTER | N=7 %LINE=7
+CPP9B1@rpn | slip: 20 - 3x + 6 = 5 | MODE33 FIX4 7 ENTER | X=7
 CPP9C@alg | checkpoint: x/3 + x/5 = 16, typed | MODE33 FIX4 30 ENTER | N=30 %LINE=30
 CPP9C@rpn | checkpoint: x/3 + x/5 = 16, typed | MODE33 FIX4 30 ENTER | X=30
 CPP9CW@alg | its working | MODE33 FIX4 240 / 8 ENTER | N=30 %LINE=240÷8

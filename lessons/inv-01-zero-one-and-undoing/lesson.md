@@ -5,7 +5,7 @@ modes: STU
 modes_reason: it uses ALG, which lets you type a calculation the way it is written, and only STU mode has ALG
 # record, algebraic entry is STU mode's alone (firmware 029), and RPN is offered in STU mode too
 entries: alg rpn
-requires: calc-setup calc-shift-keys calc-soft-keys calc-first-calculation equation undoing equivalent-fractions fraction-is-division multiply-fractions divide-fractions negative-number add-negatives sign-rules multiply-sum
+requires: calc-setup calc-shift-keys calc-soft-keys calc-first-calculation equation undoing equivalent-fractions fraction-is-division multiply-fractions divide-fractions negative-number add-negatives sign-rules multiply-sum proportion round-once
 status: draft prose (accuracy: lessons/ACCEPTED; not yet read by Michael)
 setup: BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4
 display: FIX 4
@@ -111,11 +111,13 @@ slip: IV1T2B | the same number again | $5 × 5$ is 25. The reciprocal multiplies
 For a fraction, turn it over: $\frac{2}{3} × \frac{3}{2} = \frac{6}{6} = 1$, so the reciprocal of $\frac{2}{3}$ is $\frac{3}{2}$. This is the flipped fraction of frac-03: dividing by a
 fraction is multiplying by its reciprocal.
 
+The same is true for a whole number: dividing by 8 is multiplying by $\frac{1}{8}$. That is why $5 ÷ 8 × 12$ and $5 × 12 ÷ 8$ give the same number. Written with × alone, the numbers may change places (order-01).
+
 A reciprocal keeps the sign: the reciprocal of −4 is $−\frac{1}{4}$, because a negative times a negative is positive.
 
 ## Undoing makes a 0, and then a 1
 
-So far, when you undid steps, you worked on the number at the right alone. Now solve $4n + 6 = 26$ by doing each step to both sides. When two things are equal, they stay equal if you do the same to both.
+At first you undid steps on the number at the right alone. Then, in a proportion, you multiplied both sides (prop-01). Every step can be done to both sides: when two things are equal, they stay equal if you do the same to both. Solve $4n + 6 = 26$ that way.
 
 - Take away 6 on both sides. On the left, $6 − 6$ is 0, and adding 0 changes nothing. What is left is $4n = 20$.
 - Divide both sides by 4. On the left, $4 ÷ 4$ is 1, and $1n$ is just $n$. What is left is $n = 5$.
@@ -250,6 +252,15 @@ topics: multiply-sum
 answer: type
 calculator: no
 slip: IV1M2A | only the 100 multiplied | 103 is $100 + 3$, and the 7 multiplies both parts.
+```
+
+```item IV1M5
+prompt: Round 7.0349 to two decimal places.
+topics: round-once
+answer: type
+calculator: no
+working: none
+slip: IV1M5A | rounded twice | Look only at the digit after the 3, a 4: it rounds down.
 ```
 
 ```item IV1M3

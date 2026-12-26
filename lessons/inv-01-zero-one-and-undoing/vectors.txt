@@ -73,6 +73,10 @@ IV1M2W@alg | its working | MODE33 FIX4 7 * 103 ENTER | N=721 %LINE=7×103
 IV1M2W@rpn | its working | MODE33 FIX4 7 ENTER 103 * | X=721
 IV1M2A@alg | slip: only the 100 | MODE33 FIX4 7 * 100 + 3 ENTER | N=703 %LINE=7×100+3
 IV1M2A@rpn | slip: only the 100 | MODE33 FIX4 7 ENTER 100 * 3 + | X=703
+IV1M5@alg | mixed review: 7.0349 to two places, typed | MODE33 FIX4 7.03 ENTER | N=7.03 %LINE=7.03
+IV1M5@rpn | mixed review: 7.0349 to two places, typed | MODE33 FIX4 7.03 ENTER | X=7.03
+IV1M5A@alg | slip: rounded twice | MODE33 FIX4 7.04 ENTER | N=7.04 %LINE=7.04
+IV1M5A@rpn | slip: rounded twice | MODE33 FIX4 7.04 ENTER | X=7.04
 IV1M4@alg | mixed review: 2n + 7 = 31, typed | MODE33 FIX4 12 ENTER | N=12 %LINE=12
 IV1M4@rpn | mixed review: 2n + 7 = 31, typed | MODE33 FIX4 12 ENTER | X=12
 IV1M4W@alg | its working | MODE33 FIX4 () 31 - 7 > / 2 ENTER | N=12 %LINE=(31-7)÷2

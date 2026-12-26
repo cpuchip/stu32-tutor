@@ -280,9 +280,9 @@ slip: SL3M3A | only the letter multiplied | The 5 multiplies the 2 as well: $5x 
 ```
 
 ```item SL3M4
-prompt: Solve $0.6x = 4.2$.
+prompt: Solve $0.6x = 5.4$.
 topics: clear-decimals
 answer: type
 calculator: no
-slip: SL3M4A | only one side multiplied by 10 | 10 multiplies both sides: $6x = 42$.
+slip: SL3M4A | only one side multiplied by 10 | 10 multiplies both sides: $6x = 54$.
 ```
