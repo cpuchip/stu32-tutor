@@ -15,7 +15,7 @@ voices: story plain
 
 # Up and down by a percent
 
-<voice v="story">Hesk's mill has asked 120 coins for a cart of flour all year. After a poor harvest, Hesk tells Maren that the price goes up by 5%.</voice><voice v="plain">A cart of flour costs 120 coins, and the price goes up by 5%.</voice>
+<voice v="story">Hesk's mill has asked 120 coins for grinding a cart of grain all year. Now it needs a new millstone, and Hesk tells Maren that the price goes up by 5%.</voice><voice v="plain">A mill asks 120 coins for grinding a cart of grain, and the price goes up by 5%.</voice>
 What is the new price? And if a price goes up by a percent and then down by the same percent, is it back where it started? This lesson
 answers both.
 
@@ -208,7 +208,7 @@ The screen shows <disp v="K01">6.00</disp>.
 120 × 5 GOLD % ENTER
 ```
 
-<entry e="alg">The screen shows <disp v="K02" kind="message">SYNTAX ERROR</disp>. Press C twice, once for the message and once for the line. In a line, 0.05 × 120 is the easier way.</entry>
+<entry e="alg">The screen shows <disp v="K02" kind="message">SYNTAX ERROR</disp>. In a line, 0.05 × 120 is the easier way. The next list begins with C twice, once for the message and once for the line.</entry>
 
 %CHG gives the percent of a change, the old number first. From 75 to 90:
 
@@ -280,7 +280,7 @@ By hand first, then check.
 
    The screen shows <disp v="E03B">-20.00</disp>: down by 20%.
 
-4. The old price times 1.25 is 85, so divide: $85 ÷ 1.25 = 68$ coins. Multiply both by 100 to do it by hand: $8500 ÷ 125$.
+4. The old price times 1.25 is 85, so divide: $85 ÷ 1.25 = 68$ coins. To do it by hand, count both in hundredths: 85 is 8500 and 1.25 is 125, and $8500 ÷ 125 = 68$.
 
    ```keys E04 entry=alg
    85 ÷ 1.25 ENTER
@@ -313,7 +313,7 @@ slip: PC2M2A | one place too few | One place and two places make three: 56 thous
 ```
 
 ```item PC2M3
-prompt: What percent of 45 is 36?
+prompt: 36 is what percent of 45?
 operands: 36, 45
 topics: what-percent
 answer: type

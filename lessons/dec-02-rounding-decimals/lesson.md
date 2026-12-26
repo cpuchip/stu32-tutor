@@ -58,7 +58,7 @@ To round a decimal, first choose the last place you want to keep. Then look at t
 more rounds up, less than 5 rounds down. It is the rule you know from rounding to the nearest hundred.
 
 - $\frac{1}{3}$ is 0.333.... To two places, the next digit is a 3, so it rounds down: 0.33.
-- $\frac{2}{3}$ is 0.666.... To two places, the next digit is a 6, so it rounds up: 0.67.
+- $\frac{2}{3}$ is twice as much, 0.666.... To two places, the next digit is a 6, so it rounds up: 0.67.
 
 FIX rounds the same way. FIX 4 has shown four decimal places so far. For two places, press gold, then DISP (above the 2
 key), then the soft key FIX, then 2:
