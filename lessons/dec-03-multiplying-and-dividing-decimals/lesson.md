@@ -164,7 +164,7 @@ slip: DC3T2B | only the 5.6 multiplied by 10 | Multiply both numbers by 10: $56 
 ```
 
 Sometimes 10 is not enough. In $3.6 ÷ 0.24$ the second number has two decimal places, so count both in hundredths. 3.6
-is 36 tenths, which is 360 hundredths, and 0.24 is 24 hundredths. So both are multiplied by 100: $360 ÷ 24 = 15$. What matters is that the number you divide by becomes whole.
+is 36 tenths, which is 360 hundredths, and 0.24 is 24 hundredths. The new numbers, 360 and 24, are 100 times the old ones: $360 ÷ 24 = 15$. What matters is that the number you divide by becomes whole.
 
 ```keys D02 entry=alg
 3.6 ÷ 0.24 ENTER
