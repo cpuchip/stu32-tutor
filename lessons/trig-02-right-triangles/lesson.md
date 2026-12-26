@@ -210,7 +210,7 @@ prompt: In a right triangle with sides 7, 24 and hypotenuse 25, the side opposit
 topics: trig-ratios
 answer: type
 calculator: no
-slip: TR2M3A | the cosine | Sine is opposite over hypotenuse: $7 ÷ 25$. $24 ÷ 25$ is the cosine.
+slip: TR2M3A | the cosine | Sine is opposite over hypotenuse: $7 ÷ 25$. But $24 ÷ 25$ is the cosine.
 ```
 
 ```item TR2M4

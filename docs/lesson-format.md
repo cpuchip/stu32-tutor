@@ -475,6 +475,8 @@ arithmetic too, Michael via abacus #6967). The lesson says where the maths is:
 - **Where a key is**: a key list finds a key by its legend, so no run sees a sentence that names the wrong place. check.py reads
   "DISP (above the 2 key)", "a comma (gold, above the point key)" and "F is on the Σ+ key" against the core's layout file, and refuses
   one that isn't so. Any other wording ("the fifth key in the top row") is for a reader to check.
+- **A number after a full stop**: "$x = \frac{4}{6} × 9$. $4 × 9 = 36$" reads as 9.4 × 9, so a sentence that follows a number begins
+  with a word ("By hand, $4 × 9 = 36$"). check.py refuses the other, in the prose, a why block, a prompt and a slip's hint.
 - **An absolute value** is `$|x − 3|$`, the bars with no space inside (a table row is never read as bars), and a
   **factorial** is `$5!$`, the `!` after a digit or a bracket only. A `|` may not sit in a span on a slip line,
   where `|` separates the fields: check.py refuses it. tools/maths_convert.py applies them a course at a time.

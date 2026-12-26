@@ -148,7 +148,7 @@ X holds 3: three pens, and so six pencils.
 
 The graph of each equation in these systems is a line. To see its slope and intercept (lin-01),
 rewrite it as $y = mx + b$. $x + y = 15$: take $x$ from both sides, and $y = −x + 15$, slope −1 and intercept
-15. $2x + 3y = 37$: take $2x$ from both sides, $3y = −2x + 37$, and divide both sides by 3:
+15. Then $2x + 3y = 37$: take $2x$ from both sides, $3y = −2x + 37$, and divide both sides by 3:
 $y = −(\frac{2}{3})x + \frac{37}{3}$, slope $−\frac{2}{3}$. A solution is a point on both lines, where they cross. Two different lines with
 different slopes cross at exactly one point, and these slopes, −1 and $−\frac{2}{3}$, differ: that is why the
 tickets had one answer.

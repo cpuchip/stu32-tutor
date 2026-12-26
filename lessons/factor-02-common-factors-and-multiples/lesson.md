@@ -100,7 +100,7 @@ GOLD INT÷ 90 GOLD , 6 ▶ ENTER
 ```
 
 <disp v="G04">15.0000</disp> of cherry. To check by hand that 6 really is the greatest, list the factors
-of each (by their pairs, as before). 84: 1, 2, 3, 4, 6, 7, 12, 14, 21, 28, 42, 84. 90: 1, 2, 3, 5,
+of each (by their pairs, as before). For 84: 1, 2, 3, 4, 6, 7, 12, 14, 21, 28, 42, 84. For 90: 1, 2, 3, 5,
 6, 9, 10, 15, 18, 30, 45, 90. The ones in both lists are 1, 2, 3 and 6, and the greatest is 6.
 
 
@@ -246,7 +246,7 @@ prompt: What is the greatest common factor of 18 and 30?
 topics: gcf
 answer: type
 calculator: no
-slip: FC2M1A | the LCM, not the GCF | $18 = 2 × 3 × 3$ and $30 = 2 × 3 × 5$ share $2 × 3$. 90 is their least common multiple.
+slip: FC2M1A | the LCM, not the GCF | $18 = 2 × 3 × 3$ and $30 = 2 × 3 × 5$ share $2 × 3$. But 90 is their least common multiple.
 ```
 
 ```item FC2M2

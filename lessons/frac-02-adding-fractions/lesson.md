@@ -94,7 +94,7 @@ slip: F2T1B | the tops added as they are | Sixths and quarters are different siz
 
 ## Another pair
 
-$\frac{2}{5} + \frac{1}{2}$: $\operatorname{LCM}(5, 2) = 10$. $\frac{2}{5} = \frac{4}{10}$ (top and bottom times 2) and $\frac{1}{2} = \frac{5}{10}$ (times 5), so the sum is
+$\frac{2}{5} + \frac{1}{2}$: $\operatorname{LCM}(5, 2) = 10$. So $\frac{2}{5} = \frac{4}{10}$ (top and bottom times 2) and $\frac{1}{2} = \frac{5}{10}$ (times 5), so the sum is
 $\frac{9}{10}$.
 
 ```keys A02 entry=alg
@@ -206,7 +206,7 @@ prompt: What is the greatest common factor of 12 and 20?
 topics: gcf
 answer: type
 calculator: no
-slip: FR2M2A | the LCM, not the GCF | $12 = 2 × 2 × 3$ and $20 = 2 × 2 × 5$ share $2 × 2$. 60 is their least common multiple.
+slip: FR2M2A | the LCM, not the GCF | $12 = 2 × 2 × 3$ and $20 = 2 × 2 × 5$ share $2 × 2$. But 60 is their least common multiple.
 ```
 
 ```item FR2M6

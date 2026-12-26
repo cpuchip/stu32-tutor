@@ -310,5 +310,5 @@ prompt: Write $\frac{7}{8}$ as a decimal.
 topics: fraction-to-decimal
 answer: type
 calculator: no
-slip: RA1M4A | the digits written after a point | Divide: $7 ÷ 8$. 8 goes into 70 tenths eight times, and 6 tenths are left.
+slip: RA1M4A | the digits written after a point | Divide: $7 ÷ 8$. The 8 goes into 70 tenths eight times, and 6 tenths are left.
 ```

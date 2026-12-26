@@ -158,7 +158,7 @@ By hand first, then check.
 
    The screen shows <disp v="E01">0 1/10</disp>.
 
-2. Flip $\frac{1}{4}$ to $\frac{4}{1}$, which is 4: $\frac{7}{8} × 4 = \frac{28}{8}$. 8 goes into 28 three times with 4 left over, so
+2. Flip $\frac{1}{4}$ to $\frac{4}{1}$, which is 4: $\frac{7}{8} × 4 = \frac{28}{8}$. The 8 goes into 28 three times with 4 left over, so
    $\frac{28}{8} = 3 \frac{4}{8} = 3 \frac{1}{2}$.
 
    ```keys E02 entry=alg

@@ -186,7 +186,7 @@ By hand first, then check.
 
 ## Answers
 
-1. $x = \frac{4}{6} × 9$. $4 × 9 = 36$, and $36 ÷ 6 = 6$.
+1. $x = \frac{4}{6} × 9$. By hand, $4 × 9 = 36$, and $36 ÷ 6 = 6$.
 
    ```keys E01 entry=alg
    4 × 9 ÷ 6 ENTER
@@ -198,7 +198,7 @@ By hand first, then check.
 
    The screen shows <disp v="E01">6.0000</disp>.
 
-2. Coins over kilograms: $\frac{x}{12} = \frac{8}{5}$, so $x = \frac{8}{5} × 12$. $8 × 12 = 96$, and $96 ÷ 5 = 19.2$ coins.
+2. Coins over kilograms: $\frac{x}{12} = \frac{8}{5}$, so $x = \frac{8}{5} × 12$. By hand, $8 × 12 = 96$, and $96 ÷ 5 = 19.2$ coins.
 
    ```keys E02 entry=alg
    8 ÷ 5 × 12 ENTER
@@ -210,7 +210,7 @@ By hand first, then check.
 
    The screen shows <disp v="E02">19.2000</disp>.
 
-3. Turn both over: $\frac{x}{18} = \frac{10}{4}$, so $x = \frac{10}{4} × 18$. $10 × 18 = 180$, and $180 ÷ 4 = 45$.
+3. Turn both over: $\frac{x}{18} = \frac{10}{4}$, so $x = \frac{10}{4} × 18$. By hand, $10 × 18 = 180$, and $180 ÷ 4 = 45$.
 
    ```keys E03 entry=alg
    10 ÷ 4 × 18 ENTER

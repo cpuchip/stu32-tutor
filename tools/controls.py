@@ -1324,6 +1324,7 @@ CONTROLS_FOR["pct-02-up-and-down-by-a-percent"] = [
      "K03: printed keys and vector disagree in STU alg mode"),
     ("the comma's key named wrongly, as a reader found it on 12-25", "lesson.md", "a comma between them (gold, above the point key)",
      "a comma between them (gold, then the 3 key)", {}, "the text puts something gold, then the 3 key, where only RADIX is printed"),
+    ("the same in a slip's hint", "lesson.md", "115% is 1.15. But 1.5 would be", "115% is 1.15. 1.5 would be", {}, "115% is 1.15. 1.5 would be"),
 ]
 CONTROLS_FOR["prop-01-proportion"] = [
     ("the recipe's ratio turned round", "lesson.md", "```keys A01 entry=alg\n5 ÷ 8 × 12 ENTER\n", "```keys A01 entry=alg\n8 ÷ 5 × 12 ENTER\n", {},
@@ -1332,6 +1333,8 @@ CONTROLS_FOR["prop-01-proportion"] = [
      "D-C01: the prose shows '7.2000'"),
     ("RPN multiplying by the map's 2, not dividing", "lesson.md", "```keys B01 entry=rpn\n5 ENTER 2 ÷ 7 ×\n", "```keys B01 entry=rpn\n5 ENTER 2 × 7 ×\n",
      {}, "B01: printed keys and vector disagree in STU rpn mode"),
+    ("a sentence beginning with a number after one that ends in one, as abacus read it on 12-26", "lesson.md",
+     "× 9$. By hand, $4 × 9 = 36$", "× 9$. $4 × 9 = 36$", {}, "which reads as one decimal: "),
 ]
 CONTROLS_FOR["order-01-any-order-any-grouping"] = [
     ("7 − 12 keyed as 12 − 7", "lesson.md", "```keys C01 entry=alg\n7 − 12 ENTER\n", "```keys C01 entry=alg\n12 − 7 ENTER\n", {},

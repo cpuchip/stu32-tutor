@@ -11,7 +11,7 @@ display: FIX 4
 
 Some functions have no value at a point, yet settle on a number as $x$ comes close to it.
 $f(x) = (x^{2} − 1) ÷ (x − 1)$ has no value at $x = 1$: the top and the bottom of the fraction are both 0 there,
-and $0 ÷ 0$ has no answer. fn-03 showed why $1 ÷ 0$ has none: no number times 0 gives 1. $0 ÷ 0$ fails the
+and $0 ÷ 0$ has no answer. fn-03 showed why $1 ÷ 0$ has none: no number times 0 gives 1. But $0 ÷ 0$ fails the
 other way: every number times 0 gives 0, so no one number is the answer. But near $x = 1$, $f$ has values.
 If they can be made as near to one number as you like by taking $x$ near enough to 1, from either side,
 that number is the limit of $f(x)$ as $x$ approaches 1. Coming close finds limits, and shows two that do
@@ -159,7 +159,7 @@ slip: LM1T1B | the x it nears | Away from 5 the fraction is $x + 5$, and that cl
 ```
 
 Coming close also has a floor on any calculator. The STU-32 keeps 34 digits (rpn-03), so $1 + 10^{-34}$
-would need a 35th digit, and it is just 1. 1 plus $10^{-34}$, minus 1:
+would need a 35th digit, and it is just 1. Try it, 1 plus $10^{-34}$, minus 1:
 
 ```keys Z01
 1 E 34 +/− ENTER 1 + 1 −

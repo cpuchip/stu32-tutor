@@ -200,7 +200,7 @@ By hand first, then check.
 
    The screen shows <disp v="E01B">0.4500</disp>.
 
-2. 20 goes into 130 tenths six times, which uses 120. 10 tenths are left, which are 100 hundredths, and 20 goes into those
+2. 20 goes into 130 tenths six times, which uses 120. That leaves 10 tenths, which are 100 hundredths, and 20 goes into those
    five times: 0.65. (Or give it a bottom of 100: $\frac{13}{20} = \frac{65}{100}$.)
 
    ```keys E02 entry=alg

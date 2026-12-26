@@ -971,6 +971,29 @@ def check_key_places(body, keys):
     return out
 
 
+def check_number_stops(body):
+    """Problems: a sentence that ends in a number, and the next one begins with one: "x = 4/6 × 9. 4 × 9 = 36" reads as 9.4 × 9
+    (abacus #33940), "you can't divide by 0. 5 ÷ 0" as 0.5 ÷ 0. A word between does it: "By hand, 4 × 9 = 36". Reads the lesson as
+    written, before its maths is made plain: the prose, a why block, an item's prompt and its slips' hints."""
+    body = re.sub(r"(?ms)^[ \t]*```(\w*)(.*?)^[ \t]*```", lambda m: m[2] if m[1] in ("why", "item") else "\n\n", body)
+    body = re.sub(r"</voice>\s*<voice", "\n\n<voice", body)         # two voices side by side are never read one after the other
+    body = re.sub(r"(?m)^(?=[ \t]*\||[a-z]+:|#|- )", "\n", body)     # a table's row, a field, a heading, a bullet: its own text
+    lines, last = [], 0
+    for line in body.split("\n"):                                    # a list's own number: 1, or one more than the last
+        m = re.match(r"[ \t]*(\d+)\. ", line)
+        if m and int(m[1]) in (1, last + 1):
+            last, line = int(m[1]), "\n" + line[m.end():]
+        lines.append(line)
+    body = "\n".join(lines)
+    out = []
+    for para in re.split(r"\n[ \t]*\n", body):
+        text = re.sub(r"\\frac|[$*`{}]", "", re.sub(r"<[^>]*>", "", " ".join(para.split())).replace("\\sqrt", "√"))
+        for m in re.finditer(r"\d\. [(≈−-]*\d", text):
+            out.append(f"a sentence ends in a number and the next begins with one, which reads as one decimal: "
+                       f"'{text[max(0, m.start() - 25):m.end() + 20]}'")
+    return out
+
+
 SHIFTS = ("GOLD", "BLUE")                             # a shift and its key are one keystroke for fading
 FADE_WORDS = {"×": ("multiply", "times", "multiplied"), "÷": ("divide", "divided"), "+": ("add", "plus", "added"),
               "−": ("subtract", "minus", "away", "subtracted"), "ENTER": ("enter",)}   # a key named in words
@@ -1768,6 +1791,8 @@ class Lesson:
         for p in plain_powers(body, hand_key(meta, self.d)):
             self.bad(p)
         for p in plain_fences(body):
+            self.bad(p)
+        for p in check_number_stops(body):
             self.bad(p)
         body = maths_read(body)
         for p in check_block_names(body, {v[0].split("@")[0] for v in read_vectors(vec_path, 4)}):

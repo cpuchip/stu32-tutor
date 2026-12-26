@@ -33,7 +33,7 @@ prompt: Work out $1^{2} + 2^{2} + 3^{2}$.
 topics: x-squared
 answer: type
 calculator: no
-slip: IN1F2A | squared the sum | Square each first: $1 + 4 + 9$. $(1 + 2 + 3)^{2}$ is another number.
+slip: IN1F2A | squared the sum | Square each first: $1 + 4 + 9$. But $(1 + 2 + 3)^{2}$ is another number.
 ```
 
 ## Before you start
@@ -206,7 +206,7 @@ the area below it, $0.5 − 0.5$, which is 0.
 
 ## Answers
 
-1. 8. $3x^{2}$ stays above the axis, so its integral is the area. Type it (with the ×), put 0 and 2 on
+1. 8. The curve $3x^{2}$ stays above the axis, so its integral is the area. Type it (with the ×), put 0 and 2 on
    the stack, and integrate:
 
    ```keys E01

@@ -152,7 +152,7 @@ slip: IV1T4A | multiplied by the same fraction | That gives $\frac{9}{16}$ of $n
 
 Every number but one has a reciprocal. For 0 you would need a number that multiplies 0 to give 1. But anything times 0 is 0, so there is none.
 
-That is why you can't divide by 0. $5 ÷ 0$ asks: what times 0 is 5? No number is.
+That is why you can't divide by 0. The division $5 ÷ 0$ asks: what times 0 is 5? No number is.
 
 ```keys D01 entry=alg
 5 ÷ 0 ENTER

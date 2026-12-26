@@ -223,7 +223,7 @@ Draw first, then check.
    180 ENTER 135 −
    ```
 
-   The screen shows <disp v="E02">45.0000</disp>. 45° would be acute, but an angle of 135° is
+   The screen shows <disp v="E02">45.0000</disp>. An angle of 45° would be acute, but an angle of 135° is
    plainly wider than the corner of a page, so looking before reading catches the slip.
 
 3. $360 ÷ 3 = 120°$.

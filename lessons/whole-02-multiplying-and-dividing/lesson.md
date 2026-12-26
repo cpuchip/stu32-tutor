@@ -167,7 +167,7 @@ slip: DP1T1A | the first part only | $80 ÷ 8 = 10$ is the first part. The 32 le
 Another way works when both numbers are even. <voice v="story">Maren has 156 rolls for boxes of 12.</voice><voice v="plain">156 rolls go into boxes of 12.</voice> Halve both numbers:
 78 rolls in boxes of 6 fill just as many boxes. Each small box holds half as many rolls, and there are half as
 many rolls, so the count of boxes does not change. Both are still even, so halve again: 39 rolls in boxes of 3.
-39 is odd, so the halving stops there: halving 39 would give a part of a roll. In parts, 39 is 30 and 9, and
+Now 39 is odd, so the halving stops there: halving 39 would give a part of a roll. In parts, 39 is 30 and 9, and
 $39 ÷ 3$ is $10 + 3 = 13$.
 
 ```keys P02 entry=alg
@@ -212,11 +212,11 @@ A big division by hand goes one digit at a time from the left. <voice v="story">
 Write the 1000, and write each digit of the answer above the digit it finishes. "Holds" means how
 many whole 7s fit.
 
-- The first digit, 1, is less than 7, so take the first two digits together: 10. 10 holds one 7, with
+- The first digit, 1, is less than 7, so take the first two digits together: 10. That 10 holds one 7, with
   3 over. Write 1 above the second digit.
 - The 3 left over is 3 hundreds, which is 30 tens. Bring down the next digit, a 0 tens, beside it:
-  30. 30 holds four 7s (28), with 2 over. Write 4.
-- The 2 left over is 2 tens, or 20 ones. Bring down the last 0 beside it: 20. 20 holds two 7s (14),
+  30. That 30 holds four 7s (28), with 2 over. Write 4.
+- The 2 left over is 2 tens, or 20 ones. Bring down the last 0 beside it: 20. That 20 holds two 7s (14),
   with 6 over. Write 2.
 
 So $1000 ÷ 7$ is 142, with 6 over. Check: $7 × 142 + 6 = 994 + 6 = 1000$. On the calculator:
@@ -256,8 +256,8 @@ Do each by hand first, then check.
 
 ## Answers
 
-1. $37 × 15$ is $37 × 5 + 37 × 10$. $37 × 5$: $7 × 5 = 35$, write 5 and carry 3; $3 × 5 = 15$, and 3 carried
-   makes 18: 185. $37 × 10 = 370$. Then $185 + 370 = 555$. The check:
+1. $37 × 15$ is $37 × 5 + 37 × 10$. For $37 × 5$: $7 × 5 = 35$, write 5 and carry 3; $3 × 5 = 15$, and 3 carried
+   makes 18: 185. Next, $37 × 10 = 370$. Then $185 + 370 = 555$. The check:
 
    ```keys E01 entry=alg
    37 × 15 ENTER
@@ -291,7 +291,7 @@ Do each by hand first, then check.
 
    shows <disp v="E02B">4.0000</disp>.
 
-3. Long division by 7: 3 is less than 7, so start with 36. 36 holds five 7s (35), 1 over; bring down
+3. Long division by 7: 3 is less than 7, so start with 36. That 36 holds five 7s (35), 1 over; bring down
    the 5: 15 holds two 7s (14), 1 over. So 52 weeks and 1 day. Check: $7 × 52 + 1 = 364 + 1 = 365$. On the
    calculator:
 
