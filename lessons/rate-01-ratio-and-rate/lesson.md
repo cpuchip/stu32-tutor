@@ -251,8 +251,8 @@ By hand first, then check.
    33 ENTER 15 ÷
    ```
 
-   The screen shows <disp v="E02">2.20</disp>. For the second, 8 goes into 18 two times, and 2 coins are left. 20 tenths by 8 is 2, with 4 tenths
-   left, and 40 hundredths by 8 is 5: 2.25.
+   The screen shows <disp v="E02">2.20</disp>. For the second, 8 goes into 18 two times, and 2 coins are left. That is 20 tenths, and 8 goes into 20 two times,
+   with 4 tenths left. That is 40 hundredths, and 8 goes into 40 five times: 2.25.
 
    ```keys E02B entry=alg
    18 ÷ 8 ENTER
