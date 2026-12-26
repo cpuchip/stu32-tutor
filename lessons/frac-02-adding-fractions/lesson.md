@@ -192,12 +192,12 @@ By hand first, with a common bottom, then check.
 
 ## Mixed review
 
-```item FR2M1
-prompt: Work out $\frac{1}{4} + \frac{1}{8}$, as a decimal.
+```item FR2M5
+prompt: Work out $\frac{1}{4} + \frac{1}{8}$, in simplest form. What is its top number?
 topics: common-bottom
 answer: type
 calculator: no
-slip: FR2M1A | added the tops over the larger bottom | Give them one bottom first: $\frac{1}{4}$ is $\frac{2}{8}$, and $\frac{2}{8} + \frac{1}{8}$ is $\frac{3}{8}$.
+slip: FR2M5A | added the tops | Give them one bottom first: $\frac{1}{4}$ is $\frac{2}{8}$, and $\frac{2}{8} + \frac{1}{8}$ is $\frac{3}{8}$.
 ```
 
 ```item FR2M2
@@ -208,12 +208,12 @@ calculator: no
 slip: FR2M2A | the LCM, not the GCF | $12 = 2 × 2 × 3$ and $20 = 2 × 2 × 5$ share $2 × 2$. 60 is their least common multiple.
 ```
 
-```item FR2M3
-prompt: Work out $\frac{7}{8} − \frac{1}{4}$, as a decimal.
+```item FR2M6
+prompt: Work out $\frac{7}{8} − \frac{1}{4}$, in simplest form. What is its top number?
 topics: subtract-fractions
 answer: type
 calculator: no
-slip: FR2M3A | took tops from tops and bottoms from bottoms | Give them one bottom: $\frac{1}{4}$ is $\frac{2}{8}$, and $\frac{7}{8} − \frac{2}{8}$ is $\frac{5}{8}$.
+slip: FR2M6A | took tops from tops | Give them one bottom: $\frac{1}{4}$ is $\frac{2}{8}$, and $\frac{7}{8} − \frac{2}{8}$ is $\frac{5}{8}$.
 ```
 
 ```item FR2M4

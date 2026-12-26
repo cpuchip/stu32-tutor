@@ -108,15 +108,15 @@ ask: Why are the two pies' shares the same number?
 because: Each half of the first pie holds two of its quarters, so two quarters cover exactly one half.
 ```
 
-```item Q2T1
-prompt: Work out $4 ÷ 5$, the fraction $\frac{4}{5}$ as a division, by hand, as a decimal.
-operands: 4, 5
+```item Q2T3
+prompt: Write $4 ÷ 5$ as a fraction with a bottom number of 10. What is its top number?
+operands: 4, 5, 10
 twin: Q02
 topics: fraction-is-division
 answer: type
 calculator: no
-slip: Q2T1A | the bottom divided by the top | A fraction is its top divided by its bottom: $4 ÷ 5$, not $5 ÷ 4$.
-slip: Q2T1B | the top read as tenths | $\frac{4}{5}$ is 4 fifths, not 4 tenths: each fifth is 0.2, so 4 of them are 0.8.
+slip: Q2T3A | the top left as it was | $4 ÷ 5$ is $\frac{4}{5}$. The bottom goes from 5 to 10, times 2, so multiply the top by 2 as well.
+slip: Q2T3B | the same number added | From 5 to 10 is 5 more, but adding 5 to the top as well changes the fraction. Multiply both by 2.
 ```
 
 ## Checking your hand work

@@ -36,24 +36,24 @@ FR2F2W@alg | its working: 3 × 3 | MODE33 FIX4 FDISP 3 * 3 ENTER | N=9 %LINE=3×
 FR2F2W@rpn | its working: 3 × 3 | MODE33 FIX4 FDISP 3 ENTER 3 * | X=9
 FR2F2A@alg | slip: 3 + 8, as 4 + 8 makes 12 | MODE33 FIX4 FDISP 3 + 8 ENTER | N=11 %LINE=3+8
 FR2F2A@rpn | slip: 3 + 8, as 4 + 8 makes 12 | MODE33 FIX4 FDISP 3 ENTER 8 + | X=11
-FR2M1@alg | mixed review: 1/4 + 1/8, typed | MODE33 FIX4 FDISP 0.375 ENTER | N=0.375 %LINE=0.375
-FR2M1@rpn | mixed review: 1/4 + 1/8, typed | MODE33 FIX4 FDISP 0.375 ENTER | X=0.375
-FR2M1W@alg | its working | MODE33 FIX4 FDISP 1 / 4 + 1 / 8 ENTER | N=0.375 %LINE=1÷4+1÷8
-FR2M1W@rpn | its working | MODE33 FIX4 FDISP 1 ENTER 4 / 1 ENTER 8 / + | X=0.375
-FR2M1A@alg | slip: 2/8 | MODE33 FIX4 FDISP 2 / 8 ENTER | N=0.25 %LINE=2÷8
-FR2M1A@rpn | slip: 2/8 | MODE33 FIX4 FDISP 2 ENTER 8 / | X=0.25
+FR2M5@alg | mixed review: 1/4 + 1/8, the top, typed | MODE33 FIX4 FDISP 3 ENTER | N=3 %LINE=3
+FR2M5@rpn | mixed review: 1/4 + 1/8, the top, typed | MODE33 FIX4 FDISP 3 ENTER | X=3
+FR2M5W@alg | its working: 2 + 1 | MODE33 FIX4 FDISP 2 + 1 ENTER | N=3 %LINE=2+1
+FR2M5W@rpn | its working: 2 + 1 | MODE33 FIX4 FDISP 2 ENTER 1 + | X=3
+FR2M5A@alg | slip: 1 + 1 | MODE33 FIX4 FDISP 1 + 1 ENTER | N=2 %LINE=1+1
+FR2M5A@rpn | slip: 1 + 1 | MODE33 FIX4 FDISP 1 ENTER 1 + | X=2
 FR2M2@alg | mixed review: the GCF of 12 and 20, typed | MODE33 FIX4 FDISP 4 ENTER | N=4 %LINE=4
 FR2M2@rpn | mixed review: the GCF of 12 and 20, typed | MODE33 FIX4 FDISP 4 ENTER | X=4
 FR2M2W@alg | its working: the shared 2 × 2 | MODE33 FIX4 FDISP 2 * 2 ENTER | N=4 %LINE=2×2
 FR2M2W@rpn | its working: the shared 2 × 2 | MODE33 FIX4 FDISP 2 ENTER 2 * | X=4
 FR2M2A@alg | slip: the LCM, 2 × 2 × 3 × 5 | MODE33 FIX4 FDISP 2 * 2 * 3 * 5 ENTER | N=60 %LINE=2×2×3×5
 FR2M2A@rpn | slip: the LCM, 2 × 2 × 3 × 5 | MODE33 FIX4 FDISP 2 ENTER 2 * 3 * 5 * | X=60
-FR2M3@alg | mixed review: 7/8 − 1/4, typed | MODE33 FIX4 FDISP 0.625 ENTER | N=0.625 %LINE=0.625
-FR2M3@rpn | mixed review: 7/8 − 1/4, typed | MODE33 FIX4 FDISP 0.625 ENTER | X=0.625
-FR2M3W@alg | its working | MODE33 FIX4 FDISP 7 / 8 - 1 / 4 ENTER | N=0.625 %LINE=7÷8-1÷4
-FR2M3W@rpn | its working | MODE33 FIX4 FDISP 7 ENTER 8 / 1 ENTER 4 / - | X=0.625
-FR2M3A@alg | slip: tops from tops and bottoms from bottoms, 6 ÷ 4 | MODE33 FIX4 FDISP 7 - 1 ENTER / 4 ENTER | N=1.5 %LINE=ANS÷4
-FR2M3A@rpn | slip: tops from tops and bottoms from bottoms, 6 ÷ 4 | MODE33 FIX4 FDISP 7 ENTER 1 - 8 ENTER 4 - / | X=1.5
+FR2M6@alg | mixed review: 7/8 − 1/4, the top, typed | MODE33 FIX4 FDISP 5 ENTER | N=5 %LINE=5
+FR2M6@rpn | mixed review: 7/8 − 1/4, the top, typed | MODE33 FIX4 FDISP 5 ENTER | X=5
+FR2M6W@alg | its working: 7 - 2 | MODE33 FIX4 FDISP 7 - 2 ENTER | N=5 %LINE=7-2
+FR2M6W@rpn | its working: 7 - 2 | MODE33 FIX4 FDISP 7 ENTER 2 - | X=5
+FR2M6A@alg | slip: 7 - 1 | MODE33 FIX4 FDISP 7 - 1 ENTER | N=6 %LINE=7-1
+FR2M6A@rpn | slip: 7 - 1 | MODE33 FIX4 FDISP 7 ENTER 1 - | X=6
 FR2M4@alg | mixed review: the bottom of 15/25 in simplest form, typed | MODE33 FIX4 FDISP 5 ENTER | N=5 %LINE=5
 FR2M4@rpn | mixed review: the bottom of 15/25 in simplest form, typed | MODE33 FIX4 FDISP 5 ENTER | X=5
 FR2M4W@alg | its working: 25 ÷ 5 | MODE33 FIX4 FDISP 25 / 5 ENTER | N=5 %LINE=25÷5

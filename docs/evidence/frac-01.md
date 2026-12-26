@@ -98,3 +98,8 @@ Held from the site on course structure: everything frac-01 required was taught o
 course, RPN-first. Now its requires are pre-algebra's own start, start-01 (docs/evidence/start-01.md),
 its prose sends the learner there instead of rpn-01 and num-02, and graph.py refuses a requirement
 taught neither earlier in the course nor in a named prerequisite course.
+
+## No decimals by hand before unit 6 (2026-12-26)
+
+Found by a read of units 6 to 10 in one go: decimals are taught in unit 6. Q2T1 asked for 4/5 as a decimal, by hand; it is Q2T3 now and asks for the top of 4/5 with a bottom of 10. New IDs,
+because a question that changes takes a new one.
