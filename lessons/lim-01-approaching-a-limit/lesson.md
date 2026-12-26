@@ -159,7 +159,7 @@ slip: LM1T1B | the x it nears | Away from 5 the fraction is $x + 5$, and that cl
 ```
 
 Coming close also has a floor on any calculator. The STU-32 keeps 34 digits (rpn-03), so $1 + 10^{-34}$
-would need a 35th digit, and it is just 1. Try it, 1 plus $10^{-34}$, minus 1:
+would need a 35th digit, and it is just 1. Try it: 1 plus $10^{-34}$, minus 1.
 
 ```keys Z01
 1 E 34 +/− ENTER 1 + 1 −
