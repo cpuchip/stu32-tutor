@@ -64,7 +64,7 @@ ENTRY_SPAN = re.compile(r'<entry e="([^"]*)">(.*?)</entry>', re.S)
 # places (in a placement file: the unit it shows a learner is ready for), working (none: a typed answer
 # that is counted or recalled, not computed), and any number of slip lines, "slip: VID | name | hint".
 ITEM_BLOCK = re.compile(r"^[ \t]*```item[ \t]+(\S+)[ \t]*\n(.*?)^[ \t]*```[ \t]*$", re.M | re.S)
-ITEM_FIELDS = ("prompt", "topics", "answer", "calculator", "keys", "places", "working", "slip", "twin", "operands")
+ITEM_FIELDS = ("prompt", "topics", "answer", "calculator", "keys", "places", "working", "slip", "twin", "operands", "was")
 # A typed answer that is computed is made by the core too, as vector <ID>W beside the typed one (abacus #6439).
 # The lessons and placement files whose typed items predate that rule; the sweep (decision 76) takes each off
 # as its unit's batch gives every computed item its working. A listed file whose items all have it is refused,
@@ -108,6 +108,8 @@ def parse_items(view):
             problems.append(f"item {m.group(1)}: working: is none (a count or a concept), or left out")
         elif fields.get("working") == "none" and fields.get("answer") != "type":
             problems.append(f"item {m.group(1)}: working: none is for a typed answer; a worked item's keys are its working")
+        if "was" in fields and not re.fullmatch(r"[A-Z][A-Z0-9]*", fields["was"]):
+            problems.append(f"item {m.group(1)}: was: is the one ID this question replaces: '{fields['was']}'")
         if "operands" in fields and declared_operands(fields["operands"]) is None:
             problems.append(f"item {m.group(1)}: operands: is a list of numbers with commas between: "
                             f"'{fields['operands']}'")

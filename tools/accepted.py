@@ -5,7 +5,8 @@ the working tree).
 Reads lessons/ACCEPTED at REV. A lesson is publishable when its lesson.md, vectors.txt and
 fmt-vectors.txt at REV equal those at the last commit its line names (the accepted commit, or the
 last change abacus has seen), the front matter's status, requires and tools lines aside (tools: by
-abacus #6101: site metadata that graph.py checks). --selftest plants changes in a copy of a lesson. --list prints the publishable ids,
+abacus #6101: site metadata that graph.py checks). --ids says
+whether every question of an accepted version is still there, or named by a was: line, or retired. --selftest plants changes in a copy of a lesson. --list prints the publishable ids,
 one a line, for the site's build; otherwise each lesson is reported. Exit 1 if any listed lesson is
 held back or unknown, 0 if all are publishable."""
 import argparse
@@ -107,6 +108,102 @@ def read_list(rev):
     return rows
 
 
+ITEM = re.compile(r"^[ \t]*```item[ \t]+(\S+)[ \t]*\n(.*?)^[ \t]*```[ \t]*$", re.M | re.S)
+RETIRED = "lessons/RETIRED_ITEMS"
+
+
+def item_ids(text):
+    """id -> the ID its was: line names (None without one), for each item of a lesson."""
+    out = {}
+    for m in ITEM.finditer(text or ""):
+        was = re.search(r"^[ \t]*was:[ \t]*(\S+)", m.group(2), re.M)
+        out[m.group(1)] = was and was.group(1)
+    return out
+
+
+def ids_problems(now, then, retired):
+    """now: lesson -> item_ids today; then: lesson -> the IDs of all its accepted versions; retired: ID -> reason.
+    The page counts a lesson as done when every question it asks has been answered under its ID, so an ID that goes away
+    without a word opens the lesson again for a learner who had finished it (primer #32890, abacus #32894)."""
+    bad, asked, heir = [], {i for ids in now.values() for i in ids}, {}
+    for lid, ids in sorted(now.items()):
+        for i, was in ids.items():
+            if was is None:
+                continue
+            if was in asked:
+                bad.append(f"{lid}: {i} was {was}, but {was} is still asked")
+            elif was not in then.get(lid, ()):
+                bad.append(f"{lid}: {i} was {was}, which no accepted version of the lesson asks")
+            elif was in heir:
+                bad.append(f"{lid}: {i} and {heir[was]} both say was: {was}")
+            heir.setdefault(was, i)
+    for lid, old in sorted(then.items()):
+        for i in sorted(old - set(now.get(lid, {}))):
+            if i in asked:
+                bad.append(f"{lid}: {i} is another lesson's question now")
+            elif i not in heir and i not in retired:
+                bad.append(f"{lid}: {i} was asked in an accepted version and is gone: no question says was: {i}, and "
+                           f"{RETIRED} doesn't name it")
+    for i in sorted(retired):
+        if i in asked or i in heir:
+            bad.append(f"{RETIRED}: {i} is retired, but it is asked or named by a was: line")
+    return bad
+
+
+def read_retired(text):
+    out = {}
+    for n, line in enumerate((text or "").splitlines(), 1):
+        if line.strip() and not line.startswith("#"):
+            i, sep, why = (p.strip() for p in line.partition("|"))
+            if not sep or not i or not why:
+                raise SystemExit(f"accepted: {RETIRED}:{n}: expected 'ID | reason'")
+            out[i] = why
+    return out
+
+
+def check_ids(rev):
+    """Lessons only: a placement check keeps a unit, not its answers."""
+    dirs = {lid: d for lid, d in lesson_dirs(rev).items() if d.startswith("lessons/")}
+    now = {lid: item_ids(show(rev, f"{d}/lesson.md")) for lid, d in dirs.items()}
+    then, versions = {}, 0
+    for lid, _, commit, seen in read_list(rev):
+        if lid.startswith("place-"):
+            continue
+        for c in [commit] + [s[1] for s in seen]:
+            text = lid in dirs and show(c, f"{dirs[lid]}/lesson.md")
+            if not text:
+                raise SystemExit(f"accepted: {lid} at {c}, named in lessons/ACCEPTED, can't be read here")
+            then.setdefault(lid, set()).update(item_ids(text))
+            versions += 1
+    bad = ids_problems(now, then, read_retired(show(rev, RETIRED)))
+    for b in bad:
+        print(f"IDS  {b}")
+    print(f"question IDs: {sum(map(len, now.values()))} asked, {versions} accepted versions read, {len(bad)} problems")
+    return 1 if bad or not versions else 0
+
+
+def ids_selftest():
+    now, then = {"a": {"A1": None, "A3": "A2"}, "b": {"B1": None}}, {"a": {"A1", "A2"}, "b": {"B1"}}
+    plants = [
+        ("a question replaced under a was: line passes", now, then, {}, None),
+        ("a question retired with its reason passes", now, {**then, "b": {"B1", "B2"}}, {"B2": "a reason"}, None),
+        ("a question gone without a word", {**now, "a": {"A1": None, "A3": None}}, then, {}, "A2 was asked in an accepted version and is gone"),
+        ("a was: naming a question still asked", {**now, "b": {"B1": None, "B2": "A1"}}, then, {}, "A1 is still asked"),
+        ("a was: naming an ID the lesson never had", {**now, "b": {"B1": None, "B2": "B9"}}, then, {}, "which no accepted version"),
+        ("two questions naming one old ID", {**now, "a": {"A1": None, "A3": "A2", "A4": "A2"}}, then, {}, "both say was: A2"),
+        ("a retired question that is still asked", now, then, {"A1": "a reason"}, "A1 is retired, but"),
+        ("a question moved to another lesson", {"a": {"A1": None, "A3": "A2"}, "b": {}, "c": {"B1": None}}, then, {}, "another lesson's question"),
+    ]
+    good = 0
+    for name, n, t, r, why in plants:
+        got = ids_problems(n, t, r)
+        hit = not got if why is None else len(got) == 1 and why in got[0]
+        print(f"{'ok  ' if hit else 'FAIL'} {name}" + ("" if hit else f": {got}"))
+        good += hit
+    print(f"{good}/{len(plants)} question ID controls as planted")
+    return good == len(plants)
+
+
 def selftest():
     """Each planted change must hold the lesson or pass it, as named; a plant that does not change the
     text is an error, not a pass."""
@@ -133,17 +230,20 @@ def selftest():
         print(f"{'ok  ' if held == hold else 'FAIL'} {name}")
         red += held == hold
     print(f"{red}/{len(plants)} acceptance controls as planted")
-    return 0 if red == len(plants) else 1
+    return 0 if ids_selftest() and red == len(plants) else 1
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rev", default="HEAD")
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--ids", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
         return selftest()
+    if a.ids:
+        return check_ids(a.rev)
     dirs = lesson_dirs(a.rev)
     rows = read_list(a.rev)
     good, bad = [], []

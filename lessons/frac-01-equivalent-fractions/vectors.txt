@@ -6,14 +6,14 @@ Q01@rpn | 2/4 of a pie, as a division | MODE33 FIX4 FDISP 2 ENTER 4 / | X=0.5
 Q02@alg | 1/2 of a pie | MODE33 FIX4 FDISP 1 / 2 ENTER | N=0.5 %LINE=1÷2
 Q02@rpn | 1/2 of a pie | MODE33 FIX4 FDISP 1 ENTER 2 / | X=0.5
 # Q02's twin (step 5): its answer typed, its working, and the slips'.
-Q2T3@alg | twin: 4/5 with a bottom of 10, the top, typed | MODE33 FIX4 8 ENTER | N=8 %LINE=8
-Q2T3@rpn | twin: 4/5 with a bottom of 10, the top, typed | MODE33 FIX4 8 ENTER | X=8
-Q2T3W@alg | its working: 4 x 2 | MODE33 FIX4 4 * 2 ENTER | N=8 %LINE=4×2
-Q2T3W@rpn | its working: 4 x 2 | MODE33 FIX4 4 ENTER 2 * | X=8
-Q2T3A@alg | slip: the top left, 4 | MODE33 FIX4 4 ENTER | N=4 %LINE=4
-Q2T3A@rpn | slip: the top left, 4 | MODE33 FIX4 4 ENTER | X=4
-Q2T3B@alg | slip: 4 + 5 | MODE33 FIX4 4 + 5 ENTER | N=9 %LINE=4+5
-Q2T3B@rpn | slip: 4 + 5 | MODE33 FIX4 4 ENTER 5 + | X=9
+Q2T3@alg | twin: 10/15 in simplest form, the top, typed | MODE33 FIX4 2 ENTER | N=2 %LINE=2
+Q2T3@rpn | twin: 10/15 in simplest form, the top, typed | MODE33 FIX4 2 ENTER | X=2
+Q2T3W@alg | its working: 10 / 5 | MODE33 FIX4 10 / 5 ENTER | N=2 %LINE=10÷5
+Q2T3W@rpn | its working: 10 / 5 | MODE33 FIX4 10 ENTER 5 / | X=2
+Q2T3A@alg | slip: not simplified | MODE33 FIX4 10 ENTER | N=10 %LINE=10
+Q2T3A@rpn | slip: not simplified | MODE33 FIX4 10 ENTER | X=10
+Q2T3B@alg | slip: 15/10, its top 15 / 5 | MODE33 FIX4 15 / 5 ENTER | N=3 %LINE=15÷5
+Q2T3B@rpn | slip: 15/10, its top 15 / 5 | MODE33 FIX4 15 ENTER 5 / | X=3
 Q03@alg | 6/8 in simplest form | MODE33 FIX4 FDISP 6 / 8 ENTER | N=0.75 %LINE=6÷8
 Q03@rpn | 6/8 in simplest form | MODE33 FIX4 FDISP 6 ENTER 8 / | X=0.75
 Q04@alg | 111/296: the calculator finds 3/8 | MODE33 FIX4 FDISP 111 / 296 ENTER | N=0.375 %LINE=111÷296

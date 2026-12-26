@@ -197,6 +197,7 @@ prompt: Work out $\frac{1}{4} + \frac{1}{8}$, in simplest form. What is its top 
 topics: common-bottom
 answer: type
 calculator: no
+was: FR2M1
 slip: FR2M5A | added the tops | Give them one bottom first: $\frac{1}{4}$ is $\frac{2}{8}$, and $\frac{2}{8} + \frac{1}{8}$ is $\frac{3}{8}$.
 ```
 
@@ -213,6 +214,7 @@ prompt: Work out $\frac{7}{8} − \frac{1}{4}$, in simplest form. What is its to
 topics: subtract-fractions
 answer: type
 calculator: no
+was: FR2M3
 slip: FR2M6A | took tops from tops | Give them one bottom: $\frac{1}{4}$ is $\frac{2}{8}$, and $\frac{7}{8} − \frac{2}{8}$ is $\frac{5}{8}$.
 ```
 

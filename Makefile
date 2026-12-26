@@ -16,6 +16,7 @@ PLACEMENT ?= $(wildcard placement/*/)
 .PHONY: check controls tools clean
 check: tools
 	$(PYTHON) tools/graph.py
+	$(PYTHON) tools/accepted.py --ids --rev .
 	$(PYTHON) tools/check.py --core $(CORE_DIR) $(LESSONS) $(PLACEMENT)
 	$(PYTHON) tools/judge_check.py --core $(CORE_DIR)
 	$(PYTHON) tools/calc_lint.py

@@ -25,3 +25,5 @@ the product misquoted; RPN multiplying where it should divide; the bracket's lin
 
 Found by a read of units 6 to 10 in one go: decimals are taught in unit 6. FR3F1, FR3M1 and FR3M4 asked for decimals; they are FR3F4, FR3M5 and FR3M6 now and ask for a top or a bottom number. New IDs,
 because a question that changes takes a new one.
+A learner who had finished the lesson keeps it: each new question names the old one in a `was:` line, and a right answer to the old one
+still counts. The new question shows no tick until it is answered. An old question left open or wrong leaves the lesson open.
