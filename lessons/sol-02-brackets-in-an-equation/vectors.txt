@@ -73,12 +73,12 @@ SL2M1W@alg | its working | MODE33 FIX4 21 / 3 ENTER | N=7 %LINE=21÷3
 SL2M1W@rpn | its working | MODE33 FIX4 21 ENTER 3 / | X=7
 SL2M1A@alg | slip: 21 = 7x | MODE33 FIX4 3 ENTER | N=3 %LINE=3
 SL2M1A@rpn | slip: 21 = 7x | MODE33 FIX4 3 ENTER | X=3
-SL2M2@alg | mixed review: 12 - 2(x - 1) = 6, typed | MODE33 FIX4 4 ENTER | N=4 %LINE=4
-SL2M2@rpn | mixed review: 12 - 2(x - 1) = 6, typed | MODE33 FIX4 4 ENTER | X=4
-SL2M2W@alg | its working | MODE33 FIX4 () 14 - 6 > / 2 ENTER | N=4 %LINE=(14-6)÷2
-SL2M2W@rpn | its working | MODE33 FIX4 14 ENTER 6 - 2 / | X=4
-SL2M2A@alg | slip: 12 - 2x - 2 = 6 | MODE33 FIX4 2 ENTER | N=2 %LINE=2
-SL2M2A@rpn | slip: 12 - 2x - 2 = 6 | MODE33 FIX4 2 ENTER | X=2
+SL2M2@alg | mixed review: 12 - 2(x + 1) = 6, typed | MODE33 FIX4 2 ENTER | N=2 %LINE=2
+SL2M2@rpn | mixed review: 12 - 2(x + 1) = 6, typed | MODE33 FIX4 2 ENTER | X=2
+SL2M2W@alg | its working | MODE33 FIX4 () 10 - 6 > / 2 ENTER | N=2 %LINE=(10-6)÷2
+SL2M2W@rpn | its working | MODE33 FIX4 10 ENTER 6 - 2 / | X=2
+SL2M2A@alg | slip: 12 - 2x + 2 = 6 | MODE33 FIX4 4 ENTER | N=4 %LINE=4
+SL2M2A@rpn | slip: 12 - 2x + 2 = 6 | MODE33 FIX4 4 ENTER | X=4
 SL2M3@alg | mixed review: 7x = 4x, typed | MODE33 FIX4 0 ENTER | N=0 %LINE=0
 SL2M3@rpn | mixed review: 7x = 4x, typed | MODE33 FIX4 0 ENTER | X=0
 SL2M3W@alg | its working | MODE33 FIX4 0 / 3 ENTER | N=0 %LINE=0÷3
@@ -95,6 +95,12 @@ SL2M5@alg | mixed review: 4x + 1 = 4x + ?, true for every x, typed | MODE33 FIX4
 SL2M5@rpn | mixed review: 4x + 1 = 4x + ?, true for every x, typed | MODE33 FIX4 1 ENTER | X=1
 SL2M5A@alg | slip: a 0 there: 1 = 0 | MODE33 FIX4 0 ENTER | N=0 %LINE=0
 SL2M5A@rpn | slip: a 0 there: 1 = 0 | MODE33 FIX4 0 ENTER | X=0
+SL2M7@alg | mixed review: 20 coins for 8 kg, typed | MODE33 FIX4 2.5 ENTER | N=2.5 %LINE=2.5
+SL2M7@rpn | mixed review: 20 coins for 8 kg, typed | MODE33 FIX4 2.5 ENTER | X=2.5
+SL2M7W@alg | its working | MODE33 FIX4 20 / 8 ENTER | N=2.5 %LINE=20÷8
+SL2M7W@rpn | its working | MODE33 FIX4 20 ENTER 8 / | X=2.5
+SL2M7A@alg | slip: 8 / 20 | MODE33 FIX4 0.4 ENTER | N=0.4 %LINE=0.4
+SL2M7A@rpn | slip: 8 / 20 | MODE33 FIX4 0.4 ENTER | X=0.4
 SL2M6@alg | mixed review: 6(x + 2) = 48, typed | MODE33 FIX4 6 ENTER | N=6 %LINE=6
 SL2M6@rpn | mixed review: 6(x + 2) = 48, typed | MODE33 FIX4 6 ENTER | X=6
 SL2M6W@alg | its working | MODE33 FIX4 48 / 6 - 2 ENTER | N=6 %LINE=48÷6-2

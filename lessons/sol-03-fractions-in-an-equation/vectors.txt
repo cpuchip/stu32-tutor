@@ -77,9 +77,9 @@ SL3M3W@alg | its working | MODE33 FIX4 10 / 2 ENTER | N=5 %LINE=10÷2
 SL3M3W@rpn | its working | MODE33 FIX4 10 ENTER 2 / | X=5
 SL3M3A@alg | slip: 5x - 2 = 3x | MODE33 FIX4 1 ENTER | N=1 %LINE=1
 SL3M3A@rpn | slip: 5x - 2 = 3x | MODE33 FIX4 1 ENTER | X=1
-SL3M4@alg | mixed review: 0.6x = 4.2, typed | MODE33 FIX4 7 ENTER | N=7 %LINE=7
-SL3M4@rpn | mixed review: 0.6x = 4.2, typed | MODE33 FIX4 7 ENTER | X=7
-SL3M4W@alg | its working | MODE33 FIX4 42 / 6 ENTER | N=7 %LINE=42÷6
-SL3M4W@rpn | its working | MODE33 FIX4 42 ENTER 6 / | X=7
-SL3M4A@alg | slip: 6x = 4.2 | MODE33 FIX4 0.7 ENTER | N=0.7 %LINE=0.7
-SL3M4A@rpn | slip: 6x = 4.2 | MODE33 FIX4 0.7 ENTER | X=0.7
+SL3M4@alg | mixed review: 0.6x = 5.4, typed | MODE33 FIX4 9 ENTER | N=9 %LINE=9
+SL3M4@rpn | mixed review: 0.6x = 5.4, typed | MODE33 FIX4 9 ENTER | X=9
+SL3M4W@alg | its working | MODE33 FIX4 54 / 6 ENTER | N=9 %LINE=54÷6
+SL3M4W@rpn | its working | MODE33 FIX4 54 ENTER 6 / | X=9
+SL3M4A@alg | slip: 6x = 5.4 | MODE33 FIX4 0.9 ENTER | N=0.9 %LINE=0.9
+SL3M4A@rpn | slip: 6x = 5.4 | MODE33 FIX4 0.9 ENTER | X=0.9

@@ -22,7 +22,7 @@ numbers are decimals. This lesson multiplies two decimals, and then divides by a
 ## From before
 
 ```item DC3F1
-prompt: Work out $\frac{3}{10} × \frac{7}{10}$, as a fraction. What is its bottom?
+prompt: Work out $\frac{3}{10} × \frac{7}{10}$, as a fraction. What is its bottom number?
 topics: multiply-fractions
 answer: type
 calculator: no
@@ -68,7 +68,7 @@ a positive number by a number between 0 and 1, the answer is smaller than the nu
 
 ```why
 ask: Why does the 6 count hundredths here, and not tenths?
-because: 0.3 of a tenth is less than a tenth. A tenth of a tenth is a hundredth, so tenths times tenths are hundredths.
+because: A tenth of a tenth is a hundredth, so tenths times tenths are hundredths. 3 tenths times 2 tenths make 6 of them.
 ```
 
 ```item DC3T1
@@ -82,7 +82,7 @@ slip: DC3T1A | read as tenths | $4 × 7$ is 28, but tenths times tenths are hund
 
 ## Any two decimals
 
-Now the cloth: $2.5 × 1.4$. Look at the size first. $2.5 × 1$ is 2.5 and $2.5 × 2$ is 5, so the answer lies between 2.5 and 5.
+Now the cloth: $2.5 × 1.4$. Estimate first. $2.5 × 1$ is 2.5 and $2.5 × 2$ is 5, so the answer lies between 2.5 and 5.
 Then count the pieces. 2.5 is 25 tenths and 1.4 is 14 tenths. $25 × 14 = 350$, and the pieces are hundredths. 350 hundredths are
 3.50, so the cloth costs 3.5 coins.
 
@@ -163,8 +163,8 @@ slip: DC3T2A | only the 0.8 multiplied by 10 | Multiply both numbers by 10: $56 
 slip: DC3T2B | only the 5.6 multiplied by 10 | Multiply both numbers by 10: $56 ÷ 8$.
 ```
 
-Sometimes 10 is not enough. In $3.6 ÷ 0.24$ the second number has two decimal places, so multiply both by 100:
-$360 ÷ 24 = 15$. What matters is that the number you divide by becomes whole.
+Sometimes 10 is not enough. In $3.6 ÷ 0.24$ the second number has two decimal places, so count both in hundredths. 3.6
+is 36 tenths, which is 360 hundredths, and 0.24 is 24 hundredths. So both are multiplied by 100: $360 ÷ 24 = 15$. What matters is that the number you divide by becomes whole.
 
 ```keys D02 entry=alg
 3.6 ÷ 0.24 ENTER
@@ -181,8 +181,8 @@ The screen shows <disp v="D02">15.0000</disp>. To check it by hand, multiply bac
 By hand first, then check.
 
 1. Work out $0.6 × 0.4$.
-2. A room is 3.5 metres long and 2.2 metres wide. How many square metres is its floor? (Multiply the
-   length by the width.)
+2. A room is 3.5 metres long and 2.2 metres wide. How many square metres is its floor? (A square metre is a
+   square with sides of 1 metre. Multiply the length by the width.)
 3. Work out $2.8 ÷ 0.7$.
 4. A rope of 6 metres is cut into pieces of 0.75 metres. How many pieces are there?
 
@@ -200,7 +200,7 @@ By hand first, then check.
 
    The screen shows <disp v="E01">0.2400</disp>.
 
-2. $35 × 22 = 770$ hundredths: 7.7 square metres. The size is right, since $3 × 2$ is 6 and $4 × 3$ is 12.
+2. $35 × 22 = 770$ hundredths: 7.7 square metres. An estimate agrees: $3 × 2$ is 6 and $4 × 3$ is 12, and 7.7 lies between them.
 
    ```keys E02 entry=alg
    3.5 × 2.2 ENTER
@@ -224,7 +224,7 @@ By hand first, then check.
 
    The screen shows <disp v="E03">4.0000</disp>.
 
-4. Multiply both by 100: $600 ÷ 75 = 8$ pieces.
+4. In hundredths, 6 is 600 and 0.75 is 75. So multiply both by 100: $600 ÷ 75 = 8$ pieces.
 
    ```keys E04 entry=alg
    6 ÷ 0.75 ENTER

@@ -21,6 +21,12 @@ question, whom to send, which had no answer.
 
 The changes made after that read have had no second reader: sol-03's new numbers (14, 35, 15), SL2M5, SL2M6, SL4T2B, CPP9C and the new sentences.
 
+## Read as one course (2026-12-26)
+
+One reader took units 6 to 10 in one go. Its best finding: all six problems with a minus before the brackets had a minus inside them too, so "the last
+sign turns to plus" got every one right. SL2M2 and CPP9B have a plus inside now, and sol-02 shows both. Also: the answer 7 less often (SL4F2,
+SL3M4), a unit rate and a percent in the mixed reviews, and the checkpoint no longer in the order of the lessons.
+
 ## Choices
 
 abacus #32396, listed at the end of docs/proposals/2026-12-25-pre-algebra-unit-9.md.

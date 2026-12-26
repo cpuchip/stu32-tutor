@@ -72,6 +72,7 @@ ITEMS = {
         *item("DS1M5", "mixed review: 6x + x", 7, "6 + 1", "6 ENTER 1 +", ("A", "the single x not counted", "6", "6", 6)),
         *item("DS1M1", "mixed review: 3 x 205", 615, "3 * 205", "3 ENTER 205 *", ("A", "only the 200", "3 * 200 + 5", "3 ENTER 200 * 5 +", 605)),
         *item("DS1M2", "mixed review: 62 + 19 + 38", 119, "62 + 19 + 38", "62 ENTER 19 + 38 +", ("A", "a carry lost", "90 + 19", "90 ENTER 19 +", 109)),
+        *item("DS1M6", "mixed review: 12 as a percent of 48", 25, "12 / 48 * 100", "12 ENTER 48 / 100 *", ("A", "48 / 12", "48 / 12 * 100", "48 ENTER 12 / 100 *", 400)),
         *item("DS1M3", "mixed review: 4x + 9x at 2", 26, "4 * 2 + 9 * 2", "4 ENTER 2 * 9 ENTER 2 * +", ("A", "4x + 9", "4 * 2 + 9", "4 ENTER 2 * 9 +", 17)),
         *item("DS1M4", "mixed review: 5n - 4 = 26", 6, "() 26 + 4 > / 5", "26 ENTER 4 + 5 /", ("A", "took away 4", "() 26 - 4 > / 5", "26 ENTER 4 - 5 /", F(44, 10)))],
     "inv-01": [
@@ -85,6 +86,7 @@ ITEMS = {
         *item("IV1T5", "twin of D02: 0 / 8", 0, "0 / 8", "0 ENTER 8 /", ("A", "the 0 taken as changing nothing", "8", "8", 8)),
         *item("IV1M1", "mixed review: -9 and what make 0", 9, "", "", ("A", "the same number", "9 CHS", "9 CHS", -9)),
         *item("IV1M2", "mixed review: 7 x 103", 721, "7 * 103", "7 ENTER 103 *", ("A", "only the 100", "7 * 100 + 3", "7 ENTER 100 * 3 +", 703)),
+        *item("IV1M5", "mixed review: 7.0349 to two places", F(703, 100), "", "", ("A", "rounded twice", "7.04", "7.04", F(704, 100))),
         *item("IV1M4", "mixed review: 2n + 7 = 31", 12, "() 31 - 7 > / 2", "31 ENTER 7 - 2 /", ("A", "added the 7", "() 31 + 7 > / 2", "31 ENTER 7 + 2 /", 19))],
     "root-01": [
         *item("RO1F1", "from before: 1.3 x 1.3", F(169, 100), "1.3 * 1.3", "1.3 ENTER 1.3 *", ("A", "169 tenths", "169 / 10", "169 ENTER 10 /", F(169, 10))),

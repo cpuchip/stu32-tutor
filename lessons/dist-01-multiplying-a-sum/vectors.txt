@@ -89,6 +89,12 @@ DS1M2W@alg | its working | MODE33 FIX4 62 + 19 + 38 ENTER | N=119 %LINE=62+19+38
 DS1M2W@rpn | its working | MODE33 FIX4 62 ENTER 19 + 38 + | X=119
 DS1M2A@alg | slip: a carry lost | MODE33 FIX4 90 + 19 ENTER | N=109 %LINE=90+19
 DS1M2A@rpn | slip: a carry lost | MODE33 FIX4 90 ENTER 19 + | X=109
+DS1M6@alg | mixed review: 12 as a percent of 48, typed | MODE33 FIX4 25 ENTER | N=25 %LINE=25
+DS1M6@rpn | mixed review: 12 as a percent of 48, typed | MODE33 FIX4 25 ENTER | X=25
+DS1M6W@alg | its working | MODE33 FIX4 12 / 48 * 100 ENTER | N=25 %LINE=12÷48×100
+DS1M6W@rpn | its working | MODE33 FIX4 12 ENTER 48 / 100 * | X=25
+DS1M6A@alg | slip: 48 / 12 | MODE33 FIX4 48 / 12 * 100 ENTER | N=400 %LINE=48÷12×100
+DS1M6A@rpn | slip: 48 / 12 | MODE33 FIX4 48 ENTER 12 / 100 * | X=400
 DS1M3@alg | mixed review: 4x + 9x at 2, typed | MODE33 FIX4 26 ENTER | N=26 %LINE=26
 DS1M3@rpn | mixed review: 4x + 9x at 2, typed | MODE33 FIX4 26 ENTER | X=26
 DS1M3W@alg | its working | MODE33 FIX4 4 * 2 + 9 * 2 ENTER | N=26 %LINE=4×2+9×2

@@ -5,7 +5,7 @@ modes: STU
 modes_reason: it uses ALG, which lets you type a calculation the way it is written, and only STU mode has ALG
 # record, algebraic entry is STU mode's alone (firmware 029), and RPN is offered in STU mode too
 entries: alg rpn
-requires: calc-setup calc-shift-keys calc-soft-keys calc-first-calculation equation undoing check-by-putting-back store-letter sign-rules multiply-sum expand-letter like-terms zero-below letter-both-sides letter-and-numbers which-side
+requires: calc-setup calc-shift-keys calc-soft-keys calc-first-calculation equation undoing check-by-putting-back store-letter sign-rules multiply-sum expand-letter like-terms zero-below letter-both-sides letter-and-numbers which-side unit-rate
 status: draft prose (accuracy: lessons/ACCEPTED; not yet read by Michael; Thornwick and its names are stand-ins, lore/WORLD.md)
 setup: BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4
 display: FIX 4
@@ -197,6 +197,8 @@ ask: Why is the 6 added, when the brackets say $x − 3$ and a minus stands befo
 because: $x − 3$ is 3 smaller than $x$, so twice it is 6 smaller than $2x$. If you take away all of $2x$, you take away 6 too many. So 6 has to be added back.
 ```
 
+The sign depends on what stands inside. With a plus there, $−2 × 3$ is −6, so $10 − 2(x + 3)$ is $10 − 2x − 6$. Now you take away $2x$ and 6 more.
+
 ```item SL2T3
 prompt: Solve $23 − 3(x − 2) = 8$.
 twin: F03
@@ -327,11 +329,11 @@ slip: SL2M1A | the $2x$ added | Take $2x$ from both sides. On the right, $5x −
 ```
 
 ```item SL2M2
-prompt: Solve $12 − 2(x − 1) = 6$.
+prompt: Solve $12 − 2(x + 1) = 6$.
 topics: minus-bracket
 answer: type
 calculator: no
-slip: SL2M2A | the sign not changed | $−2 × (−1)$ is 2, and it is added: $12 − 2x + 2 = 6$.
+slip: SL2M2A | the 2 added | $−2 × 1$ is −2, so the 2 is taken away: $12 − 2x − 2 = 6$.
 ```
 
 ```item SL2M3
@@ -340,6 +342,15 @@ topics: answer-zero
 answer: type
 calculator: no
 slip: SL2M3A | the 0 on the right forgotten | Taking $4x$ from both sides leaves $3x = 0$, not $x = 3$. Which number times 3 is 0?
+```
+
+```item SL2M7
+prompt: 20 coins buy 8 kilograms of plums. How many coins is that per kilogram?
+operands: 20, 8
+topics: unit-rate
+answer: type
+calculator: no
+slip: SL2M7A | kilograms per coin | That is how many kilograms one coin buys. Coins per kilogram is the coins divided by the kilograms: $20 ÷ 8$.
 ```
 
 ```item SL2M6

@@ -5,7 +5,7 @@ modes: STU
 modes_reason: it uses ALG, which lets you type a calculation the way it is written, and only STU mode has ALG
 # record, algebraic entry is STU mode's alone (firmware 029), and RPN is offered in STU mode too
 entries: alg rpn
-requires: calc-setup calc-shift-keys calc-soft-keys calc-first-calculation partial-products multiply-first variable algebraic-expression evaluating store-letter undoing any-order-add
+requires: calc-setup calc-shift-keys calc-soft-keys calc-first-calculation partial-products multiply-first variable algebraic-expression evaluating store-letter undoing any-order-add what-percent
 status: draft prose (accuracy: lessons/ACCEPTED; not yet read by Michael; Thornwick and its names are stand-ins, lore/WORLD.md)
 setup: BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4
 display: FIX 4
@@ -312,6 +312,14 @@ topics: any-order-add
 answer: type
 calculator: no
 slip: DS1M2A | a carry lost | $62 + 38$ is 100, not 90: the 2 and the 8 make another ten.
+```
+
+```item DS1M6
+prompt: 12 is what percent of 48?
+topics: what-percent
+answer: type
+calculator: no
+slip: DS1M6A | the whole divided by the part | The number after "of" is the whole, and it goes at the bottom: $\frac{12}{48}$.
 ```
 
 ```item DS1M3

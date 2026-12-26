@@ -173,7 +173,7 @@ because: The mean is the equal share. Five equal shares of 7 make the same 35 as
 By hand first, then check.
 
 1. Find the mean of 12, 15, 9 and 20.
-2. The rain on five days was 0, 4.5, 0, 3 and 5 millimetres. Find the mean.
+2. The rain on five days was 0, 4.5, 0, 3 and 7.5 millimetres. Find the mean.
 3. The mean of four numbers is 8. Three of them are 5, 10 and 6. What is the fourth?
 
 ## Answers
@@ -190,18 +190,17 @@ By hand first, then check.
 
    The screen shows <disp v="E01">14.0000</disp>.
 
-2. The total is 12.5, and there are five days, dry ones included. 12.5 is 125 tenths, and $125 ÷ 5 = 25$ tenths:
-   2.5 millimetres.
+2. The total is 15, and there are five days, dry ones included: $15 ÷ 5 = 3$ millimetres.
 
    ```keys E02 entry=alg
-   0 + 4.5 + 0 + 3 + 5 ENTER ÷ 5 ENTER
+   0 + 4.5 + 0 + 3 + 7.5 ENTER ÷ 5 ENTER
    ```
 
    ```keys E02 entry=rpn
-   0 ENTER 4.5 + 0 + 3 + 5 + 5 ÷
+   0 ENTER 4.5 + 0 + 3 + 7.5 + 5 ÷
    ```
 
-   The screen shows <disp v="E02">2.5000</disp>.
+   The screen shows <disp v="E02">3.0000</disp>.
 
 3. All four add to $4 × 8 = 32$. The three known ones add to $5 + 10 + 6 = 21$, so the fourth is $32 − 21 = 11$.
 
@@ -227,8 +226,8 @@ slip: MN1M1A | divided again | The mean is already the total divided by 5. Multi
 ```
 
 ```item MN1M2
-prompt: 6 kilograms of pears cost 9 coins. How many coins is that per kilogram?
-operands: 6, 9
+prompt: 9 coins buy 6 kilograms of pears. How many coins is that per kilogram?
+operands: 9, 6
 topics: unit-rate
 answer: type
 calculator: no
@@ -256,6 +255,15 @@ slip: MN1M4A | rounded toward zero | The size, 3.45, is halfway between 3.4 and 
 
 Questions on the whole unit.
 
+```item CPP6C
+prompt: 32 coins buy 20 kilograms of flour. How many coins is that per kilogram?
+operands: 32, 20
+topics: unit-rate
+answer: type
+calculator: no
+slip: CPP6C1 | kilograms per coin | That is how many kilograms one coin buys. Coins per kilogram is the coins divided by the kilograms: $32 ÷ 20$.
+```
+
 ```item CPP6A
 prompt: Write 0.24 as a fraction in simplest form. What is its bottom number?
 topics: decimal-to-fraction
@@ -263,25 +271,6 @@ answer: type
 calculator: no
 slip: CPP6A1 | not simplified | 0.24 is $\frac{24}{100}$, and 24 and 100 share a 4: divide both by it.
 slip: CPP6A2 | halved once only | $\frac{12}{50}$ still shares a 2: divide both by 2 again.
-```
-
-```item CPP6B
-prompt: Round 3.0849 to two decimal places.
-topics: round-once
-answer: type
-calculator: no
-working: none
-slip: CPP6B1 | rounded twice | Look only at the digit after the 8, a 4: it rounds down. Going through 3.085 rounds up a number that is below halfway.
-slip: CPP6B2 | rounded to one place | That is one decimal place. Two places keep the 8 as well.
-```
-
-```item CPP6C
-prompt: 20 kilograms of flour cost 32 coins. How many coins is that per kilogram?
-operands: 20, 32
-topics: unit-rate
-answer: type
-calculator: no
-slip: CPP6C1 | kilograms per coin | That is how many kilograms one coin buys. Coins per kilogram is the coins divided by the kilograms: $32 ÷ 20$.
 ```
 
 ```item CPP6D
@@ -292,4 +281,14 @@ answer: type
 calculator: no
 slip: CPP6D1 | the 0 left out | The day with 0 is one of the four days: divide the sum by 4.
 slip: CPP6D2 | only the last number divided | Finish the sum first, then divide all of it by 4.
+```
+
+```item CPP6B
+prompt: Round 3.0849 to two decimal places.
+topics: round-once
+answer: type
+calculator: no
+working: none
+slip: CPP6B1 | rounded twice | Look only at the digit after the 8, a 4: it rounds down. Going through 3.085 rounds up a number that is below halfway.
+slip: CPP6B2 | rounded to one place | That is one decimal place. Two places keep the 8 as well.
 ```

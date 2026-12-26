@@ -30,7 +30,7 @@ slip: DC1F1A | the digit, not what it is worth | The 2 sits in the hundreds plac
 ```
 
 ```item DC1F2
-prompt: Put $\frac{14}{20}$ in simplest form. What is its bottom?
+prompt: Put $\frac{14}{20}$ in simplest form. What is its bottom number?
 topics: simplest-form
 answer: type
 calculator: no
@@ -61,8 +61,8 @@ To compare two positive decimals, line up their points and go place by place, fr
 So 2.4 is more, whatever comes after.
 
 Here is another way to see it. 4 tenths are 40 hundredths, so 2.4 is also 2.40: a 0 at the end of a decimal doesn't
-change it. Now both are in hundredths, and 40 of them is more than 35. How much more? Take away column by column, with
-the points lined up: $2.40 − 2.35 = 0.05$. The check:
+change it. Now both are in hundredths, and 40 of them is more than 35. How much more? 40 hundredths take
+away 35 hundredths are 5 hundredths: $2.40 − 2.35 = 0.05$. The check:
 
 ```keys A01 entry=alg
 2.4 − 2.35 ENTER
@@ -92,7 +92,7 @@ slip: DC1T1A | the longer decimal taken as the larger | Compare the tenths first
 
 ## Adding, and multiplying by a whole number
 
-Adding also goes column by column with the points lined up, tenths under tenths. The two bags together weigh
+Adding goes column by column with the points lined up, tenths under tenths, and so does taking away. The two bags together weigh
 $2.35 + 2.40 = 4.75$ kilograms:
 
 ```keys B01 entry=alg

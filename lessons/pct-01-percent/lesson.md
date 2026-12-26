@@ -47,7 +47,7 @@ BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 2
 
 ## Three names for one number
 
-35% is 35 per hundred: $\frac{35}{100}$. As a decimal that is 35 hundredths, 0.35. As a fraction in simplest form it is $\frac{7}{20}$,
+35% is 35 per hundred: $\frac{35}{100}$. As a decimal that is 35 hundredths, 0.35. (The number before the % can have a decimal part too: 0.125 is 12.5 hundredths, 12.5%.) As a fraction in simplest form it is $\frac{7}{20}$,
 since 5 divides both 35 and 100. To check, divide with fraction display on:
 
 ```keys A01 entry=alg

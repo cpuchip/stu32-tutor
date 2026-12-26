@@ -5,7 +5,7 @@ modes: STU
 modes_reason: it uses ALG, which lets you type a calculation the way it is written, and only STU mode has ALG
 # record, algebraic entry is STU mode's alone (firmware 029), and RPN is offered in STU mode too
 entries: alg rpn
-requires: calc-setup calc-shift-keys calc-soft-keys calc-first-calculation variable algebraic-expression evaluating equation undoing check-by-putting-back expand-letter letter-both-sides letter-and-numbers which-side open-brackets minus-bracket clear-fractions
+requires: calc-setup calc-shift-keys calc-soft-keys calc-first-calculation variable algebraic-expression evaluating equation undoing check-by-putting-back expand-letter letter-both-sides letter-and-numbers which-side open-brackets minus-bracket clear-fractions percent-of
 status: draft prose (accuracy: lessons/ACCEPTED; not yet read by Michael; Thornwick and its names are stand-ins, lore/WORLD.md)
 setup: BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4
 display: FIX 4
@@ -30,11 +30,11 @@ slip: SL4F1A | added before multiplying | $5n$ means 5 times $n$: $5 × 3$ first
 ```
 
 ```item SL4F2
-prompt: Solve $5x + 4 = 2x + 25$.
+prompt: Solve $5x + 4 = 2x + 28$.
 topics: letter-and-numbers
 answer: type
 calculator: no
-slip: SL4F2A | stopped one step early | $3x$ is 21. Divide both sides by 3.
+slip: SL4F2A | stopped one step early | $3x$ is 24. Divide both sides by 3.
 ```
 
 ## Before you start
@@ -167,7 +167,7 @@ slip: SL4T3A | the years added to the son's age left out | The son grows older t
 slip: SL4T3B | the father's age, not the years | 54 is how old the father is then. The question asks in how many years that is.
 ```
 
-The calculator can solve an equation too. The lesson eq-01 shows how. It is written for RPN. In ALG its keys just show the message RPN ONLY. And in either one, no key writes the equation for you.
+The calculator can solve an equation too. The lesson eq-01, in the algebra course, shows how. It is written for RPN. In ALG its keys just show the message RPN ONLY. And in either one, no key writes the equation for you.
 
 ## Exercises
 
@@ -268,6 +268,15 @@ calculator: no
 slip: SL4M2A | the 6 on the right not multiplied | 6 multiplies both sides: $2x + x = 36$.
 ```
 
+```item SL4M5
+prompt: 28 is 40% of a number. What is the number?
+operands: 28, 40
+topics: percent-of
+answer: type
+calculator: no
+slip: SL4M5A | 40% of 28 | The number is not 28. Call it $x$: $0.4x = 28$.
+```
+
 ```item SL4M3
 prompt: Solve $8 − 2(x − 5) = 4$.
 topics: minus-bracket
@@ -288,22 +297,6 @@ slip: SL4M4A | the 8 taken away again | The 8 is taken away on the right. Add 8 
 
 Questions on the whole unit.
 
-```item CPP9A
-prompt: Solve $9x − 5 = 4x + 20$.
-topics: letter-and-numbers
-answer: type
-calculator: no
-slip: CPP9A1 | the 5 taken away | The 5 is taken away on the left. Add 5 to both sides: $20 + 5$.
-```
-
-```item CPP9B
-prompt: Solve $12 − 3(x − 1) = 6$.
-topics: minus-bracket
-answer: type
-calculator: no
-slip: CPP9B1 | the sign not changed | $−3 × (−1)$ is 3, and it is added: $12 − 3x + 3 = 6$.
-```
-
 ```item CPP9C
 prompt: Solve $\frac{x}{3} + \frac{x}{5} = 16$.
 operands: 3, 5, 16
@@ -313,6 +306,14 @@ calculator: no
 slip: CPP9C1 | the 16 not multiplied | 15 multiplies both sides: $5x + 3x = 240$.
 ```
 
+```item CPP9A
+prompt: Solve $9x − 5 = 4x + 20$.
+topics: letter-and-numbers
+answer: type
+calculator: no
+slip: CPP9A1 | the 5 taken away | The 5 is taken away on the left. Add 5 to both sides: $20 + 5$.
+```
+
 ```item CPP9D
 prompt: Multiply a number by 3 and add 10. You get the same as when you multiply it by 5 and add 2. What is the number?
 operands: 3, 10, 5, 2
@@ -320,4 +321,12 @@ topics: words-to-equation
 answer: type
 calculator: no
 slip: CPP9D1 | the 2 added | $3n + 10 = 5n + 2$. Take $3n$ and 2 from both sides: $10 − 2$.
+```
+
+```item CPP9B
+prompt: Solve $20 − 3(x + 2) = 5$.
+topics: minus-bracket
+answer: type
+calculator: no
+slip: CPP9B1 | the 6 added | $−3 × 2$ is −6, so the 6 is taken away: $20 − 3x − 6 = 5$.
 ```
