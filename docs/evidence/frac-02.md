@@ -20,3 +20,8 @@ in the method; "4 pieces of what size?"; four quarters make a whole.
 
 make check at be3617e, both entries, the student run in order. Controls (4): the slip quoted as the
 answer; + typed for ÷; RPN taking away in the wrong order; the mixed number misquoted. All red.
+
+## No decimals by hand before unit 6 (2026-12-26)
+
+Found by a read of units 6 to 10 in one go: decimals are taught in unit 6. FR2M1 and FR2M3 asked for a sum and a difference as decimals; they are FR2M5 and FR2M6 now and ask for the top in simplest form. New IDs,
+because a question that changes takes a new one.

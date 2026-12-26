@@ -23,12 +23,13 @@ can help to picture dividing.
 
 ## From before
 
-```item FR3F1
-prompt: Write $\frac{3}{8}$ as a decimal.
+```item FR3F4
+prompt: Write $14 ÷ 8$ as a fraction in simplest form. What is its top number?
 topics: fraction-is-division
 answer: type
 calculator: no
-slip: FR3F1A | wrote the digits, not the division | $\frac{3}{8}$ is $3 ÷ 8$.
+slip: FR3F4A | not simplified | $\frac{14}{8}$: 2 divides both 14 and 8.
+slip: FR3F4B | turned round | The number you divide goes on top: $\frac{14}{8}$.
 ```
 
 ```item FR3F2
@@ -183,12 +184,13 @@ By hand first, then check.
 
 ## Mixed review
 
-```item FR3M1
-prompt: Work out $\frac{3}{4} × \frac{2}{3}$, as a decimal.
+```item FR3M5
+prompt: Work out $\frac{3}{4} × \frac{2}{3}$, in simplest form. What is its bottom number?
 topics: multiply-fractions
 answer: type
 calculator: no
-slip: FR3M1A | multiplied crosswise | Multiply straight across: tops times tops and bottoms times bottoms: $\frac{6}{12}$, which is $\frac{1}{2}$.
+slip: FR3M5A | multiplied crosswise | Multiply straight across: tops times tops and bottoms times bottoms: $\frac{6}{12}$, which is $\frac{1}{2}$.
+slip: FR3M5B | not simplified | $\frac{6}{12}$: 6 divides both the top and the bottom.
 ```
 
 ```item FR3M2
@@ -207,12 +209,12 @@ calculator: no
 slip: FR3M3A | multiplied by 1/4 | Dividing by $\frac{1}{4}$ asks how many quarters fit: 4 in each whole, so $3 × 4$.
 ```
 
-```item FR3M4
-prompt: A bar is cut into 8 equal pieces and 3 are eaten. What fraction is left, as a decimal?
+```item FR3M6
+prompt: A bar is cut into 8 equal pieces and 3 are eaten. What fraction of the bar is left? Type its top number.
 topics: fraction-parts
 answer: type
 calculator: no
-slip: FR3M4A | the part eaten, not the part left | $8 − 3$ is 5 pieces left: $\frac{5}{8}$.
+slip: FR3M6A | the part eaten, not the part left | $8 − 3$ is 5 pieces left: $\frac{5}{8}$.
 ```
 
 ## Checkpoint

@@ -20,3 +20,8 @@ picture dividing; 28/8's division shown; brackets "also called parentheses".
 
 make check at be3617e, both entries, the student run in order. Controls (4): the brackets left out;
 the product misquoted; RPN multiplying where it should divide; the bracket's line misquoted. All red.
+
+## No decimals by hand before unit 6 (2026-12-26)
+
+Found by a read of units 6 to 10 in one go: decimals are taught in unit 6. FR3F1, FR3M1 and FR3M4 asked for decimals; they are FR3F4, FR3M5 and FR3M6 now and ask for a top or a bottom number. New IDs,
+because a question that changes takes a new one.
