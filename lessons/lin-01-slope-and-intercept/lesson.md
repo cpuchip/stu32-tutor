@@ -116,7 +116,8 @@ ramp's, $5 ÷ 15$. Ramp A's is $3 ÷ 12$, a quarter, which is why a ramp as stee
 
 A line has a slope too. For $y = mx + b$, $m$ is the slope: how far the line rises for each step of 1 to the right.
 $b$, the intercept, is the value of $y$ at $x = 0$, where the line crosses the vertical axis. $f(x) = 2x + 3$ from fn-01
-is one, with slope 2 and intercept 3.
+is one, with slope 2 and intercept 3. (If you come from the Pre-algebra course: there
+the slope was called the step, and the intercept the start.)
 
 ## The slope from two points
 
