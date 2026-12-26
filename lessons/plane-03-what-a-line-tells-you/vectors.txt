@@ -81,6 +81,12 @@ PN3M2W@alg | its working | MODE33 FIX4 7 CHS * 7 CHS ENTER | N=49 %LINE=-7×-7
 PN3M2W@rpn | its working | MODE33 FIX4 7 CHS ENTER 7 CHS * | X=49
 PN3M2A@alg | slip: the sign kept | MODE33 FIX4 49 CHS ENTER | N=-49 %LINE=-49
 PN3M2A@rpn | slip: the sign kept | MODE33 FIX4 49 CHS | X=-49
+PN3M6@alg | mixed review: the mean of 8, 7, 0 and 9, typed | MODE33 FIX4 6 ENTER | N=6 %LINE=6
+PN3M6@rpn | mixed review: the mean of 8, 7, 0 and 9, typed | MODE33 FIX4 6 ENTER | X=6
+PN3M6W@alg | its working | MODE33 FIX4 () 8 + 7 + 0 + 9 > / 4 ENTER | N=6 %LINE=(8+7+0+9)÷4
+PN3M6W@rpn | its working | MODE33 FIX4 8 ENTER 7 + 0 + 9 + 4 / | X=6
+PN3M6A@alg | slip: divided by 3 | MODE33 FIX4 8 ENTER | N=8 %LINE=8
+PN3M6A@rpn | slip: divided by 3 | MODE33 FIX4 8 ENTER | X=8
 PN3M3@alg | mixed review: 6x + 2 and 2x + 14, typed | MODE33 FIX4 3 ENTER | N=3 %LINE=3
 PN3M3@rpn | mixed review: 6x + 2 and 2x + 14, typed | MODE33 FIX4 3 ENTER | X=3
 PN3M3W@alg | its working | MODE33 FIX4 () 14 - 2 > / 4 ENTER | N=3 %LINE=(14-2)÷4
@@ -97,6 +103,8 @@ PN3M4@alg | mixed review: the step of 7x + 3, typed | MODE33 FIX4 7 ENTER | N=7 
 PN3M4@rpn | mixed review: the step of 7x + 3, typed | MODE33 FIX4 7 ENTER | X=7
 PN3M4A@alg | slip: the start | MODE33 FIX4 3 ENTER | N=3 %LINE=3
 PN3M4A@rpn | slip: the start | MODE33 FIX4 3 ENTER | X=3
+PN3M4B@alg | slip: the y at 1 | MODE33 FIX4 10 ENTER | N=10 %LINE=10
+PN3M4B@rpn | slip: the y at 1 | MODE33 FIX4 10 ENTER | X=10
 CPP10A@alg | checkpoint: from (-3, 4) to (5, 4), typed | MODE33 FIX4 8 ENTER | N=8 %LINE=8
 CPP10A@rpn | checkpoint: from (-3, 4) to (5, 4), typed | MODE33 FIX4 8 ENTER | X=8
 CPP10AW@alg | its working | MODE33 FIX4 5 - 3 CHS ENTER | N=8 %LINE=5--3

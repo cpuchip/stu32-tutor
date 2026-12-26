@@ -29,6 +29,8 @@ PN1T1W@alg | its working | MODE33 FIX4 3 - 6 CHS ENTER | N=9 %LINE=3--6
 PN1T1W@rpn | its working | MODE33 FIX4 3 ENTER 6 CHS - | X=9
 PN1T1A@alg | slip: 6 - 3 | MODE33 FIX4 3 ENTER | N=3 %LINE=3
 PN1T1A@rpn | slip: 6 - 3 | MODE33 FIX4 3 ENTER | X=3
+PN1T1B@alg | slip: -6 - 3 | MODE33 FIX4 9 CHS ENTER | N=-9 %LINE=-9
+PN1T1B@rpn | slip: -6 - 3 | MODE33 FIX4 9 CHS | X=-9
 PN1T2@alg | twin of A02: from (1, -4) to (1, 6), typed | MODE33 FIX4 10 ENTER | N=10 %LINE=10
 PN1T2@rpn | twin of A02: from (1, -4) to (1, 6), typed | MODE33 FIX4 10 ENTER | X=10
 PN1T2W@alg | its working | MODE33 FIX4 6 - 4 CHS ENTER | N=10 %LINE=6--4

@@ -5,7 +5,7 @@ modes: STU
 modes_reason: it uses ALG, which lets you type a calculation the way it is written, and only STU mode has ALG
 # record, algebraic entry is STU mode's alone (firmware 029), and RPN is offered in STU mode too
 entries: alg rpn
-requires: calc-setup calc-shift-keys calc-soft-keys calc-first-calculation evaluating unit-rate letter-both-sides letter-and-numbers no-solution words-to-equation coordinates on-an-axis grid-distance rule-table points-make-line on-the-line not-straight
+requires: calc-setup calc-shift-keys calc-soft-keys calc-first-calculation evaluating unit-rate mean-zero letter-both-sides letter-and-numbers no-solution words-to-equation coordinates on-an-axis grid-distance rule-table points-make-line on-the-line not-straight
 status: draft prose (accuracy: lessons/ACCEPTED; not yet read by Michael; Thornwick and its names are stand-ins, lore/WORLD.md)
 setup: BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4
 display: FIX 4
@@ -105,7 +105,7 @@ ystep: 2
 points: A 0 5, B 1 8
 labels: pairs
 lines: 3 5
-names: line
+names: rule
 drag: off
 ```
 
@@ -138,7 +138,7 @@ slip: PN3T2A | 9 taken as the step | From $x = 0$ to $x = 1$ the line goes from 
 
 ## A line that goes down
 
-A barrel holds 60 litres, and 4 litres run out each hour. After $x$ hours it holds $y = 60 − 4x$ litres. The start is 60, and each step goes 4 down.
+A barrel holds 60 litres, and 4 litres run out each hour. After $x$ hours it holds $y = 60 − 4x$ litres. The start is 60. Here $y$ goes down when $x$ grows by 1, so each step is 4 down.
 
 ```widget W03 grid
 across: hours
@@ -291,7 +291,7 @@ meet: hidden
 drag: off
 ```
 
-That is what "no solution" looks like (sol-02). And two rules with the same start and the same step draw one line twice. Every point of it is on both, so every number is a solution.
+That is what "no solution" looks like (sol-02). And two rules with the same start and the same step draw one line twice. Every point of it is on both. Set two such rules equal, and every number is a solution.
 
 The algebra course goes on from here: lin-01 gives the step and the start their usual names.
 
@@ -306,7 +306,7 @@ By hand first, then check.
 
 ## Answers
 
-1. It starts at 2, and its step is 6.
+1. It starts at 2, at the point $(0, 2)$, and its step is 6. At $x = 4$, $y$ is 26.
 
    ```keys E01 entry=alg
    6 × 4 + 2 ENTER
@@ -318,7 +318,7 @@ By hand first, then check.
 
    The screen shows <disp v="E01">26.0000</disp>.
 
-2. The start is 7 and the step is $11 − 7$, which is 4: $y = 4x + 7$.
+2. The start is 7 and the step is $11 − 7$, which is 4: $y = 4x + 7$. At $x = 3$, $y$ is 19.
 
    ```keys E02 entry=alg
    4 × 3 + 7 ENTER
@@ -384,6 +384,14 @@ calculator: no
 slip: PN3M2A | the minus sign kept | $−7 × (−7)$ is a negative times a negative, so it is positive.
 ```
 
+```item PN3M6
+prompt: A bakery sells 8, 7, 0 and 9 cakes on four days. What is the mean?
+topics: mean-zero
+answer: type
+calculator: no
+slip: PN3M6A | the 0 left out | The day with 0 is one of the four days. Divide the sum by 4.
+```
+
 ```item PN3M3
 prompt: The lines $y = 6x + 2$ and $y = 2x + 14$ meet. At which $x$?
 operands: 6, 2, 2, 14
@@ -409,7 +417,8 @@ topics: start-and-step
 answer: type
 calculator: no
 working: none
-slip: PN3M4A | the start given | 3 is where the line starts, at $x = 0$. The step is the number before the $x$.
+slip: PN3M4A | the start given | 3 is where the line starts, at $x = 0$. The step is how much $y$ grows when $x$ grows by 1.
+slip: PN3M4B | the $y$ at 1 given | 10 is where the line is at $x = 1$. How far did it come from 3?
 ```
 
 ## Checkpoint

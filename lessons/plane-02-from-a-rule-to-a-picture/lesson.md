@@ -5,7 +5,7 @@ modes: STU
 modes_reason: it uses ALG, which lets you type a calculation the way it is written, and only STU mode has ALG
 # record, algebraic entry is STU mode's alone (firmware 029), and RPN is offered in STU mode too
 entries: alg rpn
-requires: calc-setup calc-shift-keys calc-soft-keys calc-first-calculation variable evaluating store-letter sign-rules squaring open-brackets coordinates four-parts on-an-axis grid-distance
+requires: calc-setup calc-shift-keys calc-soft-keys calc-first-calculation variable evaluating store-letter sign-rules squaring open-brackets percent-of coordinates four-parts on-an-axis grid-distance
 status: draft prose (accuracy: lessons/ACCEPTED; not yet read by Michael)
 setup: BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4
 display: FIX 4
@@ -13,7 +13,7 @@ display: FIX 4
 
 # From a rule to a picture
 
-The rule $y = 2x + 1$ gives you a $y$ for every $x$ you can think of. Nobody can write all of those pairs down. But you can see them all at once, in one picture, and this lesson draws it.
+The rule $y = 2x + 1$ gives you a $y$ for every $x$ you can think of. Nobody can write all of those pairs down. But one picture can show how they all lie, and this lesson draws it.
 
 ## From before
 
@@ -42,7 +42,7 @@ BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4
 
 ## A table
 
-The rule says: take $x$, double it, and add 1. Try it for the whole numbers from −2 to 2. For −2, $2 × (−2)$ is −4, and −4 + 1 is −3.
+The rule says: take $x$, double it, and add 1. Try it for the integers from −2 to 2. For −2, $2 × (−2)$ is −4, and −4 + 1 is −3.
 
 On the calculator, store the −2 under X first:<entry e="rpn"> (This X is the letter you store under, not the level X of the stack.)</entry>
 
@@ -98,7 +98,7 @@ slip: PN2T1A | the minus sign lost | $4 × (−2)$ is −8. Then add 7.
 
 ## Every pair is a point
 
-Read the table downwards. Each $x$ and its $y$ make a pair, and a pair is a point: $(−2, −3)$, $(−1, −1)$, $(0, 1)$, $(1, 3)$ and $(2, 5)$.
+Read the table downwards. Each $x$ and its $y$ make a pair, and a pair is a point. $x$ is the first number, how far across, and $y$ is the second, how far up: $(−2, −3)$, $(−1, −1)$, $(0, 1)$, $(1, 3)$ and $(2, 5)$.
 
 ```widget W01 grid
 across: x
@@ -179,13 +179,13 @@ slip: PN2T2A | the minus sign lost | $5 × (−3)$ is −15. Then add 2.
 
 ## A rule that gives no straight line
 
-Not every rule gives a straight line. Take $y = x × x$, a number times itself (root-01), for $x$ from −3 to 3. Start with −3. A negative times a negative is positive:
+Not every rule gives a straight line. Take $y = x × x$, which you can also write $y = x^{2}$ (root-01), for $x$ from −3 to 3. Start with −3, and store it:
 
 ```keys D01
 3 +/− STO X
 ```
 
-The screen shows <disp v="D01">-3.0000</disp>. Carrying on:
+The screen shows <disp v="D01">-3.0000</disp>. Carrying on, −3 times −3. A negative times a negative is positive:
 
 ```keys D02 entry=alg after=D01
 RCL X × RCL X ENTER
@@ -215,7 +215,7 @@ labels: dots
 drag: off
 ```
 
-From 0 to 1 the points go up by 1, from 1 to 2 by 3, and from 2 to 3 by 5. It goes up by more each time, so the points lie on a curve. Don't join them with a ruler. Halfway between 2 and 3, a ruler would give 6.5, halfway between 4 and 9. The rule gives:
+From 0 to 1 the points go up by 1, from 1 to 2 by 3, and from 2 to 3 by 5. To the left of 0, they come down in the same way. So the points don't lie on a straight line, but on a line that bends, a **curve**. Don't join them with a ruler. Halfway between 2 and 3, a ruler would give 6.5, halfway between 4 and 9. The rule gives:
 
 ```keys D03 entry=alg
 2.5 × 2.5 ENTER
@@ -243,10 +243,10 @@ The calculator can also make such a table and draw such a picture, with TABLE an
 
 By hand first, then check.
 
-1. Make a table for $y = 3x − 4$, with $x$ from −1 to 3. Then draw a grid and mark the five points on it.
-2. Is $(7, 17)$ on the line of exercise 1? Is $(−2, −2)$?
+1. Make a table for $y = 3x − 4$, with $x$ from −1 to 3. Then draw a grid and mark the five points on it. Going up, it needs −8 to 6.
+2. Is $(7, 17)$ on the line of exercise 1? Is $(−2, −2)$ on it?
 3. Make a table for $y = 10 − 2x$, with $x$ from 0 to 3. Going to the right, does this line go up or down?
-4. A rule is $y = x × x − 1$. Find $y$ for −2, 0 and 2. Could these three points lie on a straight line?
+4. A rule is $y = x × x − 1$. Find $y$ when $x$ is −2, 0 and 2. Could these three points lie on a straight line?
 
 ## Answers
 
@@ -328,6 +328,14 @@ topics: grid-distance
 answer: type
 calculator: no
 slip: PN2M2A | the minus sign left out | 5 is above 0 and −4 is below it. Take the smaller number from the larger: $5 − (−4)$.
+```
+
+```item PN2M5
+prompt: Work out 35% of 80.
+topics: percent-of
+answer: type
+calculator: no
+slip: PN2M5A | 35% written as 3.5 | 35% is 35 hundredths: 0.35. A part under 100% is less than the 80 itself.
 ```
 
 ```item PN2M3

@@ -44,9 +44,9 @@ BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4
 
 ## Two number lines that cross
 
-You know the number line: positive numbers to the right of 0, and negative numbers to the left (neg-01). Now lay a second number line across it, upright, so that the two cross at 0. On the upright one, positive numbers go up and negative numbers go down.
+You know the number line: positive numbers to the right of 0, and negative numbers to the left (neg-01). Now draw a second number line, upright, through the 0 of the first. On the upright one, positive numbers go up and negative numbers go down.
 
-The line that runs across is the **x axis**. The upright one is the **y axis**. The point where they cross is the **origin**. On the map, that is the market cross.
+The line that runs across is the **x axis**. The upright one is the **y axis**. The point where they cross is the **origin**. On the map, that is the market cross. Lines through the other whole numbers, across and up, make a **grid**, like the lines on the map.
 
 Every place now has two numbers. The first says how far across, and the second says how far up. They are written in brackets: $(3, 2)$ is 3 to the right and 2 up. The two numbers are the **coordinates** of the point.
 
@@ -69,7 +69,7 @@ shows: point | (3, 2)
 
 ## The order matters
 
-Move the point to $(2, 3)$. That is 2 to the right and 3 up, and it is not the same place as $(3, 2)$. So the order is fixed for everybody: across first, then up. On a map with a door to find, that matters.
+Move the point to $(2, 3)$. That is 2 to the right and 3 up, and it is not the same place as $(3, 2)$. So the order is fixed for everybody: across first, then up.
 
 ## To the left, and down
 
@@ -134,6 +134,7 @@ topics: grid-distance
 answer: type
 calculator: no
 slip: PN1T1A | the minus sign left out | −6 is on the other side of 0. Take the smaller number from the larger: $3 − (−6)$.
+slip: PN1T1B | the larger taken from the smaller | A distance is never below zero. Take the smaller number from the larger: $3 − (−6)$.
 ```
 
 It works the same way up and down. $(5, −3)$ and $(5, 4)$ are both 5 across, so now the second numbers count: $4 − (−3)$.
@@ -173,7 +174,7 @@ By hand first, then check.
 1. You start at the origin and go 5 to the left and 2 up. At which point are you?
 2. On which axis is $(0, −6)$?
 3. How far is it from $(−7, −1)$ to $(−2, −1)$?
-4. Three corners of a rectangle are $(−3, −2)$, $(4, −2)$ and $(4, 3)$. Where is the fourth corner? How long are the sides?
+4. Three corners of a rectangle are $(−3, −2)$, $(4, −2)$ and $(4, 3)$. Draw them first. Where is the fourth corner? How long are the sides?
 
 ## Answers
 

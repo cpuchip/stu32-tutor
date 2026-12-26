@@ -70,7 +70,7 @@ ITEMS = {
     "plane-01": [
         *item("PN1F1", "from before: 5 - (-2)", 7, "5 - 2 CHS", "5 ENTER 2 CHS -", ("A", "5 - 2", 3)),
         *item("PN1F2", "from before: 4 to the left of 1", -3, "1 - 4", "1 ENTER 4 -", ("A", "to the right", 5)),
-        *item("PN1T1", "twin of A01: from (-6, 2) to (3, 2)", apart((-6, 2), (3, 2)), "3 - 6 CHS", "3 ENTER 6 CHS -", ("A", "6 - 3", 3)),
+        *item("PN1T1", "twin of A01: from (-6, 2) to (3, 2)", apart((-6, 2), (3, 2)), "3 - 6 CHS", "3 ENTER 6 CHS -", ("A", "6 - 3", 3), ("B", "-6 - 3", -9)),
         *item("PN1T2", "twin of A02: from (1, -4) to (1, 6)", apart((1, -4), (1, 6)), "6 - 4 CHS", "6 ENTER 4 CHS -", ("A", "6 - 4", 2), ("B", "1 - 1", 0)),
         *item("PN1M1", "mixed review: K is (-5, 2)", -5, "", "", ("A", "the second number", 2), ("B", "the sign lost", 5)),
         *item("PN1M2", "mixed review: 4x + 3 = x + 21", meet(4, 3, 1, 21), "() 21 - 3 > / 3", "21 ENTER 3 - 3 /", ("A", "5x = 18", F(18, 5))),
@@ -86,6 +86,7 @@ ITEMS = {
         *item("PN2T3", "twin of D03: x times x at 1.5", F(9, 4), "1.5 * 1.5", "1.5 ENTER 1.5 *", ("A", "doubled", 3)),
         *item("PN2M1", "mixed review: x times x at -6", 36, "6 CHS * 6 CHS", "6 CHS ENTER 6 CHS *", ("A", "the sign kept", -36)),
         *item("PN2M2", "mixed review: from (-2, 5) to (-2, -4)", apart((-2, 5), (-2, -4)), "5 - 4 CHS", "5 ENTER 4 CHS -", ("A", "5 - 4", 1)),
+        *item("PN2M5", "mixed review: 35% of 80", F(35, 100) * 80, "0.35 * 80", "0.35 ENTER 80 *", ("A", "3.5 x 80", F(35, 10) * 80)),
         *item("PN2M3", "mixed review: 7x - 5 at -1", at(7, -5, -1), "7 * 1 CHS - 5", "7 ENTER 1 CHS * 5 -", ("A", "7 - 5", 2)),
         *item("PN2M4", "mixed review: 2(x + 3) = 16", meet(2, 6, 0, 16), "() 16 - 6 > / 2", "16 ENTER 6 - 2 /", ("A", "2x + 3 = 16", meet(2, 3, 0, 16)))],
     "plane-03": [
@@ -99,9 +100,10 @@ ITEMS = {
         *item("PN3T5", "twin of F01: 4x + 3 and 17", meet(4, 3, 0, 17), "() 17 - 3 > / 4", "17 ENTER 3 - 4 /", ("A", "4x = 20", F(20, 4))),
         *item("PN3M1", "mixed review: 12 - 3x at 2", at(9 - 12, 12, 2), "12 - 3 * 2", "12 ENTER 3 ENTER 2 * -", ("A", "12 + 3x", at(3, 12, 2))),
         *item("PN3M2", "mixed review: x times x at -7", 49, "7 CHS * 7 CHS", "7 CHS ENTER 7 CHS *", ("A", "the sign kept", -49)),
+        *item("PN3M6", "mixed review: the mean of 8, 7, 0 and 9", F(8 + 7 + 0 + 9, 4), "() 8 + 7 + 0 + 9 > / 4", "8 ENTER 7 + 0 + 9 + 4 /", ("A", "divided by 3", F(24, 3))),
         *item("PN3M3", "mixed review: 6x + 2 and 2x + 14", meet(6, 2, 2, 14), "() 14 - 2 > / 4", "14 ENTER 2 - 4 /", ("A", "the y there", at(6, 2, 3))),
         *item("PN3M5", "mixed review: from (-8, 3) to (-1, 3)", apart((-8, 3), (-1, 3)), "1 CHS - 8 CHS", "1 CHS ENTER 8 CHS -", ("A", "8 + 1", 9)),
-        *item("PN3M4", "mixed review: the step of 7x + 3", at(7, 3, 1) - at(7, 3, 0), "", "", ("A", "the start", at(7, 3, 0))),
+        *item("PN3M4", "mixed review: the step of 7x + 3", at(7, 3, 1) - at(7, 3, 0), "", "", ("A", "the start", at(7, 3, 0)), ("B", "the y at 1", at(7, 3, 1))),
         *item("CPP10A", "checkpoint: from (-3, 4) to (5, 4)", apart((-3, 4), (5, 4)), "5 - 3 CHS", "5 ENTER 3 CHS -", ("1", "5 - 3", 2)),
         *item("CPP10B", "checkpoint: 3x - 2 at -4", at(3, -2, -4), "3 * 4 CHS - 2", "3 ENTER 4 CHS * 2 -", ("1", "12 - 2", 10)),
         *item("CPP10C", "checkpoint: 7 - 2x at 3", at(5 - 7, 7, 3), "7 - 2 * 3", "7 ENTER 2 ENTER 3 * -", ("1", "7 + 2x", at(2, 7, 3))),

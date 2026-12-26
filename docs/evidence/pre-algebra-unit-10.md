@@ -8,7 +8,7 @@ answer comes from what its slip does. All in exact fractions, never from the key
 
 ## On the calculator
 
-Every key list as printed, and every item's answer, working and slips, pressed in both entries on core bd64ad8: 278 lists. Three planted
+Every key list as printed, and every item's answer, working and slips, pressed in both entries on core bd64ad8: 294 lists. Three planted
 faults were each reported.
 
 ## The figures
@@ -23,9 +23,14 @@ the grid lines); "steps" used for paces on the map and for spaces of the grid; t
 a subtraction said to work in either order; and a hint that blamed the wrong slip where a rounded answer gives the same number.
 Ten unclear sentences changed. Added: a question on the order of the two numbers in plane-01's review and in the checkpoint (CPP10E), and
 points to mark by hand in plane-02. Left as they are: two distances between points on one side of 0, where dropping both minus signs
-happens to give the right answer (PN1M4, PN3M5); three other questions catch that slip.
+happens to give the right answer (PN1M4, PN3M5, and exercise 3 of plane-01); four other questions catch that slip.
 
-The changes made after that read have had no second reader.
+## Second read (2026-12-26)
+
+A second reader worked every value again and found none wrong. Four sentences repaired: a colon that promised a positive number and led to
+−3.0000; "you can see them all at once", where the picture shows a part; "it goes up by more each time", true only to the right of 0; and
+"the step is the number before the x", which x + 10 doesn't have. Added: what a grid and a curve are, that x is the first number of the pair,
+and two slips (a distance below zero, and the y at x = 1 given as the step).
 
 ## Choices
 

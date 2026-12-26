@@ -71,6 +71,12 @@ PN2M2W@alg | its working | MODE33 FIX4 5 - 4 CHS ENTER | N=9 %LINE=5--4
 PN2M2W@rpn | its working | MODE33 FIX4 5 ENTER 4 CHS - | X=9
 PN2M2A@alg | slip: 5 - 4 | MODE33 FIX4 1 ENTER | N=1 %LINE=1
 PN2M2A@rpn | slip: 5 - 4 | MODE33 FIX4 1 ENTER | X=1
+PN2M5@alg | mixed review: 35% of 80, typed | MODE33 FIX4 28 ENTER | N=28 %LINE=28
+PN2M5@rpn | mixed review: 35% of 80, typed | MODE33 FIX4 28 ENTER | X=28
+PN2M5W@alg | its working | MODE33 FIX4 0.35 * 80 ENTER | N=28 %LINE=0.35×80
+PN2M5W@rpn | its working | MODE33 FIX4 0.35 ENTER 80 * | X=28
+PN2M5A@alg | slip: 3.5 x 80 | MODE33 FIX4 280 ENTER | N=280 %LINE=280
+PN2M5A@rpn | slip: 3.5 x 80 | MODE33 FIX4 280 ENTER | X=280
 PN2M3@alg | mixed review: 7x - 5 at -1, typed | MODE33 FIX4 12 CHS ENTER | N=-12 %LINE=-12
 PN2M3@rpn | mixed review: 7x - 5 at -1, typed | MODE33 FIX4 12 CHS | X=-12
 PN2M3W@alg | its working | MODE33 FIX4 7 * 1 CHS - 5 ENTER | N=-12 %LINE=7×-1-5
