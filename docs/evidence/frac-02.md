@@ -25,3 +25,5 @@ answer; + typed for ÷; RPN taking away in the wrong order; the mixed number mis
 
 Found by a read of units 6 to 10 in one go: decimals are taught in unit 6. FR2M1 and FR2M3 asked for a sum and a difference as decimals; they are FR2M5 and FR2M6 now and ask for the top in simplest form. New IDs,
 because a question that changes takes a new one.
+A learner who had finished the lesson keeps it: each new question names the old one in a `was:` line, and a right answer to the old one
+still counts. The new question shows no tick until it is answered. An old question left open or wrong leaves the lesson open.

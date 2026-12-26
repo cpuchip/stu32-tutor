@@ -109,14 +109,15 @@ because: Each half of the first pie holds two of its quarters, so two quarters c
 ```
 
 ```item Q2T3
-prompt: Write $4 ÷ 5$ as a fraction with a bottom number of 10. What is its top number?
-operands: 4, 5, 10
+prompt: Write $10 ÷ 15$ as a fraction in simplest form. What is its top number?
+operands: 10, 15
 twin: Q02
 topics: fraction-is-division
 answer: type
 calculator: no
-slip: Q2T3A | the top left as it was | $4 ÷ 5$ is $\frac{4}{5}$. The bottom goes from 5 to 10, times 2, so multiply the top by 2 as well.
-slip: Q2T3B | the same number added | From 5 to 10 is 5 more, but adding 5 to the top as well changes the fraction. Multiply both by 2.
+was: Q2T1
+slip: Q2T3A | not simplified | $\frac{10}{15}$: 5 divides both 10 and 15.
+slip: Q2T3B | turned round | The number you divide goes on top: $\frac{10}{15}$.
 ```
 
 ## Checking your hand work

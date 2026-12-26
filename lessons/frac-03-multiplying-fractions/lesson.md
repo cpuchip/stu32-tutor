@@ -28,6 +28,7 @@ prompt: Write $14 ÷ 8$ as a fraction in simplest form. What is its top number?
 topics: fraction-is-division
 answer: type
 calculator: no
+was: FR3F1
 slip: FR3F4A | not simplified | $\frac{14}{8}$: 2 divides both 14 and 8.
 slip: FR3F4B | turned round | The number you divide goes on top: $\frac{14}{8}$.
 ```
@@ -189,6 +190,7 @@ prompt: Work out $\frac{3}{4} × \frac{2}{3}$, in simplest form. What is its bot
 topics: multiply-fractions
 answer: type
 calculator: no
+was: FR3M1
 slip: FR3M5A | multiplied crosswise | Multiply straight across: tops times tops and bottoms times bottoms: $\frac{6}{12}$, which is $\frac{1}{2}$.
 slip: FR3M5B | not simplified | $\frac{6}{12}$: 6 divides both the top and the bottom.
 ```
@@ -214,6 +216,7 @@ prompt: A bar is cut into 8 equal pieces and 3 are eaten. What fraction of the b
 topics: fraction-parts
 answer: type
 calculator: no
+was: FR3M4
 slip: FR3M6A | the part eaten, not the part left | $8 − 3$ is 5 pieces left: $\frac{5}{8}$.
 ```
 

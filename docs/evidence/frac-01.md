@@ -101,5 +101,7 @@ taught neither earlier in the course nor in a named prerequisite course.
 
 ## No decimals by hand before unit 6 (2026-12-26)
 
-Found by a read of units 6 to 10 in one go: decimals are taught in unit 6. Q2T1 asked for 4/5 as a decimal, by hand; it is Q2T3 now and asks for the top of 4/5 with a bottom of 10. New IDs,
+Found by a read of units 6 to 10 in one go: decimals are taught in unit 6. Q2T1 asked for 4/5 as a decimal, by hand; it is Q2T3 now and asks for the top of 10/15 in simplest form. New IDs,
 because a question that changes takes a new one.
+A learner who had finished the lesson keeps it: each new question names the old one in a `was:` line, and a right answer to the old one
+still counts. The new question shows no tick until it is answered. An old question left open or wrong leaves the lesson open.
