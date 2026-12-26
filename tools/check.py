@@ -108,8 +108,8 @@ def parse_items(view):
             problems.append(f"item {m.group(1)}: working: is none (a count or a concept), or left out")
         elif fields.get("working") == "none" and fields.get("answer") != "type":
             problems.append(f"item {m.group(1)}: working: none is for a typed answer; a worked item's keys are its working")
-        if "was" in fields and not re.fullmatch(r"[A-Z][A-Z0-9]*", fields["was"]):
-            problems.append(f"item {m.group(1)}: was: is the one ID this question replaces: '{fields['was']}'")
+        if "was" in fields and not re.fullmatch(r"[A-Z][A-Z0-9]*( [A-Z][A-Z0-9]*)*", fields["was"]):
+            problems.append(f"item {m.group(1)}: was: is the IDs this question replaces, a space between: '{fields['was']}'")
         if "operands" in fields and declared_operands(fields["operands"]) is None:
             problems.append(f"item {m.group(1)}: operands: is a list of numbers with commas between: "
                             f"'{fields['operands']}'")

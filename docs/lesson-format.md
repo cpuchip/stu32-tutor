@@ -298,10 +298,11 @@ slip: K01B | f(2), not f′(2) | That is the height at 2. Take the derivative fi
   the poly-05-lesson card, 2026-11-01).
 - An item's ID is its own across every lesson and placement file: the browser's review queue keys on
   it, so an item whose question changes takes a new ID.
-- **`was: <ID>`**, one line in an item: the question it replaces. The page counts a lesson as done when every question it
+- **`was: <ID> [<ID> ..]`**, one line in an item: the question it replaces, and the ones that question replaced before
+  it, a space between them (`was: Q2T3 Q2T1`). The page counts a lesson as done when every question it
   asks has been answered, so without the line a new ID opens the lesson again for a learner who had finished it. With
-  it, a right answer to the old question still counts for the lesson and the unit; the new question shows no tick
-  (primer #32890, abacus #32894). The line stays for good. `tools/accepted.py --ids`, part of `make check`, reads every
+  it, a right answer to any of the old questions still counts for the lesson and the unit; the new question shows no tick
+  (primer #32890, abacus #32894, #32901). The line stays for good. `tools/accepted.py --ids`, part of `make check`, reads every
   version named in lessons/ACCEPTED: an ID that went away must be named by a `was:` in its lesson, or stand in
   lessons/RETIRED_ITEMS with the reason.
 
