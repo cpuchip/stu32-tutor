@@ -16,8 +16,8 @@ D02@alg | the missing day: 35 less 27 | MODE33 FIX4 5 * 7 - 27 ENTER | N=8 %LINE
 D02@rpn | the missing day: 35 less 27 | MODE33 FIX4 5 ENTER 7 * 27 - | X=8
 E01@alg | exercise 1: 56 among 4 | MODE33 FIX4 12 + 15 + 9 + 20 ENTER / 4 ENTER | N=14 %LINE=ANS÷4
 E01@rpn | exercise 1: 56 among 4 | MODE33 FIX4 12 ENTER 15 + 9 + 20 + 4 / | X=14
-E02@alg | exercise 2: 12.5 among 5 | MODE33 FIX4 0 + 4.5 + 0 + 3 + 5 ENTER / 5 ENTER | N=2.5 %LINE=ANS÷5
-E02@rpn | exercise 2: 12.5 among 5 | MODE33 FIX4 0 ENTER 4.5 + 0 + 3 + 5 + 5 / | X=2.5
+E02@alg | exercise 2: 4.5 + 3 + 7.5 among 5 | MODE33 FIX4 0 + 4.5 + 0 + 3 + 7.5 ENTER / 5 ENTER | N=3 %LINE=ANS÷5
+E02@rpn | exercise 2: 4.5 + 3 + 7.5 among 5 | MODE33 FIX4 0 ENTER 4.5 + 0 + 3 + 7.5 + 5 / | X=3
 E03@alg | exercise 3: 32 less 21 | MODE33 FIX4 4 * 8 - 21 ENTER | N=11 %LINE=4×8-21
 E03@rpn | exercise 3: 32 less 21 | MODE33 FIX4 4 ENTER 8 * 21 - | X=11
 # Items: each answer typed, its working, and the slips'.

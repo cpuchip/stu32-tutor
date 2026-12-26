@@ -21,6 +21,13 @@ the RPN sentence with two minus keys, where there is one; "a key for each of the
 "grow together" as the test for a proportion, with a bill that grows and doesn't double as the counterexample; multiplying both sides,
 which expr-02 had not said; too few digits for the decimal places; three hints; the way, the pot and the floor said more plainly.
 
+## Read as a learner, and as one course (2026-12-26)
+
+The two readers named in pre-algebra-unit-6.md. Taken here: times 100 shown by counting hundredths; "press C twice", which the next key list then
+asked for again; "size" for a rough check, where whole-01 says estimate; an example for two fractions turned over; the hand working of three answers; "a
+proportion" used for the situation and not the equation; a percent with a decimal part; 120 coins for a cart of flour, far too few at rate-01's
+prices (it is the grinding now); two percent questions the other way round; the checkpoint's questions no longer in the order of the lessons.
+
 ## Choices
 
 num-04 teaches the % and %CHG keys in RPN with 80, 92, 60, 45, 50 and 65; pct-02 uses other numbers, and works with the decimal (120 × 1.05),

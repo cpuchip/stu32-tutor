@@ -81,7 +81,7 @@ slip: PP1T1A | the same amount added to both | From 6 to 15 is 9 more, but addin
 slip: PP1T1B | one ratio turned round | Keep $\frac{4}{6}$ as it stands, and multiply it by 15.
 ```
 
-Put the 7.5 back to check. Both ratios, worked out as decimals, must agree. First
+Now back to the oats. Put the 7.5 cups in to check. Both ratios, worked out as decimals, must agree. First
 today's pot:
 
 ```keys A02 entry=alg
@@ -116,7 +116,7 @@ How far is it really? Write kilometres over centimetres on both sides:
 
 $\frac{x}{7} = \frac{5}{2}$
 
-Multiply both sides by 7: $x = \frac{5}{2} × 7 = 17.5$ kilometres.
+Multiply both sides by 7: $x = \frac{5}{2} × 7$. By hand, $5 × 7 = 35$, and $35 ÷ 2 = 17.5$ kilometres.
 
 ```keys B01 entry=alg
 5 ÷ 2 × 7 ENTER
@@ -131,7 +131,7 @@ them.
 
 ## When the unknown is at the bottom
 
-Solve $\frac{12}{x} = \frac{3}{5}$. If two fractions are equal, and no top is 0, they are still equal when you turn both of them over:
+Solve $\frac{12}{x} = \frac{3}{5}$. If two fractions are equal, and no top is 0, they are still equal when you turn both of them over, the flip you know from dividing fractions. For example, $\frac{2}{4}$ and $\frac{3}{6}$ are both a half, and $\frac{4}{2}$ and $\frac{6}{3}$ are both 2. Here that gives:
 
 $\frac{x}{12} = \frac{5}{3}$
 
@@ -165,13 +165,13 @@ slip: PP1T2A | not turned over | Turn both fractions over first: $\frac{x}{20} =
 
 A proportion works when twice as much of one always goes with twice as much of the other. Before you write one, ask whether that is true.
 
-- Twice the water needs twice the oats. That is a proportion.
-- Twice the distance on the map is twice the real distance. That is one too.
-- Three loaves bake in 40 minutes. Six loaves, side by side in the same oven, also take 40 minutes, not 80. That is not a proportion:
-  the loaves all bake at the same time.
+- Twice the water needs twice the oats. So you can write a proportion.
+- Twice the distance on the map is twice the real distance. You can write one here too.
+- Three loaves bake in 40 minutes. Six loaves, side by side in the same oven, also take 40 minutes, not 80. No proportion
+  fits: the loaves all bake at the same time.
 - A baker asks 3 coins for each pie, and 5 coins for bringing them. 2 pies cost 11 coins, and 4 pies cost 17, not 22. The bill grows with the
-  pies, but it doesn't double, so it is not a proportion.
-- Two people paint a fence in 6 hours. Four people, working just as fast, need less time, not more. That is not a proportion of this kind.
+  pies, but it doesn't double, so no proportion fits.
+- Two people paint a fence in 6 hours. Four people, working just as fast, need less time, not more. No proportion of this kind fits.
 
 The calculator can't tell you which kind you have. It works out whatever you type.
 
@@ -198,7 +198,7 @@ By hand first, then check.
 
    The screen shows <disp v="E01">6.0000</disp>.
 
-2. Coins over kilograms: $\frac{x}{12} = \frac{8}{5}$, so $x = \frac{8}{5} × 12 = 19.2$ coins.
+2. Coins over kilograms: $\frac{x}{12} = \frac{8}{5}$, so $x = \frac{8}{5} × 12$. $8 × 12 = 96$, and $96 ÷ 5 = 19.2$ coins.
 
    ```keys E02 entry=alg
    8 ÷ 5 × 12 ENTER
@@ -210,7 +210,7 @@ By hand first, then check.
 
    The screen shows <disp v="E02">19.2000</disp>.
 
-3. Turn both over: $\frac{x}{18} = \frac{10}{4}$, so $x = \frac{10}{4} × 18 = 45$.
+3. Turn both over: $\frac{x}{18} = \frac{10}{4}$, so $x = \frac{10}{4} × 18$. $10 × 18 = 180$, and $180 ÷ 4 = 45$.
 
    ```keys E03 entry=alg
    10 ÷ 4 × 18 ENTER
@@ -264,7 +264,7 @@ slip: PP1Q1A | a proportion where there is none | The loaves bake at the same ti
 ```
 
 ```item PP1M4
-prompt: What percent of 55 is 22?
+prompt: 22 is what percent of 55?
 operands: 22, 55
 topics: what-percent
 answer: type
@@ -276,14 +276,6 @@ slip: PP1M4A | the whole divided by the part | The number after "of" is the whol
 
 Questions on the whole unit.
 
-```item CPP7A
-prompt: Work out $0.6 × 0.05$.
-topics: multiply-decimals
-answer: type
-calculator: no
-slip: CPP7A1 | one place too few | Tenths times hundredths are thousandths, and there are 30 of them.
-```
-
 ```item CPP7B
 prompt: Work out 6% of 150.
 operands: 6, 150
@@ -291,6 +283,23 @@ topics: percent-of
 answer: type
 calculator: no
 slip: CPP7B1 | read as 60% | 6% is 6 hundredths: 0.06, not 0.6.
+```
+
+```item CPP7D
+prompt: 3 kilograms of apples cost 7.5 coins. What do 8 kilograms cost, at the same price?
+operands: 3, 7.5, 8
+topics: proportion use-a-rate
+answer: type
+calculator: no
+slip: CPP7D1 | the same amount added to both | 5 kilograms more don't cost 5 coins more. Find the price of one kilogram, or write a proportion.
+```
+
+```item CPP7A
+prompt: Work out $0.6 × 0.05$.
+topics: multiply-decimals
+answer: type
+calculator: no
+slip: CPP7A1 | one place too few | Tenths times hundredths are thousandths, and there are 30 of them.
 ```
 
 ```item CPP7C
@@ -301,13 +310,4 @@ answer: type
 calculator: no
 slip: CPP7C1 | compared with the new price | Compare with the number it started from: the fall over 240.
 slip: CPP7C2 | the coins, not the percent | It falls by 90 coins. What percent of 240 is that?
-```
-
-```item CPP7D
-prompt: 3 kilograms of apples cost 7.5 coins. What do 8 kilograms cost, at the same price?
-operands: 3, 7.5, 8
-topics: proportion use-a-rate
-answer: type
-calculator: no
-slip: CPP7D1 | the same amount added to both | 5 kilograms more don't cost 5 coins more. Find the price of one kilogram, or write a proportion.
 ```

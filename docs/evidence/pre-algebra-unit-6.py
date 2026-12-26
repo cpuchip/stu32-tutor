@@ -57,7 +57,7 @@ EXAMPLES = {
     "mean-01": {
         "A01": ("the four days together", F(26)), "A02": ("shared among 4 days", 6 + F(2, 4)), "A03": ("the slip: only the 9 divided", 17 + 2 + F(1, 4)),
         "B01": ("five days, one of them 0", 5 + F(1, 5)), "C01": ("one big day: 46 among 4", 11 + F(2, 4)), "D01": ("the total for 6 days: 65 tenths times 6", F(390, 10)),
-        "D02": ("the missing day: 35 less 27", F(35 - 27)), "E01": ("exercise 1: 56 among 4", F(14)), "E02": ("exercise 2: 12.5 among 5", F(25, 10)),
+        "D02": ("the missing day: 35 less 27", F(35 - 27)), "E01": ("exercise 1: 56 among 4", F(14)), "E02": ("exercise 2: 4.5 + 3 + 7.5 among 5", F(15, 5)),
         "E03": ("exercise 3: 32 less 21", F(32 - 21))},
 }
 # ID: (note, ALG tokens, RPN tokens, the value by hand)

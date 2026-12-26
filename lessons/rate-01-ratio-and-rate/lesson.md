@@ -240,7 +240,8 @@ By hand first, then check.
 
    The screen shows <disp v="E01B">0.75</disp>.
 
-2. Coins per kilogram for the first:
+2. Coins per kilogram for the first: 15 goes into 33 two times, and 3 coins are left. That is 30 tenths, and 15 goes into 30 two
+   times: 2.2.
 
    ```keys E02 entry=alg
    33 ÷ 15 ENTER
@@ -250,7 +251,8 @@ By hand first, then check.
    33 ENTER 15 ÷
    ```
 
-   The screen shows <disp v="E02">2.20</disp>. For the second:
+   The screen shows <disp v="E02">2.20</disp>. For the second, 8 goes into 18 two times, and 2 coins are left. 20 tenths by 8 is 2, with 4 tenths
+   left, and 40 hundredths by 8 is 5: 2.25.
 
    ```keys E02B entry=alg
    18 ÷ 8 ENTER

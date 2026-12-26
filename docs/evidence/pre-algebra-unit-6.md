@@ -21,6 +21,13 @@ the others are negative); the RPN sentence for 19.25, which described other keys
 values; "third digit" without "after the point"; comparing from the left without lining up the points; dividing 12.5 by
 5, which had not been taught (now in tenths); rounding said to make a bowl heavier; three hints that gave the answer.
 
+## Read as a learner, and as one course (2026-12-26)
+
+A reader worked all 74 items and 30 exercises of units 6 and 7 by hand from the text alone: no answer differs. Another read units 6 to 10 in one
+go. Taken here: taking decimals away shown in hundredths; both divisions of rate-01's exercise 2 written out; mean-01's exercise 2 no longer needs a
+decimal divided by 5, which is taught later; in two questions the coins come first, since "the second number divided by the first" had always
+worked; the checkpoint's questions no longer in the order of the lessons.
+
 ## Choices
 
 Dividing upside down (16 ÷ 20) is a true rate answering another question, and the hint says so. -2.5 rounds to -3 (the

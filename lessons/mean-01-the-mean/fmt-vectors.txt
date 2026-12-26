@@ -7,5 +7,5 @@ D-C01 | after C01 | 11.5 | FIX 4 | w=21 | 11.5000
 D-D01 | after D01 | 39 | FIX 4 | w=21 | 39.0000
 D-D02 | after D02 | 8 | FIX 4 | w=21 | 8.0000
 D-E01 | after E01 | 14 | FIX 4 | w=21 | 14.0000
-D-E02 | after E02 | 2.5 | FIX 4 | w=21 | 2.5000
+D-E02 | after E02 | 3 | FIX 4 | w=21 | 3.0000
 D-E03 | after E03 | 11 | FIX 4 | w=21 | 11.0000
