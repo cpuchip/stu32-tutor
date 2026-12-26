@@ -47,7 +47,7 @@ BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 2
 
 ## Three names for one number
 
-35% is 35 per hundred: $\frac{35}{100}$. As a decimal that is 35 hundredths, 0.35. (The number before the % can have a decimal part too: 0.125 is 12.5 hundredths, 12.5%.) As a fraction in simplest form it is $\frac{7}{20}$,
+35% is 35 per hundred: $\frac{35}{100}$. As a decimal that is 35 hundredths, 0.35. As a fraction in simplest form it is $\frac{7}{20}$,
 since 5 divides both 35 and 100. To check, divide with fraction display on:
 
 ```keys A01 entry=alg
@@ -67,7 +67,7 @@ BLUE →FRAC
 The screen shows <disp v="A02">0.35</disp>.
 
 Percents count hundredths, so take care with the small ones. 8% is 8 hundredths: 0.08. It is not 0.8, which is 80 hundredths: 80%.
-Going back works the same way: 0.6 is 60 hundredths, so it is 60%.
+Going back works the same way: 0.6 is 60 hundredths, so it is 60%. And 0.125 is 12 hundredths and 5 thousandths. 5 thousandths are half a hundredth, so it is 12.5%.
 
 All of something is 100%, which is $\frac{100}{100} = 1$. Half of it is 50%, and a quarter is 25%.
 

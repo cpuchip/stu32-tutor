@@ -15,7 +15,7 @@ voices: story plain
 
 # Up and down by a percent
 
-<voice v="story">Hesk's mill has asked 120 coins for grinding a cart of grain all year. Now it needs a new millstone, and Hesk tells Maren that the price goes up by 5%.</voice><voice v="plain">A mill asks 120 coins for grinding a cart of grain, and the price goes up by 5%.</voice>
+<voice v="story">All year, Hesk's mill has asked 120 coins for each cart of grain it grinds. Now it needs a new millstone, and Hesk tells Maren that the price goes up by 5%.</voice><voice v="plain">A mill asks 120 coins for each cart of grain it grinds, and the price goes up by 5%.</voice>
 What is the new price? And if a price goes up by a percent and then down by the same percent, is it back where it started? This lesson
 answers both.
 
