@@ -652,6 +652,9 @@ def grid_rule(params, shows, ctx=None):
             out.append("meet: hidden, and a point gives the meeting place away")
     out += [f"the line {a} {b} has fewer than two whole points on the grid that the words can name" for a, b in lines
             if len(grid_whole_points((a, b), box, meet)) < 2]
+    if params.get("labels") == "names":     # the words name each line's two ends with their pairs (primer #32938)
+        ends = {e for l in lines for e in (lambda w: w[:1] + w[-1:])(grid_whole_points(l, box, meet))}
+        out += [f"labels: names, and the words give {n} away: {point_text(x, y)} is where they end a line" for n, x, y in pts if (x, y) in ends]
     if params.get("drag") == "on":
         if params.get("labels") != "pairs":                 # its words say where the point is as it moves (primer #32426)
             out.append(f"drag: on takes labels: pairs, not {params.get('labels')!r}")
@@ -1357,6 +1360,7 @@ def selftest():
         ("a hidden meeting place in a shows line", hide.replace("drag: off", "drag: off\nshows: meet | (4, 22)"), "it prints no meet"),
         ("a hidden meeting place given away by a point", hide.replace("lines:", "points: M 4 22\nlabels: pairs\nlines:"), "gives the meeting place away"),
         ("a hidden meeting place marked by a letter", hide.replace("lines:", "points: M 4 22\nlabels: names\nlines:"), "gives the meeting place away"),
+        ("a point to read where the words end a line", hide.replace("lines:", "points: E 0 6\nlabels: names\nlines:"), "the words give E away"),
         ("a point to read that lies between the grid's lines", price.replace("lines: 4 6, 2 14\nnames: first second\nmeet: shown", "points: A 3 7\nlabels: names")
          .replace("shows: meet | (4, 22)\n", ""), "lies between the grid's lines"),
         ("a dragged point whose pair is hidden", move.replace("labels: pairs", "labels: names"), "drag: on takes labels: pairs"),
