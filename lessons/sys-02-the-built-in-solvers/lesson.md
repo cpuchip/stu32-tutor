@@ -38,7 +38,7 @@ operands: 8, 2
 topics: elimination
 answer: type
 calculator: no
-slip: SY2F2A | found x | Taking the second from the first gives $2y = 6$, so $y$ is 3. 5 is $x$.
+slip: SY2F2A | found x | Taking the second from the first gives $2y = 6$, so $y$ is 3. The 5 is $x$.
 ```
 
 ## Before you start

@@ -109,7 +109,7 @@ X shows <disp v="A02" m="33s,35s">0.5177</disp><disp v="A02" m="STU">≈0.5177</
 
 ```why
 ask: Why is the chance of at least one 6 in four rolls not $4 × \frac{1}{6}$?
-because: $4 × \frac{1}{6}$ counts a run with two or more 6s more than once, and with seven rolls it would pass 1. $1 − (\frac{5}{6})^{4}$ takes away just the runs with no 6 at all.
+because: $4 × \frac{1}{6}$ counts a run with two or more 6s more than once, and with seven rolls it would pass 1. But $1 − (\frac{5}{6})^{4}$ takes away just the runs with no 6 at all.
 ```
 
 ## Counting with combinations

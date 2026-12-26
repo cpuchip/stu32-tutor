@@ -129,7 +129,7 @@ The screen shows <disp v="R04">0.0000</disp>: $91 = 7 × 13$, not a prime.
 How far must you try? Take a number from 10 to 99, and any of its factor pairs other than 1 and the
 number itself, like 7 and 13 for 91. If both of the pair were 10 or more, they would multiply to at
 least $10 × 10 = 100$, which is too big. So one of them is below 10, and it is enough to try 2, 3, 5 and
-7, the primes below 10. 4, 6, 8 and 9 need not be tried: 4 and 8 are made of 2s, 9 of 3s, and 6 of a 2
+7, the primes below 10. The others, 4, 6, 8 and 9, need not be tried: 4 and 8 are made of 2s, 9 of 3s, and 6 of a 2
 and a 3, so if 2 and 3 do not divide the number, none of them can. (This is for numbers from 10 up. A
 prime below 10, like 7, divides itself: Rmdr of 7 and 7 is 0, and that does not make 7 not prime.)
 
@@ -251,7 +251,7 @@ topics: prime
 answer: type
 calculator: no
 working: none
-slip: FC1M3A | 21 | 21 is $3 × 7$, and 22 is $2 × 11$. 23 has no factors but 1 and itself.
+slip: FC1M3A | 21 | 21 is $3 × 7$, and 22 is $2 × 11$. But 23 has no factors but 1 and itself.
 ```
 
 ```item FC1M4

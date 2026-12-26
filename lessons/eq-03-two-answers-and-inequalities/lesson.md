@@ -20,7 +20,7 @@ prompt: Work out $7^{2} − 4^{2}$.
 topics: x-squared
 answer: type
 calculator: no
-slip: EQ3F1A | squared the difference | Square each first: $49 − 16$. $(7 − 4)^{2}$ is another number.
+slip: EQ3F1A | squared the difference | Square each first: $49 − 16$. But $(7 − 4)^{2}$ is another number.
 ```
 
 ```item EQ3F2

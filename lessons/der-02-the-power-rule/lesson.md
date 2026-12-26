@@ -145,7 +145,7 @@ typed is a number again.</mode>
 
 ## Beyond whole powers
 
-The power rule reaches further than $n = 1$, 2, 3. $\frac{1}{x}$ is $x^{-1}$, and if the rule holds for $n = −1$, its
+The power rule reaches further than $n = 1$, 2, 3. For one, $\frac{1}{x}$ is $x^{-1}$, and if the rule holds for $n = −1$, its
 derivative is $−1 × x^{-2}$, which is $−1 ÷ x^{2}$. At $x = 2$ that is $−\frac{1}{4}$, or −0.25. One average over 0.001, with
 1/x, takes $\frac{1}{2} = 0.5$ away from $\frac{1}{2.001}$ and divides by 0.001:
 

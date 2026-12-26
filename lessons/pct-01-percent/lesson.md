@@ -86,7 +86,7 @@ slip: PC1T1B | divided by 1000 | 45 hundredths are 4 tenths and 5 hundredths.
 Now the stall: 15% of 240. "Of" says to multiply, as it does with a fraction. 15% is 0.15, so work out $0.15 × 240$. There are
 $15 × 240 = 3600$ hundredths, which is 36 coins.
 
-In your head you can go through 10%, which is a tenth. A tenth of 240 is 24. 5% is half of that, 12. Together they
+In your head you can go through 10%, which is a tenth. A tenth of 240 is 24. And 5% is half of that, 12. Together they
 make 15%: $24 + 12 = 36$.
 
 ```keys B01 entry=alg

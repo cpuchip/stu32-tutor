@@ -193,7 +193,7 @@ GOLD PRGM PRGM
 ```
 
 So the domain of $s$ is the inputs $x$ for which $x − 2$ is not negative: $x − 2 ≥ 0$, which is $x ≥ 2$.
-2 itself is in it, as $s(2) = 0$ showed. It is the edge of the domain: every number above it is in,
+The 2 itself is in it, as $s(2) = 0$ showed. It is the edge of the domain: every number above it is in,
 every number below it is out, however close.
 
 ```why

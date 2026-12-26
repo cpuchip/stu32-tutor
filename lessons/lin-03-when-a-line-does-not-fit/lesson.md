@@ -25,7 +25,7 @@ prompt: Work out $3^{2} + 4^{2}$.
 topics: x-squared
 answer: type
 calculator: no
-slip: LN3F1A | squared the sum | Square each first: $9 + 16$. $(3 + 4)^{2}$ is another number.
+slip: LN3F1A | squared the sum | Square each first: $9 + 16$. But $(3 + 4)^{2}$ is another number.
 ```
 
 ```item LN3F2

@@ -152,7 +152,7 @@ X shows <disp v="C01">2.0000</disp>. And $f(1)$:
 1 ENTER ENTER 3 yˣ x↔y 3 × −
 ```
 
-X shows <disp v="C02">-2.0000</disp>. (−1, 2) is a high point and (1, −2) a low one, but only nearby:
+X shows <disp v="C02">-2.0000</disp>. So (−1, 2) is a high point and (1, −2) a low one, but only nearby:
 $f(3) = 18$ is higher, and $f(−3) = −18$ lower, and $f$ keeps rising to the right and falling to the left, so
 it has no highest or lowest point at all. A point higher than everything near it is called a local
 maximum, and one lower than everything near it a local minimum.<mode m="33s,35s"> The 33s and 35s

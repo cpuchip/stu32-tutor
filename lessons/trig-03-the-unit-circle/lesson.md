@@ -233,5 +233,5 @@ prompt: A right triangle has sides 9, 12 and hypotenuse 15. The side 9 is beside
 topics: trig-ratios
 answer: type
 calculator: no
-slip: TR3M4A | the sine | Cosine is adjacent over hypotenuse: $9 ÷ 15$. $12 ÷ 15$ is the sine.
+slip: TR3M4A | the sine | Cosine is adjacent over hypotenuse: $9 ÷ 15$. But $12 ÷ 15$ is the sine.
 ```

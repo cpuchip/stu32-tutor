@@ -188,7 +188,7 @@ steps is rounded to the nearer one. $1 + 10^{-34}$ is less than halfway to the n
 6 E 34 +/− XEQ D ENTER
 ```
 
-X shows <disp v="D06" m="33s,35s">6.6667</disp><disp v="D06" m="STU">≈6.6667</disp>, far from 4. $1 + 6 × 10^{-34}$ is more than halfway to the next step, so
+X shows <disp v="D06" m="33s,35s">6.6667</disp><disp v="D06" m="STU">≈6.6667</disp>, far from 4. The sum $1 + 6 × 10^{-34}$ is more than halfway to the next step, so
 it rounds up to $1 + 10^{-33}$: the $h$ that went into $d$ is not the $h$ it is divided by. From there nothing
 else matters: $d(1 + 10^{-33}) − d(1)$ is $4 × 10^{-33}$ (the square drops only $10^{-66}$, far below), and
 $4 × 10^{-33} ÷ (6 × 10^{-34})$ is $40 ÷ 6$. The
@@ -207,7 +207,7 @@ no smaller. Here 0.001 already suggested 4.
 
 ## Answers
 
-1. 0. $1 + 10^{-40}$ is far less than halfway to the next step after 1, so it rounds to 1, and $d(1 + h) − d(1)$
+1. 0. The sum $1 + 10^{-40}$ is far less than halfway to the next step after 1, so it rounds to 1, and $d(1 + h) − d(1)$
    is 0, as for $h = 10^{-34}$:
 
    ```keys E01 after=D06

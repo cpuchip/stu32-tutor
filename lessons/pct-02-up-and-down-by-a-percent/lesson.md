@@ -59,7 +59,7 @@ It also goes in one step. The old price is 100% of itself, and 5% more makes 105
 120 ENTER 1.05 ×
 ```
 
-The screen shows <disp v="A01">126.00</disp>: the same, in one step. Mind the 0 in 1.05. 1.5 would be 150%, half as much again.
+The screen shows <disp v="A01">126.00</disp>: the same, in one step. Mind the 0 in 1.05. Without it you would have 1.5, which is 150%, half as much again.
 
 ```item PC2T1
 prompt: A price of 140 coins goes up by 15%. What is the new price?
@@ -69,7 +69,7 @@ topics: percent-step
 answer: type
 calculator: no
 slip: PC2T1A | only the rise | That is the 15% alone. Add it to the 140.
-slip: PC2T1B | multiplied by 1.5 | 115% is 1.15. 1.5 would be 50% more.
+slip: PC2T1B | multiplied by 1.5 | 115% is 1.15. But 1.5 would be 50% more.
 ```
 
 ## Down by a percent

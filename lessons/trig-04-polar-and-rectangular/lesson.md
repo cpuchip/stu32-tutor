@@ -58,7 +58,7 @@ prompt: Work out $5^{2} − 3^{2}$.
 topics: x-squared
 answer: type
 calculator: no
-slip: TR4F2A | squared the difference | Square each first: $25 − 9$. $(5 − 3)^{2}$ is another number.
+slip: TR4F2A | squared the difference | Square each first: $25 − 9$. But $(5 − 3)^{2}$ is another number.
 ```
 
 ## Before you start

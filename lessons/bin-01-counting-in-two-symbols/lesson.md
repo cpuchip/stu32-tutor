@@ -102,7 +102,7 @@ slip: BN1BB | the digits typed again | That is 11010 again, read as a number in 
 ## Writing a number in binary
 
 Going the other way, start from the largest place that fits. For 37: the places are 1, 2, 4, 8, 16, 32, and 64 is too
-big. 32 fits, and leaves 5. 16 does not fit in 5, nor does 8. 4 fits, and leaves 1. 2 does not fit; 1 does. Write a 1
+big. 32 fits, and leaves 5. Now 16 does not fit in 5, nor does 8, but 4 does, and leaves 1. Then 2 does not fit; 1 does. Write a 1
 for each place you used and a 0 for each you skipped, largest first:
 
 | 32 | 16 | 8 | 4 | 2 | 1 |
