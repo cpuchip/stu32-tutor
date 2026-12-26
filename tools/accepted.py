@@ -113,11 +113,11 @@ RETIRED = "lessons/RETIRED_ITEMS"
 
 
 def item_ids(text):
-    """id -> the ID its was: line names (None without one), for each item of a lesson."""
+    """id -> the IDs its was: line names, for each item of a lesson."""
     out = {}
     for m in ITEM.finditer(text or ""):
-        was = re.search(r"^[ \t]*was:[ \t]*(\S+)", m.group(2), re.M)
-        out[m.group(1)] = was and was.group(1)
+        was = re.search(r"^[ \t]*was:(.*)$", m.group(2), re.M)
+        out[m.group(1)] = tuple(was.group(1).split()) if was else ()
     return out
 
 
@@ -127,9 +127,7 @@ def ids_problems(now, then, retired):
     without a word opens the lesson again for a learner who had finished it (primer #32890, abacus #32894)."""
     bad, asked, heir = [], {i for ids in now.values() for i in ids}, {}
     for lid, ids in sorted(now.items()):
-        for i, was in ids.items():
-            if was is None:
-                continue
+        for i, was in ((i, w) for i, olds in ids.items() for w in olds):
             if was in asked:
                 bad.append(f"{lid}: {i} was {was}, but {was} is still asked")
             elif was not in then.get(lid, ()):
@@ -142,7 +140,7 @@ def ids_problems(now, then, retired):
             if i in asked:
                 bad.append(f"{lid}: {i} is another lesson's question now")
             elif i not in heir and i not in retired:
-                bad.append(f"{lid}: {i} was asked in an accepted version and is gone: no question says was: {i}, and "
+                bad.append(f"{lid}: {i} was asked in an accepted version and is gone: no was: line names {i}, and "
                            f"{RETIRED} doesn't name it")
     for i in sorted(retired):
         if i in asked or i in heir:
@@ -183,16 +181,20 @@ def check_ids(rev):
 
 
 def ids_selftest():
-    now, then = {"a": {"A1": None, "A3": "A2"}, "b": {"B1": None}}, {"a": {"A1", "A2"}, "b": {"B1"}}
+    now, then = {"a": {"A1": (), "A3": ("A2",)}, "b": {"B1": ()}}, {"a": {"A1", "A2"}, "b": {"B1"}}
+    twice = {**then, "a": {"A1", "A2", "A3"}}
     plants = [
         ("a question replaced under a was: line passes", now, then, {}, None),
         ("a question retired with its reason passes", now, {**then, "b": {"B1", "B2"}}, {"B2": "a reason"}, None),
-        ("a question gone without a word", {**now, "a": {"A1": None, "A3": None}}, then, {}, "A2 was asked in an accepted version and is gone"),
-        ("a was: naming a question still asked", {**now, "b": {"B1": None, "B2": "A1"}}, then, {}, "A1 is still asked"),
-        ("a was: naming an ID the lesson never had", {**now, "b": {"B1": None, "B2": "B9"}}, then, {}, "which no accepted version"),
-        ("two questions naming one old ID", {**now, "a": {"A1": None, "A3": "A2", "A4": "A2"}}, then, {}, "both say was: A2"),
+        ("a question replaced a second time, both old IDs named, passes", {**now, "a": {"A1": (), "A4": ("A3", "A2")}}, twice, {}, None),
+        ("a question replaced a second time, only the newer ID named", {**now, "a": {"A1": (), "A4": ("A3",)}}, twice, {},
+         "A2 was asked in an accepted version and is gone"),
+        ("a question gone without a word", {**now, "a": {"A1": (), "A3": ()}}, then, {}, "A2 was asked in an accepted version and is gone"),
+        ("a was: naming a question still asked", {**now, "b": {"B1": (), "B2": ("A1",)}}, then, {}, "A1 is still asked"),
+        ("a was: naming an ID the lesson never had", {**now, "b": {"B1": (), "B2": ("B9",)}}, then, {}, "which no accepted version"),
+        ("two questions naming one old ID", {**now, "a": {"A1": (), "A3": ("A2",), "A4": ("A2",)}}, then, {}, "both say was: A2"),
         ("a retired question that is still asked", now, then, {"A1": "a reason"}, "A1 is retired, but"),
-        ("a question moved to another lesson", {"a": {"A1": None, "A3": "A2"}, "b": {}, "c": {"B1": None}}, then, {}, "another lesson's question"),
+        ("a question moved to another lesson", {"a": {"A1": (), "A3": ("A2",)}, "b": {}, "c": {"B1": ()}}, then, {}, "another lesson's question"),
     ]
     good = 0
     for name, n, t, r, why in plants:
