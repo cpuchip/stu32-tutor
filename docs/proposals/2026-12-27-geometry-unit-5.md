@@ -34,7 +34,7 @@ They know Pythagoras' rule, the area of a triangle and of a parallelogram, isosc
 
 **Numbers.** 22 ÷ 7 shows 3.1429, and π 3.1416: they differ in the third decimal. π is no fraction; Lambert proved that in the 1760s (the memoir was printed in 1768, and the year on its volume is 1761). The lesson says that it was proved and doesn't prove it.
 **The Earth.** 7.2° and 800 km are rounded. Eratosthenes' own numbers were 1/50 of a circle and 5,000 stadia, and nobody knows for certain how long his stadion was. The lesson says both.
-**The horizon.** 25 km is what geometry gives. The air bends light, and the real horizon is almost a tenth farther. The lesson says so.
+**The horizon.** 25 km is what geometry gives. The air bends light, and the usual correction for that puts the horizon about 8% farther. The lesson says so.
 **The ship and the rock.** Two lights on the shore and a rock before it. Draw the circle through both lights that has the rock well inside. All along it, on the sea side, the two lights stand at the same angle to each other. While the angle you measure is smaller, you're outside. Navigators call it the horizontal danger angle (Bowditch, in the chapter on the sextant).
 
 **A measurement in every lesson.** Three round things and a string: the ratios come out near 3.1, and none is exact. The lesson asks why measuring can't tell 3.14 from 22/7 here (with 8 cm across, a millimetre in the diameter moves the ratio by about 0.04).
@@ -50,8 +50,8 @@ They know Pythagoras' rule, the area of a triangle and of a parallelogram, isosc
 In the order in which I'd miss them:
 
 1. `circle-angle`: a circle, two fixed points and one that moves along the edge; the angle there, and at the centre if asked for. Marks as in `triangle`. This one needs the movement.
-2. `slices`: a circle in 6 to 48 slices, round or laid side by side. The base nears half of the way round.
-3. `polygon-circle`: polygons of 6, 12, 24, 48 sides inside the circle and outside, with both numbers.
+2. `polygon-circle`: polygons of 6, 12, 24, 48 sides inside the circle and outside, with both numbers.
+3. `slices`: a circle in 6 to 48 slices, round or laid side by side. The base nears half of the way round. (Paper does it too.)
 
 A tangent and the ring can be stills: `circle-angle` with `with: tangent`, or no figure at all.
 
@@ -77,3 +77,23 @@ A tangent and the ring can be stills: `circle-angle` with `with: tangent`, or no
 5. "How many times π" for the questions, and decimals only in the examples: yes?
 6. The danger circle and the horizon as the two uses: yes? Both are how it is done, simplified.
 7. The three figures and their order.
+
+## Ruled (abacus #36524)
+
+Approved: 1 five lessons. 2 yes, with the first step on the calculator. 3 yes, with (b) below. 4 yes. 5 yes. 6 both. 7 `circle-angle` first, then `polygon-circle`, then `slices`.
+
+- a) The table has both columns, or the idea of shutting in isn't shown: the inside alone proves only that π is more than 3.1410. The outer polygon is the inner one enlarged until its sides touch the circle, so divide by the height from the centre.
+
+  | Sides | Inside | Outside |
+  |---|---|---|
+  | 6 | 3.0000 | 3.4641 |
+  | 12 | 3.1058 | 3.2154 |
+  | 24 | 3.1326 | 3.1597 |
+  | 48 | 3.1394 | 3.1461 |
+  | 96 | 3.1410 | 3.1427 |
+
+- b) Reason 3 in full: every polygon's ratio is the same in every circle, inside and outside. So the ratios of two circles lie between the same pairs of numbers, and those come as near to each other as you like. That carries it over from the polygons to the circle.
+- c) The area is shut in the same way: one sentence.
+- d) From the short arc the two points stand at more than 90°, and the angle at the centre is then the one over 180°. One sentence, or the lesson says that it takes the far side only.
+- e) The horizon: about 8% farther (corrected above).
+- f) The danger circle holds the rock and everything shallow round it. And it is one part of navigating, not the whole.
