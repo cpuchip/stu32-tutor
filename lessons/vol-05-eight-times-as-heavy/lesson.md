@@ -89,7 +89,7 @@ slip: VO5T1C | 3 times the factor | Twice as long, twice as wide and twice as hi
 
 ## And back
 
-A cube holds one litre. How long must the sides of a cube be that holds two? You need a number that gives 2 when you multiply it by itself three times over: $n × n × n = 2$.
+A cube holds one litre. How long must the sides of a cube be that holds two? You need a number n with $n × n × n = 2$.
 
 You can find it by trying. With 1.2 you get 1.728, and that is too small. With 1.3 you get 2.197, and that is too large. It's somewhere between, and a little nearer to 1.3:
 
@@ -201,7 +201,7 @@ You have worked out all these volumes step by step. If you'd like to type a form
 
    The screen shows <disp v="E02" e="alg">1.9531</disp><disp v="E02" e="rpn">≈1.9531</disp>, so there is almost twice as much in it. But it costs only $90 ÷ 50 = 1.8$ times as much. So the large one gives you a little more for your money.
 
-3. He is 10 times as high, as wide and as thick, so he weighs 1000 times as much as the man. But how much a bone can carry depends on how thick it is, and a cut through his bone is an area. It is only 100 times as large. So every square centimetre of bone has to carry 10 times as much. That's why an elephant isn't built like a large mouse: its legs are much thicker for its height.
+3. He is 10 times as high, as wide and as thick, so he weighs 1000 times as much as the man. But how much a bone can carry depends on how large a cut straight across it is. That cut is an area, and it's only 100 times as large. So every square centimetre of bone has to carry 10 times as much. That's why an elephant isn't built like a large mouse: its legs are much thicker for its height.
 
 ## Mixed review
 
@@ -307,13 +307,14 @@ slip: CPG7F2 | a half in place of a third | Three such pyramids are as large as 
 ```
 
 ```item CPG7G
-prompt: A ball has a radius of 6 centimetres. Its volume is how many times π cubic centimetres?
-operands: 6
+prompt: A ball has a radius of 9 centimetres. Its volume is how many times π cubic centimetres?
+operands: 9
 topics: ball-volume
 answer: type
 calculator: no
 slip: CPG7G1 | only half of the ball | That is half a ball, two thirds of the cylinder. How much is the whole one?
-slip: CPG7G2 | four thirds forgotten | That is the radius three times. The ball is four thirds of it, times π.
+slip: CPG7G2 | four thirds forgotten | That is $r × r × r$. The ball is four thirds of it, times π.
+slip: CPG7G3 | the surface | That is the skin, as large as four circles. What does the ball hold?
 ```
 
 ```item CPG7H

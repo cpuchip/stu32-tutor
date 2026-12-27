@@ -52,6 +52,8 @@ BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4
 
 First the volume. Lay half a ball on a table, its flat side down. Beside it stands a cylinder, as wide as the half ball and as high. From the cylinder a cone is cut out, with its tip in the middle of the floor. At the top the cone is as wide as the cylinder.
 
+Now cut through both at the same height. In the figure the radius is called r, and the height of the cut x:
+
 ```widget W01 half-ball
 radius: 5
 at: 3
@@ -59,10 +61,10 @@ marks: names
 move: off
 ```
 
-Now cut through both at the same height. Say the radius is 5 centimetres, and the cut is 3 centimetres above the table.
+Say r is 5 centimetres and x is 3.
 
-- The half ball: the slice is a disc. The height 3 and the disc's radius are the short sides of a right triangle, and its hypotenuse goes from the middle of the table side to the skin, so it is 5. The square on the disc's radius is $5 × 5 − 3 × 3 = 16$. So the disc is 16 times π square centimetres.
-- The cylinder: the slice is a ring. The whole circle is 25 times π. At the top the cone is 5 high and 5 wide, from its middle to its edge. So at the height 3 the hole has a radius of 3, and it is 9 times π. That leaves 16 times π.
+- The half ball: the slice is a disc. The height 3 and the disc's radius are the short sides of a right triangle, and its hypotenuse goes from the centre of the ball, in the middle of the flat side, to the skin. So it is a radius, 5. The square on the disc's radius is $5 × 5 − 3 × 3 = 16$. So the disc is 16 times π square centimetres.
+- The cylinder: the slice is a ring. The whole circle is 25 times π. At the height 5 the cone has a radius of 5, so at the height 3 the hole has a radius of 3. It is 9 times π. That leaves 16 times π.
 
 The disc and the ring are equally large. Was that luck? Move the cut:
 
@@ -73,13 +75,13 @@ marks: numbers
 move: on
 ```
 
-They are equally large at every height. With r for the radius and x for the height of the cut, both are π times $r × r − x × x$. For the disc you subtract before you make a circle of it, and for the ring afterwards.
+They are equally large at every height. Both are π times $(r × r − x × x)$. For the disc you subtract before you make a circle of it, and for the ring afterwards.
 
 So all the slices are equally large, and then the volumes are equal too ([A third of it](lesson:vol-03)). Half a ball is as large as the cylinder without the cone. The cone is a third of the cylinder, so two thirds are left.
 
 ## A whole ball
 
-The cylinder's floor is π times the radius times the radius, and its height is the radius once more. Half a ball is two thirds of that. So a whole ball is four thirds of it: $4/3$ times π times the radius three times.
+The cylinder's floor is π times the radius times the radius, and its height is the radius once more. Half a ball is two thirds of that. So a whole ball is four thirds of it: $4/3$ times π times $r × r × r$.
 
 A football has a radius of about 11 centimetres:
 
@@ -109,7 +111,7 @@ slip: VO4T1C | the diameter for the radius | The radius goes only from the middl
 
 Now the paint. Think of the ball as made of very many thin pyramids. All their tips are in the middle of the ball, and their floors lie side by side and make the skin. Each one is as high as the radius.
 
-Each pyramid is a third of its floor times its height. So all of them together are a third of the whole skin times the radius. And together they are the ball, four thirds of π times the radius three times. So the skin must be 4 times π times the radius times the radius. That is as large as four circles as wide as the ball.
+Each pyramid is a third of its floor times its height. So all of them together are a third of the whole skin times the radius. And together they are the ball, $4/3$ times π times $r × r × r$. Leave out the third and one r on both sides, and the skin is left: 4 times π times $r × r$. That is as large as four circles as wide as the ball.
 
 This is a reason, and not yet a proof, because the little floors aren't quite flat. The smaller they are, the less that matters.
 
@@ -158,7 +160,7 @@ Put the football into a cylinder that it just fits into. The cylinder is 22 cent
 
 The screen shows <disp v="C01" e="alg">5,575.2798</disp><disp v="C01" e="rpn">≈5,575.2798</disp>, the football's volume once more.
 
-It's the same with the surface, if you count the cylinder's lid and floor too. Its side is as large as four circles, and lid and floor are two more. The ball has four of these six, and that is two thirds again.
+It's the same with the surface, if you count the cylinder's lid and floor too. Its side is as long as the way round, 2 times π times r, and $2 × r$ high. That is 4 times π times $r × r$, as large as four circles, and lid and floor are two more. The ball has four of these six, and that is two thirds again.
 
 Archimedes found this out more than 2200 years ago, in Syracuse. He is said to have wished for the two solids on his tomb. More than a hundred years later the Roman Cicero looked for the tomb. Nobody in the town knew where it was. Among the thorns he saw a small column "with the figure of a sphere and a cylinder upon it". (Cicero, Tusculan Disputations, book 5, in C. D. Yonge's translation. A sphere is a ball.)
 
@@ -181,7 +183,7 @@ slip: VO4T3B | half of it | The ball fills more than half of the cylinder.
 
 ## Answers
 
-1. Half a ball is two thirds of π times the radius three times:
+1. Half a ball is two thirds of π times $r × r × r$:
 
    ```keys E01 entry=alg
    2 ÷ 3 × GOLD π × 12 × 12 × 12 ENTER
@@ -195,7 +197,7 @@ slip: VO4T3B | half of it | The ball fills more than half of the cylinder.
 
 2. Cut the tube, in your mind, into three equal pieces, with one ball in each. A ball fills two thirds of its piece. So a third of each piece is air, and that is a third of the whole tube. You didn't need the size of the balls.
 
-3. The skin is 4 times π times the radius times the radius:
+3. The skin is 4 times π times $r × r$:
 
    ```keys E03 entry=alg
    4 × GOLD π × 6371 × 6371 ENTER

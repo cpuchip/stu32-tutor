@@ -156,7 +156,7 @@ ITEMS = {
         *item("CPG7D", "checkpoint: 9 by 7", 63, "3 * 3 * 7", "3 ENTER 3 * 7 *", ("1", "3 * 7", 21), ("2", "the side", 42)),
         *item("CPG7E", "checkpoint: 8 by 9", 72, "2 * 4 * 9", "2 ENTER 4 * 9 *", ("1", "4 * 9", 36), ("2", "the volume", 144)),
         *item("CPG7F", "checkpoint: a third of 81 by 10", 270, "9 * 9 * 10 / 3", "9 ENTER 9 * 10 * 3 /", ("1", "the box", 810), ("2", "half", 405)),
-        *item("CPG7G", "checkpoint: 4 thirds of 216", 288, "6 * 6 * 6 / 3 * 4", "6 ENTER 6 * 6 * 3 / 4 *", ("1", "half a ball", 144), ("2", "6 * 6 * 6", 216)),
+        *item("CPG7G", "checkpoint: 4 thirds of 729", 972, "9 * 9 * 9 / 3 * 4", "9 ENTER 9 * 9 * 3 / 4 *", ("1", "half a ball", 486), ("2", "9 * 9 * 9", 729), ("3", "the surface", 324)),
         *item("CPG7H", "checkpoint: 27 by 2", 54, "2 * 3 * 3 * 3", "2 ENTER 3 * 3 * 3 *", ("1", "once", 6), ("2", "twice", 18))],
 }
 run("geometry unit 7", EXAMPLES, ITEMS)

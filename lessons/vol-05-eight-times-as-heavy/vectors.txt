@@ -137,14 +137,16 @@ CPG7F1@alg | slip: the box | MODE33 FIX4 810 ENTER | N=810 %LINE=810
 CPG7F1@rpn | slip: the box | MODE33 FIX4 810 ENTER | X=810
 CPG7F2@alg | slip: half | MODE33 FIX4 405 ENTER | N=405 %LINE=405
 CPG7F2@rpn | slip: half | MODE33 FIX4 405 ENTER | X=405
-CPG7G@alg | checkpoint: 4 thirds of 216, typed | MODE33 FIX4 288 ENTER | N=288 %LINE=288
-CPG7G@rpn | checkpoint: 4 thirds of 216, typed | MODE33 FIX4 288 ENTER | X=288
-CPG7GW@alg | its working | MODE33 FIX4 6 * 6 * 6 / 3 * 4 ENTER | N=288 %LINE=6×6×6÷3×4
-CPG7GW@rpn | its working | MODE33 FIX4 6 ENTER 6 * 6 * 3 / 4 * | X=288
-CPG7G1@alg | slip: half a ball | MODE33 FIX4 144 ENTER | N=144 %LINE=144
-CPG7G1@rpn | slip: half a ball | MODE33 FIX4 144 ENTER | X=144
-CPG7G2@alg | slip: 6 * 6 * 6 | MODE33 FIX4 216 ENTER | N=216 %LINE=216
-CPG7G2@rpn | slip: 6 * 6 * 6 | MODE33 FIX4 216 ENTER | X=216
+CPG7G@alg | checkpoint: 4 thirds of 729, typed | MODE33 FIX4 972 ENTER | N=972 %LINE=972
+CPG7G@rpn | checkpoint: 4 thirds of 729, typed | MODE33 FIX4 972 ENTER | X=972
+CPG7GW@alg | its working | MODE33 FIX4 9 * 9 * 9 / 3 * 4 ENTER | N=972 %LINE=9×9×9÷3×4
+CPG7GW@rpn | its working | MODE33 FIX4 9 ENTER 9 * 9 * 3 / 4 * | X=972
+CPG7G1@alg | slip: half a ball | MODE33 FIX4 486 ENTER | N=486 %LINE=486
+CPG7G1@rpn | slip: half a ball | MODE33 FIX4 486 ENTER | X=486
+CPG7G2@alg | slip: 9 * 9 * 9 | MODE33 FIX4 729 ENTER | N=729 %LINE=729
+CPG7G2@rpn | slip: 9 * 9 * 9 | MODE33 FIX4 729 ENTER | X=729
+CPG7G3@alg | slip: the surface | MODE33 FIX4 324 ENTER | N=324 %LINE=324
+CPG7G3@rpn | slip: the surface | MODE33 FIX4 324 ENTER | X=324
 CPG7H@alg | checkpoint: 27 by 2, typed | MODE33 FIX4 54 ENTER | N=54 %LINE=54
 CPG7H@rpn | checkpoint: 27 by 2, typed | MODE33 FIX4 54 ENTER | X=54
 CPG7HW@alg | its working | MODE33 FIX4 2 * 3 * 3 * 3 ENTER | N=54 %LINE=2×3×3×3
