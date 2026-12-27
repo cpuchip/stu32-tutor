@@ -1074,6 +1074,113 @@ def rim_rule(params, shows, ctx=None):
     return out + _exact(shows, {"edge": deg(c // 2), "centre": deg(c)})
 
 
+def enlarge_size(params):
+    """The large rectangle's width and height: both of the small one's times the amount, or both and the amount more."""
+    w, h, k = (Fraction(params[x]) for x in ("wide", "high", "amount"))
+    return (w * k, h * k) if params["by"] == "times" else (w + k, h + k)
+
+
+def enlarge_text(params):
+    """The words for a reader who can't see the two rectangles in one corner."""
+    w, h = params["wide"], params["high"]
+    big = [half_text(v) for v in enlarge_size(params)]
+    first = f"A rectangle on a grid, {w} wide and {h} high. A dashed line runs from its bottom left corner through its opposite corner and on. "
+    if params["by"] == "times" and Fraction(params["amount"]) == 1:
+        out = first + "The second rectangle covers it exactly."
+    else:
+        on = enlarge_size(params)[0] * int(h) == enlarge_size(params)[1] * int(w)
+        out = (first + f"A larger rectangle stands on the same bottom left corner, {big[0]} wide and {big[1]} high. "
+               + ("Its opposite corner lies on the dashed line." if on else "Its opposite corner lies beside the dashed line."))
+    return out + (" You can change the amount, and choose whether it is multiplied or added." if params.get("move") == "on" else "")
+
+
+def enlarge_rule(params, shows, ctx=None):
+    v = _whole(params, "wide", "high")
+    if v is None:
+        return ["wide and high are whole numbers"]
+    out, big = [], enlarge_size(params)
+    if max(big) > 16:
+        out.append(f"the large rectangle is {half_text(big[0])} by {half_text(big[1])}: at most 16 each way")
+    if params.get("move") == "on" and 4 * max(v) > 16:
+        out.append("with move: on both sides go up to 4 times: at most 4 wide and 4 high")
+    return out + _exact(shows, {"wide": half_text(big[0]), "high": half_text(big[1])})
+
+
+def cut_lengths(params):
+    """AD, DB, AE and EC, with DE parallel to BC."""
+    ab, ac, ad = (int(params[x]) for x in ("ab", "ac", "ad"))
+    ae = Fraction(ac * ad, ab)
+    return {"ad": half_text(Fraction(ad)), "db": half_text(Fraction(ab - ad)), "ae": half_text(ae), "ec": half_text(ac - ae)}
+
+
+def parallel_text(params):
+    """The words for a reader who can't see the triangle and the line parallel to its side."""
+    named, has, n = names_only(params), params.get("with"), cut_lengths(params)
+    out = ["A triangle ABC, with A at the bottom left, C at the bottom right and B at the top. D is on the side AB and E on the side AC. "
+           "The line DE is parallel to BC, and both carry the same arrow."]
+    if not named:
+        out.append(f"AD is {n['ad']} long and DB is {n['db']}. AE is {n['ae']} and EC is {n['ec']}.")
+    if has == "areas":
+        out.append("The lines DC and EB are drawn as well. The triangles ADE, DBE and DEC are tinted differently.")
+    return " ".join(out) + (" You can move D along AB, and E goes with it." if params.get("move") == "on" else "")
+
+
+def parallel_cut_rule(params, shows, ctx=None):
+    v = _whole(params, "ab", "ac", "ad")
+    if v is None:
+        return ["ab, ac and ad are whole numbers"]
+    (ab, ac, ad), out = v, []
+    if not 0 < ad < ab:
+        out.append(f"D lies on AB, between its ends: ad is 1 to {ab - 1}")
+    if 2 * ac % ab:
+        out.append(f"with AB {ab} and AC {ac} the parts of AC aren't whole or halves wherever D stands: twice AC is a multiple of AB")
+    if not Fraction(3, 5) <= Fraction(ac, ab) <= 2:
+        out.append("AC is between 0.6 and 2 times AB, or the triangle is too thin to read")
+    if params.get("move") == "on" and names_only(params):
+        out.append("move: on takes marks: numbers")
+    if params.get("with") == "areas" and not names_only(params):
+        out.append("with: areas takes marks: names")
+    return out + (no_shows(shows) if names_only(params) or out else _exact(shows, cut_lengths(params)))
+
+
+def tiles_text(params):
+    """The words for a reader who can't see the triangle made of small ones."""
+    k = int(params["times"])
+    if k == 1:
+        out = "One small triangle."
+    else:
+        up, down = k * (k + 1) // 2, k * (k - 1) // 2
+        out = (f"A large triangle made of small ones, all congruent, in {k} rows. Each side of the large one is {k} sides of a small one long. "
+               f"{up} of them stand the same way as the large one, and {down} {'is' if down == 1 else 'are'} turned half round. Together they are {k * k}.")
+    return out + (" You can change how many times as long the sides are." if params.get("move") == "on" else "")
+
+
+def height_of(params):
+    """The height on the hypotenuse, squared: the product of the two parts (Euclid VI.8)."""
+    return int(params["left"]) * int(params["right"])
+
+
+def three_text(params):
+    """The words for a reader who can't see the right triangle and the height on its hypotenuse."""
+    p, q, named, has = params["left"], params["right"], names_only(params), params.get("with")
+    out = ["A right triangle ABC lies on its hypotenuse AB, with the right angle at C, at the top. The height from C meets AB at H, at a right angle.",
+           "The part AH is marked p, HB is marked q, and the height is marked h." if named else f"AH is {p} long, and HB is {q}."]
+    if has == "angles":
+        out.append("The angle at A and the angle at C on B's side are marked alike. The angle at B and the angle at C on A's side are marked alike, in another way.")
+    elif has == "circle":
+        out.append("A half circle over AB goes through C. The middle of AB is its centre.")
+    return " ".join(out)
+
+
+def three_rule(params, shows, ctx=None):
+    v = _whole(params, "left", "right")
+    if v is None:
+        return ["left and right are whole numbers"]
+    p, q = v
+    out = [f"parts of {p} and {q}: at most 9 times each other, or a triangle is too thin to read"] if max(p, q) > 9 * min(p, q) else []
+    return out + (no_shows(shows) if names_only(params) else [f"three-triangles prints only the two parts it was given, so it takes no shows {k}" for k in shows])
+
+
 def tangent_text(params):
     """The words for a reader who can't see the circle and the lines that touch it."""
     r, d, has = int(params["radius"]), int(params["distance"]), params.get("with")
@@ -1243,6 +1350,21 @@ def rim_state(st):
     return {"edge": deg(c // 2), "centre": deg(c)}, {"A": c // 2 - 180, "B": 180 - c // 2, "C": at}
 
 
+def enlarge_state(st):
+    big = enlarge_size(st)
+    return {"wide": half_text(big[0]), "high": half_text(big[1])}, {"small": (int(st["wide"]), int(st["high"])), "large": big}
+
+
+def parallel_state(st):
+    ab, ac, ad = int(st["ab"]), int(st["ac"]), int(st["ad"])
+    return cut_lengths(st), {"D": Fraction(ad, ab), "E": Fraction(ad, ab)}
+
+
+def tiles_state(st):
+    k = int(st["times"])
+    return {"count": str(k * k)}, {"rows": [2 * r + 1 for r in range(k)], "side": k}
+
+
 def pole_state(st):
     a = int(st["angle"])
     return {"angle": deg(a)}, {"A": a, "pole": POLE, "ray": 180}
@@ -1257,11 +1379,12 @@ def slices_state(st):
     return {}, {"up": n // 2, "down": n // 2, "turn": 360 / n, "long": n // 2 if laid else 0}
 
 
-STATES = {"pole-shadow": pole_state, "slices": slices_state, "circle-angle": rim_state, "polygon-circle": polygon_state, "cut-slide": cut_state, "slide-top": top_state, "four-triangles": four_state, "triangle": corner_state, "grid": grid_state, "protractor": protractor_state, "angle-arms": arms_state, "crossing": crossing_state,
+STATES = {"enlarge": enlarge_state, "parallel-cut": parallel_state, "tiles": tiles_state, "pole-shadow": pole_state, "slices": slices_state, "circle-angle": rim_state, "polygon-circle": polygon_state, "cut-slide": cut_state, "slide-top": top_state, "four-triangles": four_state, "triangle": corner_state, "grid": grid_state, "protractor": protractor_state, "angle-arms": arms_state, "crossing": crossing_state,
           "right-triangle": triangle_state, "polar-point": polar_state, "dice-grid": dice_state}
 # The states the controls never stop on: polar-point's O, which has no angle, a triangle with less than 30 at C, and a single strip
 # put above others.
-NEVER = {"polar-point": lambda st: int(st["x"]) == 0 and int(st["y"]) == 0,
+NEVER = {"parallel-cut": lambda st: int(st["ad"]) >= int(st["ab"]),
+         "polar-point": lambda st: int(st["x"]) == 0 and int(st["y"]) == 0,
          "triangle": lambda st: int(st["a"]) + int(st["b"]) > 150,
          "circle-angle": lambda st: abs(int(st["at"])) > 170 - int(st["centre"]) // 2,
          "cut-slide": lambda st: int(st["strips"]) == 1 and int(st["step"]) == 2}
@@ -1271,7 +1394,7 @@ EXACT = re.compile(r"(?:3\.\d{4}|−?\d+°|\d+(?:\.5)?|\d+ of 36|\((?:−?\d+), 
 def controlled(name, params):
     """Whether a fence's controls apply: polar-point's and grid's only with drag: on (its still points stay still), triangle's,
     four-triangles', cut-slide's, slide-top's and the circle figures' only with move: on, and none on a names-only figure (A226: a still, with no number to read)."""
-    if name in ("triangle", "four-triangles", "cut-slide", "slide-top", "circle-angle", "polygon-circle", "slices", "pole-shadow"):
+    if name in ("triangle", "four-triangles", "cut-slide", "slide-top", "circle-angle", "polygon-circle", "slices", "pole-shadow", "enlarge", "parallel-cut", "tiles"):
         return params.get("move") == "on"
     return (name not in ("polar-point", "grid") or params.get("drag") == "on") and params.get("marks") != "names"
 
@@ -1397,6 +1520,31 @@ def second_reading(name, st, shows, drawn):
         for key, o, who in (("edge", p["C"], "C"), ("centre", (0, 0), "O")):
             if num(shows.get(key)) is None or abs(num(shows[key]) - wide(o)) > 1e-6:
                 out.append(f"with C at {st['at']} the angle at {who} reads {shows.get(key)!r}, and the points make {wide(o):.4f}")
+    elif name == "enlarge":
+        (w, h), (x, y), k = drawn["small"], drawn["large"], Fraction(st["amount"])
+        if (shows.get("wide"), shows.get("high")) != (half_text(x), half_text(y)):
+            out.append(f"{st['by']} {k} reads {shows.get('wide')} by {shows.get('high')}, and it is drawn {half_text(x)} by {half_text(y)}")
+        if (x / w, y / h) != (k, k) if st["by"] == "times" else (x - w, y - h) != (k, k):
+            out.append(f"{st['by']} {k} makes {w} by {h} into {half_text(x)} by {half_text(y)}")
+    elif name == "parallel-cut":
+        ab, ac = int(st["ab"]), int(st["ac"])
+        A, C, B = (0.0, 0.0), (float(ac), 0.0), (ab * math.cos(math.radians(55)), ab * math.sin(math.radians(55)))
+        on = lambda end, share: (end[0] * float(share), end[1] * float(share))
+        D, E = on(B, drawn["D"]), on(C, drawn["E"])
+        area = lambda a, b, c: abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) / 2
+        if abs((E[0] - D[0]) * (C[1] - B[1]) - (E[1] - D[1]) * (C[0] - B[0])) > 1e-9:
+            out.append(f"with D at {st['ad']} the line DE isn't parallel to BC")
+        elif abs(area(D, B, E) - area(D, E, C)) > 1e-9:
+            out.append(f"with D at {st['ad']} the triangles DBE and DEC aren't equally large")
+        for key, length in (("ad", math.dist(A, D)), ("db", math.dist(D, B)), ("ae", math.dist(A, E)), ("ec", math.dist(E, C))):
+            if not re.fullmatch(r"\d+(?:\.5)?", shows.get(key) or "") or abs(float(shows[key]) - length) > 1e-9:
+                out.append(f"with D at {st['ad']} {key.upper()} reads {shows.get(key)!r}, and the points make {length:.4f}")
+    elif name == "tiles":
+        k = int(st["times"])
+        if drawn["side"] != k or len(drawn["rows"]) != k:
+            out.append(f"{k} times as long is drawn with {len(drawn['rows'])} rows and sides of {drawn['side']}")
+        if shows.get("count") != str(sum(drawn["rows"])) or sum(drawn["rows"]) != k * k:
+            out.append(f"{k} times as long reads {shows.get('count')} triangles, and {sum(drawn['rows'])} are drawn: {k * k}")
     elif name == "pole-shadow":
         foot, top = ((r * math.cos(math.radians(drawn["A"])), r * math.sin(math.radians(drawn["A"]))) for r in (1, drawn["pole"]))
         ray = math.cos(math.radians(drawn["ray"])), math.sin(math.radians(drawn["ray"]))
@@ -1461,11 +1609,11 @@ def export_states(root=ROOT):
     return out
 
 
-TEXTS = {"grid": grid_text, "triangle": corner_text, "swing": swing_text, "four-triangles": four_text, "right-squares": squares_text, "cut-slide": cut_text, "slide-top": top_text, "circle-angle": rim_text, "slices": slices_text, "pole-shadow": pole_text, "tangent": tangent_text, "polygon-circle": polygon_text}
+TEXTS = {"grid": grid_text, "triangle": corner_text, "swing": swing_text, "four-triangles": four_text, "right-squares": squares_text, "cut-slide": cut_text, "slide-top": top_text, "circle-angle": rim_text, "slices": slices_text, "pole-shadow": pole_text, "tangent": tangent_text, "enlarge": enlarge_text, "parallel-cut": parallel_text, "tiles": tiles_text, "three-triangles": three_text, "polygon-circle": polygon_text}
 
 
 def export_texts(root=ROOT):
-    """--texts: every grid, triangle, swing, four-triangles, right-squares, cut-slide, slide-top, circle-angle, polygon-circle, slices, pole-shadow and tangent in lessons/ with the words its page must give, word for word, for primer's probe (abacus #32419)."""
+    """--texts: every grid, triangle, swing, four-triangles, right-squares, cut-slide, slide-top, circle-angle, polygon-circle, slices, pole-shadow, tangent, enlarge, parallel-cut, tiles and three-triangles in lessons/ with the words its page must give, word for word, for primer's probe (abacus #32419)."""
     out = []
     for d in sorted(os.listdir(os.path.join(root, "lessons"))):
         path = os.path.join(root, "lessons", d, "lesson.md")
@@ -1484,7 +1632,8 @@ RULES = {"binary-counter": counter_rule, "secant-tangent": secant_rule, "riemann
          "protractor": protractor_rule, "crossing": crossing_rule, "transversal": transversal_rule,
          "right-triangle": triangle_rule, "polar-point": polar_rule, "choice-tree": tree_rule, "dice-grid": dice_rule,
          "split-angle": split_rule, "factor-tree": factor_rule, "grid": grid_rule, "triangle": corner_rule,
-         "swing": swing_rule, "four-triangles": four_rule, "right-squares": squares_rule, "cut-slide": cut_rule, "slide-top": top_rule, "circle-angle": rim_rule, "pole-shadow": pole_rule, "tangent": tangent_rule, "polygon-circle": polygon_rule}
+         "swing": swing_rule, "four-triangles": four_rule, "right-squares": squares_rule, "cut-slide": cut_rule, "slide-top": top_rule, "circle-angle": rim_rule, "pole-shadow": pole_rule, "tangent": tangent_rule, "enlarge": enlarge_rule, "parallel-cut": parallel_cut_rule, "three-triangles": three_rule,
+         "tiles": lambda params, shows, ctx=None: _exact(shows, {"count": str(int(params["times"]) ** 2)}), "polygon-circle": polygon_rule}
 # The widgets whose readouts are the calculator's own text, keyed by check.py's widget_keyrun: only they take a
 # mark: line, and check.py holds each readout's XMARK on keyrun to the fence's mark (none when it has no line).
 KEYED = ("secant-tangent", "riemann", "unit-circle", "two-points", "compounding", "closing-in")
@@ -2008,6 +2157,24 @@ def selftest():
             ("a tangent that gives its length away", touch.replace("marks: numbers\n", "marks: numbers\nshows: length | 12\n"), "shows no 'length'"),
             ("two tangents with numbers", touch.replace("with: one", "with: both"), "with: both takes marks: names"),
         ]
+    big = "```widget W37 enlarge\nwide: 2\nhigh: 3\nby: times\namount: 1.5\nmove: on\nshows: wide | 3\nshows: high | 4.5\n```\n"
+    cutp = "```widget W38 parallel-cut\nab: 10\nac: 15\nad: 4\nwith: nothing\nmarks: numbers\nmove: on\nshows: db | 6\nshows: ae | 6\nshows: ec | 9\n```\n"
+    why6 = "```widget W39 parallel-cut\nab: 8\nac: 12\nad: 3\nwith: areas\nmarks: names\nmove: off\n```\n"
+    tile = "```widget W40 tiles\ntimes: 3\nmove: on\nshows: count | 9\n```\n"
+    three = "```widget W41 three-triangles\nleft: 9\nright: 16\nwith: angles\nmarks: names\n```\n"
+    if "enlarge" in widgets:
+        greens += [big, big.replace("by: times", "by: plus").replace("| 3\n", "| 3.5\n"), cutp, why6, tile, three, three.replace("with: angles", "with: circle").replace("names", "numbers")]
+        plants += [
+            ("the same length added and called an enlargement", big.replace("| 4.5", "| 3.5"), "shows high '3.5', but it shows '4.5'"),
+            ("a rectangle that grows off the grid", big.replace("wide: 2", "wide: 5").replace("| 3\n", "| 7.5\n"), "at most 4 wide"),
+            ("the part of AC that is longer by as much as DB", cutp.replace("ec | 9", "ec | 8"), "shows ec '8', but it shows '9'"),
+            ("D beyond B", cutp.replace("ad: 4", "ad: 12"), "between its ends"),
+            ("a side cut into sevenths", cutp.replace("ab: 10", "ab: 14").replace("ac: 15", "ac: 10"), "aren't whole or halves"),
+            ("the areas with numbers beside them", why6.replace("marks: names", "marks: numbers"), "with: areas takes marks: names"),
+            ("three times as long, three triangles", tile.replace("| 9", "| 3"), "shows count '3', but it shows '9'"),
+            ("a height that is given away", three.replace("marks: names\n", "marks: numbers\nshows: height | 12\n"), "shows no 'height'"),
+            ("a part too short to see", three.replace("left: 9", "left: 1"), "too thin to read"),
+        ]
     pie = "```widget W34 slices\ncount: 12\nstep: 0\nmove: on\n```\n"
     if "slices" in widgets:
         greens += [pie, pie.replace("count: 12", "count: 48").replace("step: 0", "step: 1").replace("move: on", "move: off")]
@@ -2183,6 +2350,18 @@ def selftest():
              "along the circle."),
             (polygon_text({"sides": "6", "with": "spokes", "marks": "names", "move": "off"}),
              "A circle of radius 1, and inside it a polygon with 6 equal sides, its corners on the circle. Lines from the centre to the corners cut it into 6 triangles."),
+            (enlarge_text({"wide": "2", "high": "3", "by": "times", "amount": "1.5", "move": "off"}),
+             "A rectangle on a grid, 2 wide and 3 high. A dashed line runs from its bottom left corner through its opposite corner and on. A larger rectangle "
+             "stands on the same bottom left corner, 3 wide and 4.5 high. Its opposite corner lies on the dashed line."),
+            (parallel_text({"ab": "10", "ac": "15", "ad": "4", "with": "nothing", "marks": "numbers", "move": "off"}),
+             "A triangle ABC, with A at the bottom left, C at the bottom right and B at the top. D is on the side AB and E on the side AC. The line DE is parallel "
+             "to BC, and both carry the same arrow. AD is 4 long and DB is 6. AE is 6 and EC is 9."),
+            (tiles_text({"times": "3", "move": "off"}),
+             "A large triangle made of small ones, all congruent, in 3 rows. Each side of the large one is 3 sides of a small one long. 6 of them stand the same "
+             "way as the large one, and 3 are turned half round. Together they are 9."),
+            (three_text({"left": "9", "right": "16", "with": "circle", "marks": "numbers"}),
+             "A right triangle ABC lies on its hypotenuse AB, with the right angle at C, at the top. The height from C meets AB at H, at a right angle. AH is 9 "
+             "long, and HB is 16. A half circle over AB goes through C. The middle of AB is its centre."),
             (tangent_text({"radius": "5", "distance": "13", "with": "one", "marks": "numbers"}),
              "A circle with the centre O, and a point P outside it. A line from P touches the circle at T. OT and OP are drawn, with a right angle at T. OT is 5 "
              "long, and OP is 13."),
@@ -2242,11 +2421,12 @@ def walk_selftest(widgets):
          "polar-point": {"x": "3", "y": "4", "twin": "atan", "drag": "on"}, "dice-grid": {"event": "double-six"},
          "grid": {"points": "P 3 2", "drag": "on"}, "triangle": {"a": "62", "b": "71", "move": "on"}, "four-triangles": {"a": "5", "b": "12", "move": "on"},
          "cut-slide": {"base": "4", "height": "6", "lean": "9", "strips": "3", "move": "on"}, "slide-top": {"kind": "triangle", "base": "9", "height": "5", "copy": "off", "move": "on"},
-         "circle-angle": {"centre": "100", "with": "centre", "move": "on"}, "polygon-circle": {"with": "both", "move": "on"}, "slices": {"move": "on"}, "pole-shadow": {"move": "on"}}
+         "circle-angle": {"centre": "100", "with": "centre", "move": "on"}, "polygon-circle": {"with": "both", "move": "on"}, "slices": {"move": "on"}, "pole-shadow": {"move": "on"}, "enlarge": {"wide": "2", "high": "3", "move": "on"}, "tiles": {"move": "on"},
+         "parallel-cut": {"ab": "10", "ac": "15", "with": "nothing", "marks": "numbers", "move": "on"}}
     ok = True
     sizes = {n: len(reach(c[n], P[n], NEVER.get(n))) for n in STATES}
     want = {"protractor": 360, "angle-arms": 358, "crossing": 179, "right-triangle": 122, "polar-point": 168, "dice-grid": 13,
-            "grid": 169, "triangle": 2136, "four-triangles": 4, "cut-slide": 3, "slide-top": 16, "circle-angle": 241, "polygon-circle": 5, "slices": 8, "pole-shadow": 31}
+            "grid": 169, "triangle": 2136, "four-triangles": 4, "cut-slide": 3, "slide-top": 16, "circle-angle": 241, "polygon-circle": 5, "slices": 8, "pole-shadow": 31, "enlarge": 14, "tiles": 5, "parallel-cut": 9}
     hit = sizes == want
     print(f"{'ok  ' if hit else 'FAIL'} the reach: {sizes}" + ("" if hit else f", not {want}"))
     ok &= hit
@@ -2260,7 +2440,7 @@ def walk_selftest(widgets):
     ok &= ends
     clean = [p for n in STATES for p in walk(n, P[n], c[n])]
     hit = not clean
-    print(f"{'ok  ' if hit else 'FAIL'} every state of the fifteen walks clean" + ("" if hit else f": {clean[:3]}"))
+    print(f"{'ok  ' if hit else 'FAIL'} every state of the eighteen walks clean" + ("" if hit else f": {clean[:3]}"))
     ok &= hit
     at180 = protractor_state({"angle": "180", "flip": "off"})[0]
     hit = at180 == {"angle": "180°", "other": "0°", "kind": "straight"}
@@ -2339,6 +2519,12 @@ def walk_selftest(widgets):
         ("a pole that doesn't stand upright on the angle it shows", "pole-shadow", None, mut(pole_state, lambda st: st["angle"] == "20", lambda st: {"A": 25}, 1), None, "the points make 25.0000"),
         ("rays that aren't parallel to the one at S", "pole-shadow", None, mut(pole_state, lambda st: st["angle"] == "35", lambda st: {"ray": 190}, 1), None, "the angle at the pole's top"),
         ("a pole so long that its ray misses the ground", "pole-shadow", None, mut(pole_state, lambda st: st["angle"] == "40", lambda st: {"pole": 1.6}, 1), None, "misses the ground"),
+        ("a rectangle that adds where it says times", "enlarge", None, mut(enlarge_state, lambda st: st["by"] == "times" and st["amount"] == "2", lambda st: {"large": (Fraction(4), Fraction(5))}, 1), None, "makes 2 by 3 into 4 by 5"),
+        ("a line DE that turns as D moves", "parallel-cut", None, mut(parallel_state, lambda st: st["ad"] == "7", lambda st: {"E": Fraction(6, 10)}, 1), None, "isn't parallel"),
+        ("a part of AC read off AB", "parallel-cut", None, mut(parallel_state, lambda st: st["ad"] == "4", lambda st: {"ec": "8"}), None, "EC reads '8'"),
+        ("a D that reaches B", "parallel-cut", None, None, lambda st: False, "DB reads"),
+        ("a row of small triangles left out", "tiles", None, mut(tiles_state, lambda st: st["times"] == "4", lambda st: {"rows": [1, 3, 5]}, 1), None, "drawn with 3 rows"),
+        ("sixteen small triangles read as eight", "tiles", None, mut(tiles_state, lambda st: st["times"] == "4", lambda st: {"count": "8"}), None, "reads 8 triangles"),
         ("slices laid out with a long edge from the whole circle", "slices", None, mut(slices_state, lambda st: st["count"] == "24" and st["step"] == "1", lambda st: {"long": 24}, 1), None, "holds 24 pieces"),
         ("more slices with the point up than down", "slices", None, mut(slices_state, lambda st: st["count"] == "6", lambda st: {"up": 4}, 1), None, "drawn as 4 and 3"),
         ("polygons whose ways round are swapped", "polygon-circle", None,

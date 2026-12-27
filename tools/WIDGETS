@@ -268,6 +268,45 @@ circle-angle | param | move | one-of off on | on: C moves along the far side by 
 circle-angle | shows | edge | the angle at C, as 50°: the same wherever C stands
 circle-angle | shows | centre | the angle at O, as 100°; with: centre
 circle-angle | control | at | number -150 150 | C along the circle, as far as 10 degrees from A and from B
+# enlarge (geometry unit 6, sim-01; abacus #36573): a grid without numbers, a rectangle on it, and a larger one on the same bottom left corner. A dashed line
+# runs from that corner through the small one's opposite corner and on. Multiplied, the large one's corner lies on the line; added, it lies beside it. Width
+# and height of both stand beside them.
+enlarge | param | wide | number 1 8 | the small one's width, a whole number of squares
+enlarge | param | high | number 1 8 | its height
+enlarge | param | by | one-of times plus | times: both sides multiplied by the amount; plus: the amount added to both
+enlarge | param | amount | one-of 1 1.5 2 2.5 3 3.5 4 | how many times, or how many squares more
+enlarge | param | move | one-of off on | on: a stepper for the amount, and a switch between times and plus
+enlarge | shows | wide | the large one's width, as 3 or 4.5
+enlarge | shows | high | its height
+enlarge | control | by | one-of times plus | the switch
+enlarge | control | amount | one-of 1 1.5 2 2.5 3 3.5 4 | the amount
+# parallel-cut (sim-02): a triangle, A bottom left with 55 degrees, C bottom right, B at the top. D on AB, E on AC, and DE parallel to BC, both with one arrow
+# (as in transversal). areas, a still: DC and EB drawn too, and the triangles ADE, DBE and DEC tinted in three ways. DBE and DEC overlap
+# at DE, and there both tints are seen.
+parallel-cut | param | ab | number 4 20 | the length of AB, a whole number
+parallel-cut | param | ac | number 4 20 | the length of AC, a whole number; twice AC is a multiple of AB, so that every part is whole or a half
+parallel-cut | param | ad | number 1 19 | how far D is from A, a whole number below AB
+parallel-cut | param | with | one-of nothing areas | areas: as above, with marks names and no move
+parallel-cut | param | marks | one-of numbers names | numbers: the four parts by their lengths; names: the letters only
+parallel-cut | param | move | one-of off on | on: D moves along AB by drag, arrow keys and buttons, and E with it; with marks numbers
+parallel-cut | shows | ad | the part AD, as 4
+parallel-cut | shows | db | the part DB, as 6
+parallel-cut | shows | ae | the part AE, as 6 or 7.5
+parallel-cut | shows | ec | the part EC
+parallel-cut | control | ad | number 1 19 | D along AB, never at B
+# tiles (sim-03): a triangle with three different sides, and the same one with sides 1 to 5 times as long, made of copies of the small one in rows; those
+# turned half round are tinted.
+tiles | param | times | one-of 1 2 3 4 5 | how many times as long the sides are
+tiles | param | move | one-of off on | on: a stepper for it
+tiles | shows | count | how many small triangles, as 9
+tiles | control | times | one-of 1 2 3 4 5 | the stepper
+# three-triangles (sim-04), a still: a right triangle on its hypotenuse AB, C at the top, and the height CH with a right angle at H. The parts AH and HB have
+# the lengths left and right. angles: equal angles marked alike, one arc at A and at C on B's side, two arcs at B and at C on A's side. circle: the half
+# circle over AB, through C, its centre dotted.
+three-triangles | param | left | number 1 20 | the length of AH, a whole number
+three-triangles | param | right | number 1 20 | the length of HB, a whole number; neither more than 9 times the other
+three-triangles | param | with | one-of nothing angles circle | as above
+three-triangles | param | marks | one-of numbers names | numbers: the two parts by their lengths; names: p, q and h
 # tangent (geometry unit 5, circ-05): a still, a circle with its centre O dotted and named, and the lines that touch it. one: P to the right of O,
 # the tangent from P touching at T above, OT and OP, a right angle at T. both: the second tangent as well, touching at S below, right angles at S and T,
 # and the same stroke on PS and PT. why: T straight above O, a level line through it across the figure, OT with a right angle at T, and OQ dashed to
