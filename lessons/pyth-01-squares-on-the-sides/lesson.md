@@ -78,7 +78,7 @@ move: off
 
 What do the four triangles leave free? A tilted shape in the middle, and each of its sides is $c$. Is it really a square? Look at one of its corners. Three angles lie there on a straight line. Two of them are the triangle's two sharp angles, and those make 90° together ([The angles of a triangle](lesson:tri-01)). So the third is 90° too. The shape is a square on $c$, and its area is $c^{2}$.
 
-Now slide the triangles, without turning them. After three slides they lie in pairs:
+Now slide three of them, one after another, without turning them. Then the four lie in pairs:
 
 ```widget W03 four-triangles
 a: 5
@@ -179,7 +179,7 @@ slip: PY1T2A | the sides added | The rule adds the squares of the sides, $4 + 25
 slip: PY1T2B | the root forgotten | That is the area of the square on the hypotenuse. Which whole number, times itself, comes closest to it?
 ```
 
-Could you add the sides first, and then square? $(2 + 3)^{2}$ is 25, not 13. Look at the first picture again. The 25 is the whole large square, with the four triangles in it. You want only what they leave free.
+Could you add the sides first, and then square? $(2 + 3)^{2}$ is 25, not 13. Think of the four triangles again. The 25 is the whole large square, with the triangles in it. You want only what they leave free.
 
 ```why
 ask: Why is the hypotenuse always shorter than the two short sides together?
@@ -188,7 +188,7 @@ because: The large square stands on the two short sides end to end. The square o
 
 ## Exercises
 
-Draw first, then check.
+Make a quick sketch, work it out, and then check.
 
 1. The short sides of a right triangle are 9 and 12 centimetres. How long is the hypotenuse?
 2. A square has sides of 1 metre. How long is the line from one corner to the opposite one?

@@ -765,6 +765,78 @@ def swing_rule(params, shows, ctx=None):
     return _exact(shows, {"meets": str(n)})
 
 
+# four-triangles and right-squares (geometry unit 3, pyth-01, abacus #36393).
+def four_places(a, b, slid):
+    """The four triangles' corners in the square from (0, 0) to (a + b, a + b), the right angle's corner first, after so many slides."""
+    s = a + b
+    start = [[(0, 0), (a, 0), (0, b)], [(s, s), (b, s), (s, a)], [(0, s), (0, b), (b, s)], [(s, 0), (a, 0), (s, a)]]
+    slides = [(0, 0), (-b, -a), (a, 0), (0, b)]     # the first stays; the second goes first, and clears the way for the other two
+    return [[(x + dx, y + dy) if 0 < k <= slid else (x, y) for x, y in t] for k, (t, (dx, dy)) in enumerate(zip(start, slides))]
+
+
+def twice_area(t):
+    (ax, ay), (bx, by), (cx, cy) = t
+    return abs((bx - ax) * (cy - ay) - (cx - ax) * (by - ay))
+
+
+def lie_apart(s, t):
+    """Whether two triangles share no area: some side of one has all of the other on its far side."""
+    for p, q in ((s, t), (t, s)):
+        for k in range(3):
+            (ax, ay), (bx, by), (cx, cy) = p[k], p[(k + 1) % 3], p[(k + 2) % 3]
+            side = lambda x, y: (bx - ax) * (y - ay) - (by - ay) * (x - ax)
+            if all(side(x, y) * side(cx, cy) <= 0 for x, y in q):
+                return True
+    return False
+
+
+def four_text(params):
+    """The words for a reader who can't see the four triangles."""
+    (a, b, slid), named = _whole(params, "a", "b", "slid"), names_only(params)
+    sides = "a and b" if named else f"{a} and {b}"
+    where = ["One lies in each corner. They leave a tilted square free in the middle" + (", and its side is c." if named else "."),
+             "The top right one has slid across to the one at the bottom left, and the two make a rectangle.",
+             "Two have slid: the top right one to the bottom left, and the top left one to the right.",
+             "Three have slid, and now they lie in pairs, as two rectangles. They leave two squares free" +
+             (", one with the side a and one with the side b." if named else f", one with the side {a} and one with the side {b}.")][slid]
+    end = " You can slide the triangles." if params.get("move") == "on" else ""
+    return f"A large square, its side {sides} end to end, holds four equal right triangles with the short sides {sides}. {where}{end}"
+
+
+def four_rule(params, shows, ctx=None):
+    v = _whole(params, "a", "b", "slid")
+    if v is None:
+        return ["a, b and slid are whole numbers"]
+    a, b, slid = v
+    out = []
+    if a == b and names_only(params):
+        out.append("a and b are equal: with letters, draw the triangle with two different short sides")
+    if params.get("move") == "on" and (names_only(params) or slid):
+        out.append("move: on takes marks: numbers and slid: 0")
+    if names_only(params):
+        return out + no_shows(shows)
+    return out + _exact(shows, {"left": str((a + b) ** 2 - 2 * a * b)})
+
+
+def squares_text(params):
+    """The words for a reader who can't see the three squares."""
+    (a, b), named = _whole(params, "a", "b"), names_only(params)
+    if named:
+        return "A right triangle with the short sides a and b and the hypotenuse c. On each side stands a square."
+    return (f"A right triangle with the short sides {a} and {b}. On each side stands a square, with its area written in it: {a * a}, {b * b}, "
+            f"and {a * a + b * b} on the hypotenuse.")
+
+
+def squares_rule(params, shows, ctx=None):
+    v = _whole(params, "a", "b")
+    if v is None:
+        return ["a and b are whole numbers"]
+    if names_only(params):
+        return no_shows(shows)
+    a, b = v
+    return _exact(shows, {"first": str(a * a), "second": str(b * b), "long": str(a * a + b * b)})
+
+
 # T249, the first six controls (A222; docs/proposals/2026-12-11-figures-controls.md, abacus #22253). Each widget with
 # control rows has a state function: given its parameters with the controls' values laid over them, (its readouts,
 # what its drawing must show). walk() calls it at every state the controls reach and holds each readout exact, and
@@ -813,18 +885,23 @@ def corner_state(st):
             {"strokes": ["AB", "AC", "BC"] if a == b == 60 else ["AC", "BC"] if a == b else []})
 
 
-STATES = {"triangle": corner_state, "grid": grid_state, "protractor": protractor_state, "angle-arms": arms_state, "crossing": crossing_state,
+def four_state(st):
+    a, b, slid = int(st["a"]), int(st["b"]), int(st["slid"])
+    return {"left": str((a + b) ** 2 - 2 * a * b)}, {"triangles": four_places(a, b, slid)}
+
+
+STATES = {"four-triangles": four_state, "triangle": corner_state, "grid": grid_state, "protractor": protractor_state, "angle-arms": arms_state, "crossing": crossing_state,
           "right-triangle": triangle_state, "polar-point": polar_state, "dice-grid": dice_state}
 # The states the controls never stop on: polar-point's O, which has no angle, and a triangle with less than 30 at C.
 NEVER = {"polar-point": lambda st: int(st["x"]) == 0 and int(st["y"]) == 0,
          "triangle": lambda st: int(st["a"]) + int(st["b"]) > 150}
-EXACT = re.compile(r"(?:−?\d+°|\d+ of 36|\((?:−?\d+), (?:−?\d+)\)|acute|right|obtuse|straight)")
+EXACT = re.compile(r"(?:−?\d+°|\d+|\d+ of 36|\((?:−?\d+), (?:−?\d+)\)|acute|right|obtuse|straight)")
 
 
 def controlled(name, params):
-    """Whether a fence's controls apply: polar-point's and grid's only with drag: on (its still points stay still), triangle's
-    only with move: on, and none on a names-only figure (A226: a still, with no number to read)."""
-    if name == "triangle":
+    """Whether a fence's controls apply: polar-point's and grid's only with drag: on (its still points stay still), triangle's and
+    four-triangles' only with move: on, and none on a names-only figure (A226: a still, with no number to read)."""
+    if name in ("triangle", "four-triangles"):
         return params.get("move") == "on"
     return (name not in ("polar-point", "grid") or params.get("drag") == "on") and params.get("marks") != "names"
 
@@ -913,6 +990,17 @@ def second_reading(name, st, shows, drawn):
         want = [] if a != b else ["AC", "BC"] if a != 60 else ["AB", "AC", "BC"]
         if drawn.get("strokes") != want:
             out.append(f"at {a} and {b} the strokes stand on {drawn.get('strokes')}: they belong on {want}")
+    elif name == "four-triangles":
+        a, b, four = int(st["a"]), int(st["b"]), drawn.get("triangles") or []
+        legs = lambda t: sorted((x - t[0][0]) ** 2 + (y - t[0][1]) ** 2 for x, y in t[1:])
+        if len(four) != 4 or any(twice_area(t) != a * b or legs(t) != sorted((a * a, b * b)) for t in four):
+            out.append(f"after {st['slid']} slides they are not four right triangles with short sides {a} and {b}")
+        elif any(not 0 <= v <= a + b for t in four for p in t for v in p):
+            out.append(f"after {st['slid']} slides a triangle lies outside the square")
+        elif not all(lie_apart(s, t) for k, s in enumerate(four) for t in four[k + 1:]):
+            out.append(f"after {st['slid']} slides two triangles lie on each other")
+        if shows.get("left") != str(a * a + b * b):
+            out.append(f"after {st['slid']} slides {shows.get('left')} is left free: a² + b² is {a * a + b * b}")
     elif name == "dice-grid":
         e = st["event"]
         n = {"double-six": 1, "even-first": 18}.get(e) or (6 - abs(int(e[4:]) - 7) if e.startswith("sum-") else None)
@@ -957,11 +1045,11 @@ def export_states(root=ROOT):
     return out
 
 
-TEXTS = {"grid": grid_text, "triangle": corner_text, "swing": swing_text}
+TEXTS = {"grid": grid_text, "triangle": corner_text, "swing": swing_text, "four-triangles": four_text, "right-squares": squares_text}
 
 
 def export_texts(root=ROOT):
-    """--texts: every grid, triangle and swing in lessons/ with the words its page must give, word for word, for primer's probe (abacus #32419)."""
+    """--texts: every grid, triangle, swing, four-triangles and right-squares in lessons/ with the words its page must give, word for word, for primer's probe (abacus #32419)."""
     out = []
     for d in sorted(os.listdir(os.path.join(root, "lessons"))):
         path = os.path.join(root, "lessons", d, "lesson.md")
@@ -980,7 +1068,7 @@ RULES = {"binary-counter": counter_rule, "secant-tangent": secant_rule, "riemann
          "protractor": protractor_rule, "crossing": crossing_rule, "transversal": transversal_rule,
          "right-triangle": triangle_rule, "polar-point": polar_rule, "choice-tree": tree_rule, "dice-grid": dice_rule,
          "split-angle": split_rule, "factor-tree": factor_rule, "grid": grid_rule, "triangle": corner_rule,
-         "swing": swing_rule}
+         "swing": swing_rule, "four-triangles": four_rule, "right-squares": squares_rule}
 # The widgets whose readouts are the calculator's own text, keyed by check.py's widget_keyrun: only they take a
 # mark: line, and check.py holds each readout's XMARK on keyrun to the fence's mark (none when it has no line).
 KEYED = ("secant-tangent", "riemann", "unit-circle", "two-points", "compounding", "closing-in")
@@ -1445,6 +1533,20 @@ def selftest():
     cut = named_.replace("a: 62\nb: 71", "a: 70\nb: 70").replace("parallel", "halved")
     sss = "```widget W25 swing\nfrom: arc\nbase: 8\nleft: 6\nright: 7\nshows: meets | 2\n```\n"
     ssa = sss.replace("from: arc", "from: ray").replace("left: 6", "left: 30").replace("right: 7", "right: 5")
+    four = "```widget W26 four-triangles\na: 5\nb: 12\nslid: 0\nmarks: numbers\nmove: on\nshows: left | 169\n```\n"
+    fnames = "```widget W27 four-triangles\na: 5\nb: 12\nslid: 3\nmarks: names\nmove: off\n```\n"
+    three = "```widget W28 right-squares\na: 3\nb: 4\nmarks: numbers\nshows: first | 9\nshows: second | 16\nshows: long | 25\n```\n"
+    if "four-triangles" in widgets:
+        greens += [four, fnames, fnames.replace("slid: 3", "slid: 0"), three, three.replace("marks: numbers\nshows: first | 9\nshows: second | 16\nshows: long | 25", "marks: names")]
+        plants += [
+            ("the whole large square taken for what is left", four.replace("| 169", "| 289"), "shows left '289', but it shows '169'"),
+            ("four slides", fnames.replace("slid: 3", "slid: 4"), "slid"),
+            ("half a slide", fnames.replace("slid: 3", "slid: 1.5"), "are whole numbers"),
+            ("the four triangles that move with names only", fnames.replace("move: off", "move: on"), "move: on takes marks: numbers"),
+            ("a names-only square that prints its area", fnames.replace("move: off\n", "move: off\nshows: left | 169\n"), "marks: names prints no number"),
+            ("letters on two equal short sides", fnames.replace("b: 12", "b: 5"), "two different short sides"),
+            ("the square on the hypotenuse from the sides added", three.replace("long | 25", "long | 49"), "shows long '49', but it shows '25'"),
+        ]
     if "swing" in widgets:
         greens += [sss, ssa, sss.replace("base: 8", "base: 14").replace("| 2", "| 0"), ssa.replace("right: 5", "right: 9").replace("| 2", "| 1"),
                    ssa.replace("right: 5", "right: 3").replace("| 2", "| 0"), ssa.replace("left: 30", "left: 110").replace("| 2", "| 0")]
@@ -1551,6 +1653,9 @@ def selftest():
             (words(half)[-28:], "The lines meet at (2.5, 6)."),
             (swing_text({"from": "ray", "base": "8", "left": "30", "right": "5"}), "A ray leaves A at 30° to AB, and an arc of 5 centimetres "
                                                                                    "swings round B. They cross twice, both times above AB."),
+            (four_text({"a": "5", "b": "12", "slid": "0", "marks": "numbers", "move": "on"}),
+             "with the short sides 5 and 12. One lies in each corner. They leave a tilted square free in the middle. You can slide the triangles."),
+            (squares_text({"a": "3", "b": "4", "marks": "numbers"}), "its area written in it: 9, 16, and 25 on the hypotenuse."),
             (tells(tri), "at A 62°, at B 71°, at C 47°. You can move C."),
             (tells(cut), "at A marked a, at B marked b, at C marked c. The sides AC and BC carry the same stroke: they are equal. "
                          "A line from C to the point M on AB cuts the angle at C into two equal halves."),
@@ -1587,11 +1692,11 @@ def walk_selftest(widgets):
     P = {"protractor": {"angle": "50"}, "angle-arms": {"angle": "40"}, "crossing": {"b": "70"},
          "right-triangle": {"hyp": "5", "angle": "70", "unit": "m", "from": "a"},
          "polar-point": {"x": "3", "y": "4", "twin": "atan", "drag": "on"}, "dice-grid": {"event": "double-six"},
-         "grid": {"points": "P 3 2", "drag": "on"}, "triangle": {"a": "62", "b": "71", "move": "on"}}
+         "grid": {"points": "P 3 2", "drag": "on"}, "triangle": {"a": "62", "b": "71", "move": "on"}, "four-triangles": {"a": "5", "b": "12", "move": "on"}}
     ok = True
     sizes = {n: len(reach(c[n], P[n], NEVER.get(n))) for n in STATES}
     want = {"protractor": 360, "angle-arms": 358, "crossing": 179, "right-triangle": 122, "polar-point": 168, "dice-grid": 13,
-            "grid": 169, "triangle": 2136}
+            "grid": 169, "triangle": 2136, "four-triangles": 4}
     hit = sizes == want
     print(f"{'ok  ' if hit else 'FAIL'} the reach: {sizes}" + ("" if hit else f", not {want}"))
     ok &= hit
@@ -1605,7 +1710,7 @@ def walk_selftest(widgets):
     ok &= ends
     clean = [p for n in STATES for p in walk(n, P[n], c[n])]
     hit = not clean
-    print(f"{'ok  ' if hit else 'FAIL'} every state of the eight walks clean" + ("" if hit else f": {clean[:3]}"))
+    print(f"{'ok  ' if hit else 'FAIL'} every state of the nine walks clean" + ("" if hit else f": {clean[:3]}"))
     ok &= hit
     at180 = protractor_state({"angle": "180", "flip": "off"})[0]
     hit = at180 == {"angle": "180°", "other": "0°", "kind": "straight"}
@@ -1661,6 +1766,13 @@ def walk_selftest(widgets):
          mut(grid_state, lambda st: int(st["x"]) < 0, lambda st: {"across": -int(st["x"])}, 1), None, "the point is drawn at"),
         ("a grid's point with a hyphen for its minus", "grid", None,
          mut(grid_state, lambda st: st["x"] == "-2", lambda st: {"point": f"(-2, {signed(int(st['y']))})"}), None, "is not exact"),
+        ("the top left triangle slid first, onto the next one", "four-triangles", None,
+         mut(four_state, lambda st: st["slid"] == "1", lambda st: {"triangles": [four_places(5, 12, 0)[0], four_places(5, 12, 0)[1], four_places(5, 12, 3)[2], four_places(5, 12, 0)[3]]}, 1),
+         None, "two triangles lie on each other"),
+        ("a triangle pushed out of the square", "four-triangles", None,
+         mut(four_state, lambda st: st["slid"] == "3", lambda st: {"triangles": four_places(5, 12, 0)[:3] + [[(x, y - 12) for x, y in four_places(5, 12, 0)[3]]]}, 1),
+         None, "lies outside the square"),
+        ("less left free after a slide", "four-triangles", None, mut(four_state, lambda st: st["slid"] == "2", lambda st: {"left": "144"}), None, "is left free"),
         ("a triangle whose angles add to 181", "triangle", None,
          mut(corner_state, lambda st: st["a"] == "50", lambda st: {"c": deg(131 - int(st["b"]))}), None, "the rest of 180"),
         ("a triangle that closes to nothing at C", "triangle", None, None, lambda st: False, "the controls leave it at least 30"),

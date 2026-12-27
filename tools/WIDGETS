@@ -204,3 +204,22 @@ swing | param | base | number 1 20 | the length of AB, whole centimetres
 swing | param | left | number 1 150 | arc: its radius in whole centimetres, at most 20; ray: its angle to AB in whole degrees
 swing | param | right | number 1 20 | the radius of the arc round B, whole centimetres
 swing | shows | meets | how many places they cross: 0, 1 or 2 (never one that only touches)
+# four-triangles (geometry unit 3, pyth-01; abacus #36393): the reason for Pythagoras' rule. A square of side a + b holds four copies
+# of the right triangle with short sides a and b. slid 0: one in each corner, and a tilted square is left free. Then three of them
+# slide, one after another and without turning: the top right one straight across the free square to the one at the bottom left, the
+# top left one to the right, the bottom right one up. slid 3: they lie as two rectangles, and two squares are left free. No two ever
+# lie on each other, on the way either. widgets.py --texts prints the words.
+four-triangles | param | a | number 1 12 | a short side, a whole number
+four-triangles | param | b | number 1 12 | the other one
+four-triangles | param | slid | number 0 3 | how many of the three have slid
+four-triangles | param | marks | one-of numbers names | numbers: the short sides by their lengths; names: a, b and c only, and no number, neither in the drawing nor in its words
+four-triangles | param | move | one-of off on | on: a stepper and arrow keys slide them on and back, each slide shown as a movement (none where the reader asks for less motion); with marks numbers and slid 0
+four-triangles | shows | left | the area left free, the large square less the four triangles, as 169: the same at every step
+four-triangles | control | slid | number 0 3 | the slides made
+# right-squares (pyth-01): a still. A right triangle with short sides a and b, and on each side the square standing outside it.
+right-squares | param | a | number 1 12 | a short side, a whole number
+right-squares | param | b | number 1 12 | the other one
+right-squares | param | marks | one-of numbers names | numbers: each square's area is written in it; names: a, b and c along the sides
+right-squares | shows | first | the area of the square on a, as 9
+right-squares | shows | second | the area of the square on b, as 16
+right-squares | shows | long | the area of the square on the hypotenuse, as 25

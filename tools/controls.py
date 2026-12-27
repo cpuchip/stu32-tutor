@@ -1443,6 +1443,11 @@ CONTROLS_FOR["tri-03-two-equal-sides"] = [
      "B01: printed keys and vector disagree in STU alg mode"),
     ("a halving line between unequal sides", "lesson.md", "b: 70\nmarks: names\nwith: halved", "b: 60\nmarks: names\nwith: halved", {}, "halves C between equal sides"),
 ]
+CONTROLS_FOR["pyth-01-squares-on-the-sides"] = [
+    ("the sides added in the keys", "lesson.md", "```keys A01 entry=alg\n5 × 5 + 12 × 12 ENTER\n", "```keys A01 entry=alg\n5 + 12 ENTER\n", {}, "A01: printed keys and vector disagree in STU alg mode"),
+    ("the root of 13 quoted as exact", "lesson.md", '<disp v="B01" e="rpn">≈3.6056<', '<disp v="B01" e="rpn">3.6056<', {}, "D-B01"),
+    ("the area left free taken for the whole square", "lesson.md", "shows: left | 169", "shows: left | 289", {}, "shows left '289', but it shows '169'"),
+]
 CONTROLS_FOR["angle-02-angle-pairs"] = [
     # A twin may not be another problem run backwards (abacus #7350): S1T1's first draft, 52 giving 128, against
     # exercise 1's 128 giving 52.

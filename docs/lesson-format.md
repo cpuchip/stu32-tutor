@@ -119,6 +119,9 @@ variants, and is neither tried nor an item.
   With `move: on` C moves by drag, arrow keys and buttons. `--texts` prints its words too.
 - swing (tri-02) is a still: a segment AB, an arc round B, and from A an arc or a ray, with every crossing dotted and joined to A and
   B. `shows: meets` counts the crossings. A figure whose arcs only touch is refused, because a drawing can't show it.
+- four-triangles (pyth-01) is the reason for Pythagoras' rule: a square of side a + b with four copies of the triangle, one in each corner,
+  and after three straight slides in pairs. `shows: left` is the area they leave free, the same at every step. right-squares is a still:
+  the triangle with a square on each side.
 - `shows: <key> | <text>` gives a figure the lesson may quote, as the readout prints it at the starting state the
   parameters set; the page's "Back to the lesson's view" returns a learner to that state.
 - A quote is `<disp v="W01" kind="widget" k="ra">18h 37m</disp>`, and must give that key's shows text exactly.
