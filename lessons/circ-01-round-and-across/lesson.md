@@ -164,7 +164,7 @@ All that was for a circle with the radius 1. What about a plate, or the lighthou
 
 That holds for every polygon in the table, inside and outside. So for any two circles the number you're looking for lies between the same pairs, and the pairs come as close together as you like. There is no room for a difference. It is one number for every circle.
 
-It is called π, a Greek letter, and you say "pie". With 96 sides Archimedes found, more than 2200 years ago, that it lies between $3 \frac{10}{71}$ and $3 \frac{1}{7}$. It begins with 3.14159, and it is not a fraction, like $\sqrt{2}$ in [Numbers that are not fractions](lesson:root-01). Johann Lambert proved that in the 1760s, and the proof is too hard for this course.
+It is called π, a Greek letter, and you say "pie". With 96 sides Archimedes found, more than 2200 years ago, that it lies between $3 \frac{10}{71}$ and $3 \frac{1}{7}$. It begins with 3.14159. Like $\sqrt{2}$, it is no fraction ([Numbers that are not fractions](lesson:root-01)). For π Johann Lambert proved that in the 1760s, and his proof is too hard for this course.
 
 ## The rope
 
