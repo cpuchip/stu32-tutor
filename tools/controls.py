@@ -1541,6 +1541,11 @@ CONTROLS_FOR["vol-05-eight-times-as-heavy"] = [
     ("a half in place of an eighth", "lesson.md", "120 ENTER 0.5 × 0.5 × 0.5 ×", "120 ENTER 0.5 ×", {}, "C01: printed keys and vector disagree in STU rpn mode"),
     ("the ice still in one piece", "lesson.md", "8 × 6 × 4 × 4 ENTER", "6 × 8 × 8 ENTER", {}, "D01: printed keys and vector disagree in STU alg mode"),
 ]
+CONTROLS_FOR["move-01-halfway"] = [
+    ("the difference for the sum", "lesson.md", "() 120 + 480 ▶ ÷ 2 ENTER", "() 480 − 120 ▶ ÷ 2 ENTER", {}, "A01: printed keys and vector disagree in STU alg mode"),
+    ("the minus sign lost", "lesson.md", "5 +/− ENTER 8 + 2 ÷", "5 ENTER 8 + 2 ÷", {}, "B01: printed keys and vector disagree in STU rpn mode"),
+    ("only the step", "lesson.md", "4 +/− + 9 ÷ 3 ENTER", "9 ÷ 3 ENTER", {}, "C01: printed keys and vector disagree in STU alg mode"),
+]
 CONTROLS_FOR["angle-02-angle-pairs"] = [
     # A twin may not be another problem run backwards (abacus #7350): S1T1's first draft, 52 giving 128, against
     # exercise 1's 128 giving 52.

@@ -1,0 +1,87 @@
+# move-01 Halfway (geometry unit 8): ID@alg is the expression line (the result is ANS, N=; %LINE= the line as the
+# core writes it), ID@rpn the stack. Written by docs/evidence/geometry-unit-8.py, which works each value out by hand.
+A01@alg | the lantern, across | MODE33 FIX4 () 120 + 480 > / 2 ENTER | N=300 %LINE=(120+480)÷2
+A01@rpn | the lantern, across | MODE33 FIX4 120 ENTER 480 + 2 / | X=300
+A02@alg | the lantern, up | MODE33 FIX4 () 340 + 90 > / 2 ENTER | N=215 %LINE=(340+90)÷2
+A02@rpn | the lantern, up | MODE33 FIX4 340 ENTER 90 + 2 / | X=215
+B01@alg | the middle of -5 and 8 | MODE33 FIX4 () 5 CHS + 8 > / 2 ENTER | N=1.5 %LINE=(-5+8)÷2
+B01@rpn | the middle of -5 and 8 | MODE33 FIX4 5 CHS ENTER 8 + 2 / | X=1.5
+C01@alg | a third of the way, across | MODE33 FIX4 4 CHS + 9 / 3 ENTER | N=-1 %LINE=-4+9÷3
+C01@rpn | a third of the way, across | MODE33 FIX4 4 CHS ENTER 9 ENTER 3 / + | X=-1
+D01@alg | the fourth corner, across | MODE33 FIX4 1 + 8 - 6 ENTER | N=3 %LINE=1+8-6
+D01@rpn | the fourth corner, across | MODE33 FIX4 1 ENTER 8 + 6 - | X=3
+# Items: each answer typed, its working, and the slips'.
+MV1F1@alg | from before: 6 and 8, typed | MODE33 FIX4 10 ENTER | N=10 %LINE=10
+MV1F1@rpn | from before: 6 and 8, typed | MODE33 FIX4 10 ENTER | X=10
+MV1F1W@alg | its working | MODE33 FIX4 SQRT 6 * 6 + 8 * 8 ENTER | N=10 %LINE=SQRT(6×6+8×8)
+MV1F1W@rpn | its working | MODE33 FIX4 6 ENTER 6 * 8 ENTER 8 * + SQRT | X=10
+MV1F1A@alg | slip: 6 + 8 | MODE33 FIX4 14 ENTER | N=14 %LINE=14
+MV1F1A@rpn | slip: 6 + 8 | MODE33 FIX4 14 ENTER | X=14
+MV1F1B@alg | slip: no root | MODE33 FIX4 100 ENTER | N=100 %LINE=100
+MV1F1B@rpn | slip: no root | MODE33 FIX4 100 ENTER | X=100
+MV1F2@alg | from before: 6 to 0, and 3 more, typed | MODE33 FIX4 9 ENTER | N=9 %LINE=9
+MV1F2@rpn | from before: 6 to 0, and 3 more, typed | MODE33 FIX4 9 ENTER | X=9
+MV1F2W@alg | its working | MODE33 FIX4 6 + 3 ENTER | N=9 %LINE=6+3
+MV1F2W@rpn | its working | MODE33 FIX4 6 ENTER 3 + | X=9
+MV1F2A@alg | slip: 3 for -3 | MODE33 FIX4 3 ENTER | N=3 %LINE=3
+MV1F2A@rpn | slip: 3 for -3 | MODE33 FIX4 3 ENTER | X=3
+MV1T1@alg | twin of A02: half of 14, typed | MODE33 FIX4 7 ENTER | N=7 %LINE=7
+MV1T1@rpn | twin of A02: half of 14, typed | MODE33 FIX4 7 ENTER | X=7
+MV1T1W@alg | its working | MODE33 FIX4 () 3 + 11 > / 2 ENTER | N=7 %LINE=(3+11)÷2
+MV1T1W@rpn | its working | MODE33 FIX4 3 ENTER 11 + 2 / | X=7
+MV1T1A@alg | slip: half of 8 | MODE33 FIX4 4 ENTER | N=4 %LINE=4
+MV1T1A@rpn | slip: half of 8 | MODE33 FIX4 4 ENTER | X=4
+MV1T1B@alg | slip: not halved | MODE33 FIX4 14 ENTER | N=14 %LINE=14
+MV1T1B@rpn | slip: not halved | MODE33 FIX4 14 ENTER | X=14
+MV1T2@alg | twin of B01: half of -6, typed | MODE33 FIX4 3 CHS ENTER | N=-3 %LINE=-3
+MV1T2@rpn | twin of B01: half of -6, typed | MODE33 FIX4 3 CHS | X=-3
+MV1T2W@alg | its working | MODE33 FIX4 () 9 CHS + 3 > / 2 ENTER | N=-3 %LINE=(-9+3)÷2
+MV1T2W@rpn | its working | MODE33 FIX4 9 CHS ENTER 3 + 2 / | X=-3
+MV1T2A@alg | slip: half of 12 | MODE33 FIX4 6 ENTER | N=6 %LINE=6
+MV1T2A@rpn | slip: half of 12 | MODE33 FIX4 6 ENTER | X=6
+MV1T2B@alg | slip: not halved | MODE33 FIX4 6 CHS ENTER | N=-6 %LINE=-6
+MV1T2B@rpn | slip: not halved | MODE33 FIX4 6 CHS | X=-6
+MV1T3@alg | twin of C01: 2 and a quarter of 12, typed | MODE33 FIX4 5 ENTER | N=5 %LINE=5
+MV1T3@rpn | twin of C01: 2 and a quarter of 12, typed | MODE33 FIX4 5 ENTER | X=5
+MV1T3W@alg | its working | MODE33 FIX4 2 + 12 / 4 ENTER | N=5 %LINE=2+12÷4
+MV1T3W@rpn | its working | MODE33 FIX4 2 ENTER 12 ENTER 4 / + | X=5
+MV1T3A@alg | slip: the step | MODE33 FIX4 3 ENTER | N=3 %LINE=3
+MV1T3A@rpn | slip: the step | MODE33 FIX4 3 ENTER | X=3
+MV1T3B@alg | slip: 14 - 3 | MODE33 FIX4 11 ENTER | N=11 %LINE=11
+MV1T3B@rpn | slip: 14 - 3 | MODE33 FIX4 11 ENTER | X=11
+MV1T4@alg | twin of D01: 2 + 11 - 9, typed | MODE33 FIX4 4 ENTER | N=4 %LINE=4
+MV1T4@rpn | twin of D01: 2 + 11 - 9, typed | MODE33 FIX4 4 ENTER | X=4
+MV1T4W@alg | its working | MODE33 FIX4 2 + 11 - 9 ENTER | N=4 %LINE=2+11-9
+MV1T4W@rpn | its working | MODE33 FIX4 2 ENTER 11 + 9 - | X=4
+MV1T4A@alg | slip: B to C | MODE33 FIX4 2 ENTER | N=2 %LINE=2
+MV1T4A@rpn | slip: B to C | MODE33 FIX4 2 ENTER | X=2
+MV1T4B@alg | slip: 11 + 7 | MODE33 FIX4 18 ENTER | N=18 %LINE=18
+MV1T4B@rpn | slip: 11 + 7 | MODE33 FIX4 18 ENTER | X=18
+MV1M1@alg | mixed review: 27 by 4, typed | MODE33 FIX4 108 ENTER | N=108 %LINE=108
+MV1M1@rpn | mixed review: 27 by 4, typed | MODE33 FIX4 108 ENTER | X=108
+MV1M1W@alg | its working | MODE33 FIX4 4 * 3 * 3 * 3 ENTER | N=108 %LINE=4×3×3×3
+MV1M1W@rpn | its working | MODE33 FIX4 4 ENTER 3 * 3 * 3 * | X=108
+MV1M1A@alg | slip: once | MODE33 FIX4 12 ENTER | N=12 %LINE=12
+MV1M1A@rpn | slip: once | MODE33 FIX4 12 ENTER | X=12
+MV1M1B@alg | slip: twice | MODE33 FIX4 36 ENTER | N=36 %LINE=36
+MV1M1B@rpn | slip: twice | MODE33 FIX4 36 ENTER | X=36
+MV1M2@alg | mixed review: 36 by 5, typed | MODE33 FIX4 180 ENTER | N=180 %LINE=180
+MV1M2@rpn | mixed review: 36 by 5, typed | MODE33 FIX4 180 ENTER | X=180
+MV1M2W@alg | its working | MODE33 FIX4 6 * 6 * 5 ENTER | N=180 %LINE=6×6×5
+MV1M2W@rpn | its working | MODE33 FIX4 6 ENTER 6 * 5 * | X=180
+MV1M2A@alg | slip: 6 * 5 | MODE33 FIX4 30 ENTER | N=30 %LINE=30
+MV1M2A@rpn | slip: 6 * 5 | MODE33 FIX4 30 ENTER | X=30
+MV1M2B@alg | slip: the side | MODE33 FIX4 60 ENTER | N=60 %LINE=60
+MV1M2B@rpn | slip: the side | MODE33 FIX4 60 ENTER | X=60
+MV1M3@alg | mixed review: half of 14 by 9, typed | MODE33 FIX4 63 ENTER | N=63 %LINE=63
+MV1M3@rpn | mixed review: half of 14 by 9, typed | MODE33 FIX4 63 ENTER | X=63
+MV1M3W@alg | its working | MODE33 FIX4 14 * 9 / 2 ENTER | N=63 %LINE=14×9÷2
+MV1M3W@rpn | its working | MODE33 FIX4 14 ENTER 9 * 2 / | X=63
+MV1M3A@alg | slip: not halved | MODE33 FIX4 126 ENTER | N=126 %LINE=126
+MV1M3A@rpn | slip: not halved | MODE33 FIX4 126 ENTER | X=126
+MV1M4@alg | mixed review: 8x - 5 = 4x + 43, typed | MODE33 FIX4 12 ENTER | N=12 %LINE=12
+MV1M4@rpn | mixed review: 8x - 5 = 4x + 43, typed | MODE33 FIX4 12 ENTER | X=12
+MV1M4W@alg | its working | MODE33 FIX4 () 43 + 5 > / 4 ENTER | N=12 %LINE=(43+5)÷4
+MV1M4W@rpn | its working | MODE33 FIX4 43 ENTER 5 + 4 / | X=12
+MV1M4A@alg | slip: 4x = 38 | MODE33 FIX4 9.5 ENTER | N=9.5 %LINE=9.5
+MV1M4A@rpn | slip: 4x = 38 | MODE33 FIX4 9.5 ENTER | X=9.5

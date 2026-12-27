@@ -713,6 +713,12 @@ scale-from-volume | From two volumes to the scale factor, by trying | vol-05 | A
 part-of-a-cone | A cone filled to a part of its height | vol-05 | The glass that is nearly empty
 surface-and-volume | Small things have more surface for their volume | vol-05 | More skin for less inside
 
+# move-01 Halfway (geometry unit 8)
+midpoint | The middle between two points, one number at a time, and why | move-01 | Half across, half up
+part-of-the-way | A third or a quarter of the way between two points | move-01 | A third of the way
+fourth-corner | A parallelogram's fourth corner; its diagonals halve each other | move-01 | The fourth corner
+four-middles | The middles of any four sides make a parallelogram, and why | move-01 | The middles of four sides
+
 # par-01 Parallax: a distance from an angle (astronomy-how-we-know unit 1)
 parallax | Parallax: a near star's shift as the Earth goes round the Sun | par-01 | -
 parallax-triangle | The distance from the angle: d = 1 ÷ tan p, in AU | par-01 | The triangle

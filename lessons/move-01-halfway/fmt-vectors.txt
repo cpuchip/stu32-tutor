@@ -1,0 +1,6 @@
+# move-01 display vectors: D-ID is what X shows after vector ID, the same in both entries (a trailing v is the arrow ▼).
+D-A01 | after A01 | 300 | FIX 4 | w=21 | 300.0000
+D-A02 | after A02 | 215 | FIX 4 | w=21 | 215.0000
+D-B01 | after B01 | 1.5 | FIX 4 | w=21 | 1.5000
+D-C01 | after C01 | -1 | FIX 4 | w=21 | -1.0000
+D-D01 | after D01 | 3 | FIX 4 | w=21 | 3.0000
