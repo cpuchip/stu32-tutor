@@ -1,0 +1,139 @@
+# move-05 One after the other (geometry unit 8): ID@alg is the expression line (the result is ANS, N=; %LINE= the line as the
+# core writes it), ID@rpn the stack. Written by docs/evidence/geometry-unit-8.py, which works each value out by hand.
+A01@alg | the boat after the first fold | MODE33 FIX4 100 + () 100 - 40 ENTER | N=160 %LINE=100+(100-40)
+A01@rpn | the boat after the first fold | MODE33 FIX4 100 ENTER 100 ENTER 40 - + | X=160
+A02@alg | the boat after the second | MODE33 FIX4 250 + () 250 - 160 ENTER | N=340 %LINE=250+(250-160)
+A02@rpn | the boat after the second | MODE33 FIX4 250 ENTER 250 ENTER 160 - + | X=340
+B01@alg | turned, then slid | MODE33 FIX4 1 CHS + 4 ENTER | N=3 %LINE=-1+4
+B01@rpn | turned, then slid | MODE33 FIX4 1 CHS ENTER 4 + | X=3
+C01@alg | the side, twice as long | MODE33 FIX4 SQRT 8 * 8 + 6 * 6 ENTER | N=10 %LINE=SQRT(8×8+6×6)
+C01@rpn | the side, twice as long | MODE33 FIX4 8 ENTER 8 * 6 ENTER 6 * + SQRT | X=10
+# Items: each answer typed, its working, and the slips'.
+MV5F1@alg | from before: 2 over 6, typed | MODE33 FIX4 10 ENTER | N=10 %LINE=10
+MV5F1@rpn | from before: 2 over 6, typed | MODE33 FIX4 10 ENTER | X=10
+MV5F1W@alg | its working | MODE33 FIX4 6 + () 6 - 2 ENTER | N=10 %LINE=6+(6-2)
+MV5F1W@rpn | its working | MODE33 FIX4 6 ENTER 6 ENTER 2 - + | X=10
+MV5F1A@alg | slip: over 0 | MODE33 FIX4 2 CHS ENTER | N=-2 %LINE=-2
+MV5F1A@rpn | slip: over 0 | MODE33 FIX4 2 CHS | X=-2
+MV5F1B@alg | slip: only the distance | MODE33 FIX4 4 ENTER | N=4 %LINE=4
+MV5F1B@rpn | slip: only the distance | MODE33 FIX4 4 ENTER | X=4
+MV5F2@alg | from before: (7, 4) to (-4, 7), typed | MODE33 FIX4 4 CHS ENTER | N=-4 %LINE=-4
+MV5F2@rpn | from before: (7, 4) to (-4, 7), typed | MODE33 FIX4 4 CHS | X=-4
+MV5F2A@alg | slip: to the right | MODE33 FIX4 4 ENTER | N=4 %LINE=4
+MV5F2A@rpn | slip: to the right | MODE33 FIX4 4 ENTER | X=4
+MV5F2B@alg | slip: a half turn | MODE33 FIX4 7 CHS ENTER | N=-7 %LINE=-7
+MV5F2B@rpn | slip: a half turn | MODE33 FIX4 7 CHS | X=-7
+MV5T1@alg | twin of A02: 3 and twice 6, typed | MODE33 FIX4 15 ENTER | N=15 %LINE=15
+MV5T1@rpn | twin of A02: 3 and twice 6, typed | MODE33 FIX4 15 ENTER | X=15
+MV5T1W@alg | its working | MODE33 FIX4 3 + 2 * () 10 - 4 ENTER | N=15 %LINE=3+2×(10-4)
+MV5T1W@rpn | its working | MODE33 FIX4 3 ENTER 2 ENTER 10 ENTER 4 - * + | X=15
+MV5T1A@alg | slip: the first fold | MODE33 FIX4 5 ENTER | N=5 %LINE=5
+MV5T1A@rpn | slip: the first fold | MODE33 FIX4 5 ENTER | X=5
+MV5T1B@alg | slip: the other order | MODE33 FIX4 9 CHS ENTER | N=-9 %LINE=-9
+MV5T1B@rpn | slip: the other order | MODE33 FIX4 9 CHS | X=-9
+MV5T2@alg | twin of B01: -2 and 9, typed | MODE33 FIX4 7 ENTER | N=7 %LINE=7
+MV5T2@rpn | twin of B01: -2 and 9, typed | MODE33 FIX4 7 ENTER | X=7
+MV5T2W@alg | its working | MODE33 FIX4 2 CHS + 9 ENTER | N=7 %LINE=-2+9
+MV5T2W@rpn | its working | MODE33 FIX4 2 CHS ENTER 9 + | X=7
+MV5T2A@alg | slip: slid first | MODE33 FIX4 2 CHS ENTER | N=-2 %LINE=-2
+MV5T2A@rpn | slip: slid first | MODE33 FIX4 2 CHS | X=-2
+MV5T2B@alg | slip: to the right | MODE33 FIX4 11 ENTER | N=11 %LINE=11
+MV5T2B@rpn | slip: to the right | MODE33 FIX4 11 ENTER | X=11
+MV5T3@alg | twin of C01: 7 by 4, typed | MODE33 FIX4 28 ENTER | N=28 %LINE=28
+MV5T3@rpn | twin of C01: 7 by 4, typed | MODE33 FIX4 28 ENTER | X=28
+MV5T3W@alg | its working | MODE33 FIX4 7 * 4 ENTER | N=28 %LINE=7×4
+MV5T3W@rpn | its working | MODE33 FIX4 7 ENTER 4 * | X=28
+MV5T3A@alg | slip: 7 + 4 | MODE33 FIX4 11 ENTER | N=11 %LINE=11
+MV5T3A@rpn | slip: 7 + 4 | MODE33 FIX4 11 ENTER | X=11
+MV5T3B@alg | slip: by 16 | MODE33 FIX4 112 ENTER | N=112 %LINE=112
+MV5T3B@rpn | slip: by 16 | MODE33 FIX4 112 ENTER | X=112
+MV5M1@alg | mixed review: 8 by 2.5, typed | MODE33 FIX4 20 ENTER | N=20 %LINE=20
+MV5M1@rpn | mixed review: 8 by 2.5, typed | MODE33 FIX4 20 ENTER | X=20
+MV5M1W@alg | its working | MODE33 FIX4 15 / 6 * 8 ENTER | N=20 %LINE=15÷6×8
+MV5M1W@rpn | its working | MODE33 FIX4 15 ENTER 6 / 8 * | X=20
+MV5M1A@alg | slip: 8 + 9 | MODE33 FIX4 17 ENTER | N=17 %LINE=17
+MV5M1A@rpn | slip: 8 + 9 | MODE33 FIX4 17 ENTER | X=17
+MV5M2@alg | mixed review: half of 20 by 6, typed | MODE33 FIX4 60 ENTER | N=60 %LINE=60
+MV5M2@rpn | mixed review: half of 20 by 6, typed | MODE33 FIX4 60 ENTER | X=60
+MV5M2W@alg | its working | MODE33 FIX4 () 7 + 13 > * 6 / 2 ENTER | N=60 %LINE=(7+13)×6÷2
+MV5M2W@rpn | its working | MODE33 FIX4 7 ENTER 13 + 6 * 2 / | X=60
+MV5M2A@alg | slip: not halved | MODE33 FIX4 120 ENTER | N=120 %LINE=120
+MV5M2A@rpn | slip: not halved | MODE33 FIX4 120 ENTER | X=120
+MV5M2B@alg | slip: 7 * 6 | MODE33 FIX4 42 ENTER | N=42 %LINE=42
+MV5M2B@rpn | slip: 7 * 6 | MODE33 FIX4 42 ENTER | X=42
+MV5M3@alg | mixed review: half of 128, typed | MODE33 FIX4 64 ENTER | N=64 %LINE=64
+MV5M3@rpn | mixed review: half of 128, typed | MODE33 FIX4 64 ENTER | X=64
+MV5M3W@alg | its working | MODE33 FIX4 128 / 2 ENTER | N=64 %LINE=128÷2
+MV5M3W@rpn | its working | MODE33 FIX4 128 ENTER 2 / | X=64
+MV5M3A@alg | slip: twice | MODE33 FIX4 256 ENTER | N=256 %LINE=256
+MV5M3A@rpn | slip: twice | MODE33 FIX4 256 ENTER | X=256
+MV5M3B@alg | slip: the same | MODE33 FIX4 128 ENTER | N=128 %LINE=128
+MV5M3B@rpn | slip: the same | MODE33 FIX4 128 ENTER | X=128
+MV5M4@alg | mixed review: 10x - 9 = 4x + 57, typed | MODE33 FIX4 11 ENTER | N=11 %LINE=11
+MV5M4@rpn | mixed review: 10x - 9 = 4x + 57, typed | MODE33 FIX4 11 ENTER | X=11
+MV5M4W@alg | its working | MODE33 FIX4 () 57 + 9 > / 6 ENTER | N=11 %LINE=(57+9)÷6
+MV5M4W@rpn | its working | MODE33 FIX4 57 ENTER 9 + 6 / | X=11
+MV5M4A@alg | slip: 6x = 48 | MODE33 FIX4 8 ENTER | N=8 %LINE=8
+MV5M4A@rpn | slip: 6x = 48 | MODE33 FIX4 8 ENTER | X=8
+CPG8A@alg | checkpoint: half of 8, typed | MODE33 FIX4 4 ENTER | N=4 %LINE=4
+CPG8A@rpn | checkpoint: half of 8, typed | MODE33 FIX4 4 ENTER | X=4
+CPG8AW@alg | its working | MODE33 FIX4 () 5 CHS + 13 > / 2 ENTER | N=4 %LINE=(-5+13)÷2
+CPG8AW@rpn | its working | MODE33 FIX4 5 CHS ENTER 13 + 2 / | X=4
+CPG8A1@alg | slip: half of 18 | MODE33 FIX4 9 ENTER | N=9 %LINE=9
+CPG8A1@rpn | slip: half of 18 | MODE33 FIX4 9 ENTER | X=9
+CPG8A2@alg | slip: not halved | MODE33 FIX4 8 ENTER | N=8 %LINE=8
+CPG8A2@rpn | slip: not halved | MODE33 FIX4 8 ENTER | X=8
+CPG8B@alg | checkpoint: 1 + 12 - 4, typed | MODE33 FIX4 9 ENTER | N=9 %LINE=9
+CPG8B@rpn | checkpoint: 1 + 12 - 4, typed | MODE33 FIX4 9 ENTER | X=9
+CPG8BW@alg | its working | MODE33 FIX4 1 + 12 - 4 ENTER | N=9 %LINE=1+12-4
+CPG8BW@rpn | its working | MODE33 FIX4 1 ENTER 12 + 4 - | X=9
+CPG8B1@alg | slip: B to C | MODE33 FIX4 8 ENTER | N=8 %LINE=8
+CPG8B1@rpn | slip: B to C | MODE33 FIX4 8 ENTER | X=8
+CPG8B2@alg | slip: 12 + 3 | MODE33 FIX4 15 ENTER | N=15 %LINE=15
+CPG8B2@rpn | slip: 12 + 3 | MODE33 FIX4 15 ENTER | X=15
+CPG8C@alg | checkpoint: 10 over 4, typed | MODE33 FIX4 2.5 ENTER | N=2.5 %LINE=2.5
+CPG8C@rpn | checkpoint: 10 over 4, typed | MODE33 FIX4 2.5 ENTER | X=2.5
+CPG8CW@alg | its working | MODE33 FIX4 () 13 - 3 > / () 6 - 2 ENTER | N=2.5 %LINE=(13-3)÷(6-2)
+CPG8CW@rpn | its working | MODE33 FIX4 13 ENTER 3 - 6 ENTER 2 - / | X=2.5
+CPG8C1@alg | slip: 4 over 10 | MODE33 FIX4 0.4 ENTER | N=0.4 %LINE=0.4
+CPG8C1@rpn | slip: 4 over 10 | MODE33 FIX4 0.4 ENTER | X=0.4
+CPG8C2@alg | slip: only up | MODE33 FIX4 10 ENTER | N=10 %LINE=10
+CPG8C2@rpn | slip: only up | MODE33 FIX4 10 ENTER | X=10
+CPG8D@alg | checkpoint: 1 and 4 by 3, typed | MODE33 FIX4 13 ENTER | N=13 %LINE=13
+CPG8D@rpn | checkpoint: 1 and 4 by 3, typed | MODE33 FIX4 13 ENTER | X=13
+CPG8DW@alg | its working | MODE33 FIX4 1 + 4 * 3 ENTER | N=13 %LINE=1+4×3
+CPG8DW@rpn | its working | MODE33 FIX4 1 ENTER 4 ENTER 3 * + | X=13
+CPG8D1@alg | slip: 4 * 3 | MODE33 FIX4 12 ENTER | N=12 %LINE=12
+CPG8D1@rpn | slip: 4 * 3 | MODE33 FIX4 12 ENTER | X=12
+CPG8D2@alg | slip: 3 * 6 | MODE33 FIX4 18 ENTER | N=18 %LINE=18
+CPG8D2@rpn | slip: 3 * 6 | MODE33 FIX4 18 ENTER | X=18
+CPG8E@alg | checkpoint: 2 over 5, typed | MODE33 FIX4 8 ENTER | N=8 %LINE=8
+CPG8E@rpn | checkpoint: 2 over 5, typed | MODE33 FIX4 8 ENTER | X=8
+CPG8EW@alg | its working | MODE33 FIX4 5 + () 5 - 2 ENTER | N=8 %LINE=5+(5-2)
+CPG8EW@rpn | its working | MODE33 FIX4 5 ENTER 5 ENTER 2 - + | X=8
+CPG8E1@alg | slip: over 0 | MODE33 FIX4 2 CHS ENTER | N=-2 %LINE=-2
+CPG8E1@rpn | slip: over 0 | MODE33 FIX4 2 CHS | X=-2
+CPG8E2@alg | slip: only the distance | MODE33 FIX4 3 ENTER | N=3 %LINE=3
+CPG8E2@rpn | slip: only the distance | MODE33 FIX4 3 ENTER | X=3
+CPG8F@alg | checkpoint: 15 across and 8 down, typed | MODE33 FIX4 17 ENTER | N=17 %LINE=17
+CPG8F@rpn | checkpoint: 15 across and 8 down, typed | MODE33 FIX4 17 ENTER | X=17
+CPG8FW@alg | its working | MODE33 FIX4 SQRT 15 * 15 + 8 * 8 ENTER | N=17 %LINE=SQRT(15×15+8×8)
+CPG8FW@rpn | its working | MODE33 FIX4 15 ENTER 15 * 8 ENTER 8 * + SQRT | X=17
+CPG8F1@alg | slip: 15 + 8 | MODE33 FIX4 23 ENTER | N=23 %LINE=23
+CPG8F1@rpn | slip: 15 + 8 | MODE33 FIX4 23 ENTER | X=23
+CPG8F2@alg | slip: no root | MODE33 FIX4 289 ENTER | N=289 %LINE=289
+CPG8F2@rpn | slip: no root | MODE33 FIX4 289 ENTER | X=289
+CPG8G@alg | checkpoint: (9, 6) to (-6, 9), typed | MODE33 FIX4 6 CHS ENTER | N=-6 %LINE=-6
+CPG8G@rpn | checkpoint: (9, 6) to (-6, 9), typed | MODE33 FIX4 6 CHS | X=-6
+CPG8G1@alg | slip: to the right | MODE33 FIX4 6 ENTER | N=6 %LINE=6
+CPG8G1@rpn | slip: to the right | MODE33 FIX4 6 ENTER | X=6
+CPG8G2@alg | slip: a half turn | MODE33 FIX4 9 CHS ENTER | N=-9 %LINE=-9
+CPG8G2@rpn | slip: a half turn | MODE33 FIX4 9 CHS | X=-9
+CPG8H@alg | checkpoint: at a right angle to 4, typed | MODE33 FIX4 0.25 CHS ENTER | N=-0.25 %LINE=-0.25
+CPG8H@rpn | checkpoint: at a right angle to 4, typed | MODE33 FIX4 0.25 CHS | X=-0.25
+CPG8HW@alg | its working | MODE33 FIX4 1 CHS / 4 ENTER | N=-0.25 %LINE=-1÷4
+CPG8HW@rpn | its working | MODE33 FIX4 1 CHS ENTER 4 / | X=-0.25
+CPG8H1@alg | slip: only turned over | MODE33 FIX4 0.25 ENTER | N=0.25 %LINE=0.25
+CPG8H1@rpn | slip: only turned over | MODE33 FIX4 0.25 ENTER | X=0.25
+CPG8H2@alg | slip: only the sign | MODE33 FIX4 4 CHS ENTER | N=-4 %LINE=-4
+CPG8H2@rpn | slip: only the sign | MODE33 FIX4 4 CHS | X=-4

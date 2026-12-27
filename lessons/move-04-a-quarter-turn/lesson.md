@@ -49,7 +49,7 @@ BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4
 
 ## Right becomes up
 
-Copy this triangle and the two axes onto tracing paper. Hold the copy with the pin at (0, 0), and turn it a quarter turn to the left, so 90 degrees.
+Draw a triangle with the corners A (1, 1), B (5, 2) and C (2, 6), and copy it onto tracing paper, together with the two axes. Hold the copy with the pin at (0, 0), and turn it a quarter turn to the left, so 90 degrees.
 
 ```widget W01 turn
 points: A 1 1, B 5 2, C 2 6
@@ -63,7 +63,7 @@ Where does B (5, 2) land? You get to B by going 5 steps to the right and 2 up. N
 
 It works for every point. Take (−4, 3), left of the y axis. You go 4 to the left and 3 up. After the turn, left has become down, and up has become left. So you go 4 down and 3 to the left, to (−3, −4).
 
-Look at the numbers. The two change places, and the new first number gets the other sign. With letters, a quarter turn to the left takes $(x, y)$ to $(−y, x)$.
+Look at the numbers. The two change places, and the new first number gets the other sign. So (4, −3), below the x axis, lands on (3, 4), without a minus sign. With letters, a quarter turn to the left takes $(x, y)$ to $(−y, x)$.
 
 Is it really a right angle between the way to (5, 2) and the way to (−2, 5)? The square on each of the two ways is $5 × 5 + 2 × 2 = 29$, together 58. From (5, 2) to (−2, 5) it's 7 across and 3 up:
 
@@ -167,7 +167,7 @@ join: on
 drag: off
 ```
 
-From A to B it is 4 to the right and 2 up. The next side is as long and stands at a right angle to it. So turn the steps to the left: 4 up and 2 to the left. From B they bring you to C (3, 8), and from A to D (−1, 6).
+From A (1, 2) to B (5, 4) it is 4 to the right and 2 up. The next side is as long and stands at a right angle to it. So turn the steps to the left: 4 up and 2 to the left. From B they bring you to C (3, 8), and from A to D (−1, 6).
 
 Now the field. From (35, 20) to (95, 45) it is 60 to the right and 25 up. Turned to the left, that's 60 up and 25 to the left. From (95, 45) you get across to:
 
@@ -204,7 +204,7 @@ slip: MV4T3B | from A | That is the corner next to A, so D. C is next to B.
 
 ## Slopes at a right angle
 
-In the small square, AB goes 4 across and 2 up, so its slope is $2 ÷ 4 = 0.5$. BC goes 2 to the left and 4 up, so its slope is $4 ÷ (−2) = −2$. That's no accident. In a quarter turn up and across change places, and one of them gets the other sign. So the slope is turned over, and it gets the other sign too. If you multiply the two slopes, you always get −1.
+In the small square, AB goes 4 across and 2 up, so its slope is $2 ÷ 4 = 0.5$. BC goes 2 to the left and 4 up, so its slope is $4 ÷ (−2) = −2$. That's no accident. In a quarter turn up and across change places, and one of them gets the other sign. So the slope is turned over, and it gets the other sign too. A number times itself turned over makes 1. So if you multiply the two slopes, you always get −1.
 
 For a line with the slope 0.8, the slope at a right angle to it is:
 
@@ -276,8 +276,8 @@ slip: MV4M2B | the way across | That is the whole way across. The radius is half
 ```
 
 ```item MV4M3
-prompt: $A (3, 2)$, $B (10, 5)$, $C (13, 11)$ and D are the corners of a parallelogram, in this order. What is the second number of D?
-operands: 3, 2, 10, 5, 13, 11
+prompt: $A (4, 2)$, $B (10, 5)$, $C (13, 11)$ and D are the corners of a parallelogram, in this order. What is the second number of D?
+operands: 4, 2, 10, 5, 13, 11
 topics: fourth-corner
 answer: type
 calculator: no

@@ -1,5 +1,5 @@
 # Geometry (proposed, docs/courses/geometry.md; draw, measure, then prove). Algebraic entry first, RPN
-# offered (decision 63). Units 1 to 7 are written, and unit 8 begun; the rest are in preparation.
+# offered (decision 63). Units 1 to 8 are written; the rest are in preparation.
 course | geometry | Geometry
 entry | alg rpn
 route | guided
@@ -42,4 +42,5 @@ lesson | move-01
 lesson | move-02
 lesson | move-03
 lesson | move-04
+lesson | move-05
 unit | 9 | Proof

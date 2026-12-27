@@ -1,4 +1,4 @@
-"""geometry-unit-8.py: the values of move-01 to move-04, worked out here from fractions and square roots, never from the keys. Every wrong
+"""geometry-unit-8.py: the values of move-01 to move-05, worked out here from fractions and square roots, never from the keys. Every wrong
 answer comes from what the slip does. unit_vectors.py writes the vectors (run it from the repository's root; `--check` compares and writes nothing)."""
 import os
 import sys
@@ -78,13 +78,22 @@ assert [level(p, 0) for p in E1] == [(1, -1), (4, -2), (2, -5)] and turned(*E1) 
 # move-04: quarter turns about any point (each keeps every length and makes a right angle), the squares from one side, slopes at a right angle.
 left = lambda p, c=(0, 0): (c[0] - (p[1] - c[1]), c[1] + (p[0] - c[0]))
 right = lambda p, c=(0, 0): (c[0] + (p[1] - c[1]), c[1] - (p[0] - c[0]))
-assert left((5, 2)) == (-2, 5) and left((-4, 3)) == (-3, -4) and right((5, 2)) == (2, -5) and left(left((5, 2))) == right(right((5, 2))) == (-5, -2) and right((-4, 3)) == (3, 4) and left((3, 4)) == (-4, 3)
+assert left((5, 2)) == (-2, 5) and left((-4, 3)) == (-3, -4) and left((4, -3)) == (3, 4) and right((5, 2)) == (2, -5) and left(left((5, 2))) == right(right((5, 2))) == (-5, -2) and right((-4, 3)) == (3, 4) and left((3, 4)) == (-4, 3)
 assert left((7, 3), (2, 1)) == (0, 6) and left((120, 45), (80, 30)) == (65, 70) and square((5, 2), (-2, 5)) == 58 == 2 * 29
 for p in T + S:
     assert left(right(p, (2, 1)), (2, 1)) == p and square(p, left(p, (2, 1))) == 2 * square(p, (2, 1)) and all(square(left(p), left(q)) == square(p, q) for q in T + S)
 for a, b, c, d in (((1, 2), (5, 4), (3, 8), (-1, 6)), ((35, 20), (95, 45), (70, 105), (10, 80)), ((1, 2), (9, 5), (6, 13), (-2, 10))):
     assert right(a, b) == c and left(b, a) == d and square(a, b) == square(b, c) == square(c, d) == square(d, a) and square(a, c) == square(b, d) and slope(a, b) * slope(b, c) == -1
 assert slope((-2, -1), (6, 3)) == F(1, 2) and slope((6, 3), (3, 9)) == -2
+
+
+# move-05: two folds make a slide or a half turn, the order, the twofold triangle, the exercises (the one point that stays, among all on the grid).
+for p in T + S:
+    assert upright(upright(p, -3), 1) == slide(p, 8, 0) and level(upright(p, 0), 0) == left(left(p)) and upright(swap(p), 0) == left(p) and swap(upright(p, 0)) == right(p)
+    assert all(upright(upright(p, a), b)[0] == p[0] + 2 * b - 2 * a for a in range(-9, 9) for b in range(-9, 9))
+assert [upright(p, -3) for p in ((-6, 1), (-4, 2), (-5, 5))] == [(0, 1), (-2, 2), (-1, 5)] and upright((40, 0), 100)[0] == 160 and upright((160, 0), 250)[0] == 340
+assert left(slide((3, 1), 4, 0)) == (-1, 7) and slide(left((3, 1)), 4, 0) == (3, 3) and square((1, 2), (5, 5)) == 25 and square((2, 4), (10, 10)) == 100
+assert [(x, y) for x in range(-9, 10) for y in range(-9, 10) if slide(left((x, y)), 6, 0) == (x, y)] == [(3, 3)] and (12 - 3) * (9 - 3) == 54 == 9 * (4 - 1) * (3 - 1)
 
 
 EXAMPLES = {
@@ -98,6 +107,8 @@ EXAMPLES = {
     "move-04": {
         "A01": ("the square on the third side", F(58)), "B01": ("the gate's end, across", F(65)), "B02": ("the gate's end, up", F(70)), "C01": ("the post, across", F(70)), "C02": ("the post, up", F(105)),
         "D01": ("at a right angle to 0.8", F(-5, 4)), "E01": ("exercise 3: the side", root(4225))},
+    "move-05": {
+        "A01": ("the boat after the first fold", F(160)), "A02": ("the boat after the second", F(340)), "B01": ("turned, then slid", F(3)), "C01": ("the side, twice as long", root(100))},
 }
 
 ITEMS = {
@@ -145,5 +156,23 @@ ITEMS = {
         *item("MV4M2", "mixed review: the root of 144", root(144), "SQRT 144", "144 SQRT", ("A", "half", 72), ("B", "across", 24)),
         *item("MV4M3", "mixed review: 2 + 11 - 5", 8, "2 + 11 - 5", "2 ENTER 11 + 5 -", ("A", "B to C", 6), ("B", "11 + 3", 14)),
         *item("MV4M4", "mixed review: 6x - 8 = 2x + 52", F(52 + 8, 6 - 2), "() 52 + 8 > / 4", "52 ENTER 8 + 4 /", ("A", "4x = 44", 11))],
+    "move-05": [
+        *item("MV5F1", "from before: 2 over 6", 10, "6 + () 6 - 2", "6 ENTER 6 ENTER 2 - +", ("A", "over 0", -2), ("B", "only the distance", 4)),
+        *item("MV5F2", "from before: (7, 4) to (-4, 7)", -4, "", "", ("A", "to the right", 4), ("B", "a half turn", -7)),
+        *item("MV5T1", "twin of A02: 3 and twice 6", 15, "3 + 2 * () 10 - 4", "3 ENTER 2 ENTER 10 ENTER 4 - * +", ("A", "the first fold", 5), ("B", "the other order", -9)),
+        *item("MV5T2", "twin of B01: -2 and 9", 7, "2 CHS + 9", "2 CHS ENTER 9 +", ("A", "slid first", -2), ("B", "to the right", 11)),
+        *item("MV5T3", "twin of C01: 7 by 4", 28, "7 * 4", "7 ENTER 4 *", ("A", "7 + 4", 11), ("B", "by 16", 112)),
+        *item("MV5M1", "mixed review: 8 by 2.5", 20, "15 / 6 * 8", "15 ENTER 6 / 8 *", ("A", "8 + 9", 17)),
+        *item("MV5M2", "mixed review: half of 20 by 6", 60, "() 7 + 13 > * 6 / 2", "7 ENTER 13 + 6 * 2 /", ("A", "not halved", 120), ("B", "7 * 6", 42)),
+        *item("MV5M3", "mixed review: half of 128", 64, "128 / 2", "128 ENTER 2 /", ("A", "twice", 256), ("B", "the same", 128)),
+        *item("MV5M4", "mixed review: 10x - 9 = 4x + 57", F(57 + 9, 10 - 4), "() 57 + 9 > / 6", "57 ENTER 9 + 6 /", ("A", "6x = 48", 8)),
+        *item("CPG8A", "checkpoint: half of 8", 4, "() 5 CHS + 13 > / 2", "5 CHS ENTER 13 + 2 /", ("1", "half of 18", 9), ("2", "not halved", 8)),
+        *item("CPG8B", "checkpoint: 1 + 12 - 4", 9, "1 + 12 - 4", "1 ENTER 12 + 4 -", ("1", "B to C", 8), ("2", "12 + 3", 15)),
+        *item("CPG8C", "checkpoint: 10 over 4", F(5, 2), "() 13 - 3 > / () 6 - 2", "13 ENTER 3 - 6 ENTER 2 - /", ("1", "4 over 10", F(2, 5)), ("2", "only up", 10)),
+        *item("CPG8D", "checkpoint: 1 and 4 by 3", 13, "1 + 4 * 3", "1 ENTER 4 ENTER 3 * +", ("1", "4 * 3", 12), ("2", "3 * 6", 18)),
+        *item("CPG8E", "checkpoint: 2 over 5", 8, "5 + () 5 - 2", "5 ENTER 5 ENTER 2 - +", ("1", "over 0", -2), ("2", "only the distance", 3)),
+        *item("CPG8F", "checkpoint: 15 across and 8 down", root(289), "SQRT 15 * 15 + 8 * 8", "15 ENTER 15 * 8 ENTER 8 * + SQRT", ("1", "15 + 8", 23), ("2", "no root", 289)),
+        *item("CPG8G", "checkpoint: (9, 6) to (-6, 9)", -6, "", "", ("1", "to the right", 6), ("2", "a half turn", -9)),
+        *item("CPG8H", "checkpoint: at a right angle to 4", F(-1, 4), "1 CHS / 4", "1 CHS ENTER 4 /", ("1", "only turned over", F(1, 4)), ("2", "only the sign", -4))],
 }
 run("geometry unit 8", EXAMPLES, ITEMS)

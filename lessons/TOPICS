@@ -738,6 +738,13 @@ turn-about-point | A quarter turn about any point | move-04 | About another poin
 square-from-side | A square from one of its sides | move-04 | A square from one side
 right-angle-slopes | The slopes of two lines at a right angle, and why their product is −1 | move-04 | Slopes at a right angle
 
+# move-05 One after the other (geometry unit 8; its checkpoint too)
+two-folds | Two folds over upright lines are a slide, twice as far as the lines are apart, and why | move-05 | Two folds over upright lines
+folds-turn | Two folds over the axes are a half turn | move-05 | Two folds over the axes
+order-matters | The order matters: slide and turn, turn and slide | move-05 | Does the order matter?
+congruent-moves | Congruent means: by sliding, turning and folding, and why that is enough | move-05 | What "the same" means
+all-times | Every number times k: a similar figure, k times as long | move-05 | Every number times 2
+
 # par-01 Parallax: a distance from an angle (astronomy-how-we-know unit 1)
 parallax | Parallax: a near star's shift as the Earth goes round the Sun | par-01 | -
 parallax-triangle | The distance from the angle: d = 1 ÷ tan p, in AU | par-01 | The triangle

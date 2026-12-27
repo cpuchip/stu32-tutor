@@ -1561,6 +1561,11 @@ CONTROLS_FOR["move-04-a-quarter-turn"] = [
     ("across taken for up", "lesson.md", "45 ENTER 95 ENTER 35 − +", "45 ENTER 45 ENTER 20 − +", {}, "C02: printed keys and vector disagree in STU rpn mode"),
     ("the slope only turned over", "lesson.md", "1 +/− ÷ 0.8 ENTER", "1 ÷ 0.8 ENTER", {}, "D01: printed keys and vector disagree in STU alg mode"),
 ]
+CONTROLS_FOR["move-05-one-after-the-other"] = [
+    ("the second fold from the wrong place", "lesson.md", "250 + () 250 − 160 ENTER", "250 + () 250 − 40 ENTER", {}, "A02: printed keys and vector disagree in STU alg mode"),
+    ("the minus sign lost", "lesson.md", "1 +/− ENTER 4 +", "1 ENTER 4 +", {}, "B01: printed keys and vector disagree in STU rpn mode"),
+    ("only one number doubled", "lesson.md", "√x 8 × 8 + 6 × 6 ENTER", "√x 8 × 8 + 3 × 3 ENTER", {}, "C01: printed keys and vector disagree in STU alg mode"),
+]
 CONTROLS_FOR["angle-02-angle-pairs"] = [
     # A twin may not be another problem run backwards (abacus #7350): S1T1's first draft, 52 giving 128, against
     # exercise 1's 128 giving 52.

@@ -149,7 +149,7 @@ at: 0
 move: off
 ```
 
-A (2, 6) lands on (6, 2), and B (−4, 3) lands on (3, −4). The two numbers change places. Why? Look at (2, 6), (2, 2), (6, 2) and (6, 6). They are the corners of a square, and each side is 4 long. Two of them, (2, 2) and (6, 6), lie on the fold line. So the line is the square's diagonal. If you fold a square over its diagonal, the other two corners land on each other.
+A (2, 6) lands on (6, 2), and B (−4, 3) lands on (3, −4). The two numbers change places. Why? Look at (2, 6), (2, 2), (6, 2) and (6, 6). They are the corners of a square, and each side is 4 long. Two of them, (2, 2) and (6, 6), lie on the fold line. So the line is the square's diagonal. If you fold a square over its diagonal, the other two corners land on each other. Every point that isn't on the line has such a square, and the points on the line stay where they are.
 
 Did the lengths stay here too? From A to B it was 6 across and 3 down:
 
