@@ -142,7 +142,7 @@ display: FIX 4
   lesson offers. graph.py's `--json` gives such a lesson `needs_any`, a list of any-of groups of lessons, beside
   `needs` (all of them); a unit's gateway names the alternatives its own course's chain teaches.
 - `status:` is `draft prose (accuracy: lessons/ACCEPTED; not yet read by Michael)` until Michael's
-  read; the learning page marks a draft. Acceptance is never written here: lessons/ACCEPTED is the
+  read. The line stays in the file: the site shows no draft notes (Michael, 2026-10-08). Acceptance is never written here: lessons/ACCEPTED is the
   one record of what abacus has accepted, the list the site publishes from, checked by
   `tools/accepted.py` (a lesson changed since abacus last saw it is held back). The front matter's
   `status:`, `requires:` and `tools:` lines are bookkeeping and may change without holding it; any
