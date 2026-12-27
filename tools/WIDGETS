@@ -388,3 +388,43 @@ cubes | param | times | one-of 1 2 3 4 | how many times as long the sides are
 cubes | param | move | one-of off on | on: a stepper for it
 cubes | shows | count | how many small cubes, as 27
 cubes | control | times | one-of 1 2 3 4 | the stepper
+# middles (move-01; abacus #36634): a figure with the corners A, B, C and D on a grid from 0 to 10 both ways, and the figure made of the middles of its
+# sides, lightly tinted. C can be moved anywhere on the grid but onto another corner; the outer figure may bend in or cross itself, the inner one stays.
+middles | param | points | points 4 | the four corners, A, B, C and D
+middles | param | move | one-of off on | on: C moves by drag, arrow keys and buttons
+middles | shows | middles | the middles of AB, BC, CD and DA, as (4, 1), (7, 5), (4, 7), (1, 3)
+middles | control | x | number 0 10 | C across
+middles | control | y | number 0 10 | C up
+# shore (move-03): the x axis is the shore, the land above it, water tinted below. A at (0, a), B at (across, b). A way from A to the place at and on to B,
+# its length printed. folded: yes adds B' below, as far under the shore as B is above it, and a dashed line from the place to B'.
+shore | param | a | number 1 8 | how far A is from the shore
+shore | param | across | number 4 14 | how far apart A and B are along it
+shore | param | b | number 1 8 | how far B is from it
+shore | param | at | number 0 14 | the place at the shore, at most across
+shore | param | folded | one-of no yes | yes: B folded over
+shore | param | move | one-of off on | on: the place moves by drag, arrow keys and buttons, and one button folds B over
+shore | shows | way | the whole way, two decimals, as 15.00
+shore | control | at | number 0 14 | the place
+shore | control | folded | one-of no yes | the button
+# slide, fold, turn (move-03, move-04, move-05): a figure on a grid from -8 to 8 both ways and its image, each corner with its letter, the image's with a
+# dash and a lighter tint. The image's pairs are printed. A step that would take the image off the grid isn't taken.
+slide | param | points | points 6 | three to six corners, each with its letter
+slide | param | across | number -16 16 | how far to the right
+slide | param | up | number -16 16 | how far up
+slide | param | move | one-of off on | on: the image moves by drag, arrow keys and buttons
+slide | shows | image | the image's corners in order, as (5, −1), (5, 3), (7, 2)
+slide | control | across | number -16 16 | to the right
+slide | control | up | number -16 16 | up
+fold | param | points | points 6 | three to six corners, each with its letter
+fold | param | line | one-of upright level diagonal | the fold line, dashed: x = at, y = at, or y = x
+fold | param | at | number -8 8 | where the line is; 0 with diagonal
+fold | param | move | one-of off on | on: the line moves by drag, arrow keys and buttons; not with diagonal
+fold | shows | image | the image's corners in order
+fold | control | at | number -8 8 | the line
+turn | param | points | points 6 | three to six corners, each with its letter
+turn | param | x | number -8 8 | the point it turns about, across
+turn | param | y | number -8 8 | and up
+turn | param | quarters | number 0 3 | quarter turns to the left
+turn | param | move | one-of off on | on: one button for a quarter to the left and one for a quarter to the right, shown as a movement (none where the reader asks for less motion)
+turn | shows | image | the image's corners in order
+turn | control | quarters | number 0 3 | the quarter turns

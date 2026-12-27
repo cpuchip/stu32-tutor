@@ -1173,6 +1173,127 @@ def tiles_text(params):
     return out + (" You can change how many times as long the sides are." if params.get("move") == "on" else "")
 
 
+def _pairs(pts):
+    """Places as the page prints them, in their order: (4, 1), (7, 5). Whole numbers, or one decimal for a half."""
+    return ", ".join(f"({grid_number(x)}, {grid_number(y)})" for x, y in pts)
+
+
+def middles_corners(st):
+    """The four corners of middles; C stands where its two controls put it."""
+    pts = [p[1:] for p in grid_points(st["points"])]
+    return pts[:2] + [(int(st.get("x", pts[2][0])), int(st.get("y", pts[2][1])))] + pts[3:]
+
+
+def middles_of(pts):
+    return [(Fraction(p[0] + q[0], 2), Fraction(p[1] + q[1], 2)) for p, q in zip(pts, pts[1:] + pts[:1])]
+
+
+def middles_text(params):
+    """The words for a reader who can't see the figure with four corners and the one that its middles make."""
+    pts = middles_corners(params)
+    out = (f"A grid from 0 to 10, across and up. A figure with the corners A {point_text(*pts[0])}, B {point_text(*pts[1])}, C {point_text(*pts[2])} and D {point_text(*pts[3])}. "
+           f"The middles of its sides AB, BC, CD and DA are {_pairs(middles_of(pts))}. They are joined in this order, and they make a parallelogram.")
+    return out + (" You can move the corner C." if params.get("move") == "on" else "")
+
+
+def middles_rule(params, shows, ctx=None):
+    pts = grid_points(params["points"]) if "points" in params else None
+    if pts is None:
+        return []
+    if [p[0] for p in pts] != list("ABCD"):
+        return ["points: is four corners, A, B, C and D in this order"]
+    at = [p[1:] for p in pts]
+    if any(not 0 <= n <= 10 for p in at for n in p) or len(set(at)) < 4:
+        return ["a corner off the grid, or two in one place"]
+    return grid_outline(at) + _exact(shows, {"middles": _pairs(middles_of(at))})
+
+
+def shore_ways(st):
+    """From A to the shore and on to B, as two lengths."""
+    a, b, across, at = (int(st[k]) for k in ("a", "b", "across", "at"))
+    return math.hypot(at, a), math.hypot(across - at, b)
+
+
+def shore_text(params):
+    """The words for a reader who can't see the two places, the shore and the way."""
+    a, b, across, at = (int(params[k]) for k in ("a", "b", "across", "at"))
+    p, q = shore_ways(params)
+    out = (f"A grid. The shore is the x axis, and the land is above it. A is at (0, {a}) and B at ({across}, {b}). A way goes from A to the shore at ({at}, 0), and from there to B. "
+           f"The first part is {p:.2f} long and the second {q:.2f}, together {p + q:.2f}.")
+    if params["folded"] == "yes":
+        straight = a * (across - at) == b * at
+        out += (f" B is also folded over the shore, to B' ({across}, −{b}). A dashed line goes from the shore on to B', as long as the second part. "
+                + ("The way from A to B' is straight." if straight else "The way from A to B' has a bend at the shore."))
+    return out + (" You can move the place at the shore, and fold B over." if params.get("move") == "on" else "")
+
+
+def shore_rule(params, shows, ctx=None):
+    v = _whole(params, "a", "b", "across", "at")
+    if v is None:
+        return ["a, b, across and at are whole numbers"]
+    if v[3] > v[2]:
+        return [f"at {v[3]}: beyond B, which is {v[2]} across"]
+    return _exact(shows, {"way": f"{sum(shore_ways(params)):.2f}"})
+
+
+def image_of(name, st):
+    """Where slide, fold and turn put the corners of a figure."""
+    pts = [p[1:] for p in grid_points(st["points"])]
+    if name == "slide":
+        return [(x + int(st["across"]), y + int(st["up"])) for x, y in pts]
+    if name == "fold":
+        k = int(st["at"])
+        return [(y, x) if st["line"] == "diagonal" else (2 * k - x, y) if st["line"] == "upright" else (x, 2 * k - y) for x, y in pts]
+    cx, cy = int(st["x"]), int(st["y"])
+    out = [(x - cx, y - cy) for x, y in pts]
+    for _ in range(int(st["quarters"])):
+        out = [(-y, x) for x, y in out]
+    return [(x + cx, y + cy) for x, y in out]
+
+
+def off_grid(pts):
+    return any(abs(n) > 8 for p in pts for n in p)
+
+
+def image_text(name):
+    """The words for a reader who can't see a figure and its image after a slide, a fold or a turn."""
+    def text(params):
+        pts, img = grid_points(params["points"]), image_of(name, params)
+        named = lambda ps, mark="": ", ".join(f"{p[0]}{mark} {point_text(*q)}" for p, q in zip(pts, ps))
+        out = f"A grid from −8 to 8, across and up. A figure with the corners {named([p[1:] for p in pts])}. "
+        if name == "slide":
+            a, u = int(params["across"]), int(params["up"])
+            ways = [f"{abs(n)} {w[n < 0]}" for n, w in ((a, ("to the right", "to the left")), (u, ("up", "down"))) if n]
+            out += f"Every point slides {' and '.join(ways)}. " if ways else "It hasn't moved. "
+        elif name == "fold":
+            k = signed(int(params["at"]))
+            out += "It is folded over the dashed line " + {"upright": f"x = {k}", "level": f"y = {k}", "diagonal": "y = x"}[params["line"]] + ". "
+        else:
+            q = int(params["quarters"])
+            out += (f"It is turned about the point {point_text(int(params['x']), int(params['y']))}, " + {1: "a quarter turn to the left. ", 2: "a half turn. ", 3: "three quarter turns to the left, as far as one to the right. "}[q]) if q else f"It can turn about the point {point_text(int(params['x']), int(params['y']))}, and it hasn't moved. "
+        out += f"Its image has the corners {named(img, chr(39))}."
+        return out + ({"slide": " You can slide it on.", "fold": " You can move the line.", "turn": " You can turn it, a quarter at a time."}[name] if params.get("move") == "on" else "")
+    return text
+
+
+def image_rule(name):
+    def rule(params, shows, ctx=None):
+        pts = grid_points(params["points"]) if "points" in params else None
+        need = {"slide": ("across", "up"), "fold": ("at",), "turn": ("x", "y", "quarters")}[name]
+        if pts is None or _whole(params, *need) is None or name == "fold" and "line" not in params:
+            return []
+        at = [p[1:] for p in pts]
+        if not 3 <= len(pts) <= 6 or "" in [p[0] for p in pts] or len({p[0] for p in pts}) < len(pts):
+            return ["points: is three to six corners, each with its own letter"]
+        out = grid_outline(at)
+        if off_grid(at) or off_grid(image_of(name, params)):
+            out.append("the figure or its image leaves the grid from −8 to 8")
+        if name == "fold" and params["line"] == "diagonal" and (int(params["at"]) or params.get("move") == "on"):
+            out.append("line: diagonal is y = x, a still with at: 0")
+        return out + _exact(shows, {"image": _pairs(image_of(name, params))})
+    return rule
+
+
 def layers_text(params):
     """The words for a reader who can't see the box and its cubes."""
     long, wide, high, up = (int(params[k]) for k in ("long", "wide", "high", "up"))
@@ -1484,6 +1605,20 @@ def polygon_state(st):
     return dict(zip(("inside", "outside"), polygon_ways(int(st["sides"])))), {"corners": int(st["sides"])}
 
 
+def middles_state(st):
+    pts = middles_corners(st)
+    return {"middles": _pairs(middles_of(pts))}, {"corners": pts, "inner": middles_of(pts)}
+
+
+def shore_state(st):
+    p, q = shore_ways(st)
+    return {"way": f"{p + q:.2f}"}, {"parts": (p, q), "folded": (int(st["across"]), -int(st["b"])) if st["folded"] == "yes" else None}
+
+
+def image_state(name):
+    return lambda st: ({"image": _pairs(image_of(name, st))}, {"image": image_of(name, st)})
+
+
 def layers_state(st):
     long, wide, up = (int(st[k]) for k in ("long", "wide", "up"))
     return {"count": str(long * wide * up)}, {"cubes": [(x, y, z) for z in range(up) for y in range(wide) for x in range(long)]}
@@ -1512,7 +1647,7 @@ def slices_state(st):
     return {}, {"up": n // 2, "down": n // 2, "turn": 360 / n, "long": n // 2 if laid else 0}
 
 
-STATES = {"layers": layers_state, "unrolled": unrolled_state, "three-pyramids": thirds_state, "half-ball": half_ball_state, "cubes": cubes_state, "enlarge": enlarge_state, "parallel-cut": parallel_state, "tiles": tiles_state, "pole-shadow": pole_state, "slices": slices_state, "circle-angle": rim_state, "polygon-circle": polygon_state, "cut-slide": cut_state, "slide-top": top_state, "four-triangles": four_state, "triangle": corner_state, "grid": grid_state, "protractor": protractor_state, "angle-arms": arms_state, "crossing": crossing_state,
+STATES = {"middles": middles_state, "shore": shore_state, "slide": image_state("slide"), "fold": image_state("fold"), "turn": image_state("turn"), "layers": layers_state, "unrolled": unrolled_state, "three-pyramids": thirds_state, "half-ball": half_ball_state, "cubes": cubes_state, "enlarge": enlarge_state, "parallel-cut": parallel_state, "tiles": tiles_state, "pole-shadow": pole_state, "slices": slices_state, "circle-angle": rim_state, "polygon-circle": polygon_state, "cut-slide": cut_state, "slide-top": top_state, "four-triangles": four_state, "triangle": corner_state, "grid": grid_state, "protractor": protractor_state, "angle-arms": arms_state, "crossing": crossing_state,
           "right-triangle": triangle_state, "polar-point": polar_state, "dice-grid": dice_state}
 # The states the controls never stop on: polar-point's O, which has no angle, a triangle with less than 30 at C, and a single strip
 # put above others.
@@ -1521,6 +1656,10 @@ NEVER = {"parallel-cut": lambda st: int(st["ad"]) >= int(st["ab"]),
          "triangle": lambda st: int(st["a"]) + int(st["b"]) > 150,
          "circle-angle": lambda st: abs(int(st["at"])) > 170 - int(st["centre"]) // 2,
          "cut-slide": lambda st: int(st["strips"]) == 1 and int(st["step"]) == 2,
+         "middles": lambda st: len(set(middles_corners(st))) < 4,
+         "shore": lambda st: int(st["at"]) > int(st["across"]),
+         "slide": lambda st: off_grid(image_of("slide", st)),
+         "fold": lambda st: off_grid(image_of("fold", st)),
          "layers": lambda st: int(st["up"]) > int(st["high"]),
          "half-ball": lambda st: int(st["at"]) > int(st["radius"])}
 EXACT = re.compile(r"(?:3\.\d{4}|−?\d+°|\d+(?:\.5)?|\d+ of 36|\((?:−?\d+), (?:−?\d+)\)|acute|right|obtuse|straight)")
@@ -1529,7 +1668,7 @@ EXACT = re.compile(r"(?:3\.\d{4}|−?\d+°|\d+(?:\.5)?|\d+ of 36|\((?:−?\d+), 
 def controlled(name, params):
     """Whether a fence's controls apply: polar-point's and grid's only with drag: on (its still points stay still), triangle's,
     four-triangles', cut-slide's, slide-top's and the circle figures' only with move: on, and none on a names-only figure (A226: a still, with no number to read)."""
-    if name in ("triangle", "four-triangles", "cut-slide", "slide-top", "circle-angle", "polygon-circle", "slices", "pole-shadow", "enlarge", "parallel-cut", "tiles", "layers", "unrolled", "three-pyramids", "half-ball", "cubes"):
+    if name in ("triangle", "four-triangles", "cut-slide", "slide-top", "circle-angle", "polygon-circle", "slices", "pole-shadow", "enlarge", "parallel-cut", "tiles", "layers", "unrolled", "three-pyramids", "half-ball", "cubes", "middles", "shore", "slide", "fold", "turn"):
         return params.get("move") == "on"
     return (name not in ("polar-point", "grid") or params.get("drag") == "on") and params.get("marks") != "names"
 
@@ -1676,6 +1815,46 @@ def second_reading(name, st, shows, drawn):
         for key, length in (("ad", math.dist(A, D)), ("db", math.dist(D, B)), ("ae", math.dist(A, E)), ("ec", math.dist(E, C))):
             if not re.fullmatch(r"\d+(?:\.5)?", shows.get(key) or "") or abs(float(shows[key]) - length) > 1e-9:
                 out.append(f"with D at {st['ad']} {key.upper()} reads {shows.get(key)!r}, and the points make {length:.4f}")
+    elif name == "middles":
+        m, pts = drawn["inner"], drawn["corners"]
+        if any(m[0][i] + m[2][i] != m[1][i] + m[3][i] for i in (0, 1)):
+            out.append("the middles make no parallelogram: its diagonals don't halve each other")
+        if any(sum(q[i] for q in m) * 4 != sum(p[i] for p in pts) * 4 for i in (0, 1)) or shows.get("middles") != _pairs(m):
+            out.append("the middles printed aren't the middles of the four sides")
+    elif name == "shore":
+        a, b, across, at = (int(st[k]) for k in ("a", "b", "across", "at"))
+        way, straight = sum(drawn["parts"]), math.hypot(across, a + b)
+        if way < straight - 1e-9 or shows.get("way") != f"{way:.2f}":
+            out.append(f"with the place at {at} the way reads {shows.get('way')}, and no way is shorter than {straight:.4f}")
+        if (abs(way - straight) < 1e-9) != (a * (across - at) == b * at):
+            out.append(f"with the place at {at} the way and its bend don't agree")
+        if (drawn["folded"] is not None) != (st["folded"] == "yes") or drawn["folded"] and abs(math.dist((at, 0), drawn["folded"]) - drawn["parts"][1]) > 1e-9:
+            out.append("B folded over isn't as far from the shore's place as B")
+    elif name in ("slide", "fold", "turn"):
+        pts, img = [p[1:] for p in grid_points(st["points"])], drawn["image"]
+        if off_grid(img):
+            out.append(f"{name}: the image leaves the grid")
+        if any(math.dist(p, q) != math.dist(r, s) for p, r in zip(pts, img) for q, s in zip(pts, img)):
+            out.append(f"{name}: a side of the image has another length")
+        way = [turn(*pts[:3]), turn(*img[:3])]
+        if (way[0] == way[1]) != (name != "fold") or abs(way[0]) != abs(way[1]):
+            out.append(f"{name}: the image runs round the wrong way")
+        if name == "slide" and {(s[0] - p[0], s[1] - p[1]) for p, s in zip(pts, img)} != {(int(st["across"]), int(st["up"]))}:
+            out.append("slide: the corners didn't all go the same way")
+        if name == "fold":
+            ends = {"upright": ((int(st["at"]), 0), (int(st["at"]), 1)), "level": ((0, int(st["at"])), (1, int(st["at"]))), "diagonal": ((0, 0), (1, 1))}[st["line"]]
+            if any(math.dist(p, e) != math.dist(s, e) for p, s in zip(pts, img) for e in ends):
+                out.append("fold: a corner and its image aren't equally far from the line")
+        if name == "turn":
+            c, q = (int(st["x"]), int(st["y"])), int(st["quarters"])
+            for p, s in zip(pts, img):
+                u, v = (p[0] - c[0], p[1] - c[1]), (s[0] - c[0], s[1] - c[1])
+                n = u[0] ** 2 + u[1] ** 2
+                if (u[0] * v[0] + u[1] * v[1], u[0] * v[1] - u[1] * v[0]) != ((n, 0), (0, n), (-n, 0), (0, -n))[q]:
+                    out.append(f"turn: {q} quarters to the left don't bring {point_text(*p)} to {point_text(*s)}")
+                    break
+        if shows.get("image") != _pairs(img):
+            out.append(f"{name}: the image drawn and the one printed differ")
     elif name == "layers":
         cubes, box = drawn["cubes"], [int(st[k]) for k in ("long", "wide", "up")]
         if len(set(cubes)) != box[0] * box[1] * box[2] or any(not 0 <= c[i] < box[i] for c in cubes for i in range(3)):
@@ -1781,11 +1960,11 @@ def export_states(root=ROOT):
     return out
 
 
-TEXTS = {"layers": layers_text, "unrolled": unrolled_text, "three-pyramids": thirds_text, "half-ball": half_ball_text, "cubes": cubes_text, "grid": grid_text, "triangle": corner_text, "swing": swing_text, "four-triangles": four_text, "right-squares": squares_text, "cut-slide": cut_text, "slide-top": top_text, "circle-angle": rim_text, "slices": slices_text, "pole-shadow": pole_text, "tangent": tangent_text, "enlarge": enlarge_text, "parallel-cut": parallel_text, "tiles": tiles_text, "over-water": water_text, "three-triangles": three_text, "polygon-circle": polygon_text}
+TEXTS = {"middles": middles_text, "shore": shore_text, "slide": image_text("slide"), "fold": image_text("fold"), "turn": image_text("turn"), "layers": layers_text, "unrolled": unrolled_text, "three-pyramids": thirds_text, "half-ball": half_ball_text, "cubes": cubes_text, "grid": grid_text, "triangle": corner_text, "swing": swing_text, "four-triangles": four_text, "right-squares": squares_text, "cut-slide": cut_text, "slide-top": top_text, "circle-angle": rim_text, "slices": slices_text, "pole-shadow": pole_text, "tangent": tangent_text, "enlarge": enlarge_text, "parallel-cut": parallel_text, "tiles": tiles_text, "over-water": water_text, "three-triangles": three_text, "polygon-circle": polygon_text}
 
 
 def export_texts(root=ROOT):
-    """--texts: every grid, triangle, swing, four-triangles, right-squares, cut-slide, slide-top, circle-angle, polygon-circle, slices, pole-shadow, tangent, enlarge, parallel-cut, tiles, over-water, three-triangles, layers, unrolled, three-pyramids, half-ball and cubes in lessons/ with the words its page must give, word for word, for primer's probe (abacus #32419)."""
+    """--texts: every grid, triangle, swing, four-triangles, right-squares, cut-slide, slide-top, circle-angle, polygon-circle, slices, pole-shadow, tangent, enlarge, parallel-cut, tiles, over-water, three-triangles, layers, unrolled, three-pyramids, half-ball, cubes, middles, shore, slide, fold and turn in lessons/ with the words its page must give, word for word, for primer's probe (abacus #32419)."""
     out = []
     for d in sorted(os.listdir(os.path.join(root, "lessons"))):
         path = os.path.join(root, "lessons", d, "lesson.md")
@@ -1798,7 +1977,7 @@ def export_texts(root=ROOT):
 
 # A widget whose parameters limit each other: its rule, given the block's parameters, its shows: lines and the
 # lesson's context (the display's FIX digits), names what is wrong.
-RULES = {"layers": layers_rule, "unrolled": unrolled_rule, "half-ball": half_ball_rule, "binary-counter": counter_rule,
+RULES = {"middles": middles_rule, "shore": shore_rule, "slide": image_rule("slide"), "fold": image_rule("fold"), "turn": image_rule("turn"), "layers": layers_rule, "unrolled": unrolled_rule, "half-ball": half_ball_rule, "binary-counter": counter_rule,
          "three-pyramids": lambda params, shows, ctx=None: no_shows(shows), "cubes": lambda params, shows, ctx=None: _exact(shows, {"count": str(int(params["times"]) ** 3)}), "secant-tangent": secant_rule, "riemann": riemann_rule,
          "unit-circle": circle_rule, "tens-counter": tens_rule, "number-line": line_rule, "two-points": points_rule,
          "fraction-pies": pies_rule, "compounding": compounding_rule, "closing-in": closing_rule,
@@ -2336,6 +2515,28 @@ def selftest():
     tile = "```widget W40 tiles\ntimes: 3\nmove: on\nshows: count | 9\n```\n"
     three = "```widget W41 three-triangles\nleft: 9\nright: 16\nwith: angles\nmarks: names\n```\n"
     water = "```widget W42 over-water\nab: 24\nbc: 15\ncd: 18\nmarks: numbers\n```\n"
+    mid = "```widget W48 middles\npoints: A 0 0, B 8 2, C 6 8, D 2 6\nmove: on\nshows: middles | (4, 1), (7, 5), (4, 7), (1, 3)\n```\n"
+    shore = "```widget W49 shore\na: 3\nacross: 12\nb: 6\nat: 4\nfolded: yes\nmove: on\nshows: way | 15.00\n```\n"
+    flag = "points: A 1 1, B 1 5, C 3 4"
+    slide = f"```widget W50 slide\n{flag}\nacross: 4\nup: -2\nmove: on\nshows: image | (5, −1), (5, 3), (7, 2)\n```\n"
+    fold = f"```widget W51 fold\n{flag}\nline: upright\nat: 0\nmove: on\nshows: image | (−1, 1), (−1, 5), (−3, 4)\n```\n"
+    turned = f"```widget W52 turn\n{flag}\nx: 0\ny: 0\nquarters: 1\nmove: on\nshows: image | (−1, 1), (−5, 1), (−4, 3)\n```\n"
+    if "middles" in widgets:
+        diag = fold.replace("upright", "diagonal").replace("move: on", "move: off").replace("(−1, 1), (−1, 5), (−3, 4)", "(1, 1), (5, 1), (4, 3)")
+        greens += [mid, shore, shore.replace("yes", "no"), slide, fold, diag, turned, turned.replace("quarters: 1", "quarters: 2").replace("(−1, 1), (−5, 1), (−4, 3)", "(−1, −1), (−1, −5), (−3, −4)")]
+        plants += [
+            ("three corners and a letter too few", mid.replace(", D 2 6", ""), "is four corners"),
+            ("the corners for the middles", mid.replace("| (4, 1), (7, 5)", "| (8, 2), (7, 5)"), "shows middles"),
+            ("a place at the shore beyond B", shore.replace("at: 4", "at: 13"), "beyond B"),
+            ("the way as the crow flies", shore.replace("| 15.00", "| 12.37"), "shows way '12.37', but it shows '15.00'"),
+            ("a slide off the grid", slide.replace("up: -2", "up: -8").replace("shows: image | (5, −1), (5, 3), (7, 2)\n", "").replace("across: 4", "across: 7"), "leaves the grid"),
+            ("a slide with across and up swapped", slide.replace("| (5, −1), (5, 3), (7, 2)", "| (−1, 5), (−1, 9), (1, 8)"), "shows image"),
+            ("a figure that crosses itself", slide.replace("C 3 4", "C 3 4, D 0 3, E 4 2"), "meet away from their corners"),
+            ("a fold over the wrong axis", fold.replace("| (−1, 1), (−1, 5), (−3, 4)", "| (1, −1), (1, −5), (3, −4)"), "shows image"),
+            ("the line y = x, moved", diag.replace("at: 0", "at: 2").replace("shows: image | (1, 1), (5, 1), (4, 3)\n", ""), "line: diagonal is y = x"),
+            ("a quarter turn without its minus sign", turned.replace("| (−1, 1), (−5, 1), (−4, 3)", "| (1, 1), (5, 1), (4, 3)"), "shows image"),
+            ("a quarter turn to the right", turned.replace("| (−1, 1), (−5, 1), (−4, 3)", "| (1, −1), (5, −1), (4, −3)"), "shows image"),
+        ]
     lay = "```widget W43 layers\nlong: 5\nwide: 3\nhigh: 4\nup: 2\nmove: on\nshows: count | 30\n```\n"
     tin = "```widget W44 unrolled\nsolid: tin\nradius: 3.7\nhigh: 10.8\nopen: no\nmarks: numbers\nmove: on\n```\n"
     thirds = "```widget W45 three-pyramids\napart: no\nmove: on\n```\n"
@@ -2631,13 +2832,15 @@ def walk_selftest(widgets):
          "grid": {"points": "P 3 2", "drag": "on"}, "triangle": {"a": "62", "b": "71", "move": "on"}, "four-triangles": {"a": "5", "b": "12", "move": "on"},
          "cut-slide": {"base": "4", "height": "6", "lean": "9", "strips": "3", "move": "on"}, "slide-top": {"kind": "triangle", "base": "9", "height": "5", "copy": "off", "move": "on"},
          "circle-angle": {"centre": "100", "with": "centre", "move": "on"}, "polygon-circle": {"with": "both", "move": "on"}, "slices": {"move": "on"}, "pole-shadow": {"move": "on"}, "enlarge": {"wide": "2", "high": "3", "move": "on"}, "tiles": {"move": "on"},
+         "middles": {"points": "A 0 0, B 8 2, C 6 8, D 2 6", "move": "on"}, "shore": {"a": "3", "across": "12", "b": "6", "move": "on"},
+         "slide": {"points": "A 1 1, B 1 5, C 3 4", "move": "on"}, "fold": {"points": "A 1 1, B 1 5, C 3 4", "line": "upright", "move": "on"}, "turn": {"points": "A 1 1, B 1 5, C 3 4", "x": "0", "y": "0", "move": "on"},
          "layers": {"long": "4", "wide": "3", "high": "5", "move": "on"}, "unrolled": {"solid": "tin", "radius": "3.7", "high": "10.8", "move": "on"}, "three-pyramids": {"move": "on"},
          "half-ball": {"radius": "5", "marks": "numbers", "move": "on"}, "cubes": {"move": "on"},
          "parallel-cut": {"ab": "10", "ac": "15", "with": "nothing", "marks": "numbers", "move": "on"}}
     ok = True
     sizes = {n: len(reach(c[n], P[n], NEVER.get(n))) for n in STATES}
     want = {"protractor": 360, "angle-arms": 358, "crossing": 179, "right-triangle": 122, "polar-point": 168, "dice-grid": 13,
-            "grid": 169, "triangle": 2136, "four-triangles": 4, "cut-slide": 3, "slide-top": 16, "circle-angle": 241, "polygon-circle": 5, "slices": 8, "pole-shadow": 31, "enlarge": 14, "tiles": 5, "parallel-cut": 9, "layers": 6, "unrolled": 2, "three-pyramids": 2, "half-ball": 6, "cubes": 4}
+            "grid": 169, "triangle": 2136, "four-triangles": 4, "cut-slide": 3, "slide-top": 16, "circle-angle": 241, "polygon-circle": 5, "slices": 8, "pole-shadow": 31, "enlarge": 14, "tiles": 5, "parallel-cut": 9, "middles": 118, "shore": 26, "slide": 195, "fold": 8, "turn": 4, "layers": 6, "unrolled": 2, "three-pyramids": 2, "half-ball": 6, "cubes": 4}
     hit = sizes == want
     print(f"{'ok  ' if hit else 'FAIL'} the reach: {sizes}" + ("" if hit else f", not {want}"))
     ok &= hit
@@ -2651,7 +2854,7 @@ def walk_selftest(widgets):
     ok &= ends
     clean = [p for n in STATES for p in walk(n, P[n], c[n])]
     hit = not clean
-    print(f"{'ok  ' if hit else 'FAIL'} every state of the twenty-three walks clean" + ("" if hit else f": {clean[:3]}"))
+    print(f"{'ok  ' if hit else 'FAIL'} every state of the twenty-eight walks clean" + ("" if hit else f": {clean[:3]}"))
     ok &= hit
     at180 = protractor_state({"angle": "180", "flip": "off"})[0]
     hit = at180 == {"angle": "180°", "other": "0°", "kind": "straight"}
@@ -2734,6 +2937,13 @@ def walk_selftest(widgets):
         ("a line DE that turns as D moves", "parallel-cut", None, mut(parallel_state, lambda st: st["ad"] == "7", lambda st: {"E": Fraction(6, 10)}, 1), None, "isn't parallel"),
         ("a part of AC read off AB", "parallel-cut", None, mut(parallel_state, lambda st: st["ad"] == "4", lambda st: {"ec": "8"}), None, "EC reads '8'"),
         ("a D that reaches B", "parallel-cut", None, None, lambda st: False, "DB reads"),
+        ("a middle that lies on a corner", "middles", None, mut(middles_state, lambda st: st["x"] == "3" and st["y"] == "4", lambda st: {"inner": [(0, 0)] + middles_of(middles_corners(st))[1:]}, 1), None, "make no parallelogram"),
+        ("a way shorter than the straight one", "shore", None, mut(shore_state, lambda st: st["at"] == "4", lambda st: {"parts": (5.0, 9.0)}, 1), None, "no way is shorter than 15.0000"),
+        ("B folded over to the wrong height", "shore", None, mut(shore_state, lambda st: st["folded"] == "yes" and st["at"] == "2", lambda st: {"folded": (12, -3)}, 1), None, "isn't as far from the shore"),
+        ("a corner left behind by the slide", "slide", None, mut(image_state("slide"), lambda st: st["across"] == "2" and st["up"] == "1", lambda st: {"image": [(1, 1)] + image_of("slide", st)[1:]}, 1), None, "has another length"),
+        ("a slide off the grid", "slide", None, None, lambda st: False, "the image leaves the grid"),
+        ("a slide where a fold belongs", "fold", None, mut(image_state("fold"), lambda st: st["at"] == "0", lambda st: {"image": [(-2, 1), (-2, 5), (0, 4)]}, 1), None, "runs round the wrong way"),
+        ("a turn to the right", "turn", None, mut(image_state("turn"), lambda st: st["quarters"] == "1", lambda st: {"image": [(1, -1), (5, -1), (4, -3)]}, 1), None, "quarters to the left don't bring"),
         ("a layer with a cube missing", "layers", None, mut(layers_state, lambda st: st["up"] == "2", lambda st: {"cubes": [(x, y, z) for z in range(2) for y in range(3) for x in range(4)][:-1]}, 1), None, "drawn with 23 cubes"),
         ("a label as long as the tin is wide", "unrolled", None, mut(unrolled_state, lambda st: st["open"] == "yes", lambda st: {"pieces": [("disc", 3.7), ("disc", 3.7), ("side", 7.4, 10.8)]}, 1), None, "laid out flat has the area"),
         ("a pyramid whose base stands on the tip", "three-pyramids", None, mut(thirds_state, lambda st: st["apart"] == "yes", lambda st: {"bases": {**THIRDS, "top": [(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)]}}, 1), None, "aren't a third of the cube each"),

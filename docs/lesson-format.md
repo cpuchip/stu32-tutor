@@ -138,6 +138,8 @@ variants, and is neither tried nor an item.
 - layers, unrolled, three-pyramids, half-ball and cubes (geometry unit 7; abacus #36607) are solids in slanted view. layers fills a box with cubes, layer by
   layer. unrolled lays the surface of a box or a tin out flat. three-pyramids takes a cube apart. half-ball cuts half a ball, and a cylinder less a cone, at
   one height. cubes counts the small cubes in a large one.
+- middles, shore, slide, fold and turn (geometry unit 8; abacus #36634) are figures on a grid that move. middles joins the middles of four sides. shore looks
+  for the shortest way that touches the x axis. slide, fold and turn show a figure and its image, with the image's pairs.
 - tangent (circ-05) is a still: one line that touches a circle, or two from one point, or the reason for the right angle.
 - pole-shadow (circ-03) is Eratosthenes' reason: the Earth, parallel rays, a pole at A, and the same angle at its top and at the centre.
 - `shows: <key> | <text>` gives a figure the lesson may quote, as the readout prints it at the starting state the
