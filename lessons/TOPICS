@@ -657,6 +657,13 @@ tangent-length | The length of a tangent, by Pythagoras | circ-05 | How long is 
 two-tangents | Two tangents from one point are equal, and their angle with the centre's makes 180° | circ-05 | Two from one point
 horizon | How far it is to the horizon | circ-05 | How far to the horizon?
 
+# sim-01 The same shape (geometry unit 6)
+similar | Similar figures: equal angles, and every length multiplied by one number | sim-01 | Times, or plus?
+scale-factor | A missing side from the scale factor | sim-01 | On the wall
+scale-down | A scale factor below 1: a model | sim-01 | Smaller
+map-scale | A map's scale such as 1 : 25,000, from the map to the land | sim-01 | The scale of a map
+map-scale-back | From the land to the map | sim-01 | The scale of a map
+
 # par-01 Parallax: a distance from an angle (astronomy-how-we-know unit 1)
 parallax | Parallax: a near star's shift as the Earth goes round the Sun | par-01 | -
 parallax-triangle | The distance from the angle: d = 1 ÷ tan p, in AU | par-01 | The triangle

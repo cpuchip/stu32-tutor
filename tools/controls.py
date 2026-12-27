@@ -1496,6 +1496,11 @@ CONTROLS_FOR["circ-05-a-line-that-only-touches"] = [
     ("one right angle forgotten", "lesson.md", "360 − 2 × 90 − 50 ENTER", "360 − 90 − 50 ENTER", {}, "B01: printed keys and vector disagree in STU alg mode"),
     ("metres added to kilometres", "lesson.md", "6371.05 ENTER 6371.05 × 6371 ENTER 6371 × − √x", "6421 ENTER 6421 × 6371 ENTER 6371 × − √x", {}, "C01: printed keys and vector disagree in STU rpn mode"),
 ]
+CONTROLS_FOR["sim-01-the-same-shape"] = [
+    ("the scale factor upside down", "lesson.md", "40 ÷ 10 × 15 ENTER", "10 ÷ 40 × 15 ENTER", {}, "A01: printed keys and vector disagree in STU alg mode"),
+    ("metres taken for kilometres", "lesson.md", "6.4 × 25000 ÷ 100000 ENTER", "6.4 × 25000 ÷ 100 ENTER", {}, "C01: printed keys and vector disagree in STU alg mode"),
+    ("multiplied by the scale on the way to the map", "lesson.md", "3 ENTER 100000 × 25000 ÷", "3 ENTER 25000 × 100000 ÷", {}, "D01: printed keys and vector disagree in STU rpn mode"),
+]
 CONTROLS_FOR["angle-02-angle-pairs"] = [
     # A twin may not be another problem run backwards (abacus #7350): S1T1's first draft, 52 giving 128, against
     # exercise 1's 128 giving 52.
