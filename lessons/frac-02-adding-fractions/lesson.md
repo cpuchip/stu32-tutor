@@ -82,14 +82,15 @@ ask: Why must the pieces be the same size before adding?
 because: Adding counts pieces, so they must be pieces of one size: quarters become eighths, and then the eighths add.
 ```
 
-```item F2T1
-prompt: Work out $\frac{1}{6} + \frac{1}{4}$. Written with a bottom number of 12, what is its top?
+```item F2T2
+prompt: Work out $\frac{1}{3} + \frac{1}{5}$. Written with a bottom number of 15, what is its top?
 twin: A01
 topics: common-bottom
 answer: type
 calculator: no
-slip: F2T1A | one top changed | Both fractions become twelfths: $\frac{1}{6} = \frac{2}{12}$ and $\frac{1}{4} = \frac{3}{12}$, each top multiplied with its bottom.
-slip: F2T1B | the tops added as they are | Sixths and quarters are different sizes; make both twelfths first, then add the tops.
+was: F2T1
+slip: F2T2A | one top changed | Both fractions become fifteenths: $\frac{1}{3} = \frac{5}{15}$ and $\frac{1}{5} = \frac{3}{15}$, each top multiplied with its bottom.
+slip: F2T2B | the tops added as they are | Thirds and fifths are different sizes; make both fifteenths first, then add the tops.
 ```
 
 ## Another pair
@@ -209,13 +210,13 @@ calculator: no
 slip: FR2M2A | the LCM, not the GCF | $12 = 2 × 2 × 3$ and $20 = 2 × 2 × 5$ share $2 × 2$. But 60 is their least common multiple.
 ```
 
-```item FR2M6
-prompt: Work out $\frac{7}{8} − \frac{1}{4}$, in simplest form. What is its top number?
+```item FR2M7
+prompt: Work out $\frac{5}{6} − \frac{1}{4}$, in simplest form. What is its top number?
 topics: subtract-fractions
 answer: type
 calculator: no
-was: FR2M3
-slip: FR2M6A | took tops from tops | Give them one bottom: $\frac{1}{4}$ is $\frac{2}{8}$, and $\frac{7}{8} − \frac{2}{8}$ is $\frac{5}{8}$.
+was: FR2M6 FR2M3
+slip: FR2M7A | took tops from tops | Give them one bottom: $\frac{5}{6}$ is $\frac{10}{12}$ and $\frac{1}{4}$ is $\frac{3}{12}$. Then take away the tops.
 ```
 
 ```item FR2M4

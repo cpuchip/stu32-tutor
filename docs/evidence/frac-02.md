@@ -27,3 +27,7 @@ Found by a read of units 6 to 10 in one go: decimals are taught in unit 6. FR2M1
 because a question that changes takes a new one.
 A learner who had finished the lesson keeps it: each new question names the old one in a `was:` line, and a right answer to the old one
 still counts. The new question shows no tick until it is answered. An old question left open or wrong leaves the lesson open.
+
+## Notes from a blind read (2026-12-27)
+
+F2T1 asked for the sum that the lesson works out a few lines later, and FR2M6 for its worked difference. They are F2T2 (1/3 + 1/5, the top over 15: 8) and FR2M7 (5/6 - 1/4 = 7/12) now, with `was:` lines.
