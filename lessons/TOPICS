@@ -772,7 +772,7 @@ no-largest-prime | There is no largest prime | proof-04 | Is there a largest pri
 # proof-05 The square that grew (geometry unit 9, with its checkpoint)
 pieces-laid-again | A square cut and laid again with one little square too many | proof-05 | Four pieces
 line-or-bend | Two slopes tell a line from a bend that the eye can't see | proof-05 | The line that isn't one
-pythagoras-steps | Pythagoras' rule in seven steps, each with what it stands on | proof-05 | Why the other picture is no trick
+pythagoras-steps | Pythagoras' rule in eight steps, each with what it stands on | proof-05 | Why the other picture is no trick
 
 # par-01 Parallax: a distance from an angle (astronomy-how-we-know unit 1)
 parallax | Parallax: a near star's shift as the Earth goes round the Sun | par-01 | -

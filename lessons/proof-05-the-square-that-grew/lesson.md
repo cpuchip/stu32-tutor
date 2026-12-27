@@ -162,8 +162,9 @@ move: off
 | 3 | So each of the four tilted sides is $c$. | It's the third side of the triangle. |
 | 4 | Each corner of the shape in the middle is a right angle. | Three angles lie there on a straight line. Two of them are the triangle's smaller angles, and they make 90° together. |
 | 5 | So the shape in the middle is a square on $c$. | Steps 3 and 4. |
-| 6 | Laid in pairs, the triangles make two rectangles, and a square on $a$ and one on $b$ are left free. | In each pair the smaller angles make 90° together, so it's a rectangle, $a$ by $b$. The two rectangles lie in opposite corners. Beside them $a$ by $a$ and $b$ by $b$ are left. |
-| 7 | So $a^{2} + b^{2} = c^{2}$. | Equal pieces taken from equal squares leave equal areas. |
+| 6 | Laid in pairs, the triangles make two rectangles, $a$ by $b$. | In each pair two corners are the right angles of the triangles. At the other two the smaller angles make 90° together. |
+| 7 | In a second square of the same size, the two rectangles leave a square on $a$ and one on $b$ free. | One rectangle stands and one lies, in opposite corners. $a$ and $b$ together make the whole side, so just $a$ by $a$ and $b$ by $b$ are left beside them. |
+| 8 | So $a^{2} + b^{2} = c^{2}$. | Equal pieces taken from equal squares leave equal areas. |
 
 Here nobody says "you can see that it fits". The corners are right angles because the angles of a triangle make 180°. That is the step that is missing in the square of 8 by 8. There nobody asked whether the edges are straight, and they aren't.
 
@@ -191,7 +192,7 @@ slip: PF5T3B | only one triangle taken away | There are four of them.
 ```
 
 ```item PF5T4
-prompt: Look at the seven steps of Pythagoras' proof. Which is the first one that needs the angle sum of a triangle?
+prompt: Look at the eight steps of Pythagoras' proof. Which is the first one that needs the angle sum of a triangle?
 topics: pythagoras-steps
 answer: type
 calculator: no
