@@ -84,7 +84,7 @@ drag: off
 
 It is a parallelogram again, as with two triangles. The half turn has swapped the ends of the slanted side where they meet. So at each end the 10 of one copy meets the 4 of the other. The two angles there are co-interior angles in the sail, so together they are 180°. That is why the 10 and the 4 make one straight line, without a bend.
 
-Are the two slanted ends parallel as well? At the left end of the base stands an angle of the sail. The copy has the same angle at its top right corner. Below that, at the right end of the base, the angle is what is missing to 180°, because the two are co-interior. So beside it, outside, the first angle stands once more. Corresponding angles are equal, so the ends are parallel.
+Are the two slanted ends parallel as well? At the left end of the base stands an angle of the sail. The copy has the same angle at its top right corner. Below that, at the right end of the base, the angle is what is missing to 180°, because the two are co-interior. So beside it, outside, where the base is carried on, the first angle stands once more. That one and the angle at the left end are corresponding angles, and they are equal. So the ends are parallel.
 
 So the base is $4 + 10 = 14$, and the height is 6. The sail is half of that parallelogram:
 
@@ -233,7 +233,7 @@ cuts: 0 0 10 5, 0 0 5 9
 drag: off
 ```
 
-One picture is no proof, but it is always possible, also for figures with dents. So you can find the area of any field with straight edges: in triangles, one after another.
+One picture is no proof. But it can be proved that it always works, also for figures with dents. So you can find the area of any field with straight edges: in triangles, one after another.
 
 ## Exercises
 
