@@ -1456,6 +1456,11 @@ CONTROLS_FOR["pyth-03-from-point-to-point"] = [
     ("the way across with its minus sign lost", "lesson.md", "```keys B01 entry=alg\n√x 5 × 5 + 12 × 12 ENTER\n", "```keys B01 entry=alg\n√x 1 × 1 + 12 × 12 ENTER\n", {}, "B01: printed keys and vector disagree in STU alg mode"),
     ("the way along the grid quoted as the straight one", "lesson.md", '<disp v="A01">5.0000<', '<disp v="A01">7.0000<', {}, "D-A01: the prose shows '7.0000'"),
 ]
+CONTROLS_FOR["area-01-how-many-squares"] = [
+    ("the corner added to the deck", "lesson.md", "```keys B01 entry=alg\n12 × 9 − 5 × 4 ENTER\n", "```keys B01 entry=alg\n12 × 9 + 5 × 4 ENTER\n", {}, "B01: printed keys and vector disagree in STU alg mode"),
+    ("the halves along the edges left out", "lesson.md", '<disp v="A01">8.7500<', '<disp v="A01">6.2500<', {}, "D-A01: the prose shows '6.2500'"),
+    ("the deck's outline crossing itself", "lesson.md", ". 12 0, . 12 5, . 7 5, . 7 9", ". 12 5, . 12 0, . 7 5, . 7 9", {}, "two of its sides meet away from their corners"),
+]
 CONTROLS_FOR["angle-02-angle-pairs"] = [
     # A twin may not be another problem run backwards (abacus #7350): S1T1's first draft, 52 giving 128, against
     # exercise 1's 128 giving 52.

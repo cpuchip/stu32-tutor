@@ -601,6 +601,12 @@ point-distance | How far apart two points are, by the right triangle between the
 distance-signs | Distances left of 0 and below it | pyth-03 | Left of 0, and below it
 distance-between | A distance between two whole numbers | pyth-03 | When it lies between two whole numbers
 
+# area-01 How many squares (geometry unit 4)
+area-squares | Area counts squares of one size; a rectangle's is length times width | area-01 | Counting squares
+area-part-squares | A rectangle whose sides aren't whole | area-01 | When the squares don't fit
+area-pieces | A figure made of rectangles, added up or taken away | area-01 | A corner cut out
+area-units | A square metre is 10,000 square centimetres | area-01 | How large is the square?
+
 # par-01 Parallax: a distance from an angle (astronomy-how-we-know unit 1)
 parallax | Parallax: a near star's shift as the Earth goes round the Sun | par-01 | -
 parallax-triangle | The distance from the angle: d = 1 ÷ tan p, in AU | par-01 | The triangle

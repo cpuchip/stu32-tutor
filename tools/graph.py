@@ -379,7 +379,7 @@ def selftest_routes(lessons, graph):
               and units[("algebra-to-calculus", "0")]["closes_on"] == "lessons"
               and units[("pre-algebra", "6")]["closes_on"] == "checkpoint"
               and units[("pre-algebra", "10")]["closes_on"] == "checkpoint"
-              and units[("geometry", "4")]["closes_on"] == "unwritten"
+              and units[("geometry", "5")]["closes_on"] == "unwritten"
               and all(u["closes_on"] == ("checkpoint" if u["checkpoint"] else "lessons" if u["lessons"] else "unwritten")
                       for u in units.values())
               and set(interim_units(g)) == {f"{c} {n}" for (c, n), u in units.items()
