@@ -83,11 +83,11 @@ CPP6CW@alg | its working: 32 / 20 | MODE33 FIX4 32 / 20 ENTER | N=1.6 %LINE=32÷
 CPP6CW@rpn | its working: 32 / 20 | MODE33 FIX4 32 ENTER 20 / | X=1.6
 CPP6C1@alg | slip: kilograms per coin | MODE33 FIX4 20 / 32 ENTER | N=0.625 %LINE=20÷32
 CPP6C1@rpn | slip: kilograms per coin | MODE33 FIX4 20 ENTER 32 / | X=0.625
-CPP6D@alg | checkpoint: the mean of 7, 0, 12, 5, typed | MODE33 FIX4 6 ENTER | N=6 %LINE=6
-CPP6D@rpn | checkpoint: the mean of 7, 0, 12, 5, typed | MODE33 FIX4 6 ENTER | X=6
-CPP6DW@alg | its working: 24 / 4 | MODE33 FIX4 7 + 0 + 12 + 5 ENTER / 4 ENTER | N=6 %LINE=ANS÷4
-CPP6DW@rpn | its working: 24 / 4 | MODE33 FIX4 7 ENTER 0 + 12 + 5 + 4 / | X=6
-CPP6D1@alg | slip: the 0 left out | MODE33 FIX4 7 + 12 + 5 ENTER / 3 ENTER | N=8 %LINE=ANS÷3
-CPP6D1@rpn | slip: the 0 left out | MODE33 FIX4 7 ENTER 12 + 5 + 3 / | X=8
-CPP6D2@alg | slip: only the 5 divided | MODE33 FIX4 7 + 0 + 12 + 5 / 4 ENTER | N=20.25 %LINE=7+0+12+5÷4
-CPP6D2@rpn | slip: only the 5 divided | MODE33 FIX4 7 ENTER 0 + 12 + 5 ENTER 4 / + | X=20.25
+CPP6E@alg | checkpoint: the mean of 7, 0, 16, 13, typed | MODE33 FIX4 9 ENTER | N=9 %LINE=9
+CPP6E@rpn | checkpoint: the mean of 7, 0, 16, 13, typed | MODE33 FIX4 9 ENTER | X=9
+CPP6EW@alg | its working: 36 / 4 | MODE33 FIX4 7 + 0 + 16 + 13 ENTER / 4 ENTER | N=9 %LINE=ANS÷4
+CPP6EW@rpn | its working: 36 / 4 | MODE33 FIX4 7 ENTER 0 + 16 + 13 + 4 / | X=9
+CPP6E1@alg | slip: the 0 left out | MODE33 FIX4 7 + 16 + 13 ENTER / 3 ENTER | N=12 %LINE=ANS÷3
+CPP6E1@rpn | slip: the 0 left out | MODE33 FIX4 7 ENTER 16 + 13 + 3 / | X=12
+CPP6E2@alg | slip: only the 13 divided | MODE33 FIX4 7 + 0 + 16 + 13 / 4 ENTER | N=26.25 %LINE=7+0+16+13÷4
+CPP6E2@rpn | slip: only the 13 divided | MODE33 FIX4 7 ENTER 0 + 16 + 13 ENTER 4 / + | X=26.25

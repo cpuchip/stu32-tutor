@@ -53,12 +53,12 @@ SL2T1W@alg | its working | MODE33 FIX4 () 34 + 6 > / 8 ENTER | N=5 %LINE=(34+6)�
 SL2T1W@rpn | its working | MODE33 FIX4 34 ENTER 6 + 8 / | X=5
 SL2T1A@alg | slip: 3x - 2 + 5x = 34 | MODE33 FIX4 4.5 ENTER | N=4.5 %LINE=4.5
 SL2T1A@rpn | slip: 3x - 2 + 5x = 34 | MODE33 FIX4 4.5 ENTER | X=4.5
-SL2T2@alg | twin of B03: 6(x + 1) = 4(x + 4), typed | MODE33 FIX4 5 ENTER | N=5 %LINE=5
-SL2T2@rpn | twin of B03: 6(x + 1) = 4(x + 4), typed | MODE33 FIX4 5 ENTER | X=5
-SL2T2W@alg | its working | MODE33 FIX4 () 16 - 6 > / 2 ENTER | N=5 %LINE=(16-6)÷2
-SL2T2W@rpn | its working | MODE33 FIX4 16 ENTER 6 - 2 / | X=5
-SL2T2A@alg | slip: 6x + 1 = 4x + 4 | MODE33 FIX4 1.5 ENTER | N=1.5 %LINE=1.5
-SL2T2A@rpn | slip: 6x + 1 = 4x + 4 | MODE33 FIX4 1.5 ENTER | X=1.5
+SL2T4@alg | twin of B03: 6(x + 1) = 4(x + 6), typed | MODE33 FIX4 9 ENTER | N=9 %LINE=9
+SL2T4@rpn | twin of B03: 6(x + 1) = 4(x + 6), typed | MODE33 FIX4 9 ENTER | X=9
+SL2T4W@alg | its working | MODE33 FIX4 () 24 - 6 > / 2 ENTER | N=9 %LINE=(24-6)÷2
+SL2T4W@rpn | its working | MODE33 FIX4 24 ENTER 6 - 2 / | X=9
+SL2T4A@alg | slip: 6x + 1 = 4x + 6 | MODE33 FIX4 2.5 ENTER | N=2.5 %LINE=2.5
+SL2T4A@rpn | slip: 6x + 1 = 4x + 6 | MODE33 FIX4 2.5 ENTER | X=2.5
 SL2T3@alg | twin of F03: 23 - 3(x - 2) = 8, typed | MODE33 FIX4 7 ENTER | N=7 %LINE=7
 SL2T3@rpn | twin of F03: 23 - 3(x - 2) = 8, typed | MODE33 FIX4 7 ENTER | X=7
 SL2T3W@alg | its working | MODE33 FIX4 () 29 - 8 > / 3 ENTER | N=7 %LINE=(29-8)÷3

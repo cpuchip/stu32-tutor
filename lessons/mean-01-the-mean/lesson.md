@@ -273,14 +273,15 @@ slip: CPP6A1 | not simplified | 0.24 is $\frac{24}{100}$, and 24 and 100 share a
 slip: CPP6A2 | halved once only | $\frac{12}{50}$ still shares a 2: divide both by 2 again.
 ```
 
-```item CPP6D
-prompt: A baker used 7, 0, 12 and 5 sacks on four days. Work out the mean.
-operands: 7, 0, 12, 5
+```item CPP6E
+was: CPP6D
+prompt: A baker used 7, 0, 16 and 13 sacks on four days. Work out the mean.
+operands: 7, 0, 16, 13
 topics: mean mean-zero
 answer: type
 calculator: no
-slip: CPP6D1 | the 0 left out | The day with 0 is one of the four days: divide the sum by 4.
-slip: CPP6D2 | only the last number divided | Finish the sum first, then divide all of it by 4.
+slip: CPP6E1 | the 0 left out | The day with 0 is one of the four days: divide the sum by 4.
+slip: CPP6E2 | only the last number divided | Finish the sum first, then divide all of it by 4.
 ```
 
 ```item CPP6B
