@@ -86,7 +86,7 @@ topics: steps-and-reasons
 twin: A01
 answer: type
 calculator: no
-slip: PF2T1A | the straight line | Step 4 is right for every straight line through C. Which reason needs parallel lines?
+slip: PF2T1A | the straight line | Step 4 is right for every straight line through C that stays outside the triangle. Which reason needs parallel lines?
 slip: PF2T1B | the last step | Step 5 goes wrong too, but only because an earlier one did.
 slip: PF2T1C | the line itself | That step is the one they changed. Which later step says something about angles that is only true for a parallel?
 ```
@@ -104,11 +104,13 @@ These are the most important ones that this course has asked you for:
 
 - Through a point beside a line there is a parallel to it.
 - If a line crosses two parallels, the corresponding angles are equal.
-- Three sides, two sides and the angle between them, or two angles and a side fix a triangle.
+- Three sides, two sides and the angle between them, or two angles and a side fix a triangle. (We took these from a drawing. Euclid proves them.)
 - Slides, turns and folds don't change any length.
 - Two solids that have equal slices at every height have equal volumes.
 
-There are smaller ones that nobody says aloud, such as this: if you take equal pieces from equal areas, equal areas are left.
+In the lesson about parallel lines we also asked you for the second of these turned round: if the corresponding angles are equal, the lines are parallel. That one we didn't have to ask for. You'll see its proof in [Suppose it weren't so](lesson:proof-04).
+
+There are smaller ones that we used without a word, such as this: if you take equal pieces from equal areas, equal areas are left. Euclid wrote even that one down.
 
 It's good to have few givens, and to say them openly. Then everybody who doesn't believe the end can go down step by step and see where they don't agree.
 
@@ -211,7 +213,7 @@ slip: PF2T4C | the last one | That is the sentence to be shown. Where has it sto
 
 1. Two straight lines cross. Prove that the angles opposite each other are equal. Write it in steps, each with its reason.
 2. Repair the proof that goes in a circle. You may change only steps 3 and 4.
-3. Prove that the four angles of every figure with four corners make 360°. On which given does your proof stand in the end?
+3. Prove that the four angles of every figure with four corners make 360°. On which givens does your proof stand in the end?
 
 ## Answers
 

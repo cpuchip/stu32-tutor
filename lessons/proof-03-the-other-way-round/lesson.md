@@ -166,12 +166,12 @@ slip: PF3T2B | the root forgotten | That is the square of the distance. Which nu
 ```
 
 ```item PF3T3
-prompt: Turn each of these three sentences round. "If a number ends in 0, it can be divided by 5." "If two sides of a triangle are equal, the angles opposite them are equal." "If two angles are opposite each other where two lines cross, they are equal." How many of them stay right?
+prompt: Turn each of these three sentences round. First: "If a number ends in 0, it can be divided by 5." Second: "If two sides of a triangle are equal, the angles opposite them are equal." Third: "If two angles are opposite each other where two lines cross, they are equal." How many of them stay right?
 operands: 0, 5
 topics: claim-turned
 answer: type
 calculator: no
-slip: PF3T3A | the numbers or the crossing taken as right | Can 15 be divided by 5? Are the two base angles of a triangle opposite each other at a crossing?
+slip: PF3T3A | the numbers or the crossing taken as right | Can 15 be divided by 5? Must two equal angles always lie opposite each other at a crossing?
 slip: PF3T3B | all three | Look for a counterexample to each. Begin with the numbers that can be divided by 5.
 slip: PF3T3C | none | Draw a triangle with two equal angles. What do you see about its sides?
 ```
@@ -188,7 +188,7 @@ slip: PF3T3C | none | Draw a triangle with two equal angles. What do you see abo
 
 2. The middle line of the first two is upright at $x = 3$, and the one of the first and the third is level at $y = 4$. So the well belongs at (3, 4), 5 from each house. That is the middle of the line between (6, 0) and (0, 8). At (0, 0) there is a right angle, and the circle has the longest side as its diameter.
 
-3. Step 1: Fold over the middle line of A and D. A lands on D. Step 2: B has landed somewhere, and from D it's as far away as E, because the sides are equal. So D lies on the middle line of that place and E. Fold over it: D stays, and B lands on E. Step 3: If C isn't on F yet, both are equally far from D, and equally far from E. So D and E both lie on their middle line. Fold over it: D and E stay, and C lands on F. If a corner already lies where it belongs, you leave out its fold. Steps 2 and 3 use the sentence turned round.
+3. Step 1: Fold over the middle line of A and D. A lands on D. Step 2: B has landed somewhere, and from D it's as far away as E, because AB and DE are equal and a fold keeps lengths. So D lies on the middle line of that place and E. Fold over it: D stays, and B lands on E. Step 3: If C isn't on F yet, both are equally far from D, and equally far from E. So D and E both lie on their middle line, and it's the line through D and E. Fold over it: D and E stay, and C lands on F. If a corner already lies where it belongs, you leave out its fold. Steps 2 and 3 use the sentence turned round.
 
 ## Mixed review
 

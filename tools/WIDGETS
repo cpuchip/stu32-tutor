@@ -389,6 +389,14 @@ cubes | param | times | one-of 1 2 3 4 | how many times as long the sides are
 cubes | param | move | one-of off on | on: a stepper for it
 cubes | shows | count | how many small cubes, as 27
 cubes | control | times | one-of 1 2 3 4 | the stepper
+# two-lines (proof-04; abacus #36688): a level line crosses two others at A, left, and at B, right. At each crossing the angle above the level line and to
+# its right is marked and printed. Both lines run to the edges of the picture. If they meet inside it, the place is dotted and called C, else an arrow at the
+# edge says above or below. meet is the smaller angle between the two lines, or never.
+two-lines | param | left | number 10 170 | the angle at A, whole degrees
+two-lines | param | right | number 10 170 | the angle at B
+two-lines | param | move | one-of off on | on: the line at B turns by drag, arrow keys and buttons
+two-lines | shows | meet | the angle where they meet, as 3°, or never
+two-lines | control | right | number 10 170 | the line at B
 # middle-line (proof-03; abacus #36675): two houses A and B, or three, on a grid from 0 to 10 both ways, and a place P that moves. A thin line joins P to
 # each house, its length beside it. lines: yes draws the middle lines dashed, the ones of AB, AC and BC, each through the middle of its side at a right angle.
 middle-line | param | points | points 3 | the houses, A and B, or A, B and C not on one line

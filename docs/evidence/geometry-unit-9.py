@@ -1,4 +1,4 @@
-"""geometry-unit-9.py: the values of proof-01 to proof-03, worked out here from fractions and square roots, never from the keys. Every wrong
+"""geometry-unit-9.py: the values of proof-01 to proof-04, worked out here from fractions and square roots, never from the keys. Every wrong
 answer comes from what the slip does. unit_vectors.py writes the vectors (run it from the repository's root; `--check` compares and writes nothing)."""
 import os
 import sys
@@ -66,6 +66,13 @@ assert well((0, 0), (8, 0), (2, 6)) == (4, 2) and well((0, 0), (16, 0), (2, 14))
 assert 6 * 2 == 4 * 3 and all(far((4, 2), h) == 20 for h in ((0, 0), (8, 0), (2, 6))) and all(far((8, 6), h) == 100 for h in ((0, 0), (16, 0), (2, 14)))
 
 
+# proof-04: the primes counted, 30,031 taken apart, and the exercises for many cases (three angles below 60, odd squares, 24 people without three in one month).
+LIST = 2 * 3 * 5 * 7 * 11 * 13
+assert sum(map(prime, range(1, 101))) == 25 and sum(map(prime, range(1001, 1101))) == 16 and all((LIST + 1) % p == 1 for p in (2, 3, 5, 7, 11, 13))
+assert min(d for d in range(2, LIST + 2) if (LIST + 1) % d == 0) == 59 and LIST + 1 == 59 * 509 and prime(59) and prime(509)
+assert max(a + b + c for a in range(1, 60) for b in range(1, 60) for c in range(1, 60)) == 177 and all(n * n % 2 == n % 2 for n in range(1000)) and 12 * 2 == 24 < 25
+
+
 EXAMPLES = {
     "proof-01": {
         "A01": ("the rule at 39, a prime", F(1601)), "A02": ("the rule at 40", F(1681)), "A03": ("its root", root(1681)), "B01": ("the next angle", F(115))},
@@ -73,6 +80,8 @@ EXAMPLES = {
         "A01": ("the third angle", F(47)), "B01": ("a third of 180", F(60)), "C01": ("three right angles", F(270))},
     "proof-03": {
         "A01": ("from (3, 7) to A", root(40)), "B01": ("the well to A", root(20))},
+    "proof-04": {
+        "A01": ("nothing left for the third angle", F(0)), "A02": ("two lines that lean by 3", F(3)), "B01": ("the six primes multiplied, and 1", F(30031)), "C01": ("its two primes", F(30031))},
 }
 
 ITEMS = {
@@ -106,5 +115,17 @@ ITEMS = {
         *item("PF3M2", "mixed review: 5 by 9", 45, "5 * 3 * 3", "5 ENTER 3 * 3 *", ("A", "once", 15), ("B", "three times", 135)),
         *item("PF3M3", "mixed review: half of 14 by 9", 63, "14 * 9 / 2", "14 ENTER 9 * 2 /", ("A", "not halved", 126), ("B", "added", 23)),
         *item("PF3M4", "mixed review: 7x + 5 = 3x + 49", F(49 - 5, 7 - 3), "() 49 - 5 > / 4", "49 ENTER 5 - 4 /", ("A", "4x = 54", F(54, 4)))],
+    "proof-04": [
+        *item("PF4F1", "from before: 47 less 45", 2, "47 - 9 * 5", "47 ENTER 9 ENTER 5 * -", ("A", "how often", 9), ("B", "50 less 47", 3)),
+        *item("PF4F2", "from before: 90 less 34", 56, "180 - 90 - 34", "180 ENTER 90 - 34 -", ("A", "180 less 34", 146), ("B", "90 and 34", 124)),
+        *item("PF4T1", "twin of A01: three times 59", 177, "3 * 59", "3 ENTER 59 *", ("A", "three times 60", 180), ("B", "one", 59)),
+        *item("PF4T2", "twin of A02: 180 less 65 and 108", 7, "180 - 65 - 108", "180 ENTER 65 - 108 -", ("A", "added", 137), ("B", "180 less both", 43)),
+        *item("PF4T3", "twin of B01: 2,325 divided by 11", F((2 * 3 * 5 * 7 * 11 + 15) % 11), "", "", ("A", "nothing", 0), ("B", "as in the example", 1), ("C", "all of it", 15)),
+        *item("PF4T4", "one is enough", 1, "", "", ("A", "none is red", 12), ("B", "nothing", 0)),
+        *item("PF4T5", "one more than the days", 8, "7 + 1", "7 ENTER 1 +", ("A", "one a day", 7), ("B", "two a day", 14)),
+        *item("PF4M1", "mixed review: a third of 240", 80, "30 * 8 / 3", "30 ENTER 8 * 3 /", ("A", "the box", 240), ("B", "half", 120)),
+        *item("PF4M2", "mixed review: 6 by 250", 1500, "6 * 25000 / 100", "6 ENTER 25000 * 100 /", ("A", "in centimetres", 150000), ("B", "by 1000", 150)),
+        *item("PF4M3", "mixed review: 17 and 8", 15, "SQRT 17 * 17 - 8 * 8", "17 ENTER 17 * 8 ENTER 8 * - SQRT", ("A", "17 less 8", 9), ("B", "no root", 225)),
+        *item("PF4M4", "mixed review: 6x + 11 = 2x + 59", F(59 - 11, 6 - 2), "() 59 - 11 > / 4", "59 ENTER 11 - 4 /", ("A", "4x = 70", F(70, 4)))],
 }
 run("geometry unit 9", EXAMPLES, ITEMS)

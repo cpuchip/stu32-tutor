@@ -763,6 +763,12 @@ middle-line | The middle line: every place on it is equally far from two points 
 middle-line-why | Both claims about the middle line, each with its proof | proof-03 | Two claims, two proofs
 three-houses | One place equally far from three points, and why the three middle lines meet | proof-03 | The well
 
+# proof-04 Suppose it weren't so (geometry unit 9)
+suppose-not | A proof that begins with the opposite | proof-04 | Two right angles in one triangle
+equal-angles-parallel | Equal corresponding angles make parallel lines, and what that proof uses | proof-04 | Equal angles make parallel lines
+the-opposite | The opposite of a claim about all is one that doesn't fit | proof-04 | The opposite
+no-largest-prime | There is no largest prime | proof-04 | Is there a largest prime?
+
 # par-01 Parallax: a distance from an angle (astronomy-how-we-know unit 1)
 parallax | Parallax: a near star's shift as the Earth goes round the Sun | par-01 | -
 parallax-triangle | The distance from the angle: d = 1 ÷ tan p, in AU | par-01 | The triangle
