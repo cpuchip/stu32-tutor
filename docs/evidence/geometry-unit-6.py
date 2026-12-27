@@ -1,4 +1,4 @@
-"""geometry-unit-6.py: the values of sim-01 and sim-02, worked out here from fractions and square roots, never from the keys. Every wrong answer comes
+"""geometry-unit-6.py: the values of sim-01 to sim-03, worked out here from fractions and square roots, never from the keys. Every wrong answer comes
 from what the slip does. unit_vectors.py writes the vectors (run it from the repository's root; `--check` compares and writes nothing)."""
 import os
 import sys
@@ -53,6 +53,17 @@ for B, C in (((F(5), F(8)), (F(15), F(0))), ((F(-3), F(7)), (F(4), F(1)))):
 assert F(4, 6) == F(6, 9) == F(2, 3) and F(15, 10) * 1 == F(3, 2) and F(3, 2) / 2 == F(3, 4) and F(3, 2) + 46 == F(95, 2) and F(60, 2) == 30
 
 
+# sim-03: the rows of copies; an area under any scale factor; the map's square centimetre; the sheet whose half has its own shape; letter paper; the folds.
+for k in range(1, 6):
+    assert sum(2 * row - 1 for row in range(1, k + 1)) == k * k
+for k in (F(5, 2), F(1, 4), F(3)):
+    assert area((0, 0), (7 * k, 2 * k), (3 * k, 5 * k)) == k * k * area((0, 0), (7, 2), (3, 5))
+assert F(50000, 100000) == F(1, 2) and 3 * 50000 / 10000 == 15 and F(40000, 100000) == F(4, 10) and 10000 / 100 == 100
+x = 2 ** 0.5
+assert abs(x / 1 - 1 / (x / 2)) < 1e-12 and round(210 * x) == 297 and f"{x:.4f} {29.7 / 21:.4f}" == "1.4142 1.4143"
+assert f"{11 / 8.5:.2f} {8.5 / 5.5:.2f}" == "1.29 1.55" and F(1, 2) ** 4 == F(1, 4) ** 2
+
+
 EXAMPLES = {
     "sim-01": {
         "A01": ("the wall: 4 times 15", F(60)), "B01": ("the model boat: 0.04 of 4", F(16, 100)), "C01": ("the path: 160,000 cm", F(16, 10)), "D01": ("the island: 300,000 cm over 25,000", F(12)),
@@ -60,6 +71,9 @@ EXAMPLES = {
     "sim-02": {
         "A01": ("EC: 7 over 5 of 4", F(28, 5)), "B01": ("the tower: three quarters of 48", F(36)), "C01": ("the water: 1.6 times 18", F(288, 10)),
         "E01": ("exercise 1: 0.4 of 20", F(8)), "E02": ("exercise 2: 0.64 of 20", F(128, 10)), "E03": ("exercise 3: 30 times 9", F(270))},
+    "sim-03": {
+        "A01": ("the flag: 6.25 times 0.6", F(375, 100)), "B01": ("the red patch: three quarters", F(3, 4)), "C01": ("the bed: 1.5 times 4", 4 * root(225) / 10),
+        "D01": ("the sheet: 29.7 over 21", fix4(29.7 / 21)), "E02": ("exercise 2: 12 over 16", F(3, 4)), "E03": ("exercise 3: ten times the root of 2", fix4(10 * 2 ** 0.5))},
 }
 ITEMS = {
     "sim-01": [
@@ -83,5 +97,16 @@ ITEMS = {
         *item("SI2M2", "mixed review: half of 146", 73, "146 / 2", "146 ENTER 2 /", ("A", "doubled", 292), ("B", "the same", 146)),
         *item("SI2M3", "mixed review: 24 and 45", root(576 + 2025), "SQRT 24 * 24 + 45 * 45", "24 ENTER 24 * 45 ENTER 45 * + SQRT", ("A", "24 + 45", 69), ("B", "no root", 2601)),
         *item("SI2M4", "mixed review: squares and equilateral triangles", 2, "", "", ("A", "rectangles too", 3), ("B", "all", 4))],
+    "sim-03": [
+        *item("SI3F1", "from before: the root of 196", root(196), "SQRT 196", "196 ENTER SQRT", ("A", "halved", 98)),
+        *item("SI3F2", "from before: half of 12 by 5", 30, "12 * 5 / 2", "12 ENTER 5 * 2 /", ("A", "not halved", 60)),
+        *item("SI3T1", "twin of A01: 2.25 times 8", F(3, 2) ** 2 * 8, "8 * 1.5 * 1.5", "8 ENTER 1.5 * 1.5 *", ("A", "once", 12), ("B", "8 * 3", 24)),
+        *item("SI3T2", "twin of B01: 50 of 0.4 by 0.4", 50 * F(4, 10) ** 2, "50 * 0.4 * 0.4", "50 ENTER 0.4 * 0.4 *", ("A", "once", 20), ("B", "50 * 4 * 4", 800)),
+        *item("SI3T3", "twin of C01: the root of 6.25, times 6", F(5, 2) * 6, "6 * SQRT 75 / 12", "75 ENTER 12 / SQRT 6 *", ("A", "6.25 * 6", F(75, 2)), ("B", "3.125 * 6", F(75, 4))),
+        *item("SI3T4", "twin of D01: a sixteenth of the area, four folds", 4, "", "", ("A", "2 folds", 2), ("B", "16 sheets", 16)),
+        *item("SI3M1", "mixed review: 14 over 4 of 6", F(14, 4) * 6, "14 / 4 * 6", "14 ENTER 4 / 6 *", ("A", "6 + 10", 16), ("B", "6 + 21", 27)),
+        *item("SI3M2", "mixed review: 8 km at 1 to 25,000", F(8 * 100000, 25000), "8 * 100000 / 25000", "8 ENTER 100000 * 25000 /", ("A", "8 * 25000 / 100000", 2), ("B", "8000 / 25000", F(32, 100))),
+        *item("SI3M3", "mixed review: 9 and 15, 7 high", F((9 + 15) * 7, 2), "() 9 + 15 > * 7 / 2", "9 ENTER 15 + 7 * 2 /", ("A", "not halved", 168)),
+        *item("SI3M4", "mixed review: 8x + 3 = 5x + 24", F(24 - 3, 8 - 5), "() 24 - 3 > / 3", "24 ENTER 3 - 3 /", ("A", "3x = 27", 9))],
 }
 run("geometry unit 6", EXAMPLES, ITEMS)

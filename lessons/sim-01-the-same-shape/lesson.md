@@ -61,11 +61,11 @@ move: on
 
 Multiply both sides by the same number, and the corner of the large one always lies on the dashed line. Add the same length to both, and it doesn't. The rectangle gets fatter and fatter. Add 100 to 2 and to 3, and you have 102 by 103, almost a square. Multiply them by 100, and you have 200 by 300. That is still one and a half times as high as wide.
 
-So a figure keeps its shape only if every length in it is multiplied by the same number. That number is the scale factor. The angles stay as they are.
+So a figure keeps its shape only if every length in it is multiplied by the same number. That number is the scale factor. The angles stay as they are. (Why, the next lesson shows for triangles.)
 
 Two such figures are called similar. In everyday speech, similar things are only a little alike. In geometry the word is strict: all angles are equal, and all lengths have grown by one factor.
 
-Does that hold for a slanted line too? A rectangle of 3 by 4 has a diagonal of 5, because $9 + 16 = 25$. Double the sides to 6 and 8. Now it's $36 + 64 = 100$, and the diagonal is 10. It has doubled as well. Every slanted line on a grid goes so far across and so far up, and it is the hypotenuse over the two. So a figure of any shape grows with all its lines.
+Does that hold for a slanted line too? A rectangle of 3 by 4 has a diagonal of 5, because $9 + 16 = 25$. Double the sides to 6 and 8. Now it's $36 + 64 = 100$, and the diagonal is 10. It has doubled as well. Every slanted line on a grid goes so far across and so far up, and it is the hypotenuse over the two. If both are multiplied by a number, their squares are multiplied by it twice, and the root undoes one of the two ([Round and across](lesson:circ-01)). So the slanted line is multiplied by the same number. For curved lines it holds as well, as you saw with the circle.
 
 ## On the wall
 
@@ -124,7 +124,7 @@ slip: SI1T2B | metres and not centimetres | That is the model in metres. A metre
 
 ## The scale of a map
 
-A map is a drawing that is similar to the land. At its edge stands a scale, such as 1 : 25,000. That is a ratio, 1 to 25,000. It says that 1 centimetre on the map is 25,000 centimetres in the real world. That is 250 metres, so 4 centimetres on the map are 1 kilometre. The land is always much larger than the map: from the map to the land you multiply by the scale, and back you divide.
+A map is a drawing that is similar to the land. (That works for a town or a bay. The whole Earth is round, and no flat map of it keeps every length in one ratio.) At its edge stands a scale, such as 1 : 25,000. That is a ratio, 1 to 25,000. It says that 1 centimetre on the map is 25,000 centimetres in the real world. That is 250 metres, so 4 centimetres on the map are 1 kilometre. The land is always much larger than the map: from the map to the land you multiply by the scale, and back you divide.
 
 A path is 6.4 centimetres long on the map. Multiply by 25,000, and you have centimetres. A metre has 100 of them, and a kilometre has 1,000 metres. So a kilometre has 100,000 centimetres:
 

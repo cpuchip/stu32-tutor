@@ -670,6 +670,12 @@ two-angles | Two equal angles make two triangles similar, and only triangles | s
 shadow-height | A height from its shadow | sim-02 | The tower
 width-across | A width across the water, from one bank | sim-02 | Across the water
 
+# sim-03 Twice as long, four times as large (geometry unit 6)
+area-scale | An area grows with the scale factor times itself, for every figure, and why | sim-03 | Why it is so for every figure
+map-area | An area from a map | sim-03 | The red patch
+scale-from-area | The scale factor from two areas, with the root | sim-03 | Back, with the root
+paper-sizes | A sheet whose half has its own shape: √2 | sim-03 | A sheet of paper
+
 # par-01 Parallax: a distance from an angle (astronomy-how-we-know unit 1)
 parallax | Parallax: a near star's shift as the Earth goes round the Sun | par-01 | -
 parallax-triangle | The distance from the angle: d = 1 ÷ tan p, in AU | par-01 | The triangle

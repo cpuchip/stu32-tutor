@@ -1506,6 +1506,11 @@ CONTROLS_FOR["sim-02-two-angles-are-enough"] = [
     ("the shadow over the stick", "lesson.md", "1.5 ÷ 2 × 48 ENTER", "2 ÷ 1.5 × 48 ENTER", {}, "B01: printed keys and vector disagree in STU alg mode"),
     ("the river's triangles matched wrongly", "lesson.md", "24 ENTER 15 ÷ 18 ×", "15 ENTER 24 ÷ 18 ×", {}, "C01: printed keys and vector disagree in STU rpn mode"),
 ]
+CONTROLS_FOR["sim-03-twice-as-long"] = [
+    ("an area multiplied only once", "lesson.md", "0.6 × 2.5 × 2.5 ENTER", "0.6 × 2.5 ENTER", {}, "A01: printed keys and vector disagree in STU alg mode"),
+    ("the zeros of the map lost", "lesson.md", "3 ENTER 0.5 × 0.5 ×", "3 ENTER 5 × 5 ×", {}, "B01: printed keys and vector disagree in STU rpn mode"),
+    ("the root forgotten on the way back", "lesson.md", "4 × √x 45 ÷ 20 ENTER", "4 × 45 ÷ 20 ENTER", {}, "C01: printed keys and vector disagree in STU alg mode"),
+]
 CONTROLS_FOR["angle-02-angle-pairs"] = [
     # A twin may not be another problem run backwards (abacus #7350): S1T1's first draft, 52 giving 128, against
     # exercise 1's 128 giving 52.

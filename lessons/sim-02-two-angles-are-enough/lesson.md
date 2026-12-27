@@ -75,7 +75,7 @@ marks: names
 move: off
 ```
 
-- ADE and DBE have their bases AD and DB on one line, and the same top E. So they have the same height, and their areas are to each other as AD to DB.
+- ADE and DBE have their bases AD and DB on one line, and the same top E. So they have the same height. An area is half of base times height, and here only the bases differ. So the areas are to each other as AD to DB.
 - ADE and DEC have their bases AE and EC on one line, and the same top D. So their areas are to each other as AE to EC.
 - DBE and DEC have the same base DE. Their tops B and C lie on a line parallel to it. So they are equally large, as in [Cut and slide](lesson:area-02).
 
@@ -104,7 +104,7 @@ slip: SI2T1A | the same added on both sides | DB is 15 longer than AD, but it's 
 slip: SI2T1B | the whole side AC | That is AE and EC together. EC is only the second part.
 ```
 
-The whole sides have equal ratios too. AB is AD and DB together, so $AB ÷ AD$ is always 1 more than $DB ÷ AD$. And $AC ÷ AE$ is 1 more than $EC ÷ AE$. If two numbers are equal, they are still equal when both are 1 more. So AB to AD is AC to AE.
+The whole sides have equal ratios too. AB is AD and DB together, so $AB ÷ AD$ is always 1 more than $DB ÷ AD$. (In the first figure $10 ÷ 4 = 2.5$ and $6 ÷ 4 = 1.5$, because $4 ÷ 4 = 1$.) And $AC ÷ AE$ is 1 more than $EC ÷ AE$. If two numbers are equal, they are still equal when both are 1 more. So AB to AD is AC to AE.
 
 ## Two equal angles
 
@@ -112,7 +112,7 @@ Now take a large triangle and a small one, and let two angles of the one be equa
 
 Lay the small one into the large one, so that two of the equal angles lie on each other at A. It may have to be turned over first. The third side of the small one is then a line DE across the large one. The second pair of equal angles is then at D and at B. They are corresponding angles, so DE is parallel to BC ([Parallel lines and a line across them](lesson:parallel-01)). So two pairs of sides have the same ratio.
 
-Lay the small one into the corner B instead, and it's the same for the third pair. So all sides have grown by one factor. And the third angles are equal too, because in each triangle they are what is missing to 180°.
+Lay the small one into the corner B instead. Then the side at AB and the third side have the same ratio. The side at AB was in the first two pairs already, so all three sides have grown by one factor. (If the two triangles are equally large, that factor is 1, and they are congruent.) And the third angles are equal too, because in each triangle they are what is missing to 180°.
 
 If two angles of a triangle are equal to two angles of another, the triangles are similar.
 
