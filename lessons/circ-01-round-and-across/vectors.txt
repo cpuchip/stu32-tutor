@@ -1,0 +1,85 @@
+# circ-01 Round and across (geometry unit 5): ID@alg is the expression line (the result is ANS, N=; %LINE= the line as the
+# core writes it), ID@rpn the stack. Written by docs/evidence/geometry-unit-5.py, which works each value out by hand.
+A01@alg | OM: a radius of 1 and half a side | MODE33 FIX4 SQRT 1 - 0.5 * 0.5 ENTER | N=0.866 %LINE=SQRT(1-0.5×0.5)
+A01@rpn | OM: a radius of 1 and half a side | MODE33 FIX4 1 ENTER 0.5 ENTER 0.5 * - SQRT | X=0.866
+A02@alg | MP: what is left of the radius | MODE33 FIX4 SQRT 1 - 0.5 * 0.5 ENTER 1 - GOLD LASTx ENTER | N=0.134 %LINE=1-GOLDLASTx
+A02@rpn | MP: what is left of the radius | MODE33 FIX4 1 ENTER 0.5 ENTER 0.5 * - SQRT 1 - CHS | X=0.134
+A03@alg | a side of the 12 | MODE33 FIX4 SQRT 1 - 0.5 * 0.5 ENTER 1 - GOLD LASTx ENTER SQRT 0.5 * 0.5 + GOLD LASTx * GOLD LASTx ENTER | N=0.5176 %LINE=SQRT(0.5×0.5+GOLDLASTx×GOLDLASTx)
+A03@rpn | a side of the 12 | MODE33 FIX4 1 ENTER 0.5 ENTER 0.5 * - SQRT 1 - CHS ENTER * 0.5 ENTER 0.5 * + SQRT | X=0.5176
+A04@alg | 6 sides of the 12 | MODE33 FIX4 SQRT 1 - 0.5 * 0.5 ENTER 1 - GOLD LASTx ENTER SQRT 0.5 * 0.5 + GOLD LASTx * GOLD LASTx ENTER * 6 ENTER | N=3.1058 %LINE=ANS×6
+A04@rpn | 6 sides of the 12 | MODE33 FIX4 1 ENTER 0.5 ENTER 0.5 * - SQRT 1 - CHS ENTER * 0.5 ENTER 0.5 * + SQRT 6 * | X=3.1058
+B01@alg | the rope: 8 across | MODE33 FIX4 GOLD π * 8 ENTER | N=25.1327 %LINE=GOLDπ×8
+B01@rpn | the rope: 8 across | MODE33 FIX4 GOLD π 8 * | X=25.1327
+C01@alg | the tree: 44 round | MODE33 FIX4 44 / GOLD π ENTER | N=14.0056 %LINE=44÷GOLDπ
+C01@rpn | the tree: 44 round | MODE33 FIX4 44 GOLD π / | X=14.0056
+D01@alg | the wheel: 100 over 0.7 pi | MODE33 FIX4 100 / () GOLD π * 0.7 > ENTER | N=45.4728 %LINE=100÷(GOLDπ×0.7)
+D01@rpn | the wheel: 100 over 0.7 pi | MODE33 FIX4 100 GOLD π 0.7 * / | X=45.4728
+E01@alg | exercise 1: 1.2 across | MODE33 FIX4 GOLD π * 1.2 ENTER | N=3.7699 %LINE=GOLDπ×1.2
+E01@rpn | exercise 1: 1.2 across | MODE33 FIX4 GOLD π 1.2 * | X=3.7699
+E02@alg | exercise 2: 22 over 7 | MODE33 FIX4 22 / 7 ENTER | N=3.1429 %LINE=22÷7
+E02@rpn | exercise 2: 22 over 7 | MODE33 FIX4 22 ENTER 7 / | X=3.1429
+E03@alg | exercise 3: 2 pi | MODE33 FIX4 2 * GOLD π ENTER | N=6.2832 %LINE=2×GOLDπ
+E03@rpn | exercise 3: 2 pi | MODE33 FIX4 2 GOLD π * | X=6.2832
+# Items: each answer typed, its working, and the slips'.
+CI1F1@alg | from before: 9 and 40, typed | MODE33 FIX4 41 ENTER | N=41 %LINE=41
+CI1F1@rpn | from before: 9 and 40, typed | MODE33 FIX4 41 ENTER | X=41
+CI1F1W@alg | its working | MODE33 FIX4 SQRT 9 * 9 + 40 * 40 ENTER | N=41 %LINE=SQRT(9×9+40×40)
+CI1F1W@rpn | its working | MODE33 FIX4 9 ENTER 9 * 40 ENTER 40 * + SQRT | X=41
+CI1F1A@alg | slip: 9 + 40 | MODE33 FIX4 49 ENTER | N=49 %LINE=49
+CI1F1A@rpn | slip: 9 + 40 | MODE33 FIX4 49 ENTER | X=49
+CI1F1B@alg | slip: no root | MODE33 FIX4 1681 ENTER | N=1681 %LINE=1681
+CI1F1B@rpn | slip: no root | MODE33 FIX4 1681 ENTER | X=1681
+CI1F2@alg | from before: an equilateral triangle, typed | MODE33 FIX4 60 ENTER | N=60 %LINE=60
+CI1F2@rpn | from before: an equilateral triangle, typed | MODE33 FIX4 60 ENTER | X=60
+CI1F2W@alg | its working | MODE33 FIX4 180 / 3 ENTER | N=60 %LINE=180÷3
+CI1F2W@rpn | its working | MODE33 FIX4 180 ENTER 3 / | X=60
+CI1F2A@alg | slip: a right angle | MODE33 FIX4 90 ENTER | N=90 %LINE=90
+CI1F2A@rpn | slip: a right angle | MODE33 FIX4 90 ENTER | X=90
+CI1T1@alg | twin of B01: radius 6, times pi, typed | MODE33 FIX4 12 ENTER | N=12 %LINE=12
+CI1T1@rpn | twin of B01: radius 6, times pi, typed | MODE33 FIX4 12 ENTER | X=12
+CI1T1W@alg | its working | MODE33 FIX4 2 * 6 ENTER | N=12 %LINE=2×6
+CI1T1W@rpn | its working | MODE33 FIX4 2 ENTER 6 * | X=12
+CI1T1A@alg | slip: the radius | MODE33 FIX4 6 ENTER | N=6 %LINE=6
+CI1T1A@rpn | slip: the radius | MODE33 FIX4 6 ENTER | X=6
+CI1T1B@alg | slip: 6 * 6 | MODE33 FIX4 36 ENTER | N=36 %LINE=36
+CI1T1B@rpn | slip: 6 * 6 | MODE33 FIX4 36 ENTER | X=36
+CI1T2@alg | twin of C01: 30 times pi round, typed | MODE33 FIX4 15 ENTER | N=15 %LINE=15
+CI1T2@rpn | twin of C01: 30 times pi round, typed | MODE33 FIX4 15 ENTER | X=15
+CI1T2W@alg | its working | MODE33 FIX4 30 / 2 ENTER | N=15 %LINE=30÷2
+CI1T2W@rpn | its working | MODE33 FIX4 30 ENTER 2 / | X=15
+CI1T2A@alg | slip: the diameter | MODE33 FIX4 30 ENTER | N=30 %LINE=30
+CI1T2A@rpn | slip: the diameter | MODE33 FIX4 30 ENTER | X=30
+CI1T2B@alg | slip: 2 * 30 | MODE33 FIX4 60 ENTER | N=60 %LINE=60
+CI1T2B@rpn | slip: 2 * 30 | MODE33 FIX4 60 ENTER | X=60
+CI1T3@alg | twin of D01: 15 turns of 0.6, typed | MODE33 FIX4 9 ENTER | N=9 %LINE=9
+CI1T3@rpn | twin of D01: 15 turns of 0.6, typed | MODE33 FIX4 9 ENTER | X=9
+CI1T3W@alg | its working | MODE33 FIX4 0.6 * 15 ENTER | N=9 %LINE=0.6×15
+CI1T3W@rpn | its working | MODE33 FIX4 0.6 ENTER 15 * | X=9
+CI1T3A@alg | slip: 15 / 0.6 | MODE33 FIX4 25 ENTER | N=25 %LINE=25
+CI1T3A@rpn | slip: 15 / 0.6 | MODE33 FIX4 25 ENTER | X=25
+CI1T3B@alg | slip: 2 * 0.6 * 15 | MODE33 FIX4 18 ENTER | N=18 %LINE=18
+CI1T3B@rpn | slip: 2 * 0.6 * 15 | MODE33 FIX4 18 ENTER | X=18
+CI1M1@alg | mixed review: half of 13 by 8, typed | MODE33 FIX4 52 ENTER | N=52 %LINE=52
+CI1M1@rpn | mixed review: half of 13 by 8, typed | MODE33 FIX4 52 ENTER | X=52
+CI1M1W@alg | its working | MODE33 FIX4 13 * 8 / 2 ENTER | N=52 %LINE=13×8÷2
+CI1M1W@rpn | its working | MODE33 FIX4 13 ENTER 8 * 2 / | X=52
+CI1M1A@alg | slip: not halved | MODE33 FIX4 104 ENTER | N=104 %LINE=104
+CI1M1A@rpn | slip: not halved | MODE33 FIX4 104 ENTER | X=104
+CI1M2@alg | mixed review: 55 over 11, twice, typed | MODE33 FIX4 10 ENTER | N=10 %LINE=10
+CI1M2@rpn | mixed review: 55 over 11, twice, typed | MODE33 FIX4 10 ENTER | X=10
+CI1M2W@alg | its working | MODE33 FIX4 2 * 55 / () 4 + 7 > ENTER | N=10 %LINE=2×55÷(4+7)
+CI1M2W@rpn | its working | MODE33 FIX4 2 ENTER 55 * 4 ENTER 7 + / | X=10
+CI1M2A@alg | slip: 55 / 11 | MODE33 FIX4 5 ENTER | N=5 %LINE=5
+CI1M2A@rpn | slip: 55 / 11 | MODE33 FIX4 5 ENTER | X=5
+CI1M3@alg | mixed review: over 35 and 35, typed | MODE33 FIX4 110 ENTER | N=110 %LINE=110
+CI1M3@rpn | mixed review: over 35 and 35, typed | MODE33 FIX4 110 ENTER | X=110
+CI1M3W@alg | its working | MODE33 FIX4 180 - 35 - 35 ENTER | N=110 %LINE=180-35-35
+CI1M3W@rpn | its working | MODE33 FIX4 180 ENTER 35 - 35 - | X=110
+CI1M3A@alg | slip: 180 - 35 | MODE33 FIX4 145 ENTER | N=145 %LINE=145
+CI1M3A@rpn | slip: 180 - 35 | MODE33 FIX4 145 ENTER | X=145
+CI1M4@alg | mixed review: 6x - 5 = 2x + 27, typed | MODE33 FIX4 8 ENTER | N=8 %LINE=8
+CI1M4@rpn | mixed review: 6x - 5 = 2x + 27, typed | MODE33 FIX4 8 ENTER | X=8
+CI1M4W@alg | its working | MODE33 FIX4 () 27 + 5 > / 4 ENTER | N=8 %LINE=(27+5)÷4
+CI1M4W@rpn | its working | MODE33 FIX4 27 ENTER 5 + 4 / | X=8
+CI1M4A@alg | slip: 4x = 22 | MODE33 FIX4 5.5 ENTER | N=5.5 %LINE=5.5
+CI1M4A@rpn | slip: 4x = 22 | MODE33 FIX4 5.5 ENTER | X=5.5

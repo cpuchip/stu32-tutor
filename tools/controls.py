@@ -1471,6 +1471,11 @@ CONTROLS_FOR["area-03-cut-it-up"] = [
     ("a cut that misses the trapezoids' common side", "lesson.md", "cuts: 10 0 6 6", "cuts: 10 0 6 5", {}, "from edge to edge"),
     ("the end wall's roof not halved", "lesson.md", "```keys D01 entry=rpn\n8 ENTER 5 × 8 ENTER 4 × 2 ÷ +\n", "```keys D01 entry=rpn\n8 ENTER 5 × 8 ENTER 4 × +\n", {}, "D01: printed keys and vector disagree in STU rpn mode"),
 ]
+CONTROLS_FOR["circ-01-round-and-across"] = [
+    ("the step that types ANS once instead of twice", "lesson.md", "+ GOLD LASTx × GOLD LASTx ENTER", "+ GOLD LASTx ENTER", {}, "A03: printed keys and vector disagree in STU alg mode"),
+    ("the brackets round one turn of the wheel forgotten", "lesson.md", "100 ÷ () GOLD π × 0.7 ▶ ENTER", "100 ÷ GOLD π × 0.7 ENTER", {}, "D01: printed keys and vector disagree in STU alg mode"),
+    ("the outer polygon's number a decimal off", "lesson.md", "shows: outside | 3.2154", "shows: outside | 3.2153", {}, "shows outside '3.2153', but it shows '3.2154'"),
+]
 CONTROLS_FOR["angle-02-angle-pairs"] = [
     # A twin may not be another problem run backwards (abacus #7350): S1T1's first draft, 52 giving 128, against
     # exercise 1's 128 giving 52.
