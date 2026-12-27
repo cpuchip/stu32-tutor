@@ -109,7 +109,7 @@ topics: scale-from-volume
 twin: B01
 answer: type
 calculator: no
-slip: VO5T2A | a number that gives 64 when multiplied by itself only twice over | $8 × 8 = 64$ is right for areas. Here you need a number that you take three times.
+slip: VO5T2A | the number for an area | $8 × 8 = 64$ is right for areas. Here you need a number that you take three times.
 slip: VO5T2B | half of it | With sides 32 times as long, the box would hold 32 times 32 times 32 times as much.
 ```
 

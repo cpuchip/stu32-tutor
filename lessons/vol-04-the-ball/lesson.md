@@ -111,7 +111,11 @@ slip: VO4T1C | the diameter for the radius | The radius goes only from the middl
 
 Now the paint. Think of the ball as made of very many thin pyramids. All their tips are in the middle of the ball, and their floors lie side by side and make the skin. Each one is as high as the radius.
 
-Each pyramid is a third of its floor times its height. So all of them together are a third of the whole skin times the radius. And together they are the ball, $4/3$ times π times $r × r × r$. Leave out the third and one r on both sides, and the skin is left: 4 times π times $r × r$. That is as large as four circles as wide as the ball.
+Each pyramid is a third of its floor times its height. So all of them together are a third of the whole skin times the radius. And together they are the ball, $4/3$ times π times $r × r × r$. With s for the skin:
+
+$s × r ÷ 3 = 4 × π × r × r × r ÷ 3$
+
+Leave out the third and one r on both sides, and the skin is left: 4 times π times $r × r$. That is as large as four circles as wide as the ball.
 
 This is a reason, and not yet a proof, because the little floors aren't quite flat. The smaller they are, the less that matters.
 
@@ -162,7 +166,7 @@ The screen shows <disp v="C01" e="alg">5,575.2798</disp><disp v="C01" e="rpn">�
 
 It's the same with the surface, if you count the cylinder's lid and floor too. Its side is as long as the way round, 2 times π times r, and $2 × r$ high. That is 4 times π times $r × r$, as large as four circles, and lid and floor are two more. The ball has four of these six, and that is two thirds again.
 
-Archimedes found this out more than 2200 years ago, in Syracuse. He is said to have wished for the two solids on his tomb. More than a hundred years later the Roman Cicero looked for the tomb. Nobody in the town knew where it was. Among the thorns he saw a small column "with the figure of a sphere and a cylinder upon it". (Cicero, Tusculan Disputations, book 5, in C. D. Yonge's translation. A sphere is a ball.)
+Archimedes found this out more than 2200 years ago, in Syracuse. Plutarch tells that he asked his friends to put the two solids on his tomb. More than a hundred years later the Roman Cicero looked for the tomb. Nobody in the town knew where it was. Among the thorns he saw a small column "with the figure of a sphere and a cylinder upon it". (Cicero, Tusculan Disputations, book 5, in C. D. Yonge's translation. A sphere is a ball.)
 
 ```item VO4T3
 prompt: A ball just fits into a cylinder, and touches it at the top, at the bottom and all round. The cylinder holds 750 cubic centimetres. How many cubic centimetres is the ball?
