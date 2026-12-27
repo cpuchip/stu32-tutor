@@ -14,8 +14,8 @@ E01@alg | exercise 1: 15 and 9 | MODE33 FIX4 SQRT 15 * 15 - 9 * 9 ENTER | N=12 %
 E01@rpn | exercise 1: 15 and 9 | MODE33 FIX4 15 ENTER 15 * 9 ENTER 9 * - SQRT | X=12
 E02@alg | exercise 2: 11 and 60 | MODE33 FIX4 11 * 11 + 60 * 60 ENTER | N=3721 %LINE=11×11+60×60
 E02@rpn | exercise 2: 11 and 60 | MODE33 FIX4 11 ENTER 11 * 60 ENTER 60 * + | X=3721
-E03@alg | exercise 3: 6 and 8 | MODE33 FIX4 SQRT 6 * 6 + 8 * 8 ENTER | N=10 %LINE=SQRT(6×6+8×8)
-E03@rpn | exercise 3: 6 and 8 | MODE33 FIX4 6 ENTER 6 * 8 ENTER 8 * + SQRT | X=10
+E03@alg | exercise 3: 60 and 80 | MODE33 FIX4 SQRT 60 * 60 + 80 * 80 ENTER | N=100 %LINE=SQRT(60×60+80×80)
+E03@rpn | exercise 3: 60 and 80 | MODE33 FIX4 60 ENTER 60 * 80 ENTER 80 * + SQRT | X=100
 # Items: each answer typed, its working, and the slips'.
 PY2F1@alg | from before: 15 and 20, typed | MODE33 FIX4 25 ENTER | N=25 %LINE=25
 PY2F1@rpn | from before: 15 and 20, typed | MODE33 FIX4 25 ENTER | X=25

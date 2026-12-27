@@ -6,4 +6,4 @@ D-B02 | after B02 | 1681 | FIX 4 | w=21 | 1,681.0000
 D-C01 | after C01 | 288 | FIX 4 | w=21 | 288.0000
 D-E01 | after E01 | 12 | FIX 4 | w=21 | 12.0000
 D-E02 | after E02 | 3721 | FIX 4 | w=21 | 3,721.0000
-D-E03 | after E03 | 10 | FIX 4 | w=21 | 10.0000
+D-E03 | after E03 | 100 | FIX 4 | w=21 | 100.0000
