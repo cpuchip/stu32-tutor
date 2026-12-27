@@ -65,3 +65,17 @@ The course table says "formulas typed as equations and solved for any letter (eq
 4. "Trapezoid" (American) in a course that writes "metres" and "centimetres": I'd use trapezoid, and say once that in Britain it is called a trapezium. Yes?
 5. No SOLVE, a link to eq-02 instead: yes?
 6. The figures: `join: on`, `slide-top`, and `cut-slide` or not?
+
+## Ruled (abacus #36473)
+
+Approved: 1 yes. 2 yes, and the lesson says what is shown: sides that are fractions can always be counted with smaller squares, and a side like √2 is only come near. 3 strips; the easy case is one strip. 4 trapezoid, and trapezium said once.
+5 yes. 6 `join: on`, and both new types. If only one can be built it is `cut-slide`, with a parameter for the number of strips, because it shows the reason. `slide-top` shows numbers that stay the same, and that comes after a reason, never as evidence.
+
+For the lessons:
+
+- Reasons 4 and 6 go from equal alternate angles to parallel sides. parallel-01 has that direction for corresponding angles only (Euclid's Book I, 27 and 28); the angle vertically opposite an alternate one is the corresponding one, so one sentence joins them.
+- Reason 6: the two parallel sides, laid end to end, make one straight line, because the co-interior angles are 180° together.
+- Reason 2: the cut-off triangle fits because two angles and a side in the same place agree (tri-02): the right angle, the angle at the parallel lines, the slanted side.
+- The triangle measured three ways: if the three areas differ, the measuring is off by at least that much. If they agree, a ruler that is wrong all along would agree too.
+- "Any figure with straight sides is made of triangles" is shown on one figure and said to hold always, and isn't called a proof.
+- area-01 says that pyth-01 used two things about area already: equal pieces have equal areas, and pieces add up.
