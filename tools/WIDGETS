@@ -234,6 +234,7 @@ right-squares | shows | long | the area of the square on the hypotenuse, as 25
 # stands on its base, its top leaning to the right. step 0: a cut straight down from the top left corner of each strip, dashed; 1: the
 # triangle cut off has slid along the base to the strip's right end; 2: the strips slide straight above each other. The pieces never
 # lie on each other, at no step. Each triangle keeps a tint of its own, so an eye can follow it. widgets.py --texts prints the words.
+# The height is written at the cut, or with strips at a dotted upright line beside the figure, never beside a slanted side.
 cut-slide | param | base | number 1 12 | the base, a whole number; with the lean at most 16
 cut-slide | param | height | number 1 12 | the height, a whole number of times the strips
 cut-slide | param | lean | number 1 12 | how far the top leans over to the right, a whole number of times the strips; each strip leans less than the base

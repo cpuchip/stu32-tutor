@@ -73,9 +73,15 @@ move: on
 shows: area | 45
 ```
 
-Does the triangle fit there exactly? Compare it with the gap at the right end, the triangle that is missing there. Both have a right angle. Their angles at the base are equal, because they are corresponding angles at the parallel ends. And their slanted sides are equal, because they are opposite sides of the parallelogram. Two angles and a side in the same place agree, so the two are congruent.
+Does the triangle fit there exactly? Look at the gap it has to fill. Carry the base on to the right, and draw a line straight down to it from the top right corner. Between that line and the slanted end there is a triangle missing. Compare it with the one you cut off:
 
-The pieces are the same, so the area is the same. The rectangle has the base and the height of the parallelogram:
+- Both have a right angle.
+- Their angles at the base are equal, because they are corresponding angles at the parallel ends.
+- Their slanted sides are equal, because they are opposite sides of the parallelogram.
+
+The slanted side lies across from the right angle in both. So two angles and a side in the same place agree, and the two triangles are congruent.
+
+The pieces are the same, so the area is the same. The top edge of the rectangle is still the top edge of the parallelogram, 9 metres. Its side is the cut, and that is the height, 5 metres:
 
 ```keys A01 entry=alg
 9 × 5 ENTER
@@ -88,8 +94,8 @@ The pieces are the same, so the area is the same. The rectangle has the base and
 The screen shows <disp v="A01">45.0000</disp>. The cloth has 45 square metres. The area of a parallelogram is its base times its height.
 
 ```item AR2T1
-prompt: Two sides of a parallelogram are 12 centimetres long, and the other two are 8. The height on a side of 12 is 7 centimetres. How many square centimetres is the area?
-operands: 12, 8, 7
+prompt: Two sides of a parallelogram are 8 centimetres long, and the other two are 12. The height on a side of 12 is 7 centimetres. How many square centimetres is the area?
+operands: 8, 12, 7
 twin: A01
 topics: parallelogram-area
 answer: type
@@ -100,7 +106,7 @@ slip: AR2T1B | the perimeter | That is the way round the edge. Which rectangle c
 
 ## When it leans too far
 
-This parallelogram has the base 4 and the height 6, and it leans over by 9. Straight down from its top left corner there is no base to cut. So slice it into flat strips first:
+This parallelogram has the base 4 and the height 6, and it leans over by 9. Straight down from its top left corner there is no base to cut. So slice it into three flat strips first, each 2 high:
 
 ```widget W02 cut-slide
 base: 4
@@ -113,7 +119,7 @@ move: on
 shows: area | 24
 ```
 
-Each strip leans over by only 3, and that is less than its base. So in each one the triangle can be cut off and slid across. Then there are three rectangles, and above each other they make one, again with the base and the height of the parallelogram:
+The three share the 9, so each strip leans over by only 3. That is less than its base, so in each one the triangle can be cut off and slid across. Now you have three rectangles, standing like stairs. Slide them until they lie straight above each other, and they make one, again with the base and the height of the parallelogram:
 
 ```keys B01 entry=alg
 4 × 6 ENTER
@@ -127,7 +133,7 @@ The screen shows <disp v="B01">24.0000</disp>. However far a parallelogram leans
 
 ## Half of it
 
-Now a triangle. **Make it.** Draw any triangle, and cut out two copies. Lay them side by side, and turn one of them half round. Put them together along the same side of each:
+Now a triangle. **Make it.** Draw any triangle, and cut out two copies. Lay them side by side, and turn one of them half round, without flipping it over. Put them together along the same side of each:
 
 ```widget W03 slide-top
 kind: triangle
@@ -139,7 +145,7 @@ marks: names
 move: off
 ```
 
-You always get a parallelogram. At both ends of the side where they meet, the angles of the two copies are alternate angles, and they are equal, because the copies are congruent. If alternate angles are equal, the lines are parallel. You know that for corresponding angles ([Parallel lines and a line across](lesson:parallel-01)), and the angle vertically opposite an alternate one is the corresponding one.
+You always get a parallelogram. The half turn has swapped the ends of the side where they meet. So the angle of one copy at one end is equal to the angle of the other copy at the other end, and these two are alternate angles. If alternate angles are equal, the lines are parallel. You know that for corresponding angles ([Parallel lines and a line across](lesson:parallel-01)), and the angle vertically opposite an alternate one is the corresponding one.
 
 The parallelogram has the base and the height of the triangle, and it holds two such triangles. So the area of a triangle is half of its base times its height. With the base 9 and the height 5:
 
@@ -268,6 +274,7 @@ answer: type
 calculator: no
 slip: AR2M1A | the corner added | The corner is cut out, so the board gets smaller. Take its area away.
 slip: AR2M1B | the corner not taken away | That is the whole board. The piece of 5 by 3 is gone.
+slip: AR2M1C | a whole strip cut off each side | You took 5 from the length and 3 from the width. That cuts off two strips. Only the corner is gone.
 ```
 
 ```item AR2M2

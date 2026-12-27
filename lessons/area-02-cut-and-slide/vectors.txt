@@ -59,6 +59,8 @@ AR2M1A@alg | slip: added | MODE33 FIX4 92 ENTER | N=92 %LINE=92
 AR2M1A@rpn | slip: added | MODE33 FIX4 92 ENTER | X=92
 AR2M1B@alg | slip: the whole board | MODE33 FIX4 77 ENTER | N=77 %LINE=77
 AR2M1B@rpn | slip: the whole board | MODE33 FIX4 77 ENTER | X=77
+AR2M1C@alg | slip: 6 * 4 | MODE33 FIX4 24 ENTER | N=24 %LINE=24
+AR2M1C@rpn | slip: 6 * 4 | MODE33 FIX4 24 ENTER | X=24
 AR2M2@alg | mixed review: 5 square metres, typed | MODE33 FIX4 50000 ENTER | N=50000 %LINE=50000
 AR2M2@rpn | mixed review: 5 square metres, typed | MODE33 FIX4 50000 ENTER | X=50000
 AR2M2W@alg | its working | MODE33 FIX4 5 * 100 * 100 ENTER | N=50000 %LINE=5×100×100
