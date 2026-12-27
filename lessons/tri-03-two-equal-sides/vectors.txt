@@ -71,18 +71,18 @@ GT3T5W@alg | its working | MODE33 FIX4 180 / 15 ENTER | N=12 %LINE=180÷15
 GT3T5W@rpn | its working | MODE33 FIX4 180 ENTER 15 / | X=12
 GT3T5A@alg | slip: 8x = 180 | MODE33 FIX4 22.5 ENTER | N=22.5 %LINE=22.5
 GT3T5A@rpn | slip: 8x = 180 | MODE33 FIX4 22.5 ENTER | X=22.5
-GT3M1@alg | mixed review: the least third side of 8 and 3, typed | MODE33 FIX4 5 ENTER | N=5 %LINE=5
-GT3M1@rpn | mixed review: the least third side of 8 and 3, typed | MODE33 FIX4 5 ENTER | X=5
-GT3M1W@alg | its working | MODE33 FIX4 8 - 3 ENTER | N=5 %LINE=8-3
-GT3M1W@rpn | its working | MODE33 FIX4 8 ENTER 3 - | X=5
-GT3M1A@alg | slip: 8 + 3 | MODE33 FIX4 11 ENTER | N=11 %LINE=11
-GT3M1A@rpn | slip: 8 + 3 | MODE33 FIX4 11 ENTER | X=11
-GT3M2@alg | mixed review: over 58 and 58, typed | MODE33 FIX4 64 ENTER | N=64 %LINE=64
-GT3M2@rpn | mixed review: over 58 and 58, typed | MODE33 FIX4 64 ENTER | X=64
-GT3M2W@alg | its working | MODE33 FIX4 180 - 58 - 58 ENTER | N=64 %LINE=180-58-58
-GT3M2W@rpn | its working | MODE33 FIX4 180 ENTER 58 - 58 - | X=64
-GT3M2A@alg | slip: one taken away | MODE33 FIX4 122 ENTER | N=122 %LINE=122
-GT3M2A@rpn | slip: one taken away | MODE33 FIX4 122 ENTER | X=122
+GT3M1@alg | mixed review: the least third side of 9 and 3, typed | MODE33 FIX4 6 ENTER | N=6 %LINE=6
+GT3M1@rpn | mixed review: the least third side of 9 and 3, typed | MODE33 FIX4 6 ENTER | X=6
+GT3M1W@alg | its working | MODE33 FIX4 9 - 3 ENTER | N=6 %LINE=9-3
+GT3M1W@rpn | its working | MODE33 FIX4 9 ENTER 3 - | X=6
+GT3M1A@alg | slip: 9 + 3 | MODE33 FIX4 12 ENTER | N=12 %LINE=12
+GT3M1A@rpn | slip: 9 + 3 | MODE33 FIX4 12 ENTER | X=12
+GT3M2@alg | mixed review: over 57 and 57, typed | MODE33 FIX4 66 ENTER | N=66 %LINE=66
+GT3M2@rpn | mixed review: over 57 and 57, typed | MODE33 FIX4 66 ENTER | X=66
+GT3M2W@alg | its working | MODE33 FIX4 180 - 57 - 57 ENTER | N=66 %LINE=180-57-57
+GT3M2W@rpn | its working | MODE33 FIX4 180 ENTER 57 - 57 - | X=66
+GT3M2A@alg | slip: one taken away | MODE33 FIX4 123 ENTER | N=123 %LINE=123
+GT3M2A@rpn | slip: one taken away | MODE33 FIX4 123 ENTER | X=123
 GT3M3@alg | mixed review: outside 134, far angle 71, typed | MODE33 FIX4 63 ENTER | N=63 %LINE=63
 GT3M3@rpn | mixed review: outside 134, far angle 71, typed | MODE33 FIX4 63 ENTER | X=63
 GT3M3W@alg | its working | MODE33 FIX4 134 - 71 ENTER | N=63 %LINE=134-71
@@ -115,10 +115,10 @@ CPG2B2@alg | slip: 65 + 67 | MODE33 FIX4 132 ENTER | N=132 %LINE=132
 CPG2B2@rpn | slip: 65 + 67 | MODE33 FIX4 132 ENTER | X=132
 CPG2B3@alg | slip: 48 + 67 | MODE33 FIX4 115 ENTER | N=115 %LINE=115
 CPG2B3@rpn | slip: 48 + 67 | MODE33 FIX4 115 ENTER | X=115
-CPG2C@alg | checkpoint: x, x + 10 and x + 20, typed | MODE33 FIX4 50 ENTER | N=50 %LINE=50
-CPG2C@rpn | checkpoint: x, x + 10 and x + 20, typed | MODE33 FIX4 50 ENTER | X=50
-CPG2CW@alg | its working | MODE33 FIX4 () 180 - 30 > / 3 ENTER | N=50 %LINE=(180-30)÷3
-CPG2CW@rpn | its working | MODE33 FIX4 180 ENTER 30 - 3 / | X=50
+CPG2C@alg | checkpoint: x, x + 20 and x + 25, typed | MODE33 FIX4 45 ENTER | N=45 %LINE=45
+CPG2C@rpn | checkpoint: x, x + 20 and x + 25, typed | MODE33 FIX4 45 ENTER | X=45
+CPG2CW@alg | its working | MODE33 FIX4 () 180 - 45 > / 3 ENTER | N=45 %LINE=(180-45)÷3
+CPG2CW@rpn | its working | MODE33 FIX4 180 ENTER 45 - 3 / | X=45
 CPG2C1@alg | slip: 3x = 180 | MODE33 FIX4 60 ENTER | N=60 %LINE=60
 CPG2C1@rpn | slip: 3x = 180 | MODE33 FIX4 60 ENTER | X=60
 CPG2D@alg | checkpoint: the least third side of 14 and 6, typed | MODE33 FIX4 8 ENTER | N=8 %LINE=8
