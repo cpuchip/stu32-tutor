@@ -105,3 +105,8 @@ Found by a read of units 6 to 10 in one go: decimals are taught in unit 6. Q2T1 
 because a question that changes takes a new one.
 A learner who had finished the lesson keeps it: each new question names the old one in a `was:` line, and a right answer to the old one
 still counts. The new question shows no tick until it is answered. An old question left open or wrong leaves the lesson open.
+
+## Notes from a blind read (2026-12-27)
+
+The plain voice met "the bakery" without having heard of one. The figure's sentence said "6 pieces from each", which can be read two ways. The words numerator and denominator stand here once,
+for whoever has them from school. The second slip of Q2T3 (3) is also what a learner types who simplifies rightly and gives the bottom number, so its hint names both.

@@ -38,14 +38,14 @@ BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4 BLUE →FRAC
 ## Making equivalent fractions by hand
 
 The bottom number of a fraction counts the equal pieces in a whole. The top number counts the pieces
-taken. Now cut every piece of the second pie in half. There are $2 × 2 = 4$ pieces in the pie, and the
+taken. (Schoolbooks call the top number the numerator and the bottom number the denominator.) Now cut every piece of the second pie in half. There are $2 × 2 = 4$ pieces in the pie, and the
 customer's piece is now $1 × 2 = 2$ of them. The amount of pie has not changed: $\frac{1}{2} = \frac{2}{4}$. Cut every
 piece into 3 instead, and there are $2 × 3 = 6$ pieces, with the customer's piece now $1 × 3 = 3$ of
 them: $\frac{1}{2} = \frac{3}{6}$.
 
 The two pies below are the same size. The left one is cut into 2 and has 1 piece shaded. The right one has the same
-amount shaded, with every piece cut in two, so it shows <disp v="W01" kind="widget" k="cut">2/4</disp>. Cut its
-pieces into 3 and it shows 3/6; keep going up to 6 pieces from each. The name changes each time, and the shaded part
+amount shaded, with every piece cut in two, so it shows <disp v="W01" kind="widget" k="cut">2/4</disp>. Cut each
+piece into 3 instead and it shows 3/6. You can cut each piece into as many as 6. The name changes each time, and the shaded part
 never moves.
 
 ```widget W01 fraction-pies
@@ -117,7 +117,7 @@ answer: type
 calculator: no
 was: Q2T1
 slip: Q2T3A | not simplified | $\frac{10}{15}$: 5 divides both 10 and 15.
-slip: Q2T3B | turned round | The number you divide goes on top: $\frac{10}{15}$.
+slip: Q2T3B | turned round, or the bottom typed | 3 is the bottom number. The number you divide goes on top: $\frac{10}{15}$.
 ```
 
 ## Checking your hand work
@@ -137,7 +137,7 @@ the hand work's job; the calculator checks the answer.
 
 ## When hand work is slow
 
-Last month the bakery sold 296 pies, and 111 of them were apple. What fraction were apple, in
+<voice v="story">Last month the bakery</voice><voice v="plain">Last month a bakery</voice> sold 296 pies, and 111 of them were apple. What fraction were apple, in
 simplest form? By hand, that means finding a number that divides both 111 and 296. Try 2: it does not divide
 111. Try 3: it divides 111 ($111 = 3 × 37$), but not 296. It could take a long time to find one. So here, for
 once, the calculator goes first:

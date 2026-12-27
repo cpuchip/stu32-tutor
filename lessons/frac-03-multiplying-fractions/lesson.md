@@ -30,7 +30,7 @@ answer: type
 calculator: no
 was: FR3F1
 slip: FR3F4A | not simplified | $\frac{14}{8}$: 2 divides both 14 and 8.
-slip: FR3F4B | turned round | The number you divide goes on top: $\frac{14}{8}$.
+slip: FR3F4B | turned round, or the bottom typed | 4 is the bottom number. The number you divide goes on top: $\frac{14}{8}$.
 ```
 
 ```item FR3F2
@@ -242,12 +242,13 @@ slip: CPP5B1 | added the tops and the bottoms | Fractions add only when their pi
 slip: CPP5B2 | changed only one top | $\frac{1}{4}$ as twelfths is $\frac{3}{12}$: multiply its top by 3 as well as its bottom.
 ```
 
-```item CPP5C
-prompt: How many pieces of $\frac{3}{8}$ are in $\frac{3}{4}$?
-operands: 3, 8, 3, 4
+```item CPP5D
+prompt: How many pieces of $\frac{3}{16}$ are in $\frac{3}{4}$?
+operands: 3, 16, 3, 4
 topics: divide-fractions
 answer: type
 calculator: no
-slip: CPP5C1 | multiplied instead of dividing | "How many fit" is a division: $\frac{3}{4} ÷ \frac{3}{8}$, which is $\frac{3}{4} × \frac{8}{3}$.
-slip: CPP5C2 | flipped the wrong fraction | Keep the first fraction and flip the one you divide by: $\frac{3}{4} × \frac{8}{3}$.
+was: CPP5C
+slip: CPP5D1 | multiplied instead of dividing | "How many fit" is a division: $\frac{3}{4} ÷ \frac{3}{16}$, which is $\frac{3}{4} × \frac{16}{3}$.
+slip: CPP5D2 | flipped the wrong fraction | Keep the first fraction and flip the one you divide by: $\frac{3}{4} × \frac{16}{3}$.
 ```

@@ -121,13 +121,14 @@ The screen shows <disp v="B02">45.0000</disp>. Carrying on, the right side:
 
 The screen shows <disp v="B03">45.0000</disp>.
 
-```item SL2T2
-prompt: Solve $6(x + 1) = 4(x + 4)$.
+```item SL2T4
+was: SL2T2
+prompt: Solve $6(x + 1) = 4(x + 6)$.
 twin: B03
 topics: open-brackets
 answer: type
 calculator: no
-slip: SL2T2A | only the letters multiplied | Every part is multiplied: $6x + 6 = 4x + 16$.
+slip: SL2T4A | only the letters multiplied | Every part is multiplied: $6x + 6 = 4x + 24$.
 ```
 
 ## Sometimes, divide first
