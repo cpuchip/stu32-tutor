@@ -68,7 +68,7 @@ move: off
 | 4 | At C, $a$, $c$ and $b$ make 180°. | They lie side by side on a straight line. |
 | 5 | So the three angles of the triangle make 180°. | Steps 2, 3 and 4. |
 
-Now it holds for the triangle in the picture too, and nobody has to measure the angle at C:
+It holds for the triangle in the picture too. There the angle at A is 62° and the one at B is 71°, so nobody has to measure the angle at C:
 
 ```keys A01 entry=alg
 180 − 62 − 71 ENTER
