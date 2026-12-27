@@ -76,6 +76,13 @@ Take an outer polygon, as in [Round and across](lesson:circ-01). Join its corner
 
 Now take the inner polygon. It falls into triangles too. But their bases are shorter, and their heights are a little less than $r$.
 
+```widget W02 polygon-circle
+sides: 12
+with: spokes
+marks: names
+move: off
+```
+
 The circle lies between the two. With more and more sides, both ways round come as close as you like to the circumference, $2 × π × r$, and the inner heights as close as you like to $r$. So both areas come as close as you like to half of $2 × π × r$, times $r$. Only one number always lies between them, and that is $π × r × r$: π times the square on the radius. It fits, because π lies between 2 and 4. For the grass, the radius is 5:
 
 ```keys A01 entry=alg

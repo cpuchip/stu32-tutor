@@ -272,7 +272,7 @@ circle-angle | control | at | number -150 150 | C along the circle, as far as 10
 # corners lie on the circle; outside, the sides touch it. step is a still, for the first doubling: O, two neighbouring corners A and B of the
 # hexagon inside, M in the middle of AB, the line OM carried on to P on the circle, and the new side AP dashed; right angles at M.
 polygon-circle | param | sides | one-of 6 12 24 48 96 | how many sides each polygon has
-polygon-circle | param | with | one-of inside both step | inside: only the inner one; both: the outer one as well, tinted differently; step: as above, with 6 sides, marks names and no move
+polygon-circle | param | with | one-of inside spokes both step | inside: only the inner one; spokes: that one, and thin lines from the centre to its corners, so that its triangles are seen; both: the outer one as well, tinted differently; step: as above, with 6 sides, marks names and no move
 polygon-circle | param | marks | one-of numbers names | numbers: half of the way round each polygon, with four decimals; names: no number
 polygon-circle | param | move | one-of off on | on: a stepper goes through the numbers of sides; with marks numbers
 polygon-circle | shows | inside | half of the way round the inner polygon, as 3.1058

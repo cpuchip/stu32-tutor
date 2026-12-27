@@ -62,7 +62,7 @@ Draw a circle, and lay six equilateral triangles round its centre. They fit, bec
 
 ```widget W01 polygon-circle
 sides: 6
-with: inside
+with: spokes
 marks: names
 move: off
 ```
@@ -86,7 +86,9 @@ marks: names
 move: off
 ```
 
-AB is a side of the hexagon, so it is 1 long, and AM is 0.5. The line OM meets it at a right angle in its middle, because OA and OB are equal. OA is a radius, 1 long. So OM is a short side of a right triangle:
+O is the centre, and AB is a side of the hexagon. P is the middle of the arc from A to B, so AP is one of the 12 sides. That is what you want. The radius OP halves the angle at O, and OA and OB are equal. So it cuts AB at M, in its middle and at a right angle ([Two equal sides](lesson:tri-03)). So AMP is a small right triangle, and AP is its hypotenuse. AM is half of a side, 0.5. Only MP is missing. It is what the radius has left beyond M, so find OM first.
+
+OA is a radius, 1 long, and it is the hypotenuse of the triangle OMA:
 
 ```keys A01 entry=alg
 √x 1 − 0.5 × 0.5 ENTER
@@ -106,7 +108,7 @@ The screen shows <disp v="A01" e="alg">0.8660</disp><disp v="A01" e="rpn">≈0.8
 1 − +/−
 ```
 
-The screen shows <disp v="A02" e="alg">0.1340</disp><disp v="A02" e="rpn">≈0.1340</disp>. Now AP is a hypotenuse. Its short sides are AM and MP:
+The screen shows <disp v="A02" e="alg">0.1340</disp><disp v="A02" e="rpn">≈0.1340</disp>. Now you have both short sides of the small triangle, AM and MP:
 
 ```keys A03 entry=alg after=A02
 √x 0.5 × 0.5 + GOLD LASTx × GOLD LASTx ENTER
@@ -154,7 +156,7 @@ because: Every inner polygon is shorter than the circle. So the inner ones only 
 
 ## One number for every circle
 
-All that was for a circle with the radius 1. What about a plate, or the lighthouse? Go through the steps again with the radius 10. AM is 5, and OM is the root of $10 × 10 − 5 × 5$, which is 8.660. That was 0.8660 before. So it goes on: every length is ten times as long, the diameter as well. When you divide, you get the same numbers.
+All that was for a circle with the radius 1. What about a plate, or the lighthouse? Go through the steps again with the radius 10. AM is 5, and OM is the root of $10 × 10 − 5 × 5$, which is 8.660. That was 0.8660 before. It is no accident: if a side is ten times as long, its square is 100 times as large, and the root of 100 times as much is ten times as much. So every length is ten times as long, the diameter as well. When you divide, you get the same numbers. And it works like that for every radius, not only for ten.
 
 That holds for every polygon in the table, inside and outside. So for any two circles the number you're looking for lies between the same pairs, and the pairs come as close together as you like. There is no room for a difference. It is one number for every circle.
 
@@ -225,7 +227,7 @@ A wheel that rolls once round moves on by its circumference. A wheel is 0.7 metr
 The screen shows <disp v="D01" e="alg">45.4728</disp><disp v="D01" e="rpn">≈45.4728</disp>, so about 45 and a half times.
 
 ```item CI1T3
-prompt: A wheel is 0.6 metres across. It turns 15 times. How far has it rolled, as how many times π metres?
+prompt: A wheel is 0.6 metres across. It turns 15 times. The distance it has rolled is how many times π metres?
 operands: 0.6, 15
 twin: D01
 topics: rolling-wheel
@@ -265,7 +267,7 @@ slip: CI1T3B | the way across doubled | 0.6 is the whole way across already. Don
    22 ENTER 7 ÷
    ```
 
-   The screen shows <disp v="E02" e="alg">3.1429</disp><disp v="E02" e="rpn">≈3.1429</disp>, and π begins with 3.1416. The first two decimals are right, and the third is wrong. It is the $3 \frac{1}{7}$ of Archimedes, and he knew that it is a little too large.
+   The screen shows <disp v="E02" e="alg">3.1429</disp><disp v="E02" e="rpn">≈3.1429</disp>, and π rounded to four decimals is 3.1416. The first two decimals are right, and the third is wrong. It is the $3 \frac{1}{7}$ of Archimedes, and he knew that it is a little too large.
 
 3. The radius grows by 1 metre, so the diameter grows by 2, and the way round by 2 times π:
 

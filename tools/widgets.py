@@ -1089,6 +1089,8 @@ def polygon_text(params):
                 "stands at a right angle to AB and is carried on to the point P on the circle. A dashed line joins A and P: the first side of the polygon "
                 "with 12 sides.")
     out = [f"A circle of radius 1, and inside it a polygon with {n} equal sides, its corners on the circle."]
+    if has == "spokes":
+        out.append(f"Lines from the centre to the corners cut it into {n} triangles.")
     if has == "both":
         out.append(f"Outside it is another one with {n} equal sides, and each side touches the circle.")
     if not named:
@@ -1937,10 +1939,11 @@ def selftest():
             ("a circle in 7 slices", pie.replace("count: 12", "count: 7"), "count"),
         ]
     if "polygon-circle" in widgets:
-        greens += [poly, first, poly.replace("sides: 12", "sides: 96").replace("3.1058", "3.1410").replace("3.2154", "3.1427"), poly.replace("both", "inside").replace("shows: outside | 3.2154\n", "")]
+        greens += [poly, first, first.replace("with: step", "with: spokes"), poly.replace("sides: 12", "sides: 96").replace("3.1058", "3.1410").replace("3.2154", "3.1427"), poly.replace("both", "inside").replace("shows: outside | 3.2154\n", "")]
         plants += [
             ("the inner and the outer polygon swapped", poly.replace("3.1058", "3.2154", 1), "shows inside '3.2154', but it shows '3.1058'"),
             ("the outer way round quoted and not drawn", poly.replace("with: both", "with: inside"), "without with: both"),
+            ("the outer way round quoted with spokes", poly.replace("with: both", "with: spokes"), "without with: both"),
             ("a polygon with 10 sides", poly.replace("sides: 12", "sides: 10"), "sides"),
             ("the first doubling with 12 sides", first.replace("sides: 6", "sides: 12"), "takes sides: 6"),
         ]
@@ -2093,6 +2096,8 @@ def selftest():
              "A circle with the centre O. On it are the points A at the bottom left and B at the bottom right, and C on the far side. C is 30° round to the left "
              "of the top. C is joined to A and to B, and the angle there is 50°. O is joined to A and to B, and the angle between them is 100°. You can move C "
              "along the circle."),
+            (polygon_text({"sides": "6", "with": "spokes", "marks": "names", "move": "off"}),
+             "A circle of radius 1, and inside it a polygon with 6 equal sides, its corners on the circle. Lines from the centre to the corners cut it into 6 triangles."),
             (slices_text({"count": "12", "step": "1", "move": "off"}),
              "The 12 slices of a circle lie side by side, the light ones with the point up and the dark ones with the point down. A slice's side is the radius r. "
              "Each long edge is made of half of the circle's edge, in 6 curved pieces."),
