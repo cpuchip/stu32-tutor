@@ -15,8 +15,8 @@ voices: story plain
 
 # The angles of a triangle
 
-<voice v="story">Gullhaven's lighthouse stands on a rock out in the bay. For her map, Corwen needs the angle there, between the line to the end of the harbour wall and the line to the church tower. The sea is too rough to land with a sighting board.</voice><voice v="plain">A lighthouse stands on a rock out in a bay. A map needs the angle there, between the line to the end of the harbour wall and the line to the church tower, and nobody can land on the rock to measure it.</voice>
-From the wall she can measure one angle, 62°, and from the tower another, 71°. Do those two tell her the third?
+<voice v="story">Gullhaven's lighthouse stands on a rock out in the bay. For her map, Corwen needs the angle there, between the line to the end of the harbour wall and the line to the church tower. The sea is too rough to land there.</voice><voice v="plain">A lighthouse stands on a rock out in a bay. A map needs the angle there, between the line to the end of the harbour wall and the line to the church tower, and nobody can land on the rock to measure it.</voice>
+At the end of the wall, the angle between the lines to the tower and to the lighthouse is 62°. At the tower, the angle between the lines to the wall and to the lighthouse is 71°. Do those two give the third?
 
 ## From before
 
@@ -57,7 +57,7 @@ with: nothing
 move: off
 ```
 
-**Draw it.** Draw a big triangle and cut it out. Tear off its three corners, and lay them side by side so that the three points touch. What do the outer edges make? Try it again with a triangle of quite another shape.
+**Draw it.** Draw a big triangle and cut it out. Tear off its three corners, and lay them side by side with their straight edges touching and all three points together. What do the two outer edges make? Try it again with a triangle of quite another shape.
 
 Each time the three corners fit along a straight line. So the three angles seem to add to 180°.
 
@@ -71,7 +71,7 @@ A protractor says nearly the same. A triangle with sides of 6, 7 and 8 centimetr
 47 ENTER 58 + 76 +
 ```
 
-The screen shows <disp v="A01">181.0000</disp>, one degree too many. Nobody measured badly. Each angle was a little less than its reading, and three small roundings made a whole degree. Measuring can suggest 180°, but it can't settle it. For that you need a reason.
+The screen shows <disp v="A01">181.0000</disp>, one degree too many. Nobody measured badly. To one decimal the angles are 46.6°, 57.9° and 75.5°. Each is a little less than its reading, and three small roundings made a whole degree. Measuring can suggest 180°, but it can't settle it. For that you need a reason.
 
 ## Why it is always 180°
 
@@ -85,11 +85,11 @@ with: parallel
 move: off
 ```
 
-- The side AC crosses both parallel lines. So the angle between it and the new line is alternate to $a$, and equal to it ([Parallel lines and a line across them](lesson:parallel-01)).
-- The side BC crosses them too. The angle between it and the new line is alternate to $b$, and equal to $b$.
+- The side AC crosses both parallel lines. So the angle marked $a$ at C is alternate to the angle at A, and equal to it ([Parallel lines and a line across them](lesson:parallel-01)).
+- The side BC crosses them too. The angle marked $b$ at C is alternate to the angle at B, and equal to it.
 - Now $a$, $c$ and $b$ lie side by side at C, along a straight line. So $a + b + c = 180°$.
 
-Nothing here depended on this one triangle. You can draw such a line at a corner of any triangle, so the three angles of every triangle add to 180°. Euclid gave this reason too, with the line drawn at another corner (his Book I, proposition 32).
+Nothing here depended on this one triangle. You can draw such a line at a corner of any triangle, even one with an angle of more than 90°. So the three angles of every triangle add to 180°. Euclid gave this reason too, with the line drawn at another corner (his Book I, proposition 32).
 
 ## The third angle
 
@@ -115,7 +115,7 @@ slip: GT1T1A | taken from a full turn | The three angles of a triangle add to 18
 slip: GT1T1B | added the two, and stopped | That is the two angles together. Take them from 180°.
 ```
 
-Here you can move the lighthouse, C. The figure works out the angle there just as you did, as what the other two leave of 180°. Make one angle larger, and see what the others lose.
+Here you can move the lighthouse, C. The figure works out the angle there just as you did, as what the other two leave of 180°. Make one angle larger, and see what the other two lose together.
 
 ```widget W03 triangle
 a: 62
@@ -158,12 +158,14 @@ because: It is both of them added together, so it is more than either one alone.
 ```
 
 ```item GT1T2
-prompt: One side of a triangle is carried on past a corner. The two angles far from that corner are 38° and 94°. What is the exterior angle, in degrees?
+prompt: A triangle has 38° at A, 94° at B and 48° at C. The side AC is carried on past C. What is the exterior angle there, in degrees?
 twin: C01
 topics: exterior-angle
 answer: type
 calculator: no
-slip: GT1T2A | the angle inside | That is the triangle's own angle at that corner. The exterior angle lies beside it.
+slip: GT1T2A | the angle inside | That is the triangle's own angle at C. The exterior angle lies beside it.
+slip: GT1T2B | the angle beside it added in | The 48° lies beside the exterior angle, not far from it. Which two angles are far from it?
+slip: GT1T2C | the angle beside it added in | The 48° lies beside the exterior angle, not far from it. Which two angles are far from it?
 ```
 
 ## Angles with a letter
@@ -233,7 +235,7 @@ slip: GT1T4A | the right angle left out | Take the right angle away too: $180 �
 
 ## Exercises
 
-Draw first, then check.
+Make a quick sketch, work it out by hand, and then check.
 
 1. Two angles of a triangle are 55° and 80°. What is the third?
 2. One side of a triangle is carried on past a corner. The two far angles are 29° and 110°. What is the exterior angle?
@@ -316,6 +318,7 @@ answer: type
 calculator: no
 slip: GT1M3A | added | The 120° is already the two far angles together. Take the 45° from it.
 slip: GT1M3B | the angle inside | That is the angle beside the 120°, at the same corner. The question asks for the other far one.
+slip: GT1M3C | taken as an angle inside | The 120° lies outside the triangle. It is the two far angles together.
 ```
 
 ```item GT1M4
