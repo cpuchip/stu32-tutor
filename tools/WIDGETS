@@ -390,7 +390,7 @@ cubes | param | move | one-of off on | on: a stepper for it
 cubes | shows | count | how many small cubes, as 27
 cubes | control | times | one-of 1 2 3 4 | the stepper
 # grown-square (proof-05; abacus #36675): a square of 8 by 8 cut into two triangles and two trapezoids, and the same pieces laid as 13 by 5, little squares
-# drawn thin. gap true: to scale, the pieces seem to fit. gap larger, only for the rectangle: the gap drawn 8 times as wide, and the picture says "not to scale".
+# drawn thin. Each piece keeps its colour, and it's only slid and turned, never turned over. gap true: to scale, the pieces seem to fit. gap larger, only for the rectangle: the gap drawn 8 times as wide, and the picture says "not to scale".
 grown-square | param | laid | one-of square rectangle | how the four pieces lie
 grown-square | param | gap | one-of true larger | true: to scale; larger: 8 times as wide, with the note on the picture
 grown-square | param | move | one-of off on | on: a button lays the pieces the other way, and a switch shows the gap larger

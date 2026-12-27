@@ -1190,14 +1190,14 @@ GAP_LARGER = 8          # how many times too wide the switch draws the gap
 
 
 def grown_pieces(st):
-    """The four pieces, each as its corners in order: two triangles and two trapezoids, in the square of 8 by 8 or the rectangle of 13 by 5."""
+    """The four pieces, always in the same order and each as its corners, turning to the left: two triangles and two trapezoids, in the square of 8 by 8 or the rectangle of 13 by 5."""
     if st["laid"] == "square":
         return [[(0, 5), (8, 5), (8, 8)], [(8, 8), (0, 8), (0, 5)], [(0, 0), (5, 0), (3, 5), (0, 5)], [(8, 5), (3, 5), (5, 0), (8, 0)]]
     times = GAP_LARGER if st["gap"] == "larger" else 1
     straight = Fraction(5 * 8, 13)                                   # how high the line from corner to corner stands at 8 across
     low = straight - (straight - 3) * times
-    out = [[(0, 0), (8, 0), (8, low)], [(8, 0), (13, 0), (13, 5), (8, low)]]
-    return out + [[(13 - x, 5 - y) for x, y in p] for p in out]
+    three, four = [(0, 0), (8, 0), (8, low)], [(8, 0), (13, 0), (13, 5), (8, low)]
+    return [q for p in (three, four) for q in (p, [(13 - x, 5 - y) for x, y in p])]
 
 
 def grown_text(params):
@@ -1984,12 +1984,17 @@ def second_reading(name, st, shows, drawn):
                 out.append(f"with D at {st['ad']} {key.upper()} reads {shows.get(key)!r}, and the points make {length:.4f}")
     elif name == "grown-square":
         size = lambda p: abs(sum(p[i][0] * p[(i + 1) % len(p)][1] - p[(i + 1) % len(p)][0] * p[i][1] for i in range(len(p)))) / Fraction(2)
-        sides = lambda p: sorted((p[i][0] - p[(i + 1) % len(p)][0]) ** 2 + (p[i][1] - p[(i + 1) % len(p)][1]) ** 2 for i in range(len(p)))
+        def sides(p):
+            """The squares of the sides, turning to the left from the shortest: a piece that was turned over runs the other way."""
+            if sum(p[i][0] * p[(i + 1) % len(p)][1] - p[(i + 1) % len(p)][0] * p[i][1] for i in range(len(p))) < 0:
+                p = p[::-1]
+            s = [(p[i][0] - p[(i + 1) % len(p)][0]) ** 2 + (p[i][1] - p[(i + 1) % len(p)][1]) ** 2 for i in range(len(p))]
+            return s[s.index(min(s)):] + s[:s.index(min(s))]
         whole, pieces = Fraction(shows.get("area") or 0), drawn["pieces"]
         if whole != max(x for p in pieces for x, y in p) * max(y for p in pieces for x, y in p):
             out.append(f"{shows.get('area')} isn't the area of the outline")
         if st["gap"] == "true":
-            if sorted(map(sides, pieces)) != [[9, 25, 25, 29], [9, 25, 25, 29], [9, 64, 73], [9, 64, 73]]:
+            if [sides(p) for p in pieces] != [[9, 73, 64]] * 2 + [[9, 25, 25, 29]] * 2:
                 out.append("a piece has other sides than the ones cut from the square")
             if sum(map(size, pieces)) != 64 or whole - 64 != (st["laid"] == "rectangle"):
                 out.append(f"the pieces make {sum(map(size, pieces))}, and the outline {whole}")
@@ -3185,6 +3190,8 @@ def walk_selftest(widgets):
         ("a part of AC read off AB", "parallel-cut", None, mut(parallel_state, lambda st: st["ad"] == "4", lambda st: {"ec": "8"}), None, "EC reads '8'"),
         ("a D that reaches B", "parallel-cut", None, None, lambda st: False, "DB reads"),
         ("pieces that were stretched to fit", "grown-square", None, mut(grown_state, lambda st: st["laid"] == "rectangle" and st["gap"] == "true", lambda st: {"pieces": [[(0, 0), (8, 0), (8, Fraction(40, 13))]] + grown_pieces(st)[1:]}, 1), None, "has other sides than the ones cut"),
+        ("two pieces that changed places in the list", "grown-square", None, mut(grown_state, lambda st: st["laid"] == "rectangle" and st["gap"] == "true", lambda st: {"pieces": [grown_pieces(st)[i] for i in (0, 2, 1, 3)]}, 1), None, "has other sides than the ones cut"),
+        ("a piece turned over", "grown-square", None, mut(grown_state, lambda st: st["laid"] == "square", lambda st: {"pieces": [[(8 - x, y) for x, y in p] for p in grown_pieces(st)]}, 1), None, "has other sides than the ones cut"),
         ("a larger gap without its note", "grown-square", None, mut(grown_state, lambda st: st["gap"] == "larger", lambda st: {"note": False}, 1), None, "must say that it isn't to scale"),
         ("parallel lines that still meet", "two-lines", None, mut(two_lines_state, lambda st: st["right"] == "61", lambda st: {"meet": "0°"}), None, "wrong whether the lines meet"),
         ("the neighbour left out", "two-lines", None, mut(two_lines_state, lambda st: st["right"] == "100", lambda st: {"meet": "19°"}), None, "angle at C is 39.0000°"),

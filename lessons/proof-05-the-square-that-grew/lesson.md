@@ -50,7 +50,7 @@ BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4
 
 ## Four pieces
 
-Draw a square of 8 by 8 on squared paper. Cut off a strip 3 wide, and cut the strip from corner to corner. Cut the rest, 5 by 8, on a slant, so that one piece is 5 wide at the bottom and 3 at the top, and the other one the other way round. Now lay the four pieces as a rectangle.
+Draw a square of 8 by 8 on squared paper. Cut off a strip along the top, 3 high, and cut the strip from corner to corner. The rest is 8 wide and 5 high. Cut it on a slant, so that one piece is 5 wide at the bottom and 3 at the top, and the other one the other way round. Now lay the four pieces as a rectangle of 5 by 13. A side of 3 always goes against a side of 3.
 
 ```widget W01 grown-square
 laid: square
@@ -107,7 +107,7 @@ Look at the line from corner to corner in the rectangle. It's made of two edges.
 3 ENTER 8 ÷
 ```
 
-The screen shows <disp v="B01">0.3750</disp>. The other piece goes 5 across and 2 up:
+The screen shows <disp v="B01">0.3750</disp>. The other piece goes on from there, 5 across and 2 up, from 3 to 5:
 
 ```keys B02 entry=alg
 2 ÷ 5 ENTER
@@ -162,7 +162,7 @@ move: off
 | 3 | So each of the four tilted sides is $c$. | It's the third side of the triangle. |
 | 4 | Each corner of the shape in the middle is a right angle. | Three angles lie there on a straight line. Two of them are the triangle's smaller angles, and they make 90° together. |
 | 5 | So the shape in the middle is a square on $c$. | Steps 3 and 4. |
-| 6 | Laid in pairs, the triangles make two rectangles, and a square on $a$ and one on $b$ are left free. | Where two triangles meet, their smaller angles make 90° together. |
+| 6 | Laid in pairs, the triangles make two rectangles, and a square on $a$ and one on $b$ are left free. | In each pair the smaller angles make 90° together, so it's a rectangle, $a$ by $b$. The two rectangles lie in opposite corners. Beside them $a$ by $a$ and $b$ by $b$ are left. |
 | 7 | So $a^{2} + b^{2} = c^{2}$. | Equal pieces taken from equal squares leave equal areas. |
 
 Here nobody says "you can see that it fits". The corners are right angles because the angles of a triangle make 180°. That is the step that is missing in the square of 8 by 8. There nobody asked whether the edges are straight, and they aren't.
