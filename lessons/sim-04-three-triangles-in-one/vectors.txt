@@ -87,6 +87,8 @@ CPG6B1@alg | slip: centimetres | MODE33 FIX4 140000 ENTER | N=140000 %LINE=14000
 CPG6B1@rpn | slip: centimetres | MODE33 FIX4 140000 ENTER | X=140000
 CPG6B2@alg | slip: over 10 | MODE33 FIX4 14000 ENTER | N=14000 %LINE=14000
 CPG6B2@rpn | slip: over 10 | MODE33 FIX4 14000 ENTER | X=14000
+CPG6B3@alg | slip: kilometres | MODE33 FIX4 1.4 ENTER | N=1.4 %LINE=1.4
+CPG6B3@rpn | slip: kilometres | MODE33 FIX4 1.4 ENTER | X=1.4
 CPG6C@alg | checkpoint: 1.5 times 11, typed | MODE33 FIX4 16.5 ENTER | N=16.5 %LINE=16.5
 CPG6C@rpn | checkpoint: 1.5 times 11, typed | MODE33 FIX4 16.5 ENTER | X=16.5
 CPG6CW@alg | its working | MODE33 FIX4 9 / 6 * 11 ENTER | N=16.5 %LINE=9÷6×11

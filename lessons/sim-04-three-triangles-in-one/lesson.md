@@ -62,17 +62,17 @@ There are three triangles in the picture: the large one ABC, and the two small o
 
 Two angles are enough, so both small triangles are similar to the large one ([Two angles are enough](lesson:sim-02)). And so they are similar to each other. Equal angles are marked alike in the picture.
 
-You can hold that in your hands. Cut a sheet of paper along its diagonal, and you have two equal right triangles. Cut one of them along its height. Now lay all three on each other, right angle on right angle, with the smallest angles in the same place. (You will have to turn some of them over.) Their longest sides are parallel.
+You can hold that in your hands. Cut a sheet of paper along its diagonal, and you have two equal right triangles. Cut one of them along its height, from the right angle to the longest side. Now lay all three on each other, right angle on right angle, with their longer short sides along the same edge. (You will have to turn some of them over.) Their longest sides are parallel.
 
 ## The height from the two parts
 
-Compare the two small triangles. In ACH the short sides are $p$ and $h$. In CBH they are $h$ and $q$. The triangles are similar, so $p$ is to $h$ as $h$ is to $q$:
+Compare the two small triangles, each time the shorter of the two short sides with the longer one. In ACH those are $p$ and $h$. In CBH they are $h$ and $q$. The triangles are similar, so $p$ is to $h$ as $h$ is to $q$:
 
-$h ÷ p = q ÷ h$
+$p ÷ h = h ÷ q$
 
-Multiply both sides by $p$ and by $h$, and you have
+Multiply both sides by $h$ and by $q$, and you have
 
-$h × h = p × q$
+$p × q = h × h$
 
 So the square on the height is as large as the rectangle made of the two parts. In the boat hall the parts are 9 and 16 metres:
 
@@ -104,7 +104,7 @@ slip: SI4T1B | halfway between the parts | That is half of 5 and 45 together. Bu
 
 ## Pythagoras once more
 
-Now compare a small triangle with the large one. In ACH the side AC is the hypotenuse, and AH is a short side. In ABC the hypotenuse is AB, and AC is a short side. So AH is to AC as AC is to AB, and
+Now compare a small triangle with the large one. In ACH the hypotenuse is AC, and the short side at A is AH. In ABC the hypotenuse is AB, and the short side at A is AC. So AH is to AC as AC is to AB, and
 
 $AC × AC = AB × AH$
 
@@ -137,7 +137,7 @@ That is Pythagoras' theorem again, for another reason. The first time you pushed
 
 ## A root drawn with a compass
 
-How long is $\sqrt{7}$ centimetres? You can draw it. Draw a line AB 8 centimetres long, and mark H on it, 1 centimetre from A. The other part is 7 centimetres then. Draw a half circle over AB, and a line at a right angle up from H. It meets the half circle at C:
+How long is $\sqrt{7}$ centimetres? You can draw it. Draw a line AB 8 centimetres long, and mark H on it, 1 centimetre from A. The other part is 7 centimetres then. Draw a half circle over AB, with the point of the compass in the middle, 4 centimetres from A. Then draw a line at a right angle up from H. It meets the half circle at C:
 
 ```widget W02 three-triangles
 left: 1
@@ -254,6 +254,7 @@ topics: map-scale
 answer: type
 calculator: no
 slip: CPG6B1 | centimetres and not metres | That is the street in centimetres. A metre has 100 of them.
+slip: CPG6B3 | kilometres and not metres | That is the street in kilometres. The question asks for metres.
 slip: CPG6B2 | divided by 10 and not by 100 | A metre has 100 centimetres, and not 10.
 ```
 

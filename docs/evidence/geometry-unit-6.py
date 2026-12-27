@@ -129,7 +129,7 @@ ITEMS = {
         *item("SI4M3", "mixed review: 101 and 20", root(10201 - 400), "SQRT 101 * 101 - 20 * 20", "101 ENTER 101 * 20 ENTER 20 * - SQRT", ("A", "101 - 20", 81), ("B", "no root", 9801)),
         *item("SI4M4", "mixed review: 11x - 7 = 4x + 56", F(56 + 7, 11 - 4), "() 56 + 7 > / 7", "56 ENTER 7 + 7 /", ("A", "7x = 49", 7)),
         *item("CPG6A", "checkpoint: 2.5 times 18", F(30, 12) * 18, "30 / 12 * 18", "30 ENTER 12 / 18 *", ("1", "18 + 18", 36), ("2", "30 * 12 / 18", 20)),
-        *item("CPG6B", "checkpoint: 7 at 1 to 20,000, in metres", F(7 * 20000, 100), "7 * 20000 / 100", "7 ENTER 20000 * 100 /", ("1", "centimetres", 140000), ("2", "over 10", 14000)),
+        *item("CPG6B", "checkpoint: 7 at 1 to 20,000, in metres", F(7 * 20000, 100), "7 * 20000 / 100", "7 ENTER 20000 * 100 /", ("1", "centimetres", 140000), ("2", "over 10", 14000), ("3", "kilometres", F(14, 10))),
         *item("CPG6C", "checkpoint: 1.5 times 11", F(9, 6) * 11, "9 / 6 * 11", "9 ENTER 6 / 11 *", ("1", "11 + 3", 14), ("2", "1.5 * 8", 12)),
         *item("CPG6D", "checkpoint: three quarters of 14", F(12, 16) * 14, "1.2 / 1.6 * 14", "1.2 ENTER 1.6 / 14 *", ("1", "14 - 0.4", F(136, 10))),
         *item("CPG6E", "checkpoint: 1.5 times 5", F(6, 4) * 5, "6 / 4 * 5", "6 ENTER 4 / 5 *", ("1", "5 + 2", 7), ("2", "5 + 7.5", F(25, 2))),
