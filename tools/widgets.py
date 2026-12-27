@@ -583,6 +583,37 @@ def grid_outline(pts):
     return []
 
 
+def grid_cuts(text):
+    """[((x, y), (x, y))] from `7 0 7 5, 0 5 7 5`, or None if it is not in that form."""
+    out = []
+    for part in text.split(","):
+        m = re.fullmatch(r"\s*(-?\d+) (-?\d+) (-?\d+) (-?\d+)\s*", part)
+        if not m:
+            return None
+        v = [int(t) for t in m.groups()]
+        out.append(((v[0], v[1]), (v[2], v[3])))
+    return out
+
+
+def grid_cut_rule(pts, cuts):
+    """What is wrong with the dashed lines that cut a joined figure: each runs from its edge to its edge, through its inside, and no two meet
+    except at an end. Exact, in whole numbers and halves."""
+    n, out = len(pts), []
+    sides = [(pts[i], pts[(i + 1) % n]) for i in range(n)]
+    on = lambda p, q, r: turn(p, q, r) == 0 and min(p[0], q[0]) <= r[0] <= max(p[0], q[0]) and min(p[1], q[1]) <= r[1] <= max(p[1], q[1])
+    across = lambda a, b, c, d: turn(a, b, c) * turn(a, b, d) < 0 and turn(c, d, a) * turn(c, d, b) < 0
+    for a, b in cuts:
+        mid = (Fraction(a[0] + b[0], 2), Fraction(a[1] + b[1], 2))
+        odd = sum((p[1] > mid[1]) != (q[1] > mid[1]) and mid[0] < p[0] + Fraction(q[0] - p[0]) * (mid[1] - p[1]) / (q[1] - p[1]) for p, q in sides) % 2
+        if a == b or not all(any(on(p, q, e) for p, q in sides) for e in (a, b)):
+            out.append(f"cuts: the line from {point_text(*a)} to {point_text(*b)} doesn't run from edge to edge")
+        elif not odd or any(on(p, q, mid) or across(a, b, p, q) for p, q in sides) or any(p not in (a, b) and on(a, b, p) for p in pts):
+            out.append(f"cuts: the line from {point_text(*a)} to {point_text(*b)} doesn't stay inside the figure")
+    if any(across(*s, *t) or s in (t, t[::-1]) for k, s in enumerate(cuts) for t in cuts[k + 1:]):
+        out.append("cuts: two of the lines cross, or are one")
+    return out
+
+
 def grid_way(x, y, xstep, ystep):
     """Where a point to be read off lies, as an eye counts it: grid lines from the origin, never the pair and never a sign."""
     ways = [f"{abs(n) // step} {way[n < 0]}" for n, step, way in ((x, xstep, ("to the right", "to the left")), (y, ystep, ("up", "down"))) if n]
@@ -610,6 +641,8 @@ def grid_text(params):
             out.append(f"{'A dot' if len(bare) == 1 else 'Dots'} at {', '.join(bare)}.")
     if params.get("join") == "on":
         out.append("They are joined in this order, and the last to the first.")
+    for a, b in grid_cuts(params["cuts"]) if "cuts" in params else []:
+        out.append(f"A dashed line cuts the figure from {point_text(*a)} to {point_text(*b)}.")
     meet = grid_meet(lines) if len(lines) == 2 else None
     for i, line in enumerate(lines):
         ends = grid_whole_points(line, box, meet)
@@ -658,6 +691,14 @@ def grid_rule(params, shows, ctx=None):
     if params.get("labels") == "names":     # a pair left to read must be readable: both numbers on grid lines (primer #32426)
         out += [f"labels: names, and {n} {point_text(x, y)} lies between the grid's lines, where nobody can read it"
                 for n, x, y in pts if n and v[2] > 0 and v[5] > 0 and (x % v[2] or y % v[5])]
+    if "cuts" in params:
+        cuts = grid_cuts(params["cuts"])
+        if cuts is None or len(cuts) > 3:
+            out.append("cuts: is one to three lines, each as x y x y in whole numbers")
+        elif params.get("join") != "on" or params.get("labels") == "names":
+            out.append("cuts: goes with join: on, and not with labels: names, whose words give no pair")
+        else:
+            out += grid_cut_rule([p[1:] for p in pts], cuts)
     if params.get("join") == "on":
         out += grid_outline([p[1:] for p in pts])
         if lines or params.get("drag") == "on":
@@ -1068,7 +1109,7 @@ def needed(name, params, key):
         return False
     if name == "right-triangle" and params.get("marks") == "names" and key in ("hyp", "unit"):
         return False
-    if name == "grid" and key in ("points", "labels", "lines", "names", "meet", "join"):       # grid_rule says when each is due
+    if name == "grid" and key in ("points", "labels", "lines", "names", "meet", "join", "cuts"):       # grid_rule says when each is due
         return False
     return True
 
@@ -1357,9 +1398,11 @@ def problems(text, widgets, stars, other_ids=(), keys_ids=(), digits=None, modes
                 bad.append(f"widget {wid}: {key} is '{val}', not lower-case words")
             elif typ == "points" and grid_points(val) is None:
                 bad.append(f"widget {wid}: {key} is '{val}', not points in the form A 3 2, B -4 1 (a dot for no letter)")
+            elif typ == "cuts" and grid_cuts(val) is None:
+                bad.append(f"widget {wid}: {key} is '{val}', not cuts in the form 7 0 7 5 (from x y to x y)")
             elif typ == "lines" and grid_lines(val) is None:
                 bad.append(f"widget {wid}: {key} is '{val}', not lines in the form 4 6, 2 14 (a and b of y = a x + b)")
-            elif typ not in ("number", "one-of", "star", "block", "expr", "numbers", "words", "points", "lines"):
+            elif typ not in ("number", "one-of", "star", "block", "expr", "numbers", "words", "points", "lines", "cuts"):
                 bad.append(f"widget {wid}: {key}'s type '{typ}' in tools/WIDGETS is not one widgets.py checks")
         blocks[wid] = shows
         marks_of[wid] = marks
@@ -1822,8 +1865,14 @@ def selftest():
     ell = town.replace("A 3 2, B -4 1, C 0 4", ". 0 0, . 6 0, . 6 2, . 3 2, . 3 5, . 0 5").replace("labels: pairs", "labels: dots\njoin: on")
     three = town.replace("labels: pairs", "labels: names\njoin: on")
     if has_grid:
-        greens += [ell, three, three.replace("labels: names", "labels: pairs"), town.replace("labels: pairs", "labels: pairs\njoin: off")]
+        greens += [ell, ell.replace("join: on", "join: on\ncuts: 3 0 3 2"), ell.replace("join: on", "join: on\ncuts: 0 0 3 2, 0 5 3 2"), three, three.replace("labels: names", "labels: pairs"), town.replace("labels: pairs", "labels: pairs\njoin: off")]
         plants += [
+            ("a cut that ends inside the figure", ell.replace("join: on", "join: on\ncuts: 3 0 3 1"), "from edge to edge"),
+            ("a cut that leaves the figure", ell.replace("join: on", "join: on\ncuts: 6 2 3 5"), "stay inside the figure"),
+            ("a cut along a side", ell.replace("join: on", "join: on\ncuts: 0 0 3 0"), "stay inside the figure"),
+            ("two cuts that cross", ell.replace("join: on", "join: on\ncuts: 0 0 3 2, 0 2 3 0"), "two of the lines cross"),
+            ("a cut with three numbers", ell.replace("join: on", "join: on\ncuts: 3 0 3"), "not cuts"),
+            ("a cut without a joined figure", ell.replace("join: on", "cuts: 3 0 3 2"), "goes with join: on"),
             ("two points joined", three.replace("A 3 2, B -4 1, C 0 4", "A 3 2, B -4 1"), "takes three points or more"),
             ("a joined point that is no corner", ell.replace(". 6 0,", ". 3 0, . 6 0,"), "a point that is no corner"),
             ("a joined figure that crosses itself", ell.replace(". 0 0, . 6 0, . 6 2, . 3 2, . 3 5, . 0 5", ". 0 0, . 5 5, . 5 0, . 0 4"), "meet away from their corners"),
@@ -1860,6 +1909,7 @@ def selftest():
             (words(price), "A grid. Across: kilometres, from 0 to 6. Up: coins, from 0 to 30, a grid line every 2. A solid straight line, first, through "
                            "(0, 6) and (6, 30). A dashed straight line, second, through (0, 14) and (6, 26). The lines meet at (4, 22)."),
             (words(half)[-28:], "The lines meet at (2.5, 6)."),
+            (words(ell.replace("join: on", "join: on\ncuts: 3 0 3 2")), "and the last to the first. A dashed line cuts the figure from (3, 0) to (3, 2)."),
             (words(ell), "Dots at (0, 0), (6, 0), (6, 2), (3, 2), (3, 5), (0, 5). They are joined in this order, and the last to the first."),
             (swing_text({"from": "ray", "base": "8", "left": "30", "right": "5"}), "A ray leaves A at 30° to AB, and an arc of 5 centimetres "
                                                                                    "swings round B. They cross twice, both times above AB."),

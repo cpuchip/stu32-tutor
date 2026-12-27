@@ -108,7 +108,8 @@ variants, and is neither tried nor an item.
   lines y = a x + b, with no calculator. `points: A 3 2, B -4 1` is a letter (or a dot for none), then across, then up;
   `lines: 4 6, 2 14` is a and b in whole numbers. points, labels, lines, names and meet are left out where the grid has
   none. With `join: on` (geometry unit 4, abacus #36473) three points or more are joined in the order given, the last to
-  the first, and the figure is shaded; it may not cross itself, and it takes no lines and no drag. The first line is solid and the second dashed, each with its name beside it. What the
+  the first, and the figure is shaded; it may not cross itself, and it takes no lines and no drag. `cuts: 7 0 7 5` lays one to
+  three dashed lines across such a figure, from edge to edge. The first line is solid and the second dashed, each with its name beside it. What the
   reader is to find is never given: `labels: names` prints a point's letter and not its pair, and `meet: hidden` neither
   marks nor prints where the lines meet; nor may a lettered point stand where the words end a line, because they name that
   end with its pair. `widgets.py --texts` prints the words for a reader who can't see the figure, and

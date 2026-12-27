@@ -189,6 +189,22 @@ The screen shows <disp v="B01">88.0000</disp>. The cloth has 88 square metres.
 
 The pieces give you a check as well. Cut the figure in two, straight down beside the hatch. That gives a rectangle 7 metres long and 9 wide, and another 5 metres long and 5 wide:
 
+```widget W04 grid
+across: metres
+xlo: 0
+xhi: 14
+xstep: 1
+up: metres
+ylo: 0
+yhi: 10
+ystep: 1
+points: . 0 0, . 12 0, . 12 5, . 7 5, . 7 9, . 0 9
+labels: dots
+join: on
+cuts: 7 0 7 5
+drag: off
+```
+
 ```keys B02 entry=alg
 7 × 9 + 5 × 5 ENTER
 ```

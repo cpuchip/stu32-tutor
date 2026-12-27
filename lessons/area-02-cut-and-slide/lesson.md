@@ -127,7 +127,7 @@ The screen shows <disp v="B01">24.0000</disp>. However far a parallelogram leans
 
 ## Half of it
 
-Now a triangle. **Make it.** Draw any triangle, and cut out two copies. Lay them side by side, and turn one of them half round. Put them together along two equal sides:
+Now a triangle. **Make it.** Draw any triangle, and cut out two copies. Lay them side by side, and turn one of them half round. Put them together along the same side of each:
 
 ```widget W03 slide-top
 kind: triangle
