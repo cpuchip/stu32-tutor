@@ -39,6 +39,8 @@ AR3T1A@alg | slip: not halved | MODE33 FIX4 44 ENTER | N=44 %LINE=44
 AR3T1A@rpn | slip: not halved | MODE33 FIX4 44 ENTER | X=44
 AR3T1B@alg | slip: 3 * 8 * 4 | MODE33 FIX4 96 ENTER | N=96 %LINE=96
 AR3T1B@rpn | slip: 3 * 8 * 4 | MODE33 FIX4 96 ENTER | X=96
+AR3T1C@alg | slip: 3 + 8 * 4 / 2 | MODE33 FIX4 19 ENTER | N=19 %LINE=19
+AR3T1C@rpn | slip: 3 + 8 * 4 / 2 | MODE33 FIX4 19 ENTER | X=19
 AR3T2@alg | twin of B01: 63 over 18, twice, typed | MODE33 FIX4 7 ENTER | N=7 %LINE=7
 AR3T2@rpn | twin of B01: 63 over 18, twice, typed | MODE33 FIX4 7 ENTER | X=7
 AR3T2W@alg | its working | MODE33 FIX4 2 * 63 / () 5 + 13 > ENTER | N=7 %LINE=2×63÷(5+13)
@@ -53,6 +55,8 @@ AR3T3A@alg | slip: 12 * 10 / 2 | MODE33 FIX4 60 ENTER | N=60 %LINE=60
 AR3T3A@rpn | slip: 12 * 10 / 2 | MODE33 FIX4 60 ENTER | X=60
 AR3T3B@alg | slip: 12 * 8 | MODE33 FIX4 96 ENTER | N=96 %LINE=96
 AR3T3B@rpn | slip: 12 * 8 | MODE33 FIX4 96 ENTER | X=96
+AR3T3C@alg | slip: one half | MODE33 FIX4 24 ENTER | N=24 %LINE=24
+AR3T3C@rpn | slip: one half | MODE33 FIX4 24 ENTER | X=24
 AR3T4@alg | twin of D01: 6 by 4 and half of 6 by 3, typed | MODE33 FIX4 33 ENTER | N=33 %LINE=33
 AR3T4@rpn | twin of D01: 6 by 4 and half of 6 by 3, typed | MODE33 FIX4 33 ENTER | X=33
 AR3T4W@alg | its working | MODE33 FIX4 6 * 4 + 6 * 3 / 2 ENTER | N=33 %LINE=6×4+6×3÷2
@@ -107,6 +111,8 @@ CPG4C1@alg | slip: added | MODE33 FIX4 100 ENTER | N=100 %LINE=100
 CPG4C1@rpn | slip: added | MODE33 FIX4 100 ENTER | X=100
 CPG4C2@alg | slip: the whole card | MODE33 FIX4 88 ENTER | N=88 %LINE=88
 CPG4C2@rpn | slip: the whole card | MODE33 FIX4 88 ENTER | X=88
+CPG4C3@alg | slip: 7 * 5 | MODE33 FIX4 35 ENTER | N=35 %LINE=35
+CPG4C3@rpn | slip: 7 * 5 | MODE33 FIX4 35 ENTER | X=35
 CPG4D@alg | checkpoint: base 14, height 8, typed | MODE33 FIX4 112 ENTER | N=112 %LINE=112
 CPG4D@rpn | checkpoint: base 14, height 8, typed | MODE33 FIX4 112 ENTER | X=112
 CPG4DW@alg | its working | MODE33 FIX4 14 * 8 ENTER | N=112 %LINE=14×8
@@ -131,6 +137,8 @@ CPG4F1@alg | slip: not halved | MODE33 FIX4 136 ENTER | N=136 %LINE=136
 CPG4F1@rpn | slip: not halved | MODE33 FIX4 136 ENTER | X=136
 CPG4F2@alg | slip: 5 * 12 * 8 | MODE33 FIX4 480 ENTER | N=480 %LINE=480
 CPG4F2@rpn | slip: 5 * 12 * 8 | MODE33 FIX4 480 ENTER | X=480
+CPG4F3@alg | slip: 5 + 12 * 8 / 2 | MODE33 FIX4 53 ENTER | N=53 %LINE=53
+CPG4F3@rpn | slip: 5 + 12 * 8 / 2 | MODE33 FIX4 53 ENTER | X=53
 CPG4G@alg | checkpoint: 17, 17 and 16, typed | MODE33 FIX4 120 ENTER | N=120 %LINE=120
 CPG4G@rpn | checkpoint: 17, 17 and 16, typed | MODE33 FIX4 120 ENTER | X=120
 CPG4GW@alg | its working | MODE33 FIX4 8 * SQRT 17 * 17 - 8 * 8 ENTER | N=120 %LINE=8×SQRT(17×17-8×8)
@@ -139,3 +147,5 @@ CPG4G1@alg | slip: 16 * 17 / 2 | MODE33 FIX4 136 ENTER | N=136 %LINE=136
 CPG4G1@rpn | slip: 16 * 17 / 2 | MODE33 FIX4 136 ENTER | X=136
 CPG4G2@alg | slip: 16 * 15 | MODE33 FIX4 240 ENTER | N=240 %LINE=240
 CPG4G2@rpn | slip: 16 * 15 | MODE33 FIX4 240 ENTER | X=240
+CPG4G3@alg | slip: one half | MODE33 FIX4 60 ENTER | N=60 %LINE=60
+CPG4G3@rpn | slip: one half | MODE33 FIX4 60 ENTER | X=60

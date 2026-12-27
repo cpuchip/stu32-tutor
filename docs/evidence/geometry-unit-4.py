@@ -53,7 +53,7 @@ assert 9 * 9 + 12 * 12 == 15 * 15 and 3 * 3 + 4 * 4 == 5 * 5 and 7 < 8 and 9 < 1
 
 # area-03: the sail, its two copies as one parallelogram, the end wall, and every example forwards again.
 assert corners([(0, 0), (10, 0), (6, 6), (2, 6)]) == 42 and corners([(0, 0), (14, 0), (16, 6), (2, 6)]) == 84
-assert corners([(10, 0), (14, 0), (16, 6), (6, 6)]) == 42 and (6 - 10, 6) == (2 - 6, 0 + 6) and corners([(0, 0), (8, 0), (8, 5), (4, 9), (0, 5)]) == 56
+assert corners([(10, 0), (14, 0), (16, 6), (6, 6)]) == 42 and (16 - 14, 6 - 0) == (2 - 0, 6 - 0) and corners([(0, 0), (8, 0), (8, 5), (4, 9), (0, 5)]) == 56
 assert corners([(0, 0), (8, 0), (10, 5)]) + corners([(0, 0), (10, 5), (5, 9)]) + corners([(0, 0), (5, 9), (0, 6)]) == corners([(0, 0), (8, 0), (10, 5), (5, 9), (0, 6)])
 assert F(20 * 8, 2) == 80 and F(18 * 7, 2) == 63 and F((3 + 8) * 8, 2) == 44 and 12 * 12 + 5 * 5 == 13 * 13 and 8 * 8 + 6 * 6 == 100 and 15 * 15 + 8 * 8 == 17 * 17
 
@@ -108,9 +108,9 @@ ITEMS = {
     "area-03": [
         *item("AR3F1", "from before: half of 16 by 5", F(16 * 5, 2), "16 * 5 / 2", "16 ENTER 5 * 2 /", ("A", "not halved", 80)),
         *item("AR3F2", "from before: 29 and 21", root(841 - 441), "SQRT 29 * 29 - 21 * 21", "29 ENTER 29 * 21 ENTER 21 * - SQRT", ("A", "29 - 21", 8), ("B", "no root", 400)),
-        *item("AR3T1", "twin of A01: 3 and 8, height 4", F(11 * 4, 2), "() 3 + 8 > * 4 / 2", "3 ENTER 8 + 4 * 2 /", ("A", "not halved", 44), ("B", "3 * 8 * 4", 96)),
+        *item("AR3T1", "twin of A01: 3 and 8, height 4", F(11 * 4, 2), "() 3 + 8 > * 4 / 2", "3 ENTER 8 + 4 * 2 /", ("A", "not halved", 44), ("B", "3 * 8 * 4", 96), ("C", "3 + 8 * 4 / 2", 3 + 16)),
         *item("AR3T2", "twin of B01: 63 over 18, twice", F(2 * 63, 18), "2 * 63 / () 5 + 13 >", "2 ENTER 63 * 5 ENTER 13 + /", ("A", "63 / 18", F(63, 18))),
-        *item("AR3T3", "twin of C02: 10, 10 and 12", 12 * root(100 - 36) / 2, "6 * SQRT 10 * 10 - 6 * 6", "10 ENTER 10 * 6 ENTER 6 * - SQRT 6 *", ("A", "12 * 10 / 2", 60), ("B", "12 * 8", 96)),
+        *item("AR3T3", "twin of C02: 10, 10 and 12", 12 * root(100 - 36) / 2, "6 * SQRT 10 * 10 - 6 * 6", "10 ENTER 10 * 6 ENTER 6 * - SQRT 6 *", ("A", "12 * 10 / 2", 60), ("B", "12 * 8", 96), ("C", "one half", 24)),
         *item("AR3T4", "twin of D01: 6 by 4 and half of 6 by 3", 24 + 9, "6 * 4 + 6 * 3 / 2", "6 ENTER 4 * 6 ENTER 3 * 2 / +", ("A", "24 + 18", 42), ("B", "6 * 4", 24)),
         *item("AR3M1", "mixed review: under 88", F(180 - 88, 2), "() 180 - 88 > / 2", "180 ENTER 88 - 2 /", ("A", "not halved", 92)),
         *item("AR3M2", "mixed review: 11 by 5", 55, "11 * 5", "11 ENTER 5 *", ("A", "11 * 7", 77), ("B", "halved", F(55, 2))),
@@ -118,10 +118,10 @@ ITEMS = {
         *item("AR3M4", "mixed review: 5x + 4 = 3x + 26", F(26 - 4, 5 - 3), "() 26 - 4 > / 2", "26 ENTER 4 - 2 /", ("A", "2x = 30", 15)),
         *item("CPG4A", "checkpoint: 2.5 by 1.8", F(25, 10) * F(18, 10), "2.5 * 1.8", "2.5 ENTER 1.8 *", ("1", "the perimeter", 2 * (F(25, 10) + F(18, 10)))),
         *item("CPG4B", "checkpoint: 3 square metres", 30000, "3 * 100 * 100", "3 ENTER 100 * 100 *", ("1", "3 * 100", 300)),
-        *item("CPG4C", "checkpoint: 11 by 8 less 4 by 3", 88 - 12, "11 * 8 - 4 * 3", "11 ENTER 8 * 4 ENTER 3 * -", ("1", "added", 100), ("2", "the whole card", 88)),
+        *item("CPG4C", "checkpoint: 11 by 8 less 4 by 3", 88 - 12, "11 * 8 - 4 * 3", "11 ENTER 8 * 4 ENTER 3 * -", ("1", "added", 100), ("2", "the whole card", 88), ("3", "7 * 5", 35)),
         *item("CPG4D", "checkpoint: base 14, height 8", 112, "14 * 8", "14 ENTER 8 *", ("1", "14 * 9", 126), ("2", "halved", 56)),
         *item("CPG4E", "checkpoint: 12, 16 and 20", F(12 * 16, 20), "12 * 16 / 20", "12 ENTER 16 * 20 /", ("1", "96 / 20", F(96, 20)), ("2", "the area", 96)),
-        *item("CPG4F", "checkpoint: 5 and 12, height 8", F(17 * 8, 2), "() 5 + 12 > * 8 / 2", "5 ENTER 12 + 8 * 2 /", ("1", "not halved", 136), ("2", "5 * 12 * 8", 480)),
-        *item("CPG4G", "checkpoint: 17, 17 and 16", 16 * root(289 - 64) / 2, "8 * SQRT 17 * 17 - 8 * 8", "17 ENTER 17 * 8 ENTER 8 * - SQRT 8 *", ("1", "16 * 17 / 2", 136), ("2", "16 * 15", 240))],
+        *item("CPG4F", "checkpoint: 5 and 12, height 8", F(17 * 8, 2), "() 5 + 12 > * 8 / 2", "5 ENTER 12 + 8 * 2 /", ("1", "not halved", 136), ("2", "5 * 12 * 8", 480), ("3", "5 + 12 * 8 / 2", 5 + 48)),
+        *item("CPG4G", "checkpoint: 17, 17 and 16", 16 * root(289 - 64) / 2, "8 * SQRT 17 * 17 - 8 * 8", "17 ENTER 17 * 8 ENTER 8 * - SQRT 8 *", ("1", "16 * 17 / 2", 136), ("2", "16 * 15", 240), ("3", "one half", 60))],
 }
 run("geometry unit 4", EXAMPLES, ITEMS)
