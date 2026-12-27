@@ -183,7 +183,7 @@ grid | control | y | number -6 6 | the point moves up and down
 # triangle (geometry unit 2; docs/proposals/2026-12-27-geometry-unit-2.md, abacus #36349): a triangle ABC with C at the top,
 # drawn to scale from its angles at A (bottom left) and B (bottom right). No calculator, and no length is printed. The angle
 # at C is worked out as what is left of 180°, so the figure is never the evidence for the sum: it stands after the reason.
-# With halved, each half at C gets an arc of its own, both alike, and the letter c stands clear of the line.
+# With halved (marks names only) there is no c: each half at C has its own small arc with one stroke through it (abacus #36490).
 # The sides opposite equal angles at A and B carry the same small stroke; all three sides do when every angle is 60°.
 # widgets.py --texts prints its words, as grid's.
 triangle | param | a | number 10 150 | the angle at A, whole degrees
@@ -200,7 +200,8 @@ triangle | control | b | number 40 90 | the angle at B
 # swing (geometry unit 2, tri-02; abacus #36349): a still. The segment AB lies flat and an arc of radius right swings round B.
 # from arc: an arc of radius left swings round A too, both drawn above AB and below it; from ray: a ray leaves A at left degrees,
 # above AB only. Every place where the two cross is dotted and joined to A and to B. Lengths and the angle are printed, each length
-# at the middle of its own side (or, where nothing meets, beside its arc), and no arc runs through a number (abacus #36416).
+# at the middle of its own side, or a step along it where an arc is in the way; where nothing meets, a thin dashed radius to each arc
+# carries its length (abacus #36416, #36490). No arc runs through a number. The arc round A is solid and the one round B dashed.
 swing | param | from | one-of arc ray | what comes from A: an arc, or a ray
 swing | param | base | number 1 20 | the length of AB, whole centimetres
 swing | param | left | number 1 150 | arc: its radius in whole centimetres, at most 20; ray: its angle to AB in whole degrees
