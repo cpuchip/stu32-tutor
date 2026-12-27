@@ -112,6 +112,11 @@ variants, and is neither tried nor an item.
   marks nor prints where the lines meet; nor may a lettered point stand where the words end a line, because they name that
   end with its pair. `widgets.py --texts` prints the words for a reader who can't see the figure, and
   the page gives them word for word. With `drag: on` one point moves by drag, arrow keys and buttons.
+- triangle (geometry unit 2; abacus #36349) draws a triangle ABC to scale from whole angles at A and B; C gets what is left of
+  180°, so the figure is never the evidence for the sum and stands after the reason. `with:` adds the parallel through C, the
+  side AC carried on past C (the exterior angle), or the line that halves the angle at C between equal sides. Equal angles at A
+  and B put the same stroke on the sides opposite them, and all three sides carry it at 60°. `marks: names` prints no number.
+  With `move: on` C moves by drag, arrow keys and buttons. `--texts` prints its words too.
 - `shows: <key> | <text>` gives a figure the lesson may quote, as the readout prints it at the starting state the
   parameters set; the page's "Back to the lesson's view" returns a learner to that state.
 - A quote is `<disp v="W01" kind="widget" k="ra">18h 37m</disp>`, and must give that key's shows text exactly.

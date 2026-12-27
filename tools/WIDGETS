@@ -180,3 +180,19 @@ grid | shows | point | with drag on, the point's pair with the lesson's minus, a
 grid | shows | meet | with meet shown, the pair where the lines meet, as (4, 22) or (2.5, 6)
 grid | control | x | number -6 6 | the point moves across
 grid | control | y | number -6 6 | the point moves up and down
+# triangle (geometry unit 2; docs/proposals/2026-12-27-geometry-unit-2.md, abacus #36349): a triangle ABC with C at the top,
+# drawn to scale from its angles at A (bottom left) and B (bottom right). No calculator, and no length is printed. The angle
+# at C is worked out as what is left of 180°, so the figure is never the evidence for the sum: it stands after the reason.
+# The sides opposite equal angles at A and B carry the same small stroke; all three sides do when every angle is 60°.
+# widgets.py --texts prints its words, as grid's.
+triangle | param | a | number 10 150 | the angle at A, whole degrees
+triangle | param | b | number 10 150 | the angle at B, whole degrees; at least 10 is left for C
+triangle | param | marks | one-of numbers names | numbers: the three angles in degrees; names: a, b and c only, every arc alike, and no number, neither in the drawing nor in its words
+triangle | param | with | one-of nothing parallel outside halved | parallel: the line through C parallel to AB, and the angles beside c on it marked a and b as in the corners; outside: AC carried on past C, dashed, and the angle between it and CB marked exterior; halved: the line from C to M on AB that halves the angle at C, for equal angles at A and B
+triangle | param | move | one-of off on | on: C moves by drag, by arrow keys and by buttons, in whole degrees at A and at B; with marks numbers and nothing else drawn
+triangle | shows | a | the angle at A, as 62°
+triangle | shows | b | the angle at B, as 71°
+triangle | shows | c | what is left of 180°, as 47°
+triangle | shows | out | with outside, the exterior angle, 180° − c, as 133°
+triangle | control | a | number 40 90 | the angle at A; C never opens less than 30°
+triangle | control | b | number 40 90 | the angle at B

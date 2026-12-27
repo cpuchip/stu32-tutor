@@ -1,0 +1,93 @@
+# tri-01 The angles of a triangle (geometry unit 2): ID@alg is the expression line (the result is ANS, N=; %LINE= the line as the
+# core writes it), ID@rpn the stack. Written by docs/evidence/geometry-unit-2.py, which works each value out by hand.
+A01@alg | the three readings of the 6, 7, 8 triangle | MODE33 FIX4 47 + 58 + 76 ENTER | N=181 %LINE=47+58+76
+A01@rpn | the three readings of the 6, 7, 8 triangle | MODE33 FIX4 47 ENTER 58 + 76 + | X=181
+B01@alg | the third angle, from 62 and 71 | MODE33 FIX4 180 - 62 - 71 ENTER | N=47 %LINE=180-62-71
+B01@rpn | the third angle, from 62 and 71 | MODE33 FIX4 180 ENTER 62 - 71 - | X=47
+C01@alg | the exterior angle at the lighthouse | MODE33 FIX4 62 + 71 ENTER | N=133 %LINE=62+71
+C01@rpn | the exterior angle at the lighthouse | MODE33 FIX4 62 ENTER 71 + | X=133
+D01@alg | 30, 60 and 90 together | MODE33 FIX4 30 + 60 + 90 ENTER | N=180 %LINE=30+60+90
+D01@rpn | 30, 60 and 90 together | MODE33 FIX4 30 ENTER 60 + 90 + | X=180
+F01@alg | beside 34 in a right triangle | MODE33 FIX4 90 - 34 ENTER | N=56 %LINE=90-34
+F01@rpn | beside 34 in a right triangle | MODE33 FIX4 90 ENTER 34 - | X=56
+E01@alg | exercise 1: from 55 and 80 | MODE33 FIX4 180 - 55 - 80 ENTER | N=45 %LINE=180-55-80
+E01@rpn | exercise 1: from 55 and 80 | MODE33 FIX4 180 ENTER 55 - 80 - | X=45
+E02@alg | exercise 2: outside, far angles 29 and 110 | MODE33 FIX4 29 + 110 ENTER | N=139 %LINE=29+110
+E02@rpn | exercise 2: outside, far angles 29 and 110 | MODE33 FIX4 29 ENTER 110 + | X=139
+E03@alg | exercise 3: 30, 30 and 120 together | MODE33 FIX4 30 + 30 + 120 ENTER | N=180 %LINE=30+30+120
+E03@rpn | exercise 3: 30, 30 and 120 together | MODE33 FIX4 30 ENTER 30 + 120 + | X=180
+E04@alg | exercise 4: from 25 and 40 | MODE33 FIX4 180 - 25 - 40 ENTER | N=115 %LINE=180-25-40
+E04@rpn | exercise 4: from 25 and 40 | MODE33 FIX4 180 ENTER 25 - 40 - | X=115
+# Items: each answer typed, its working, and the slips'.
+GT1F1@alg | from before: beside 96 on a line, typed | MODE33 FIX4 84 ENTER | N=84 %LINE=84
+GT1F1@rpn | from before: beside 96 on a line, typed | MODE33 FIX4 84 ENTER | X=84
+GT1F1W@alg | its working | MODE33 FIX4 180 - 96 ENTER | N=84 %LINE=180-96
+GT1F1W@rpn | its working | MODE33 FIX4 180 ENTER 96 - | X=84
+GT1F1A@alg | slip: 360 - 96 | MODE33 FIX4 264 ENTER | N=264 %LINE=264
+GT1F1A@rpn | slip: 360 - 96 | MODE33 FIX4 264 ENTER | X=264
+GT1F2@alg | from before: alternate to 53, typed | MODE33 FIX4 53 ENTER | N=53 %LINE=53
+GT1F2@rpn | from before: alternate to 53, typed | MODE33 FIX4 53 ENTER | X=53
+GT1F2A@alg | slip: co-interior | MODE33 FIX4 127 ENTER | N=127 %LINE=127
+GT1F2A@rpn | slip: co-interior | MODE33 FIX4 127 ENTER | X=127
+GT1T1@alg | twin of B01: from 48 and 77, typed | MODE33 FIX4 55 ENTER | N=55 %LINE=55
+GT1T1@rpn | twin of B01: from 48 and 77, typed | MODE33 FIX4 55 ENTER | X=55
+GT1T1W@alg | its working | MODE33 FIX4 180 - 48 - 77 ENTER | N=55 %LINE=180-48-77
+GT1T1W@rpn | its working | MODE33 FIX4 180 ENTER 48 - 77 - | X=55
+GT1T1A@alg | slip: from 360 | MODE33 FIX4 235 ENTER | N=235 %LINE=235
+GT1T1A@rpn | slip: from 360 | MODE33 FIX4 235 ENTER | X=235
+GT1T1B@alg | slip: added | MODE33 FIX4 125 ENTER | N=125 %LINE=125
+GT1T1B@rpn | slip: added | MODE33 FIX4 125 ENTER | X=125
+GT1T2@alg | twin of C01: outside, far angles 38 and 94, typed | MODE33 FIX4 132 ENTER | N=132 %LINE=132
+GT1T2@rpn | twin of C01: outside, far angles 38 and 94, typed | MODE33 FIX4 132 ENTER | X=132
+GT1T2W@alg | its working | MODE33 FIX4 38 + 94 ENTER | N=132 %LINE=38+94
+GT1T2W@rpn | its working | MODE33 FIX4 38 ENTER 94 + | X=132
+GT1T2A@alg | slip: the angle inside | MODE33 FIX4 48 ENTER | N=48 %LINE=48
+GT1T2A@rpn | slip: the angle inside | MODE33 FIX4 48 ENTER | X=48
+GT1T3@alg | twin of D01: x, 3x and 5x, typed | MODE33 FIX4 20 ENTER | N=20 %LINE=20
+GT1T3@rpn | twin of D01: x, 3x and 5x, typed | MODE33 FIX4 20 ENTER | X=20
+GT1T3W@alg | its working | MODE33 FIX4 180 / 9 ENTER | N=20 %LINE=180÷9
+GT1T3W@rpn | its working | MODE33 FIX4 180 ENTER 9 / | X=20
+GT1T3A@alg | slip: 8x = 180 | MODE33 FIX4 22.5 ENTER | N=22.5 %LINE=22.5
+GT1T3A@rpn | slip: 8x = 180 | MODE33 FIX4 22.5 ENTER | X=22.5
+GT1T3B@alg | slip: 9x = 360 | MODE33 FIX4 40 ENTER | N=40 %LINE=40
+GT1T3B@rpn | slip: 9x = 360 | MODE33 FIX4 40 ENTER | X=40
+GT1T4@alg | twin of F01: a right triangle with 52, typed | MODE33 FIX4 38 ENTER | N=38 %LINE=38
+GT1T4@rpn | twin of F01: a right triangle with 52, typed | MODE33 FIX4 38 ENTER | X=38
+GT1T4W@alg | its working | MODE33 FIX4 90 - 52 ENTER | N=38 %LINE=90-52
+GT1T4W@rpn | its working | MODE33 FIX4 90 ENTER 52 - | X=38
+GT1T4A@alg | slip: 180 - 52 | MODE33 FIX4 128 ENTER | N=128 %LINE=128
+GT1T4A@rpn | slip: 180 - 52 | MODE33 FIX4 128 ENTER | X=128
+GT1M1@alg | mixed review: x, x and x + 30, typed | MODE33 FIX4 50 ENTER | N=50 %LINE=50
+GT1M1@rpn | mixed review: x, x and x + 30, typed | MODE33 FIX4 50 ENTER | X=50
+GT1M1W@alg | its working | MODE33 FIX4 () 180 - 30 > / 3 ENTER | N=50 %LINE=(180-30)÷3
+GT1M1W@rpn | its working | MODE33 FIX4 180 ENTER 30 - 3 / | X=50
+GT1M1A@alg | slip: 3x = 180 | MODE33 FIX4 60 ENTER | N=60 %LINE=60
+GT1M1A@rpn | slip: 3x = 180 | MODE33 FIX4 60 ENTER | X=60
+GT1M1B@alg | slip: 3x = 210 | MODE33 FIX4 70 ENTER | N=70 %LINE=70
+GT1M1B@rpn | slip: 3x = 210 | MODE33 FIX4 70 ENTER | X=70
+GT1M2@alg | mixed review: co-interior to 109, typed | MODE33 FIX4 71 ENTER | N=71 %LINE=71
+GT1M2@rpn | mixed review: co-interior to 109, typed | MODE33 FIX4 71 ENTER | X=71
+GT1M2W@alg | its working | MODE33 FIX4 180 - 109 ENTER | N=71 %LINE=180-109
+GT1M2W@rpn | its working | MODE33 FIX4 180 ENTER 109 - | X=71
+GT1M2A@alg | slip: alternate | MODE33 FIX4 109 ENTER | N=109 %LINE=109
+GT1M2A@rpn | slip: alternate | MODE33 FIX4 109 ENTER | X=109
+GT1M3@alg | mixed review: outside 120, far angle 45, typed | MODE33 FIX4 75 ENTER | N=75 %LINE=75
+GT1M3@rpn | mixed review: outside 120, far angle 45, typed | MODE33 FIX4 75 ENTER | X=75
+GT1M3W@alg | its working | MODE33 FIX4 120 - 45 ENTER | N=75 %LINE=120-45
+GT1M3W@rpn | its working | MODE33 FIX4 120 ENTER 45 - | X=75
+GT1M3A@alg | slip: added | MODE33 FIX4 165 ENTER | N=165 %LINE=165
+GT1M3A@rpn | slip: added | MODE33 FIX4 165 ENTER | X=165
+GT1M3B@alg | slip: beside the 120 | MODE33 FIX4 60 ENTER | N=60 %LINE=60
+GT1M3B@rpn | slip: beside the 120 | MODE33 FIX4 60 ENTER | X=60
+GT1M4@alg | mixed review: 30% of 180, typed | MODE33 FIX4 54 ENTER | N=54 %LINE=54
+GT1M4@rpn | mixed review: 30% of 180, typed | MODE33 FIX4 54 ENTER | X=54
+GT1M4W@alg | its working | MODE33 FIX4 0.3 * 180 ENTER | N=54 %LINE=0.3×180
+GT1M4W@rpn | its working | MODE33 FIX4 0.3 ENTER 180 * | X=54
+GT1M4A@alg | slip: 0.03 x 180 | MODE33 FIX4 5.4 ENTER | N=5.4 %LINE=5.4
+GT1M4A@rpn | slip: 0.03 x 180 | MODE33 FIX4 5.4 ENTER | X=5.4
+GT1M5@alg | mixed review: from 17 and 101, typed | MODE33 FIX4 62 ENTER | N=62 %LINE=62
+GT1M5@rpn | mixed review: from 17 and 101, typed | MODE33 FIX4 62 ENTER | X=62
+GT1M5W@alg | its working | MODE33 FIX4 180 - 17 - 101 ENTER | N=62 %LINE=180-17-101
+GT1M5W@rpn | its working | MODE33 FIX4 180 ENTER 17 - 101 - | X=62
+GT1M5A@alg | slip: added | MODE33 FIX4 118 ENTER | N=118 %LINE=118
+GT1M5A@rpn | slip: added | MODE33 FIX4 118 ENTER | X=118

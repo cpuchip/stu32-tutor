@@ -1422,6 +1422,14 @@ CONTROLS_FOR["angle-01-points-lines-and-angles"] = [
     ("the angles from the wall added, not taken away", "lesson.md", '<disp v="B01">75.0000<', '<disp v="B01">145.0000<', {},
      "D-B01: the prose shows '145.0000'"),
 ]
+CONTROLS_FOR["tri-01-the-angles-of-a-triangle"] = [
+    ("the third angle taken from a full turn", "lesson.md", "```keys B01 entry=alg\n180 − 62 − 71 ENTER\n", "```keys B01 entry=alg\n360 − 62 − 71 ENTER\n", {},
+     "B01: printed keys and vector disagree in STU alg mode"),
+    ("the three readings quoted as 180", "lesson.md", '<disp v="A01">181.0000<', '<disp v="A01">180.0000<', {}, "D-A01: the prose shows '180.0000'"),
+    ("the moving corner's angle that is not what is left", "lesson.md", "shows: c | 47°", "shows: c | 48°", {}, "shows c '48°', but it shows '47°'"),
+    ("a figure that prints an angle the lesson asks for", "lesson.md", "marks: names\nwith: outside\nmove: off\n", "marks: names\nwith: outside\nmove: off\nshows: out | 133°\n", {},
+     "marks: names prints no number"),
+]
 CONTROLS_FOR["angle-02-angle-pairs"] = [
     # A twin may not be another problem run backwards (abacus #7350): S1T1's first draft, 52 giving 128, against
     # exercise 1's 128 giving 52.

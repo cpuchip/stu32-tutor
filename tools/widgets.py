@@ -673,6 +673,60 @@ def grid_rule(params, shows, ctx=None):
     return out + _exact(shows, want)
 
 
+# triangle (geometry unit 2, abacus #36349): a triangle from two whole angles.
+def corner_text(params):
+    """The words for a reader who can't see a triangle: its corners, its angles as marked, and what else is drawn. With
+    marks: names they give no number."""
+    (a, b), named = _whole(params, "a", "b"), names_only(params)
+    at = [f"{n} {'marked ' + n.lower() if named else deg(v)}" for n, v in (("A", a), ("B", b), ("C", 180 - a - b))]
+    out = [f"A triangle with the corner A at the bottom left, B at the bottom right and C at the top. Its angles: at {at[0]}, "
+           f"at {at[1]}, at {at[2]}."]
+    if a == b == 60:
+        out.append("All three sides carry the same stroke: they are equal.")
+    elif a == b:
+        out.append("The sides AC and BC carry the same stroke: they are equal.")
+    has = params.get("with")
+    if has == "parallel":
+        out.append("A line through C is parallel to AB. The angle between it and CA is " + ("marked a" if named else deg(a)) +
+                   ", and the angle between it and CB is " + ("marked b" if named else deg(b)) + ".")
+    elif has == "outside":
+        out.append("The side AC is carried on past C as a dashed line. The angle between that line and CB, outside the triangle, "
+                   "is marked exterior" + ("." if named else f", {deg(a + b)}."))
+    elif has == "halved":
+        out.append("A line from C to the point M on AB cuts the angle at C into two equal halves.")
+    if params.get("move") == "on":
+        out.append("You can move C.")
+    return " ".join(out)
+
+
+def corner_rule(params, shows, ctx=None):
+    """triangle (geometry unit 2, abacus #36349): whole angles at A and B, at least 10 degrees left for C; a still whose
+    equal angles are at A and B, where the strokes are drawn; the halving line only between equal sides; numbers and
+    nothing else drawn on the one that moves. names prints no number."""
+    v = _whole(params, "a", "b")
+    if v is None:
+        return ["a and b are whole numbers of degrees"]
+    a, b = v
+    c, has, moves = 180 - a - b, params.get("with"), params.get("move") == "on"
+    if c < 10:
+        return [f"angles of {a} and {b} leave {c} for C: at least 10"]
+    out = []
+    if moves and (names_only(params) or has != "nothing"):
+        out.append("move: on takes marks: numbers and with: nothing")
+    if moves and c < 30:
+        out.append(f"it opens with {c} at C, which its controls never reach: at least 30")
+    if not moves and a != b and c in (a, b):
+        out.append(f"the angles at A and C or at B and C are equal ({a}, {b}, {c}), and the strokes mark only A's and B's: "
+                   "turn the triangle round")
+    if has == "halved" and a != b:
+        out.append(f"with: halved and angles of {a} and {b}: the lesson's line halves C between equal sides")
+    if names_only(params):
+        return out + no_shows(shows)
+    if "out" in shows and has != "outside":
+        out.append("shows out without with: outside")
+    return out + _exact(shows, {"a": deg(a), "b": deg(b), "c": deg(c), "out": deg(a + b)})
+
+
 # T249, the first six controls (A222; docs/proposals/2026-12-11-figures-controls.md, abacus #22253). Each widget with
 # control rows has a state function: given its parameters with the controls' values laid over them, (its readouts,
 # what its drawing must show). walk() calls it at every state the controls reach and holds each readout exact, and
@@ -715,16 +769,25 @@ def grid_state(st):
     return {"point": point_text(x, y)}, {"across": x, "up": y}
 
 
-STATES = {"grid": grid_state, "protractor": protractor_state, "angle-arms": arms_state, "crossing": crossing_state,
+def corner_state(st):
+    a, b = int(st["a"]), int(st["b"])
+    return ({"a": deg(a), "b": deg(b), "c": deg(180 - a - b)},
+            {"strokes": ["AB", "AC", "BC"] if a == b == 60 else ["AC", "BC"] if a == b else []})
+
+
+STATES = {"triangle": corner_state, "grid": grid_state, "protractor": protractor_state, "angle-arms": arms_state, "crossing": crossing_state,
           "right-triangle": triangle_state, "polar-point": polar_state, "dice-grid": dice_state}
-# A state the controls never stop on: polar-point's O, which has no angle.
-NEVER = {"polar-point": lambda st: int(st["x"]) == 0 and int(st["y"]) == 0}
+# The states the controls never stop on: polar-point's O, which has no angle, and a triangle with less than 30 at C.
+NEVER = {"polar-point": lambda st: int(st["x"]) == 0 and int(st["y"]) == 0,
+         "triangle": lambda st: int(st["a"]) + int(st["b"]) > 150}
 EXACT = re.compile(r"(?:−?\d+°|\d+ of 36|\((?:−?\d+), (?:−?\d+)\)|acute|right|obtuse|straight)")
 
 
 def controlled(name, params):
-    """Whether a fence's controls apply: polar-point's and grid's only with drag: on (its still points stay still), and none on a
-    names-only figure (A226: a still, with no number to read)."""
+    """Whether a fence's controls apply: polar-point's and grid's only with drag: on (its still points stay still), triangle's
+    only with move: on, and none on a names-only figure (A226: a still, with no number to read)."""
+    if name == "triangle":
+        return params.get("move") == "on"
     return (name not in ("polar-point", "grid") or params.get("drag") == "on") and params.get("marks") != "names"
 
 
@@ -802,6 +865,16 @@ def second_reading(name, st, shows, drawn):
                        f"the lesson's −")
         if (drawn.get("across"), drawn.get("up")) != (x, y):
             out.append(f"at {x} across and {y} up the point is drawn at {drawn.get('across')} across and {drawn.get('up')} up")
+    elif name == "triangle":
+        a, b = int(st["a"]), int(st["b"])
+        read = [num(shows.get(k)) for k in "abc"]
+        if a + b > 150:
+            out.append(f"at {a} and {b} C has {180 - a - b}: the controls leave it at least 30")
+        if None in read or read[:2] != [a, b] or sum(read) != 180:
+            out.append(f"at {a} and {b} the angles read {[shows.get(k) for k in 'abc']}, which are not {a}, {b} and the rest of 180")
+        want = [] if a != b else ["AC", "BC"] if a != 60 else ["AB", "AC", "BC"]
+        if drawn.get("strokes") != want:
+            out.append(f"at {a} and {b} the strokes stand on {drawn.get('strokes')}: they belong on {want}")
     elif name == "dice-grid":
         e = st["event"]
         n = {"double-six": 1, "even-first": 18}.get(e) or (6 - abs(int(e[4:]) - 7) if e.startswith("sum-") else None)
@@ -846,15 +919,18 @@ def export_states(root=ROOT):
     return out
 
 
+TEXTS = {"grid": grid_text, "triangle": corner_text}
+
+
 def export_texts(root=ROOT):
-    """--texts: every grid in lessons/ with the words its page must give, word for word, for primer's probe (abacus #32419)."""
+    """--texts: every grid and triangle in lessons/ with the words its page must give, word for word, for primer's probe (abacus #32419)."""
     out = []
     for d in sorted(os.listdir(os.path.join(root, "lessons"))):
         path = os.path.join(root, "lessons", d, "lesson.md")
         for wid, name, body in WIDGET.findall(open(path, encoding="utf-8").read()) if os.path.exists(path) else []:
-            if name == "grid":
+            if name in TEXTS:
                 params = {k.strip(): v.strip() for k, _, v in (l.partition(":") for l in body.splitlines()) if k.strip() != "shows"}
-                out.append({"lesson": d, "id": wid, "widget": name, "params": params, "text": grid_text(params)})
+                out.append({"lesson": d, "id": wid, "widget": name, "params": params, "text": TEXTS[name](params)})
     return out
 
 
@@ -865,7 +941,7 @@ RULES = {"binary-counter": counter_rule, "secant-tangent": secant_rule, "riemann
          "fraction-pies": pies_rule, "compounding": compounding_rule, "closing-in": closing_rule,
          "protractor": protractor_rule, "crossing": crossing_rule, "transversal": transversal_rule,
          "right-triangle": triangle_rule, "polar-point": polar_rule, "choice-tree": tree_rule, "dice-grid": dice_rule,
-         "split-angle": split_rule, "factor-tree": factor_rule, "grid": grid_rule}
+         "split-angle": split_rule, "factor-tree": factor_rule, "grid": grid_rule, "triangle": corner_rule}
 # The widgets whose readouts are the calculator's own text, keyed by check.py's widget_keyrun: only they take a
 # mark: line, and check.py holds each readout's XMARK on keyrun to the fence's mark (none when it has no line).
 KEYED = ("secant-tangent", "riemann", "unit-circle", "two-points", "compounding", "closing-in")
@@ -1323,6 +1399,26 @@ def selftest():
                                                                      ". -3 9, . -2 4, . -1 1, . 0 0, . 1 1, . 2 4, . 3 9\nlabels: dots")
     price = ("```widget W28 grid\nacross: kilometres\nxlo: 0\nxhi: 6\nxstep: 1\nup: coins\nylo: 0\nyhi: 30\nystep: 2\n"
              "lines: 4 6, 2 14\nnames: first second\nmeet: shown\ndrag: off\nshows: meet | (4, 22)\n```\n")
+    tri = ("```widget W23 triangle\na: 62\nb: 71\nmarks: numbers\nwith: nothing\nmove: on\nshows: a | 62°\nshows: b | 71°\n"
+           "shows: c | 47°\n```\n")
+    out_ = tri.replace("with: nothing\nmove: on", "with: outside\nmove: off").replace("shows: c | 47°", "shows: out | 133°")
+    named_ = "```widget W24 triangle\na: 62\nb: 71\nmarks: names\nwith: parallel\nmove: off\n```\n"
+    cut = named_.replace("a: 62\nb: 71", "a: 70\nb: 70").replace("parallel", "halved")
+    if "triangle" in widgets:
+        greens += [tri, out_, named_, cut, named_.replace("parallel", "outside")]
+        plants += [
+            ("a triangle's third angle from a full turn", tri.replace("c | 47°", "c | 227°"), "shows c '227°', but it shows '47°'"),
+            ("a triangle's exterior angle that is the inside one", out_.replace("133°", "47°"), "shows out '47°', but it shows '133°'"),
+            ("two angles that leave nothing for C", out_.replace("b: 71", "b: 118"), "leave 0 for C"),
+            ("a triangle's angle that is not whole", tri.replace("a: 62", "a: 62.5"), "a and b are whole numbers"),
+            ("a triangle that moves with names only", named_.replace("move: off", "move: on"), "move: on takes marks: numbers"),
+            ("a triangle that opens where its controls don't reach", tri.replace("a: 62", "a: 85").replace("b: 71", "b: 75"), "which its controls never reach"),
+            ("a names-only triangle that prints a number", named_.replace("move: off\n", "move: off\nshows: c | 47°\n"), "marks: names prints no number"),
+            ("equal angles where no stroke is drawn", named_.replace("b: 71", "b: 56"), "turn the triangle round"),
+            ("a halving line between unequal sides", cut.replace("b: 70", "b: 60"), "halves C between equal sides"),
+            ("an exterior angle that is not drawn", out_.replace("with: outside", "with: nothing"), "shows out without with: outside"),
+            ("a triangle with no marks line", tri.replace("marks: numbers\n", ""), "no marks: line"),
+        ]
     half = price.replace("ystep: 2", "ystep: 5").replace("4 6, 2 14", "2 1, 0 6").replace("(4, 22)", "(2.5, 6)")
     hide = price.replace("meet: shown", "meet: hidden").replace("shows: meet | (4, 22)\n", "")
     never = hide.replace("4 6, 2 14", "2 3, 2 5")
@@ -1393,14 +1489,23 @@ def selftest():
     if has_grid:            # the words of a grid: whole, and silent about what the reader is to find
         words = lambda f: grid_text({k.strip(): v.strip() for k, _, v in (l.partition(":") for l in WIDGET.search(f).group(3).splitlines())
                                      if k.strip() != "shows"})
+        tells = lambda t: corner_text({k.strip(): v.strip() for k, _, v in (l.partition(":") for l in t.splitlines()[1:-1])
+                                       if k.strip() != "shows"})
         told = [
             (words(town), "A grid. Across: x, from −6 to 6. Up: y, from −6 to 6. Point A is at (3, 2). Point B is at (−4, 1). "
                           "Point C is at (0, 4)."),
             (words(price), "A grid. Across: kilometres, from 0 to 6. Up: coins, from 0 to 30, a grid line every 2. A solid straight line, first, through "
                            "(0, 6) and (6, 30). A dashed straight line, second, through (0, 14) and (6, 26). The lines meet at (4, 22)."),
-            (words(half)[-28:], "The lines meet at (2.5, 6).")]
+            (words(half)[-28:], "The lines meet at (2.5, 6)."),
+            (tells(tri), "at A 62°, at B 71°, at C 47°. You can move C."),
+            (tells(cut), "at A marked a, at B marked b, at C marked c. The sides AC and BC carry the same stroke: they are equal. "
+                         "A line from C to the point M on AB cuts the angle at C into two equal halves."),
+            (tells(out_), "is marked exterior, 133°.")]
         hit = all(a.endswith(b) for a, b in told)
         print(f"{'ok  ' if hit else 'FAIL'} a grid's words" + ("" if hit else f": {[a for a, b in told if not a.endswith(b)]}"))
+        ok &= hit
+        hit = not re.search(r"\d", tells(named_) + tells(named_.replace("parallel", "outside")))
+        print(f"{'ok  ' if hit else 'FAIL'} a names-only triangle's words give no number")
         ok &= hit
         named, ends = words(town.replace("labels: pairs", "labels: names")), words(hide.replace("xhi: 6", "xhi: 4"))
         hit = "(" not in named and "Point B is marked. Grid lines from the origin: 4 to the left and 1 up." in named and "origin: 4 up." in named and "(4, 22)" not in ends and "(3, 18)" in ends and "meet" not in ends
@@ -1428,11 +1533,11 @@ def walk_selftest(widgets):
     P = {"protractor": {"angle": "50"}, "angle-arms": {"angle": "40"}, "crossing": {"b": "70"},
          "right-triangle": {"hyp": "5", "angle": "70", "unit": "m", "from": "a"},
          "polar-point": {"x": "3", "y": "4", "twin": "atan", "drag": "on"}, "dice-grid": {"event": "double-six"},
-         "grid": {"points": "P 3 2", "drag": "on"}}
+         "grid": {"points": "P 3 2", "drag": "on"}, "triangle": {"a": "62", "b": "71", "move": "on"}}
     ok = True
     sizes = {n: len(reach(c[n], P[n], NEVER.get(n))) for n in STATES}
     want = {"protractor": 360, "angle-arms": 358, "crossing": 179, "right-triangle": 122, "polar-point": 168, "dice-grid": 13,
-            "grid": 169}
+            "grid": 169, "triangle": 2136}
     hit = sizes == want
     print(f"{'ok  ' if hit else 'FAIL'} the reach: {sizes}" + ("" if hit else f", not {want}"))
     ok &= hit
@@ -1446,7 +1551,7 @@ def walk_selftest(widgets):
     ok &= ends
     clean = [p for n in STATES for p in walk(n, P[n], c[n])]
     hit = not clean
-    print(f"{'ok  ' if hit else 'FAIL'} every state of the seven walks clean" + ("" if hit else f": {clean[:3]}"))
+    print(f"{'ok  ' if hit else 'FAIL'} every state of the eight walks clean" + ("" if hit else f": {clean[:3]}"))
     ok &= hit
     at180 = protractor_state({"angle": "180", "flip": "off"})[0]
     hit = at180 == {"angle": "180°", "other": "0°", "kind": "straight"}
@@ -1502,6 +1607,13 @@ def walk_selftest(widgets):
          mut(grid_state, lambda st: int(st["x"]) < 0, lambda st: {"across": -int(st["x"])}, 1), None, "the point is drawn at"),
         ("a grid's point with a hyphen for its minus", "grid", None,
          mut(grid_state, lambda st: st["x"] == "-2", lambda st: {"point": f"(-2, {signed(int(st['y']))})"}), None, "is not exact"),
+        ("a triangle whose angles add to 181", "triangle", None,
+         mut(corner_state, lambda st: st["a"] == "50", lambda st: {"c": deg(131 - int(st["b"]))}), None, "the rest of 180"),
+        ("a triangle that closes to nothing at C", "triangle", None, None, lambda st: False, "the controls leave it at least 30"),
+        ("strokes on two sides that are not equal", "triangle", None,
+         mut(corner_state, lambda st: st["a"] == "50" and st["b"] == "51", lambda st: {"strokes": ["AC", "BC"]}, 1), None, "the strokes stand on"),
+        ("an equilateral triangle with two strokes", "triangle", None,
+         mut(corner_state, lambda st: st["a"] == st["b"] == "60", lambda st: {"strokes": ["AC", "BC"]}, 1), None, "the strokes stand on"),
         ("a sum of 8 counted one short", "dice-grid", None,
          mut(dice_state, lambda st: st["event"] == "sum-8", lambda st: {"count": "4 of 36"}), None,
          "sum-8 reads '4 of 36': it is 5 of 36"),
