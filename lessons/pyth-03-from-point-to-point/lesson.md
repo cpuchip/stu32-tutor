@@ -117,17 +117,17 @@ Across, it is 3 steps from −3 to 0 and 2 more from there, so 5. As a calculati
 
 The screen shows <disp v="B01">13.0000</disp>.
 
-If you subtract the other way round, you get −5 and −12. That does no harm, because $−5 × (−5)$ is 25 too. So it doesn't matter which point you start from. The way there is as long as the way back.
+If you subtract for the way down too, you get $−7 − 5 = −12$, with a minus sign because it goes down. That does no harm, because $−12 × (−12)$ is 144 too. And from B back to A you get −5 across and 12 up, with the same two squares. So it doesn't matter which point you start from. The way there is as long as the way back.
 
 ```item PY3T2
-prompt: How many steps is it straight from $(−5, 11)$ to $(10, −9)$?
-operands: 5, 11, 10, 9
+prompt: How many steps is it straight from $(−2, 8)$ to $(8, −16)$?
+operands: 2, 8, 8, 16
 twin: B01
 topics: point-distance distance-signs
 answer: type
 calculator: no
 slip: PY3T2A | across and up added | That is the way along the grid. The straight way is the hypotenuse.
-slip: PY3T2B | the minus sign lost | From −5 to 10 it is 15 steps: five to 0, and ten more.
+slip: PY3T2B | the minus sign lost | From −2 to 8 it is 10 steps: two to 0, and eight more.
 ```
 
 ## When it lies between two whole numbers
@@ -145,42 +145,42 @@ Two points on the grid are seldom a whole number of steps apart. From $(1, 2)$ t
 The screen shows <disp v="C01" e="alg">6.3246</disp><disp v="C01" e="rpn">≈6.3246</disp>. The exact distance is $\sqrt{40}$. You can check the size in your head. 40 lies between 36 and 49, so its root lies between 6 and 7.
 
 ```item PY3T3
-prompt: The straight way from $(0, 0)$ to $(4, 5)$ lies between two whole numbers of steps. What is the smaller one?
-operands: 0, 0, 4, 5
+prompt: The straight way from $(2, 3)$ to $(9, 12)$ lies between two whole numbers of steps. What is the smaller one?
+operands: 2, 3, 9, 12
 twin: C01
 topics: point-distance root-between
 answer: type
 calculator: no
 slip: PY3T3A | across and up added | That is the way along the grid. The straight way is the hypotenuse.
-slip: PY3T3B | the larger one | That is the larger one. $7 × 7$ is already 49.
+slip: PY3T3B | the larger one | That is the larger one. $12 × 12$ is already 144.
 ```
 
 ```why
 ask: Why is the straight way never longer than the way across and up?
-because: The way across and the way up are the two short sides. Pythagoras' picture showed that the hypotenuse is shorter than both together. Only when both points lie on one grid line are the two ways the same.
+because: The way across and the way up are the two short sides. In Pythagoras' picture they make the side of the large square, end to end, and the square on the hypotenuse lies inside it. So the hypotenuse is shorter than both together. Only when both points lie on one grid line are the two ways the same.
 ```
 
 ## Exercises
 
 Sketch the points first, then work it out and check.
 
-1. How far is it from $(1, 1)$ to $(11, 25)$?
+1. How far is it from $(1, 1)$ to $(16, 21)$?
 2. How far is it from $(−2, −3)$ to $(1, 1)$?
 3. You stand at $(0, 0)$. Which of the points $(7, 1)$ and $(5, 5)$ is closer to you?
 
 ## Answers
 
-1. 10 steps across and 24 up:
+1. 15 steps across and 20 up:
 
    ```keys E01 entry=alg
-   √x 10 × 10 + 24 × 24 ENTER
+   √x 15 × 15 + 20 × 20 ENTER
    ```
 
    ```keys E01 entry=rpn
-   10 ENTER 10 × 24 ENTER 24 × + √x
+   15 ENTER 15 × 20 ENTER 20 × + √x
    ```
 
-   The screen shows <disp v="E01">26.0000</disp>.
+   The screen shows <disp v="E01">25.0000</disp>.
 
 2. From −2 to 1 it is 3 steps, and from −3 to 1 it is 4:
 
@@ -209,21 +209,21 @@ Sketch the points first, then work it out and check.
 ## Mixed review
 
 ```item PY3M1
-prompt: The hypotenuse of a right triangle is 29 centimetres long, and one short side is 20. How many centimetres long is the other?
+prompt: The hypotenuse of a right triangle is 50 centimetres long, and one short side is 14. How many centimetres long is the other?
 topics: short-side
 answer: type
 calculator: no
-slip: PY3M1A | the sides subtracted | The rule is about the squares of the sides, $841 − 400$, and then asks for the root.
+slip: PY3M1A | the sides subtracted | The rule is about the squares of the sides, $2500 − 196$, and then asks for the root.
 slip: PY3M1B | the root forgotten | That is the area of the square on the missing side. Which number times itself is that?
 ```
 
 ```item PY3M2
-prompt: The top angle of an isosceles triangle is 84°. How many degrees is each base angle?
+prompt: The top angle of an isosceles triangle is 82°. How many degrees is each base angle?
 topics: isosceles-angles
 answer: type
 calculator: no
 slip: PY3M2A | not halved | That is both base angles together. Each is half of it.
-slip: PY3M2B | only the 84 halved | Take 84 from 180 first, and then halve what is left.
+slip: PY3M2B | only the 82 halved | Take 82 from 180 first, and then halve what is left.
 ```
 
 ```item PY3M3
@@ -236,11 +236,11 @@ slip: PY3M3A | the single $x$ left out | $x + 2x + 7x$ is $10x$.
 ```
 
 ```item PY3M4
-prompt: Solve $4x − 5 = 2x + 17$.
+prompt: Solve $4x − 5 = 2x + 9$.
 topics: letter-and-numbers
 answer: type
 calculator: no
-slip: PY3M4A | the 5 taken away again | Add 5 to both sides. Then $2x = 22$.
+slip: PY3M4A | the 5 taken away again | Add 5 to both sides. Then $2x = 14$.
 ```
 
 ## Checkpoint
@@ -305,10 +305,10 @@ slip: CPG3F2 | across and down added | That is the way along the grid. The strai
 ```
 
 ```item CPG3G
-prompt: The short sides of a right triangle are 4 and 6 centimetres. The length of the hypotenuse lies between two whole numbers. What is the smaller one?
+prompt: The short sides of a right triangle are 8 and 9 centimetres. The length of the hypotenuse lies between two whole numbers. What is the smaller one?
 topics: root-length root-between
 answer: type
 calculator: no
-slip: CPG3G1 | the larger one | That is the larger one. $8 × 8$ is already 64.
-slip: CPG3G2 | the sides added | The rule adds the squares of the sides, $16 + 36$.
+slip: CPG3G1 | the larger one | That is the larger one. $13 × 13$ is already 169.
+slip: CPG3G2 | the sides added | The rule adds the squares of the sides, $64 + 81$.
 ```

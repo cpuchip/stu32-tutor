@@ -64,7 +64,7 @@ def along(p, q):
 
 # pyth-03: the prose's points, both ways round; and the two that are equally far.
 assert way((2, 1), (6, 4)) == 5 and way((-3, 5), (2, -7)) == way((2, -7), (-3, 5)) == 13 and way((0, 0), (7, 1)) == way((0, 0), (5, 5)) and 36 < 40 < 49
-assert way((-2, -3), (1, 1)) == 5 and way((1, 1), (11, 25)) == 26
+assert way((-2, -3), (1, 1)) == 5 and way((1, 1), (16, 21)) == 25 and -7 - 5 == -12 and 5 - -7 == 12 and -3 - 2 == -5
 
 EXAMPLES = {
     "pyth-01": {
@@ -76,7 +76,7 @@ EXAMPLES = {
         "C01": ("12 and 12, squared, together", F(144 + 144)), "E01": ("exercise 1: 15 and 9", root(225 - 81)), "E02": ("exercise 2: 11 and 60", F(121 + 3600)), "E03": ("exercise 3: 60 and 80", root(3600 + 6400))},
     "pyth-03": {
         "A01": ("from (2, 1) to (6, 4)", way((2, 1), (6, 4))), "B01": ("from (-3, 5) to (2, -7)", way((-3, 5), (2, -7))), "C01": ("from (1, 2) to (7, 4), by isqrt", way((1, 2), (7, 4))),
-        "E01": ("exercise 1: 10 and 24", way((1, 1), (11, 25))), "E02": ("exercise 2: 3 and 4", way((-2, -3), (1, 1))), "E03": ("exercise 3: the square to (7, 1)", F(49 + 1))},
+        "E01": ("exercise 1: 15 and 20", way((1, 1), (16, 21))), "E02": ("exercise 2: 3 and 4", way((-2, -3), (1, 1))), "E03": ("exercise 3: the square to (7, 1)", F(49 + 1))},
 }
 
 
@@ -115,18 +115,18 @@ ITEMS = {
         *item("PY3F1", "from before: 20 and 12", root(400 - 144), "SQRT 20 * 20 - 12 * 12", "20 ENTER 20 * 12 ENTER 12 * - SQRT", ("A", "20 - 12", 20 - 12), ("B", "no root", 400 - 144)),
         *item("PY3F2", "from before: -3 to 5", 5 + 3, "5 + 3", "5 ENTER 3 +", ("A", "5 - 3", 5 - 3)),
         *item("PY3T1", "twin of A01: (2, 3) to (14, 19)", way((2, 3), (14, 19)), "SQRT 12 * 12 + 16 * 16", "12 ENTER 12 * 16 ENTER 16 * + SQRT", ("A", "12 + 16", along((2, 3), (14, 19))), ("B", "no root", 144 + 256)),
-        *item("PY3T2", "twin of B01: (-5, 11) to (10, -9)", way((-5, 11), (10, -9)), "SQRT 15 * 15 + 20 * 20", "15 ENTER 15 * 20 ENTER 20 * + SQRT", ("A", "15 + 20", along((-5, 11), (10, -9))), ("B", "5 across and 2 down, as shown", read_off(25 + 4))),
-        *item("PY3T3", "twin of C01: below the root of 41", isqrt(16 + 25), "", "", ("A", "4 + 5", 4 + 5), ("B", "the larger one", isqrt(41) + 1)),
-        *item("PY3M1", "mixed review: 29 and 20", root(841 - 400), "SQRT 29 * 29 - 20 * 20", "29 ENTER 29 * 20 ENTER 20 * - SQRT", ("A", "29 - 20", 29 - 20), ("B", "no root", 841 - 400)),
-        *item("PY3M2", "mixed review: base angles under 84", F(180 - 84, 2), "() 180 - 84 > / 2", "180 ENTER 84 - 2 /", ("A", "not halved", 180 - 84), ("B", "180 - 84/2", 180 - F(84, 2))),
+        *item("PY3T2", "twin of B01: (-2, 8) to (8, -16)", way((-2, 8), (8, -16)), "SQRT 10 * 10 + 24 * 24", "10 ENTER 10 * 24 ENTER 24 * + SQRT", ("A", "10 + 24", along((-2, 8), (8, -16))), ("B", "the minus signs lost: 6 and 8", way((2, 8), (8, 16)))),
+        *item("PY3T3", "twin of C01: below the root of 130", isqrt(49 + 81), "", "", ("A", "7 + 9", 7 + 9), ("B", "the larger one", isqrt(130) + 1)),
+        *item("PY3M1", "mixed review: 50 and 14", root(2500 - 196), "SQRT 50 * 50 - 14 * 14", "50 ENTER 50 * 14 ENTER 14 * - SQRT", ("A", "50 - 14", 50 - 14), ("B", "no root", 2500 - 196)),
+        *item("PY3M2", "mixed review: base angles under 82", F(180 - 82, 2), "() 180 - 82 > / 2", "180 ENTER 82 - 2 /", ("A", "not halved", 180 - 82), ("B", "180 - 82/2", 180 - F(82, 2))),
         *item("PY3M3", "mixed review: x, 2x and 7x", F(180, 1 + 2 + 7), "180 / 10", "180 ENTER 10 /", ("A", "9x = 180", F(180, 9))),
-        *item("PY3M4", "mixed review: 4x - 5 = 2x + 17", F(17 + 5, 4 - 2), "() 17 + 5 > / 2", "17 ENTER 5 + 2 /", ("A", "2x = 12", F(17 - 5, 2))),
+        *item("PY3M4", "mixed review: 4x - 5 = 2x + 9", F(9 + 5, 4 - 2), "() 9 + 5 > / 2", "9 ENTER 5 + 2 /", ("A", "2x = 4", F(9 - 5, 2))),
         *item("CPG3A", "checkpoint: 8 and 15", root(64 + 225), "SQRT 8 * 8 + 15 * 15", "8 ENTER 8 * 15 ENTER 15 * + SQRT", ("1", "8 + 15", 8 + 15), ("2", "no root", 64 + 225)),
         *item("CPG3B", "checkpoint: 25 and 7", root(625 - 49), "SQRT 25 * 25 - 7 * 7", "25 ENTER 25 * 7 ENTER 7 * - SQRT", ("1", "25 - 7", 25 - 7), ("2", "no root", 625 - 49), ("3", "the root of 625 + 49, as shown", read_off(625 + 49))),
         *item("CPG3C", "checkpoint: squares of 20 and 16", 20 + 16, "20 + 16", "20 ENTER 16 +", ("1", "its root", root(36))),
         *item("CPG3D", "checkpoint: how many of the three", sum(fits(*t) for t in ((6, 7, 9), (29, 20, 21), (10, 10, 14))), "", "", ("1", "two", 2), ("2", "none", 0)),
         *item("CPG3E", "checkpoint: (1, 2) to (9, 8)", way((1, 2), (9, 8)), "SQRT 8 * 8 + 6 * 6", "8 ENTER 8 * 6 ENTER 6 * + SQRT", ("1", "8 + 6", along((1, 2), (9, 8))), ("2", "no root", 64 + 36)),
         *item("CPG3F", "checkpoint: (-4, 3) to (5, -9)", way((-4, 3), (5, -9)), "SQRT 9 * 9 + 12 * 12", "9 ENTER 9 * 12 ENTER 12 * + SQRT", ("1", "1 across and 6 down, as shown", read_off(1 + 36)), ("2", "9 + 12", along((-4, 3), (5, -9)))),
-        *item("CPG3G", "checkpoint: below the root of 52", isqrt(16 + 36), "", "", ("1", "the larger one", isqrt(52) + 1), ("2", "4 + 6", 4 + 6))],
+        *item("CPG3G", "checkpoint: below the root of 145", isqrt(64 + 81), "", "", ("1", "the larger one", isqrt(145) + 1), ("2", "8 + 9", 8 + 9))],
 }
 run("geometry unit 3", EXAMPLES, ITEMS)
