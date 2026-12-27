@@ -144,13 +144,13 @@ The screen shows <disp v="B03">4.0000</disp>.
 
 ```item SL3T4
 was: SL3T2
-prompt: Solve $\frac{x}{4} − 9 = \frac{x}{10}$.
+prompt: Solve $\frac{x}{4} − 12 = \frac{x}{10}$.
 twin: B03
-operands: 4, 9, 10
+operands: 4, 12, 10
 topics: fractions-both-sides
 answer: type
 calculator: no
-slip: SL3T4A | the 9 not multiplied | 20 multiplies every part, the 9 as well: $5x − 180 = 2x$.
+slip: SL3T4A | the 12 not multiplied | 20 multiplies every part, the 12 as well: $5x − 240 = 2x$.
 ```
 
 ## Decimals
@@ -257,12 +257,12 @@ By hand first, then check.
 
 ```item SL3M5
 was: SL3M1
-prompt: Solve $\frac{x}{2} + \frac{x}{8} = 15$.
-operands: 2, 8, 15
+prompt: Solve $\frac{x}{2} + \frac{x}{8} = 20$.
+operands: 2, 8, 20
 topics: clear-fractions
 answer: type
 calculator: no
-slip: SL3M5A | the 15 not multiplied | 8 multiplies both sides: $4x + x = 120$.
+slip: SL3M5A | the 20 not multiplied | 8 multiplies both sides: $4x + x = 160$.
 ```
 
 ```item SL3M2
