@@ -275,13 +275,13 @@ slip: CPG3C1 | the side, not the area | That is the length of the hypotenuse. Th
 ```
 
 ```item CPG3D
-prompt: Three triangles have the sides 6, 7, 9 and 20, 21, 29 and 10, 10, 14. How many of them have a right angle?
-operands: 6, 7, 9, 20, 21, 29, 10, 10, 14
+prompt: Three triangles have the sides 6, 7, 9 and 29, 20, 21 and 10, 10, 14. How many of them have a right angle?
+operands: 6, 7, 9, 29, 20, 21, 10, 10, 14
 topics: right-angle-test
 answer: type
 calculator: no
 slip: CPG3D1 | one that only looks right | Work out all three. $10^{2} + 10^{2}$ is 200, and $14^{2}$ is 196.
-slip: CPG3D2 | none found | Work out all three, each time with the longest side alone. Try the squares of 20 and 21.
+slip: CPG3D2 | none found | Work out all three, each time with the longest side alone, wherever it stands. Try the squares of 20 and 21.
 ```
 
 ```item CPG3E

@@ -102,7 +102,7 @@ because: Its square is the two other squares together. So it is larger than each
 
 ## A corner from a rope
 
-**Make it.** Long ago, people are said to have marked out right angles with a knotted rope. Tie the ends of a string together so that it makes a loop, and mark 12 equal steps on it. Pull it tight into a triangle with sides of 3, 4 and 5 steps. Or draw one with the compass:
+**Make it.** Long ago, people are said to have marked out right angles with a knotted rope. Mark 12 equal steps on a string, one after another, and tie the last mark to the beginning, so that it makes a loop. Pull it tight into a triangle with sides of 3, 4 and 5 steps. Or draw one with the compass:
 
 ```widget W02 swing
 from: arc
@@ -152,14 +152,14 @@ The screen shows <disp v="B01">1,681.0000</disp>. And the longest one alone:
 The screen shows <disp v="B02">1,681.0000</disp> again. The squares fit, so the angle opposite the 41 is a right angle. It is the largest angle of the triangle, since the other two make 90° together.
 
 ```item PY2T2
-prompt: Three triangles have the sides 8, 15, 17 and 7, 8, 11 and 12, 16, 20. How many of them have a right angle?
-operands: 8, 15, 17, 7, 8, 11, 12, 16, 20
+prompt: Three triangles have the sides 8, 15, 17 and 11, 7, 8 and 20, 12, 16. How many of them have a right angle?
+operands: 8, 15, 17, 11, 7, 8, 20, 12, 16
 twin: B02
 topics: right-angle-test
 answer: type
 calculator: no
 slip: PY2T2A | one that looks right | Work out all three. $7^{2} + 8^{2}$ is 113, and $11^{2}$ is 121.
-slip: PY2T2B | one missed | Work out all three, each time with the longest side alone.
+slip: PY2T2B | one missed | Work out all three, each time with the longest side alone. It doesn't have to be the last one named.
 ```
 
 ## What the eye can't see
@@ -183,8 +183,8 @@ You can even tell which way it is out. Think of the two short sides as a hinge. 
 Make a quick sketch, work it out, and then check.
 
 1. The hypotenuse of a right triangle is 15 centimetres long, and one short side is 9. How long is the other?
-2. A triangle has sides of 11, 60 and 61 centimetres. Does it have a right angle?
-3. A picture frame should be a rectangle, 6 decimetres high and 8 wide. From corner to opposite corner you measure 10.1 decimetres. Are its corners right angles?
+2. A triangle has sides of 61, 11 and 60 centimetres. Does it have a right angle?
+3. A picture frame should be a rectangle, 60 centimetres high and 80 wide. From corner to opposite corner you measure 101 centimetres. Are its corners right angles?
 
 ## Answers
 
@@ -215,14 +215,14 @@ Make a quick sketch, work it out, and then check.
 3. With a right angle, the line across would be
 
    ```keys E03 entry=alg
-   √x 6 × 6 + 8 × 8 ENTER
+   √x 60 × 60 + 80 × 80 ENTER
    ```
 
    ```keys E03 entry=rpn
-   6 ENTER 6 × 8 ENTER 8 × + √x
+   60 ENTER 60 × 80 ENTER 80 × + √x
    ```
 
-   The screen shows <disp v="E03">10.0000</disp>. You measured 10.1, so that corner isn't a right angle. It is a little wider.
+   The screen shows <disp v="E03">100.0000</disp>. You measured 101, so that corner isn't a right angle. It is a little wider.
 
 ## Mixed review
 
