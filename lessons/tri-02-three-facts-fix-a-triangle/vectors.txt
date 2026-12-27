@@ -43,26 +43,34 @@ GT2T3W@alg | its working | MODE33 FIX4 180 - 40 - 85 ENTER | N=55 %LINE=180-40-8
 GT2T3W@rpn | its working | MODE33 FIX4 180 ENTER 40 - 85 - | X=55
 GT2T3A@alg | slip: added | MODE33 FIX4 125 ENTER | N=125 %LINE=125
 GT2T3A@rpn | slip: added | MODE33 FIX4 125 ENTER | X=125
-GT2M1@alg | mixed review: sides 6, 8 and 15, typed | MODE33 FIX4 0 ENTER | N=0 %LINE=0
-GT2M1@rpn | mixed review: sides 6, 8 and 15, typed | MODE33 FIX4 0 ENTER | X=0
-GT2M1A@alg | slip: one | MODE33 FIX4 1 ENTER | N=1 %LINE=1
-GT2M1A@rpn | slip: one | MODE33 FIX4 1 ENTER | X=1
+GT2M1@alg | mixed review: sides 6, 8 and 13, typed | MODE33 FIX4 1 ENTER | N=1 %LINE=1
+GT2M1@rpn | mixed review: sides 6, 8 and 13, typed | MODE33 FIX4 1 ENTER | X=1
+GT2M1A@alg | slip: none | MODE33 FIX4 0 ENTER | N=0 %LINE=0
+GT2M1A@rpn | slip: none | MODE33 FIX4 0 ENTER | X=0
+GT2M1B@alg | slip: both crossings | MODE33 FIX4 2 ENTER | N=2 %LINE=2
+GT2M1B@rpn | slip: both crossings | MODE33 FIX4 2 ENTER | X=2
 GT2M2@alg | mixed review: outside, far angles 52 and 69, typed | MODE33 FIX4 121 ENTER | N=121 %LINE=121
 GT2M2@rpn | mixed review: outside, far angles 52 and 69, typed | MODE33 FIX4 121 ENTER | X=121
 GT2M2W@alg | its working | MODE33 FIX4 52 + 69 ENTER | N=121 %LINE=52+69
 GT2M2W@rpn | its working | MODE33 FIX4 52 ENTER 69 + | X=121
 GT2M2A@alg | slip: the angle inside | MODE33 FIX4 59 ENTER | N=59 %LINE=59
 GT2M2A@rpn | slip: the angle inside | MODE33 FIX4 59 ENTER | X=59
+GT2M2B@alg | slip: 69 + 59 | MODE33 FIX4 128 ENTER | N=128 %LINE=128
+GT2M2B@rpn | slip: 69 + 59 | MODE33 FIX4 128 ENTER | X=128
+GT2M2C@alg | slip: 52 + 59 | MODE33 FIX4 111 ENTER | N=111 %LINE=111
+GT2M2C@rpn | slip: 52 + 59 | MODE33 FIX4 111 ENTER | X=111
 GT2M3@alg | mixed review: the most for 10 and 7, typed | MODE33 FIX4 17 ENTER | N=17 %LINE=17
 GT2M3@rpn | mixed review: the most for 10 and 7, typed | MODE33 FIX4 17 ENTER | X=17
 GT2M3W@alg | its working | MODE33 FIX4 10 + 7 ENTER | N=17 %LINE=10+7
 GT2M3W@rpn | its working | MODE33 FIX4 10 ENTER 7 + | X=17
 GT2M3A@alg | slip: 10 - 7 | MODE33 FIX4 3 ENTER | N=3 %LINE=3
 GT2M3A@rpn | slip: 10 - 7 | MODE33 FIX4 3 ENTER | X=3
-GT2M4@alg | mixed review: 30 degrees, 10 and 6, typed | MODE33 FIX4 2 ENTER | N=2 %LINE=2
-GT2M4@rpn | mixed review: 30 degrees, 10 and 6, typed | MODE33 FIX4 2 ENTER | X=2
-GT2M4A@alg | slip: one | MODE33 FIX4 1 ENTER | N=1 %LINE=1
-GT2M4A@rpn | slip: one | MODE33 FIX4 1 ENTER | X=1
+GT2M4@alg | mixed review: 30 degrees, 10 and 4, typed | MODE33 FIX4 0 ENTER | N=0 %LINE=0
+GT2M4@rpn | mixed review: 30 degrees, 10 and 4, typed | MODE33 FIX4 0 ENTER | X=0
+GT2M4A@alg | slip: two | MODE33 FIX4 2 ENTER | N=2 %LINE=2
+GT2M4A@rpn | slip: two | MODE33 FIX4 2 ENTER | X=2
+GT2M4B@alg | slip: one | MODE33 FIX4 1 ENTER | N=1 %LINE=1
+GT2M4B@rpn | slip: one | MODE33 FIX4 1 ENTER | X=1
 GT2M5@alg | mixed review: 4x + 3 = 2x + 15, typed | MODE33 FIX4 6 ENTER | N=6 %LINE=6
 GT2M5@rpn | mixed review: 4x + 3 = 2x + 15, typed | MODE33 FIX4 6 ENTER | X=6
 GT2M5W@alg | its working | MODE33 FIX4 () 15 - 3 > / 2 ENTER | N=6 %LINE=(15-3)÷2

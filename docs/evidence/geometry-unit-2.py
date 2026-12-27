@@ -50,7 +50,7 @@ def swings(angle_sin, base, side):
 
 
 # tri-02: the figures and the prose.
-assert triangles(8, 6, 7) == 1 and triangles(9, 3, 4) == 0 and triangles(9, 4, 5) == 0 and swings(F(1, 2), 8, 5) == 2
+assert triangles(8, 6, 7) == 1 and triangles(9, 3, 4) == 0 and triangles(9, 4, 5) == 0 and swings(F(1, 2), 8, 5) == 2 and swings(F(1, 2), 8, 3) == 0
 at = sorted(8 * math.cos(math.radians(30)) + s * 3 for s in (-1, 1))        # C's two places on the ray, 3 each side of B's foot
 assert all(abs(math.dist((x * math.cos(math.radians(30)), x * math.sin(math.radians(30))), (8, 0)) - 5) < 1e-9 and x > 0 for x in at)
 
@@ -115,10 +115,10 @@ ITEMS = {
         *item("GT2T1", "twin of A01: sides 2, 5 and 8", triangles(2, 5, 8), "", "", ("A", "one", 1)),
         *item("GT2T2", "twin of B01: the least third side of 11 and 6", 11 - 6, "11 - 6", "11 ENTER 6 -", ("A", "11 + 6", 11 + 6)),
         *item("GT2T3", "twin of C01: from 40 and 85", third(40, 85), "180 - 40 - 85", "180 ENTER 40 - 85 -", ("A", "added", 40 + 85)),
-        *item("GT2M1", "mixed review: sides 6, 8 and 15", triangles(6, 8, 15), "", "", ("A", "one", 1)),
-        *item("GT2M2", "mixed review: outside, far angles 52 and 69", outside(52, 69), "52 + 69", "52 ENTER 69 +", ("A", "the angle inside", third(52, 69))),
+        *item("GT2M1", "mixed review: sides 6, 8 and 13", triangles(6, 8, 13), "", "", ("A", "none", 0), ("B", "both crossings", 2)),
+        *item("GT2M2", "mixed review: outside, far angles 52 and 69", outside(52, 69), "52 + 69", "52 ENTER 69 +", ("A", "the angle inside", third(52, 69)), ("B", "69 + 59", 69 + 59), ("C", "52 + 59", 52 + 59)),
         *item("GT2M3", "mixed review: the most for 10 and 7", 10 + 7, "10 + 7", "10 ENTER 7 +", ("A", "10 - 7", 10 - 7)),
-        *item("GT2M4", "mixed review: 30 degrees, 10 and 6", swings(F(1, 2), 10, 6), "", "", ("A", "one", 1)),
+        *item("GT2M4", "mixed review: 30 degrees, 10 and 4", swings(F(1, 2), 10, 4), "", "", ("A", "two", 2), ("B", "one", 1)),
         *item("GT2M5", "mixed review: 4x + 3 = 2x + 15", F(15 - 3, 4 - 2), "() 15 - 3 > / 2", "15 ENTER 3 - 2 /", ("A", "6x = 12", F(15 - 3, 4 + 2)))],
     "tri-03": [
         *item("GT3F1", "from before: from 28 and 83", third(28, 83), "180 - 28 - 83", "180 ENTER 28 - 83 -", ("A", "added", 28 + 83)),
@@ -133,7 +133,7 @@ ITEMS = {
         *item("GT3M3", "mixed review: outside 134, far angle 71", 134 - 71, "134 - 71", "134 ENTER 71 -", ("A", "added", 134 + 71), ("B", "beside the 134", 180 - 134)),
         *item("GT3M4", "mixed review: 15% of 60", F(15, 100) * 60, "0.15 * 60", "0.15 ENTER 60 *", ("A", "0.015 x 60", F(15, 1000) * 60)),
         *item("CPG2A", "checkpoint: from 35 and 84", third(35, 84), "180 - 35 - 84", "180 ENTER 35 - 84 -", ("1", "from 360", 360 - 35 - 84), ("2", "added", 35 + 84)),
-        *item("CPG2B", "checkpoint: outside, far angles 48 and 65", outside(48, 65), "48 + 65", "48 ENTER 65 +", ("1", "the angle inside", third(48, 65))),
+        *item("CPG2B", "checkpoint: outside, far angles 48 and 65", outside(48, 65), "48 + 65", "48 ENTER 65 +", ("1", "the angle inside", third(48, 65)), ("2", "65 + 67", 65 + 67), ("3", "48 + 67", 48 + 67)),
         *item("CPG2C", "checkpoint: x, x + 10 and x + 20", share((1, 1, 1), 30), "() 180 - 30 > / 3", "180 ENTER 30 - 3 /", ("1", "3x = 180", share((1, 1, 1)))),
         *item("CPG2D", "checkpoint: the least third side of 14 and 6", 14 - 6, "14 - 6", "14 ENTER 6 -", ("1", "14 + 6", 14 + 6)),
         *item("CPG2E", "checkpoint: under 36", base(36), "() 180 - 36 > / 2", "180 ENTER 36 - 2 /", ("1", "not halved", 180 - 36), ("2", "180 - 36/2", 180 - F(36, 2))),

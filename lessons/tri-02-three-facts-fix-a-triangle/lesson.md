@@ -56,8 +56,8 @@ First, what does "exactly your triangle" mean? If you can lay one triangle on th
 **Draw it.** Your friend is told: the sides are 8, 6 and 7 centimetres.
 
 1. Draw the side AB, 8 centimetres long.
-2. Open the compass to 6 centimetres, put its point on A, and draw a big arc. Every point on it is 6 centimetres from A.
-3. Open it to 7 centimetres, put its point on B, and draw another. Every point on that one is 7 centimetres from B.
+2. Open the compass to 6 centimetres, put its point on A, and draw a big arc that crosses AB. Let it run far up and far down. Every point on it is 6 centimetres from A.
+3. Open it to 7 centimetres, put its point on B, and draw another in the same way. Every point on that one is 7 centimetres from B.
 4. The third corner must lie on both arcs. So it is where they cross.
 
 ```widget W01 swing
@@ -129,11 +129,11 @@ slip: GT2T2A | the other end | The third side is shorter than $11 + 6$. Longer t
 
 **Draw it.** Now your friend is told: two sides are 6 and 8 centimetres, and the angle between them is 40°. Draw an angle of 40°. Mark 6 centimetres along one arm and 8 along the other. Then join the two marks.
 
-There is only one line to draw, so again there is only one triangle it can be.
+There is only one line to draw, so again there is only one triangle it can be. If your friend swaps the two arms, it is the same triangle turned over.
 
 ## Two angles and a side
 
-This is the map. The side is 8 centimetres long, with 62° at one end and 71° at the other. Draw the side, and at each end draw a ray at its angle. The two rays meet in one point, and that is the lighthouse. So there is only one place where it can go. (Below the line there is another, and that is the map turned over. The sea is on one side only.)
+This is the map. The side is 8 centimetres long, with 62° at one end and 71° at the other. Draw the side, and at each end draw a ray at its angle, both above the side and leaning towards each other. The two rays meet in one point, and that is the lighthouse. So there is only one place where it can go. (Below the line there is another, and that is the map turned over. The sea is on one side only.)
 
 Two angles and a side are always enough, whichever side it is, because the third angle comes from the other two. Say AB is 10 centimetres, ∠A is 50° and ∠C is 60°. To draw it you need ∠B:
 
@@ -178,11 +178,11 @@ shows: meets | 2
 
 The arc crosses the ray twice, and both crossings are on the same side of AB. One gives a long triangle, the other a short one. No folding lays one on the other. Your friend may draw the wrong one, and have followed every word you said.
 
-With a BC longer than AB, the arc would cross the ray only once. So these three facts are sometimes enough, but you can't count on them.
+Other lengths of BC do other things. With 3 centimetres the arc wouldn't reach the ray at all, and there would be no triangle. With 9, longer than AB, it would cross the ray only once. So with these three facts you have to draw and see.
 
 ## Exercises
 
-Draw first, then check.
+Sketch it or use the compass, and then check.
 
 1. Can a triangle have sides of 5, 6 and 12 centimetres?
 2. Two sides of a triangle are 13 and 4 centimetres. Between which two lengths does the third side lie?
@@ -242,20 +242,23 @@ Draw first, then check.
 ## Mixed review
 
 ```item GT2M1
-prompt: How many triangles have sides of 6, 8 and 15 centimetres?
-topics: sides-must-reach
+prompt: How many triangles have sides of 6, 8 and 13 centimetres? (One that is only turned over counts as the same.)
+topics: sides-must-reach three-sides
 answer: type
 calculator: no
 working: none
-slip: GT2M1A | drawn without a check | Add the two shorter sides, $6 + 8$. Do they reach along the side of 15?
+slip: GT2M1A | taken not to reach | Add the two shorter sides, $6 + 8$. Do they reach along the side of 13?
+slip: GT2M1B | the one below counted too | The arcs cross twice, but the two triangles are mirror images. Fold along the side, and one lands on the other.
 ```
 
 ```item GT2M2
-prompt: One side of a triangle is carried on past a corner. The two angles far from that corner are 52° and 69°. What is the exterior angle, in degrees?
+prompt: A triangle has 52° at A, 69° at B and 59° at C. The side AC is carried on past C. What is the exterior angle there, in degrees?
 topics: exterior-angle
 answer: type
 calculator: no
-slip: GT2M2A | the angle inside | That is the triangle's own angle at that corner. The exterior angle lies beside it.
+slip: GT2M2A | the angle inside | That is the triangle's own angle at C. The exterior angle lies beside it.
+slip: GT2M2B | the angle beside it added in | The 59° lies beside the exterior angle, not far from it. Which two angles are far from it?
+slip: GT2M2C | the angle beside it added in | The 59° lies beside the exterior angle, not far from it. Which two angles are far from it?
 ```
 
 ```item GT2M3
@@ -267,12 +270,13 @@ slip: GT2M3A | the other end | The third side is longer than $10 − 7$. The que
 ```
 
 ```item GT2M4
-prompt: The angle at A is 30°, AB is 10 centimetres and BC is 6. How many different triangles fit? (One that is only turned over counts as the same.)
+prompt: Draw this one. The angle at A is 30°, AB is 10 centimetres and BC is 4. How many different triangles fit?
 topics: not-enough
 answer: type
 calculator: no
 working: none
-slip: GT2M4A | only one crossing seen | The angle isn't between the two sides. Draw the arc round B and follow it all the way: it crosses the ray from A more than once.
+slip: GT2M4A | the lesson's two | In the lesson BC was longer and AB was shorter. Draw the arc of 4 centimetres round B. Does it reach the ray from A?
+slip: GT2M4B | taken to be enough | The angle isn't between the two sides, so draw it. Does the arc of 4 centimetres round B reach the ray from A?
 ```
 
 ```item GT2M5

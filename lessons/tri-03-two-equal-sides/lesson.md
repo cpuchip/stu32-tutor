@@ -363,11 +363,13 @@ slip: CPG2A2 | added the two, and stopped | That is the two angles together. Tak
 ```
 
 ```item CPG2B
-prompt: One side of a triangle is carried on past a corner. The two angles far from that corner are 48° and 65°. What is the exterior angle, in degrees?
+prompt: A triangle has 48° at A, 65° at B and 67° at C. The side AC is carried on past C. What is the exterior angle there, in degrees?
 topics: exterior-angle
 answer: type
 calculator: no
-slip: CPG2B1 | the angle inside | That is the triangle's own angle at that corner. The exterior angle lies beside it.
+slip: CPG2B1 | the angle inside | That is the triangle's own angle at C. The exterior angle lies beside it.
+slip: CPG2B2 | the angle beside it added in | The 67° lies beside the exterior angle, not far from it. Which two angles are far from it?
+slip: CPG2B3 | the angle beside it added in | The 67° lies beside the exterior angle, not far from it. Which two angles are far from it?
 ```
 
 ```item CPG2C
@@ -405,7 +407,7 @@ slip: CPG2F1 | one base angle taken away | The angle opposite the other equal si
 ```
 
 ```item CPG2G
-prompt: The angle at A is 30°, AB is 12 centimetres and BC is 7. How many different triangles fit? (One that is only turned over counts as the same.)
+prompt: Draw this one. The angle at A is 30°, AB is 12 centimetres and BC is 7. How many different triangles fit? (One that is only turned over counts as the same.)
 topics: not-enough
 answer: type
 calculator: no
