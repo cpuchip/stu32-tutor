@@ -1516,6 +1516,11 @@ CONTROLS_FOR["sim-04-three-triangles-in-one"] = [
     ("the wrong part of the hypotenuse", "lesson.md", "25 ENTER 9 × √x", "25 ENTER 16 × √x", {}, "B01: printed keys and vector disagree in STU rpn mode"),
     ("the whole line for the other part", "lesson.md", "√x 1 × 7 ENTER", "√x 1 × 8 ENTER", {}, "C01: printed keys and vector disagree in STU alg mode"),
 ]
+CONTROLS_FOR["vol-01-layer-on-layer"] = [
+    ("the depth added to the floor", "lesson.md", "2.4 × 1.5 × 1.2 ENTER", "2.4 × 1.5 + 1.2 ENTER", {}, "A01: printed keys and vector disagree in STU alg mode"),
+    ("the triangle's half forgotten", "lesson.md", "2.4 × 1.7 ÷ 2 × 3.5 ENTER", "2.4 × 1.7 × 3.5 ENTER", {}, "C01: printed keys and vector disagree in STU alg mode"),
+    ("100 litres to a cubic metre", "lesson.md", "500 ENTER 1000 ÷ 0.8 ÷", "500 ENTER 100 ÷ 0.8 ÷", {}, "D01: printed keys and vector disagree in STU rpn mode"),
+]
 CONTROLS_FOR["angle-02-angle-pairs"] = [
     # A twin may not be another problem run backwards (abacus #7350): S1T1's first draft, 52 giving 128, against
     # exercise 1's 128 giving 52.

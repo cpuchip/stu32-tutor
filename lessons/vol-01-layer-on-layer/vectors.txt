@@ -1,0 +1,87 @@
+# vol-01 Layer on layer (geometry unit 7): ID@alg is the expression line (the result is ANS, N=; %LINE= the line as the
+# core writes it), ID@rpn the stack. Written by docs/evidence/geometry-unit-7.py, which works each value out by hand.
+A01@alg | the cistern: 24 by 15 by 12 cubes of a tenth | MODE33 FIX4 2.4 * 1.5 * 1.2 ENTER | N=4.32 %LINE=2.4×1.5×1.2
+A01@rpn | the cistern: 24 by 15 by 12 cubes of a tenth | MODE33 FIX4 2.4 ENTER 1.5 * 1.2 * | X=4.32
+B01@alg | the aquarium: 6 by 3 by 3.5 litres | MODE33 FIX4 60 * 30 * 35 / 1000 ENTER | N=63 %LINE=60×30×35÷1000
+B01@rpn | the aquarium: 6 by 3 by 3.5 litres | MODE33 FIX4 60 ENTER 30 * 35 * 1000 / | X=63
+C01@alg | the tent: 2.04 by 3.5 | MODE33 FIX4 2.4 * 1.7 / 2 * 3.5 ENTER | N=7.14 %LINE=2.4×1.7÷2×3.5
+C01@rpn | the tent: 2.04 by 3.5 | MODE33 FIX4 2.4 ENTER 1.7 * 2 / 3.5 * | X=7.14
+D01@alg | the tank: 0.5 over 0.8 | MODE33 FIX4 500 / 1000 / 0.8 ENTER | N=0.625 %LINE=500÷1000÷0.8
+D01@rpn | the tank: 0.5 over 0.8 | MODE33 FIX4 500 ENTER 1000 / 0.8 / | X=0.625
+E02@alg | exercise 2: a box and a wedge | MODE33 FIX4 () 1 + 2 > * 25 / 2 * 10 ENTER | N=375 %LINE=(1+2)×25÷2×10
+E02@rpn | exercise 2: a box and a wedge | MODE33 FIX4 1 ENTER 2 + 25 * 2 / 10 * | X=375
+E03@alg | exercise 3: 1000 by 2.5 | MODE33 FIX4 40 * 25 * 2.5 ENTER | N=2500 %LINE=40×25×2.5
+E03@rpn | exercise 3: 1000 by 2.5 | MODE33 FIX4 40 ENTER 25 * 2.5 * | X=2500
+# Items: each answer typed, its working, and the slips'.
+VO1F1@alg | from before: half of 7 by 6, typed | MODE33 FIX4 21 ENTER | N=21 %LINE=21
+VO1F1@rpn | from before: half of 7 by 6, typed | MODE33 FIX4 21 ENTER | X=21
+VO1F1W@alg | its working | MODE33 FIX4 7 * 6 / 2 ENTER | N=21 %LINE=7×6÷2
+VO1F1W@rpn | its working | MODE33 FIX4 7 ENTER 6 * 2 / | X=21
+VO1F1A@alg | slip: not halved | MODE33 FIX4 42 ENTER | N=42 %LINE=42
+VO1F1A@rpn | slip: not halved | MODE33 FIX4 42 ENTER | X=42
+VO1F2@alg | from before: 3 square metres, typed | MODE33 FIX4 30000 ENTER | N=30000 %LINE=30000
+VO1F2@rpn | from before: 3 square metres, typed | MODE33 FIX4 30000 ENTER | X=30000
+VO1F2W@alg | its working | MODE33 FIX4 3 * 100 * 100 ENTER | N=30000 %LINE=3×100×100
+VO1F2W@rpn | its working | MODE33 FIX4 3 ENTER 100 * 100 * | X=30000
+VO1F2A@alg | slip: times 100 | MODE33 FIX4 300 ENTER | N=300 %LINE=300
+VO1F2A@rpn | slip: times 100 | MODE33 FIX4 300 ENTER | X=300
+VO1T1@alg | twin of A01: 4 by 0.7, typed | MODE33 FIX4 2.8 ENTER | N=2.8 %LINE=2.8
+VO1T1@rpn | twin of A01: 4 by 0.7, typed | MODE33 FIX4 2.8 ENTER | X=2.8
+VO1T1W@alg | its working | MODE33 FIX4 2.5 * 1.6 * 0.7 ENTER | N=2.8 %LINE=2.5×1.6×0.7
+VO1T1W@rpn | its working | MODE33 FIX4 2.5 ENTER 1.6 * 0.7 * | X=2.8
+VO1T1A@alg | slip: 2.5 + 1.6 + 0.7 | MODE33 FIX4 4.8 ENTER | N=4.8 %LINE=4.8
+VO1T1A@rpn | slip: 2.5 + 1.6 + 0.7 | MODE33 FIX4 4.8 ENTER | X=4.8
+VO1T1B@alg | slip: 2.5 * 1.6 | MODE33 FIX4 4 ENTER | N=4 %LINE=4
+VO1T1B@rpn | slip: 2.5 * 1.6 | MODE33 FIX4 4 ENTER | X=4
+VO1T2@alg | twin of B01: 8 by 3.5 by 4 litres, typed | MODE33 FIX4 112 ENTER | N=112 %LINE=112
+VO1T2@rpn | twin of B01: 8 by 3.5 by 4 litres, typed | MODE33 FIX4 112 ENTER | X=112
+VO1T2W@alg | its working | MODE33 FIX4 80 * 35 * 40 / 1000 ENTER | N=112 %LINE=80×35×40÷1000
+VO1T2W@rpn | its working | MODE33 FIX4 80 ENTER 35 * 40 * 1000 / | X=112
+VO1T2A@alg | slip: cubic centimetres | MODE33 FIX4 112000 ENTER | N=112000 %LINE=112000
+VO1T2A@rpn | slip: cubic centimetres | MODE33 FIX4 112000 ENTER | X=112000
+VO1T2B@alg | slip: over 100 | MODE33 FIX4 1120 ENTER | N=1120 %LINE=1120
+VO1T2B@rpn | slip: over 100 | MODE33 FIX4 1120 ENTER | X=1120
+VO1T3@alg | twin of C01: 18 by 11, typed | MODE33 FIX4 198 ENTER | N=198 %LINE=198
+VO1T3@rpn | twin of C01: 18 by 11, typed | MODE33 FIX4 198 ENTER | X=198
+VO1T3W@alg | its working | MODE33 FIX4 4 * 9 / 2 * 11 ENTER | N=198 %LINE=4×9÷2×11
+VO1T3W@rpn | its working | MODE33 FIX4 4 ENTER 9 * 2 / 11 * | X=198
+VO1T3A@alg | slip: not halved | MODE33 FIX4 396 ENTER | N=396 %LINE=396
+VO1T3A@rpn | slip: not halved | MODE33 FIX4 396 ENTER | X=396
+VO1T3B@alg | slip: 18 + 11 | MODE33 FIX4 29 ENTER | N=29 %LINE=29
+VO1T3B@rpn | slip: 18 + 11 | MODE33 FIX4 29 ENTER | X=29
+VO1T4@alg | twin of D01: 360 over 1.2, in centimetres, typed | MODE33 FIX4 30 ENTER | N=30 %LINE=30
+VO1T4@rpn | twin of D01: 360 over 1.2, in centimetres, typed | MODE33 FIX4 30 ENTER | X=30
+VO1T4W@alg | its working | MODE33 FIX4 360 / 1.2 / 10 ENTER | N=30 %LINE=360÷1.2÷10
+VO1T4W@rpn | its working | MODE33 FIX4 360 ENTER 1.2 / 10 / | X=30
+VO1T4A@alg | slip: in metres | MODE33 FIX4 0.3 ENTER | N=0.3 %LINE=0.3
+VO1T4A@rpn | slip: in metres | MODE33 FIX4 0.3 ENTER | X=0.3
+VO1T4B@alg | slip: in millimetres | MODE33 FIX4 300 ENTER | N=300 %LINE=300
+VO1T4B@rpn | slip: in millimetres | MODE33 FIX4 300 ENTER | X=300
+VO1M1@alg | mixed review: 6.25 times 8, typed | MODE33 FIX4 50 ENTER | N=50 %LINE=50
+VO1M1@rpn | mixed review: 6.25 times 8, typed | MODE33 FIX4 50 ENTER | X=50
+VO1M1W@alg | its working | MODE33 FIX4 8 * 2.5 * 2.5 ENTER | N=50 %LINE=8×2.5×2.5
+VO1M1W@rpn | its working | MODE33 FIX4 8 ENTER 2.5 * 2.5 * | X=50
+VO1M1A@alg | slip: once | MODE33 FIX4 20 ENTER | N=20 %LINE=20
+VO1M1A@rpn | slip: once | MODE33 FIX4 20 ENTER | X=20
+VO1M2@alg | mixed review: 8 and 50, typed | MODE33 FIX4 20 ENTER | N=20 %LINE=20
+VO1M2@rpn | mixed review: 8 and 50, typed | MODE33 FIX4 20 ENTER | X=20
+VO1M2W@alg | its working | MODE33 FIX4 SQRT 8 * 50 ENTER | N=20 %LINE=SQRT(8×50)
+VO1M2W@rpn | its working | MODE33 FIX4 8 ENTER 50 * SQRT | X=20
+VO1M2A@alg | slip: no root | MODE33 FIX4 400 ENTER | N=400 %LINE=400
+VO1M2A@rpn | slip: no root | MODE33 FIX4 400 ENTER | X=400
+VO1M2B@alg | slip: halfway | MODE33 FIX4 29 ENTER | N=29 %LINE=29
+VO1M2B@rpn | slip: halfway | MODE33 FIX4 29 ENTER | X=29
+VO1M3@alg | mixed review: 24 across, typed | MODE33 FIX4 144 ENTER | N=144 %LINE=144
+VO1M3@rpn | mixed review: 24 across, typed | MODE33 FIX4 144 ENTER | X=144
+VO1M3W@alg | its working | MODE33 FIX4 12 * 12 ENTER | N=144 %LINE=12×12
+VO1M3W@rpn | its working | MODE33 FIX4 12 ENTER 12 * | X=144
+VO1M3A@alg | slip: 24 * 24 | MODE33 FIX4 576 ENTER | N=576 %LINE=576
+VO1M3A@rpn | slip: 24 * 24 | MODE33 FIX4 576 ENTER | X=576
+VO1M3B@alg | slip: the circumference | MODE33 FIX4 24 ENTER | N=24 %LINE=24
+VO1M3B@rpn | slip: the circumference | MODE33 FIX4 24 ENTER | X=24
+VO1M4@alg | mixed review: 9x + 4 = 6x + 37, typed | MODE33 FIX4 11 ENTER | N=11 %LINE=11
+VO1M4@rpn | mixed review: 9x + 4 = 6x + 37, typed | MODE33 FIX4 11 ENTER | X=11
+VO1M4W@alg | its working | MODE33 FIX4 () 37 - 4 > / 3 ENTER | N=11 %LINE=(37-4)÷3
+VO1M4W@rpn | its working | MODE33 FIX4 37 ENTER 4 - 3 / | X=11
+VO1M4A@alg | slip: 3x = 41, to one place | MODE33 FIX4 13.7 ENTER | N=13.7 %LINE=13.7
+VO1M4A@rpn | slip: 3x = 41, to one place | MODE33 FIX4 13.7 ENTER | X=13.7

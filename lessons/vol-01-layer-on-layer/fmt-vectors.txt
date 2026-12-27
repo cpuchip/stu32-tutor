@@ -1,0 +1,7 @@
+# vol-01 display vectors: D-ID is what X shows after vector ID, the same in both entries (a trailing v is the arrow ▼).
+D-A01 | after A01 | 4.32 | FIX 4 | w=21 | 4.3200
+D-B01 | after B01 | 63 | FIX 4 | w=21 | 63.0000
+D-C01 | after C01 | 7.14 | FIX 4 | w=21 | 7.1400
+D-D01 | after D01 | 0.625 | FIX 4 | w=21 | 0.6250
+D-E02 | after E02 | 375 | FIX 4 | w=21 | 375.0000
+D-E03 | after E03 | 2500 | FIX 4 | w=21 | 2,500.0000

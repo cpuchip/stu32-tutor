@@ -682,6 +682,12 @@ height-from-parts | That height from the two parts of the hypotenuse | sim-04 | 
 side-from-part | A short side from its part, and Pythagoras once more | sim-04 | Pythagoras once more
 root-with-compass | A root drawn with a half circle | sim-04 | A root drawn with a compass
 
+# vol-01 Layer on layer (geometry unit 7)
+box-volume | The volume of a box: cubes, layer by layer | vol-01 | Cubes in a box
+litre | A litre is 1000 cubic centimetres, and a cubic metre 1000 litres | vol-01 | A litre
+prism-volume | Floor times height, for a solid that goes straight up from any floor | vol-01 | Any floor will do
+height-from-volume | How high it stands: the volume divided by the floor | vol-01 | How high does it stand?
+
 # par-01 Parallax: a distance from an angle (astronomy-how-we-know unit 1)
 parallax | Parallax: a near star's shift as the Earth goes round the Sun | par-01 | -
 parallax-triangle | The distance from the angle: d = 1 ÷ tan p, in AU | par-01 | The triangle
