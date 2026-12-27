@@ -210,7 +210,7 @@ slip: VO4T3B | half of it | The ball fills more than half of the cylinder.
 ## Mixed review
 
 ```item VO4M1
-prompt: A pyramid has a square floor with sides of 18 metres. From the middle of a side up the slope to the tip it is 15 metres. How many metres high is the pyramid?
+prompt: A pyramid has a square floor with sides of 18 metres, and its tip is above the middle of the floor. From the middle of a side up the slope to the tip it is 15 metres. How many metres high is the pyramid?
 operands: 18, 15
 topics: pyramid-height
 answer: type

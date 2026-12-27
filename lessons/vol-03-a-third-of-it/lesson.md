@@ -41,7 +41,7 @@ slip: VO3F2B | the side | That is the label. The volume is the floor times the h
 
 ## Before you start
 
-You can check this lesson with rice. Roll a cone from stiff paper, and a tube that is as wide and as high as the cone. Fill the cone, and pour it into the tube. How often?
+You can check this lesson with rice. Roll a cone from stiff paper, and a tube that is as wide and as high as the cone. Stand the tube on a table. Fill the cone, and pour the rice into the tube. How many times can you do it until the tube is full?
 
 ```keys setup
 BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4
@@ -56,11 +56,13 @@ apart: no
 move: on
 ```
 
-Choose one corner of the cube. Three faces meet there, and three don't. Join the corner to each of the three faces that don't. That makes three pyramids, and together they fill the whole cube.
+Choose one corner of the cube. Three faces meet there. The three others are the far faces, and they meet at the opposite corner. Now join your corner to the four corners of one far face. That makes a pyramid: the far face is its floor, and your corner is its tip. There are three far faces, so there are three pyramids.
 
-All three are equal. Each has a whole face of the cube for its floor, and its tip is the chosen corner. Turn the cube about the line from that corner to the opposite one, and each pyramid moves to the place of the next.
+Together they fill the whole cube. From your corner go straight to any point in the cube, and on in the same direction. You come out through one of the far faces, and so that point lies in the pyramid on that face.
 
-So one of them is a third of the cube. Its floor is a face of the cube, and it is as high as the cube. So its volume is a third of its floor times its height.
+All three are equal. Hold the cube between two fingers, at your corner and at the opposite one, and turn it a third of the way round. Each far face moves to the place of the next, and each pyramid with it.
+
+So one of them is a third of the cube. It leans: its tip stands straight above a corner of its floor, and the cube's edge there is its height. So its volume is a third of its floor times its height.
 
 ## Slice by slice
 
@@ -72,10 +74,10 @@ If two solids are equally high, and at every height their slices are equally lar
 
 ## Every pyramid and every cone
 
-Cut a pyramid halfway between tip and floor. The slice has the shape of the floor, but it is only half as long and half as wide. So its area is a quarter of the floor ([Twice as long, four times as large](lesson:sim-03)). At a third of the way down from the tip, it's a ninth of the floor. The shape of the floor doesn't count, and neither does the place above which the tip stands.
+Cut a pyramid halfway between tip and floor. The cut goes through the middle of every straight line from the tip to the floor. So the slice has the shape of the floor, but every side is only half as long, even if the pyramid leans. Its area is a quarter of the floor ([Twice as long, four times as large](lesson:sim-03)). At a third of the way down from the tip, it's a ninth of the floor. This is so for every shape of the floor, and wherever the tip stands.
 
-- So take any pyramid, and beside it one from a cube whose face is as large as its floor. If they are equally high, all their slices are equally large. So the volumes are equal: a third of the floor times the height.
-- If your pyramid is twice as high as that one, every slice is twice as thick. Then the volume is twice as large, and so is the height. It's the same with every other height, so the rule stays: a third of the floor times the height.
+- First take the pyramid from the cube and stretch it straight up, for example to twice its height. Every slice stays as large as it was, but it becomes twice as thick. So the volume becomes twice as large too, and it's still a third of the floor times the height. It's the same with every other height, and also if you squash it.
+- Now take any pyramid you like. Put beside it one from a cube whose face is as large as your pyramid's floor, stretched or squashed until both are equally high. Then all their slices are equally large. So the volumes are equal, and yours is a third of its floor times its height too.
 - A cone is a pyramid with a round floor. Its slices are circles, and they shrink in the same way.
 
 Back to the heap of sand. It is 6.4 metres across, so its radius is 3.2 metres:
@@ -92,12 +94,12 @@ The screen shows <disp v="A01" e="alg">22.5189</disp><disp v="A01" e="rpn">≈22
 
 ```why
 ask: From the side a cone looks like a triangle, and a triangle is half of its rectangle. Why isn't a cone half of its cylinder?
-because: A triangle gets narrower in one direction only. A cone gets narrower to the left and right, and to the front and back as well. So less of it is left near the tip.
+because: A triangle gets narrower in one direction only. Halfway up it is half as wide. A cone gets narrower from left to right and also from front to back, so halfway up its slice is only a quarter of the floor. That leaves less of it near the tip.
 ```
 
 ```item VO3T1
-prompt: A cone has a radius of 6 centimetres and a height of 8. Its volume is how many times π cubic centimetres?
-operands: 6, 8
+prompt: A cone has a radius of 10 centimetres and a height of 12. Its volume is how many times π cubic centimetres?
+operands: 10, 12
 topics: cone-volume
 twin: A01
 answer: type
@@ -121,8 +123,8 @@ The largest pyramid in Egypt has a square floor. When it was built, it was 230.3
 The screen shows <disp v="B01" e="alg">2,591,794.6647</disp><disp v="B01" e="rpn">≈2,591,794.6647</disp>, so about 2.6 million cubic metres.
 
 ```item VO3T2
-prompt: A pyramid has a square floor with sides of 12 metres, and it is 5 metres high. How many cubic metres is its volume?
-operands: 12, 5
+prompt: A pyramid has a square floor with sides of 15 metres, and it is 6 metres high. How many cubic metres is its volume?
+operands: 15, 6
 topics: pyramid-volume
 twin: B01
 answer: type
@@ -131,7 +133,7 @@ slip: VO3T2A | the third forgotten | That is the box around it. The pyramid is a
 slip: VO3T2B | a half in place of a third | Three such pyramids are as large as the box, and not two.
 ```
 
-But how do you measure the height of a pyramid? You can't put a tape through the stone. You can measure up the slope, from the middle of one side to the tip. For the Great Pyramid that was 186.4 metres. The height, half of the width and the slope make a right triangle, and the slope is its hypotenuse. Half of the width is 115.15 metres:
+But how do you measure the height of a pyramid? You can't put a tape through the stone. You can measure up the slope, from the middle of one side to the tip. For the Great Pyramid that was 186.4 metres. From the middle of a side to the middle of the floor it's half of the width, 115.15 metres. That line, the height and the slope make a right triangle, and the slope is its hypotenuse:
 
 ```keys C01 entry=alg
 √x 186.4 × 186.4 − 115.15 × 115.15 ENTER
@@ -144,7 +146,7 @@ But how do you measure the height of a pyramid? You can't put a tape through the
 The screen shows <disp v="C01" e="alg">146.5791</disp><disp v="C01" e="rpn">≈146.5791</disp>, so about 146.6 metres.
 
 ```item VO3T3
-prompt: A pyramid has a square floor with sides of 16 metres. From the middle of a side up the slope to the tip it is 17 metres. How many metres high is the pyramid?
+prompt: A pyramid has a square floor with sides of 16 metres, and its tip is above the middle of the floor. From the middle of a side up the slope to the tip it is 17 metres. How many metres high is the pyramid?
 operands: 16, 17
 topics: pyramid-height
 twin: C01
@@ -157,16 +159,16 @@ slip: VO3T3B | the root forgotten | That is the height times itself. Which numbe
 ## Exercises
 
 1. A cone is cut out of a wooden cylinder. It has the same floor and the same height. Which part of the wood is left?
-2. A pyramid has a rectangular floor, 3 metres long and 4 wide. It is 5 metres high, and its tip stands straight above one corner of the floor. How large is it?
-3. A paper cone has a radius of 6 centimetres, and from the edge up the slope to the tip it is 10 centimetres. Cut it open along the slope and lay it flat. What shape is it, and how large is it?
+2. A pyramid has a rectangular floor, 6 metres long and 4 wide. It is 5 metres high, and its tip stands straight above one corner of the floor. What is its volume?
+3. A paper cone has a radius of 6 centimetres, and from the edge up the slope to the tip it is 10 centimetres. Cut it open along the slope and lay it flat. What shape is it, and how many square centimetres of paper is it?
 
 ## Answers
 
 1. The cone is a third of the cylinder, so two thirds are left.
 
-2. The floor is 12 square metres. A third of 12 times 5 is 20, so 20 cubic metres. Where the tip stands doesn't count.
+2. The floor is 24 square metres. A third of 24 times 5 is 40, so 40 cubic metres. Where the tip stands doesn't count.
 
-3. It is a slice of a circle. The radius of that circle is the slope, 10 centimetres, and the slice's arc is the way round the cone, 2 times π times 6. A slice is half of its arc times the radius, just as the whole circle is half of the way round times the radius. Half of the arc is π times 6:
+3. Every point on the edge is 10 centimetres from the tip, and laid flat it still is. So the paper is a slice of a circle, with the tip for its centre and a radius of 10 centimetres. The slice's arc is the way round the cone, 2 times π times 6. A slice is half of its arc times the radius, just as the whole circle is half of the way round times the radius. Half of the arc is π times 6:
 
    ```keys E03 entry=alg
    GOLD π × 6 × 10 ENTER

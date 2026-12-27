@@ -23,22 +23,22 @@ VO3F2A@alg | slip: 4 * 5 | MODE33 FIX4 20 ENTER | N=20 %LINE=20
 VO3F2A@rpn | slip: 4 * 5 | MODE33 FIX4 20 ENTER | X=20
 VO3F2B@alg | slip: the side | MODE33 FIX4 40 ENTER | N=40 %LINE=40
 VO3F2B@rpn | slip: the side | MODE33 FIX4 40 ENTER | X=40
-VO3T1@alg | twin of A01: a third of 36 by 8, typed | MODE33 FIX4 96 ENTER | N=96 %LINE=96
-VO3T1@rpn | twin of A01: a third of 36 by 8, typed | MODE33 FIX4 96 ENTER | X=96
-VO3T1W@alg | its working | MODE33 FIX4 6 * 6 * 8 / 3 ENTER | N=96 %LINE=6×6×8÷3
-VO3T1W@rpn | its working | MODE33 FIX4 6 ENTER 6 * 8 * 3 / | X=96
-VO3T1A@alg | slip: the cylinder | MODE33 FIX4 288 ENTER | N=288 %LINE=288
-VO3T1A@rpn | slip: the cylinder | MODE33 FIX4 288 ENTER | X=288
-VO3T1B@alg | slip: half | MODE33 FIX4 144 ENTER | N=144 %LINE=144
-VO3T1B@rpn | slip: half | MODE33 FIX4 144 ENTER | X=144
-VO3T2@alg | twin of B01: a third of 144 by 5, typed | MODE33 FIX4 240 ENTER | N=240 %LINE=240
-VO3T2@rpn | twin of B01: a third of 144 by 5, typed | MODE33 FIX4 240 ENTER | X=240
-VO3T2W@alg | its working | MODE33 FIX4 12 * 12 * 5 / 3 ENTER | N=240 %LINE=12×12×5÷3
-VO3T2W@rpn | its working | MODE33 FIX4 12 ENTER 12 * 5 * 3 / | X=240
-VO3T2A@alg | slip: the box | MODE33 FIX4 720 ENTER | N=720 %LINE=720
-VO3T2A@rpn | slip: the box | MODE33 FIX4 720 ENTER | X=720
-VO3T2B@alg | slip: half | MODE33 FIX4 360 ENTER | N=360 %LINE=360
-VO3T2B@rpn | slip: half | MODE33 FIX4 360 ENTER | X=360
+VO3T1@alg | twin of A01: a third of 100 by 12, typed | MODE33 FIX4 400 ENTER | N=400 %LINE=400
+VO3T1@rpn | twin of A01: a third of 100 by 12, typed | MODE33 FIX4 400 ENTER | X=400
+VO3T1W@alg | its working | MODE33 FIX4 10 * 10 * 12 / 3 ENTER | N=400 %LINE=10×10×12÷3
+VO3T1W@rpn | its working | MODE33 FIX4 10 ENTER 10 * 12 * 3 / | X=400
+VO3T1A@alg | slip: the cylinder | MODE33 FIX4 1200 ENTER | N=1200 %LINE=1200
+VO3T1A@rpn | slip: the cylinder | MODE33 FIX4 1200 ENTER | X=1200
+VO3T1B@alg | slip: half | MODE33 FIX4 600 ENTER | N=600 %LINE=600
+VO3T1B@rpn | slip: half | MODE33 FIX4 600 ENTER | X=600
+VO3T2@alg | twin of B01: a third of 225 by 6, typed | MODE33 FIX4 450 ENTER | N=450 %LINE=450
+VO3T2@rpn | twin of B01: a third of 225 by 6, typed | MODE33 FIX4 450 ENTER | X=450
+VO3T2W@alg | its working | MODE33 FIX4 15 * 15 * 6 / 3 ENTER | N=450 %LINE=15×15×6÷3
+VO3T2W@rpn | its working | MODE33 FIX4 15 ENTER 15 * 6 * 3 / | X=450
+VO3T2A@alg | slip: the box | MODE33 FIX4 1350 ENTER | N=1350 %LINE=1350
+VO3T2A@rpn | slip: the box | MODE33 FIX4 1350 ENTER | X=1350
+VO3T2B@alg | slip: half | MODE33 FIX4 675 ENTER | N=675 %LINE=675
+VO3T2B@rpn | slip: half | MODE33 FIX4 675 ENTER | X=675
 VO3T3@alg | twin of C01: 17 and 8, typed | MODE33 FIX4 15 ENTER | N=15 %LINE=15
 VO3T3@rpn | twin of C01: 17 and 8, typed | MODE33 FIX4 15 ENTER | X=15
 VO3T3W@alg | its working | MODE33 FIX4 SQRT 17 * 17 - 8 * 8 ENTER | N=15 %LINE=SQRT(17×17-8×8)

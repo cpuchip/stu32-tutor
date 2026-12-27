@@ -58,6 +58,10 @@ assert abs(sum(F(2 * n + 1, 2000) ** 2 for n in range(1000)) / 1000 - F(1, 3)) <
 assert f"{math.hypot(146.6, 115.15):.1f}" == "186.4" and 230.3 / 2 == 115.15 and abs(math.pi * 100 * (2 * math.pi * 6) / (2 * math.pi * 10) - math.pi * 60) < 1e-9
 
 
+# every point of the cube lies in the pyramid of the far face it is seen through; no right answer of the unit is also reached by the side or the way round.
+assert all(max(p) > 0 for p in [(x, y, z) for x in range(5) for y in range(5) for z in range(5)] if p != (0, 0, 0))
+assert all(F(r * r * h, 3) not in (2 * r * h, r * h, r * h * h) for r, h in ((10, 12), (9, 4), (4, 15))) and all(F(s * s * h, 3) not in (4 * s * h, s * h, F(4 * s * h, 3)) for s, h in ((15, 6), (9, 10))) and F(6 * 4 * 5, 3) == 40
+
 # vol-04: disc and ring at every tenth of the height; the half ball as a thousand slices; the skin from two balls a hair apart; Archimedes' two thirds, twice.
 assert all(r * r - x * x == (r * r) - (x * x) and abs(math.sqrt(r * r - x * x) ** 2 - (r * r - x * x)) < 1e-9 for r in range(5, 14) for x in range(r + 1)) and 25 - 9 == 16
 assert abs(sum(1 - F(2 * n + 1, 2000) ** 2 for n in range(1000)) / 1000 - F(2, 3)) < F(1, 10 ** 6)
@@ -118,8 +122,8 @@ ITEMS = {
     "vol-03": [
         *item("VO3F1", "from before: a quarter of 20", 5, "20 / 4", "20 ENTER 4 /", ("A", "half", 10)),
         *item("VO3F2", "from before: 16 by 5", 80, "4 * 4 * 5", "4 ENTER 4 * 5 *", ("A", "4 * 5", 20), ("B", "the side", 40)),
-        *item("VO3T1", "twin of A01: a third of 36 by 8", 96, "6 * 6 * 8 / 3", "6 ENTER 6 * 8 * 3 /", ("A", "the cylinder", 288), ("B", "half", 144)),
-        *item("VO3T2", "twin of B01: a third of 144 by 5", 240, "12 * 12 * 5 / 3", "12 ENTER 12 * 5 * 3 /", ("A", "the box", 720), ("B", "half", 360)),
+        *item("VO3T1", "twin of A01: a third of 100 by 12", 400, "10 * 10 * 12 / 3", "10 ENTER 10 * 12 * 3 /", ("A", "the cylinder", 1200), ("B", "half", 600)),
+        *item("VO3T2", "twin of B01: a third of 225 by 6", 450, "15 * 15 * 6 / 3", "15 ENTER 15 * 6 * 3 /", ("A", "the box", 1350), ("B", "half", 675)),
         *item("VO3T3", "twin of C01: 17 and 8", root(289 - 64), "SQRT 17 * 17 - 8 * 8", "17 ENTER 17 * 8 ENTER 8 * - SQRT", ("A", "17 - 8", 9), ("B", "no root", 225)),
         *item("VO3M1", "mixed review: 14 by 4", 56, "2 * 7 * 4", "2 ENTER 7 * 4 *", ("A", "7 * 4", 28), ("B", "the volume", 196)),
         *item("VO3M2", "mixed review: twice 24, 18 and 12", 108, "2 * () 6 * 4 + 6 * 3 + 4 * 3", "6 ENTER 4 * 6 ENTER 3 * + 4 ENTER 3 * + 2 *", ("A", "once", 54), ("B", "the volume", 72)),
