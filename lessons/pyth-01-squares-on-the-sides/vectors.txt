@@ -47,12 +47,12 @@ PY1M1W@alg | its working | MODE33 FIX4 5 * 5 + 5 * 5 ENTER | N=50 %LINE=5×5+5×
 PY1M1W@rpn | its working | MODE33 FIX4 5 ENTER 5 * 5 ENTER 5 * + | X=50
 PY1M1A@alg | slip: 10 squared | MODE33 FIX4 100 ENTER | N=100 %LINE=100
 PY1M1A@rpn | slip: 10 squared | MODE33 FIX4 100 ENTER | X=100
-PY1M2@alg | mixed review: base angles under 74, typed | MODE33 FIX4 53 ENTER | N=53 %LINE=53
-PY1M2@rpn | mixed review: base angles under 74, typed | MODE33 FIX4 53 ENTER | X=53
-PY1M2W@alg | its working | MODE33 FIX4 () 180 - 74 > / 2 ENTER | N=53 %LINE=(180-74)÷2
-PY1M2W@rpn | its working | MODE33 FIX4 180 ENTER 74 - 2 / | X=53
-PY1M2A@alg | slip: not halved | MODE33 FIX4 106 ENTER | N=106 %LINE=106
-PY1M2A@rpn | slip: not halved | MODE33 FIX4 106 ENTER | X=106
+PY1M2@alg | mixed review: base angles under 68, typed | MODE33 FIX4 56 ENTER | N=56 %LINE=56
+PY1M2@rpn | mixed review: base angles under 68, typed | MODE33 FIX4 56 ENTER | X=56
+PY1M2W@alg | its working | MODE33 FIX4 () 180 - 68 > / 2 ENTER | N=56 %LINE=(180-68)÷2
+PY1M2W@rpn | its working | MODE33 FIX4 180 ENTER 68 - 2 / | X=56
+PY1M2A@alg | slip: not halved | MODE33 FIX4 112 ENTER | N=112 %LINE=112
+PY1M2A@rpn | slip: not halved | MODE33 FIX4 112 ENTER | X=112
 PY1M3@alg | mixed review: up to (6, 2), typed | MODE33 FIX4 2 ENTER | N=2 %LINE=2
 PY1M3@rpn | mixed review: up to (6, 2), typed | MODE33 FIX4 2 ENTER | X=2
 PY1M3A@alg | slip: the first number | MODE33 FIX4 6 ENTER | N=6 %LINE=6

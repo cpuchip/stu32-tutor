@@ -210,7 +210,8 @@ swing | shows | meets | how many places they cross: 0, 1 or 2 (never one that on
 # of the right triangle with short sides a and b. slid 0: one in each corner, and a tilted square is left free. Then three of them
 # slide, one after another and without turning: the top right one straight across the free square to the one at the bottom left, the
 # top left one to the right, the bottom right one up. slid 3: they lie as two rectangles, and two squares are left free. No two ever
-# lie on each other, on the way either. widgets.py --texts prints the words.
+# lie on each other, on the way either. With slid 3 the left edge carries a and b (or their lengths) too, so that the free squares can be
+# read off as squares (abacus #36468). widgets.py --texts prints the words.
 four-triangles | param | a | number 1 12 | a short side, a whole number
 four-triangles | param | b | number 1 12 | the other one
 four-triangles | param | slid | number 0 3 | how many of the three have slid

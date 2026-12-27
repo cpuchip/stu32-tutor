@@ -47,7 +47,7 @@ BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4
 
 ## Three squares
 
-The pole, the ground and the rope make a right triangle. The two sides that meet at the right angle are its short sides. The third side lies opposite the right angle, and is called the hypotenuse. Here it is the rope.
+The pole stands upright on level ground. So the pole, the ground and the rope make a right triangle. The two sides that meet at the right angle are its short sides. The third side lies opposite the right angle, and is called the hypotenuse. Here it is the rope.
 
 **Draw it.** Draw two lines that meet at a right angle, one 3 centimetres long and one 4. Join their ends and measure the third side. It is 5 centimetres long.
 
@@ -243,7 +243,7 @@ slip: PY1M1A | sides added, then squared | That is the whole large square. The r
 ```
 
 ```item PY1M2
-prompt: The top angle of an isosceles triangle is 74°. How many degrees is each base angle?
+prompt: The top angle of an isosceles triangle is 68°. How many degrees is each base angle?
 topics: isosceles-angles
 answer: type
 calculator: no
