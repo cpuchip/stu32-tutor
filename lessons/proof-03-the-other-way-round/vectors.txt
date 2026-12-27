@@ -1,8 +1,8 @@
 # proof-03 The other way round (geometry unit 9): ID@alg is the expression line (the result is ANS, N=; %LINE= the line as the
 # core writes it), ID@rpn the stack. Written by docs/evidence/geometry-unit-9.py, which works each value out by hand.
-A01@alg | from (3, 7) to A | MODE33 FIX4 SQRT () 2 * 2 + 6 * 6 ENTER | N=6.324555320336758663997787088865437 %LINE=SQRT((2×2+6×6))
+A01@alg | from (3, 7) to A | MODE33 FIX4 SQRT 2 * 2 + 6 * 6 ENTER | N=6.324555320336758663997787088865437 %LINE=SQRT(2×2+6×6)
 A01@rpn | from (3, 7) to A | MODE33 FIX4 2 ENTER 2 * 6 ENTER 6 * + SQRT | X=6.324555320336758663997787088865437
-B01@alg | the well to A | MODE33 FIX4 SQRT () 4 * 4 + 2 * 2 ENTER | N=4.472135954999579392818347337462552 %LINE=SQRT((4×4+2×2))
+B01@alg | the well to A | MODE33 FIX4 SQRT 4 * 4 + 2 * 2 ENTER | N=4.472135954999579392818347337462552 %LINE=SQRT(4×4+2×2)
 B01@rpn | the well to A | MODE33 FIX4 4 ENTER 4 * 2 ENTER 2 * + SQRT | X=4.472135954999579392818347337462552
 # Items: each answer typed, its working, and the slips'.
 PF3F1@alg | from before: 4 across, 3 up, typed | MODE33 FIX4 5 ENTER | N=5 %LINE=5

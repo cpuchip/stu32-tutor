@@ -73,6 +73,7 @@ answer: type
 calculator: no
 slip: PF4T1A | three times 60 | Then each would be 60, and not smaller. Which is the largest whole number below 60?
 slip: PF4T1B | one of them alone | That is one of the angles. There are three.
+slip: PF4T1C | only one of them made smaller | All three must be smaller than 60, not only one.
 ```
 
 ```why
@@ -96,7 +97,7 @@ If the two angles are equal, the lines seem never to meet. In [Parallel lines an
 2. Then A, B and C are the corners of a triangle.
 3. Its angle at A is $a$. Its angle at B is the neighbour of the marked one, on a straight line. So it is $180° − a$.
 4. These two make 180° together already. Nothing is left for the angle at C, and that can't be.
-5. So they don't meet above AB. Below AB it's the same: there the triangle has $180° − a$ at A and $a$ at B.
+5. So they don't meet above AB. Below AB it's the same: there the triangle has $180° − a$ at A, the neighbour of the marked angle, and $a$ at B, opposite the marked one.
 
 Two lines in one plane that never meet are parallel. So these two are. If both stand at a right angle to the line across, that's the case of 90° and 90°.
 

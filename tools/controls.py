@@ -1577,7 +1577,7 @@ CONTROLS_FOR["proof-02-what-it-stands-on"] = [
     ("two right angles", "lesson.md", "90 × 3 ENTER", "90 × 2 ENTER", {}, "C01: printed keys and vector disagree in STU alg mode"),
 ]
 CONTROLS_FOR["proof-03-the-other-way-round"] = [
-    ("only the way across", "lesson.md", "√x () 2 × 2 + 6 × 6 ENTER", "√x () 2 × 2 + 2 × 6 ENTER", {}, "A01: printed keys and vector disagree in STU alg mode"),
+    ("only the way across", "lesson.md", "√x 2 × 2 + 6 × 6 ENTER", "√x 2 × 2 + 2 × 6 ENTER", {}, "A01: printed keys and vector disagree in STU alg mode"),
     ("the root left out", "lesson.md", "2 ENTER 2 × 6 ENTER 6 × + √x", "2 ENTER 2 × 6 ENTER 6 × +", {}, "A01: printed keys and vector disagree in STU rpn mode"),
     ("the middle of only two houses", "lesson.md", "4 ENTER 4 × 2 ENTER 2 × + √x", "4 ENTER 4 × 0 ENTER 0 × + √x", {}, "B01: printed keys and vector disagree in STU rpn mode"),
 ]
@@ -1585,6 +1585,11 @@ CONTROLS_FOR["proof-04-suppose-it-werent-so"] = [
     ("only one right angle", "lesson.md", "180 − 90 − 90 ENTER", "180 − 90 ENTER", {}, "A01: printed keys and vector disagree in STU alg mode"),
     ("a prime forgotten", "lesson.md", "2 ENTER 3 × 5 × 7 × 11 × 13 × 1 +", "2 ENTER 3 × 5 × 7 × 11 × 1 +", {}, "B01: printed keys and vector disagree in STU rpn mode"),
     ("59 by 59", "lesson.md", "59 × 509 ENTER", "59 × 59 ENTER", {}, "C01: printed keys and vector disagree in STU alg mode"),
+]
+CONTROLS_FOR["proof-05-the-square-that-grew"] = [
+    ("the square's sides for the rectangle", "lesson.md", "5 × 13 ENTER", "5 × 8 ENTER", {}, "A02: printed keys and vector disagree in STU alg mode"),
+    ("across divided by up", "lesson.md", "2 ENTER 5 ÷", "5 ENTER 2 ÷", {}, "B02: printed keys and vector disagree in STU rpn mode"),
+    ("only one triangle taken away", "lesson.md", "17 × 17 − 4 × 30 ENTER", "17 × 17 − 1 × 30 ENTER", {}, "C01: printed keys and vector disagree in STU alg mode"),
 ]
 CONTROLS_FOR["angle-02-angle-pairs"] = [
     # A twin may not be another problem run backwards (abacus #7350): S1T1's first draft, 52 giving 128, against

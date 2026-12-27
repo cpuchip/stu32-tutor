@@ -71,7 +71,7 @@ move: on
 One of them is (3, 7). From A it's 2 across and 6 up:
 
 ```keys A01 entry=alg
-√x () 2 × 2 + 6 × 6 ENTER
+√x 2 × 2 + 6 × 6 ENTER
 ```
 
 ```keys A01 entry=rpn
@@ -80,7 +80,7 @@ One of them is (3, 7). From A it's 2 across and 6 up:
 
 The screen shows <disp v="A01" e="alg">6.3246</disp><disp v="A01" e="rpn">≈6.3246</disp>. From B it's 6 across and 2 up, so the same two numbers and the same distance.
 
-Now let the picture show the middle line of AB. That is the line through the middle M of AB, at a right angle to it. Every place that you found lies on it. So here is what we expect: on the middle line you are equally far from both houses.
+Now let the picture show the middle line of AB. That is the line through the middle M of AB, at a right angle to it. Every place that you found lies on it. So here is what we expect: the places equally far from both houses are just the points of the middle line. That makes two claims. Whoever stands on the middle line is equally far from both. And whoever is equally far from both stands on the middle line.
 
 ```item PF3T1
 prompt: A house stands at $(1, 4)$. The place $(13, 13)$ lies on the middle line of this house and another one. How far is it from the other house?
@@ -132,7 +132,7 @@ move: on
 The middle line of AB and the one of AC meet at a point W. In the picture that is (4, 2). To A it's 4 across and 2 up:
 
 ```keys B01 entry=alg
-√x () 4 × 4 + 2 × 2 ENTER
+√x 4 × 4 + 2 × 2 ENTER
 ```
 
 ```keys B01 entry=rpn
@@ -184,7 +184,7 @@ slip: PF3T3C | none | Draw a triangle with two equal angles. What do you see abo
 
 ## Answers
 
-1. "If two triangles have the same area, they are congruent." That's wrong. A triangle with a base of 6 and a height of 2 and one with a base of 4 and a height of 3 both have the area 6.
+1. "If two triangles have the same area, they are congruent." That's wrong. A right triangle with short sides 3 and 4 and one with short sides 2 and 6 both have the area 6. Their longest sides are 5 and $\sqrt{40}$, about 6.32, so they aren't congruent.
 
 2. The middle line of the first two is upright at $x = 3$, and the one of the first and the third is level at $y = 4$. So the well belongs at (3, 4), 5 from each house. That is the middle of the line between (6, 0) and (0, 8). At (0, 0) there is a right angle, and the circle has the longest side as its diameter.
 

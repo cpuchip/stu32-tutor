@@ -1186,6 +1186,38 @@ def _pairs(pts):
     return ", ".join(f"({grid_number(x)}, {grid_number(y)})" for x, y in pts)
 
 
+GAP_LARGER = 8          # how many times too wide the switch draws the gap
+
+
+def grown_pieces(st):
+    """The four pieces, each as its corners in order: two triangles and two trapezoids, in the square of 8 by 8 or the rectangle of 13 by 5."""
+    if st["laid"] == "square":
+        return [[(0, 5), (8, 5), (8, 8)], [(8, 8), (0, 8), (0, 5)], [(0, 0), (5, 0), (3, 5), (0, 5)], [(8, 5), (3, 5), (5, 0), (8, 0)]]
+    times = GAP_LARGER if st["gap"] == "larger" else 1
+    straight = Fraction(5 * 8, 13)                                   # how high the line from corner to corner stands at 8 across
+    low = straight - (straight - 3) * times
+    out = [[(0, 0), (8, 0), (8, low)], [(8, 0), (13, 0), (13, 5), (8, low)]]
+    return out + [[(13 - x, 5 - y) for x, y in p] for p in out]
+
+
+def grown_text(params):
+    """The words for a reader who can't see the four pieces."""
+    if params["laid"] == "square":
+        out = "A square of 8 by 8 little squares, cut into four pieces: two triangles, 8 long and 3 high, and two pieces with four corners, 5 high, 5 wide at one end and 3 at the other. "
+    else:
+        out = "The same four pieces laid as a rectangle, 13 long and 5 high. A triangle and a piece with four corners lie below the line from corner to corner, the other two above it. "
+        out += ("Between the lower and the upper pieces is a long thin gap from corner to corner. It is drawn wider than it is: not to scale. " if params["gap"] == "larger"
+                else "They seem to fit without a gap. ")
+    out += "8 × 8 = 64." if params["laid"] == "square" else "5 × 13 = 65."
+    return out + (" You can lay the pieces the other way, and show the gap larger." if params.get("move") == "on" else "")
+
+
+def grown_rule(params, shows, ctx=None):
+    if params.get("laid") == "square" and params.get("gap") == "larger":
+        return ["the square has no gap to show larger"]
+    return _exact(shows, {"area": "64" if params.get("laid") == "square" else "65"})
+
+
 def two_lines_meet(st):
     """How many degrees the two lines make where they meet, and that place with A at (0, 0) and B at (1, 0); 0 and None if they are parallel."""
     left, right = int(st["left"]), int(st["right"])
@@ -1725,6 +1757,10 @@ def middles_state(st):
     return {"middles": _pairs(middles_of(pts))}, {"corners": pts, "inner": middles_of(pts)}
 
 
+def grown_state(st):
+    return {"area": "64" if st["laid"] == "square" else "65"}, {"pieces": grown_pieces(st), "note": st["gap"] == "larger"}
+
+
 def two_lines_state(st):
     angle, at = two_lines_meet(st)
     return {"meet": "never" if at is None else f"{angle}°"}, {"at": at}
@@ -1777,11 +1813,12 @@ def slices_state(st):
     return {}, {"up": n // 2, "down": n // 2, "turn": 360 / n, "long": n // 2 if laid else 0}
 
 
-STATES = {"two-lines": two_lines_state, "middle-line": middle_line_state, "circle-parts": parts_state, "middles": middles_state, "shore": shore_state, "slide": image_state("slide"), "fold": image_state("fold"), "turn": image_state("turn"), "layers": layers_state, "unrolled": unrolled_state, "three-pyramids": thirds_state, "half-ball": half_ball_state, "cubes": cubes_state, "enlarge": enlarge_state, "parallel-cut": parallel_state, "tiles": tiles_state, "pole-shadow": pole_state, "slices": slices_state, "circle-angle": rim_state, "polygon-circle": polygon_state, "cut-slide": cut_state, "slide-top": top_state, "four-triangles": four_state, "triangle": corner_state, "grid": grid_state, "protractor": protractor_state, "angle-arms": arms_state, "crossing": crossing_state,
+STATES = {"grown-square": grown_state, "two-lines": two_lines_state, "middle-line": middle_line_state, "circle-parts": parts_state, "middles": middles_state, "shore": shore_state, "slide": image_state("slide"), "fold": image_state("fold"), "turn": image_state("turn"), "layers": layers_state, "unrolled": unrolled_state, "three-pyramids": thirds_state, "half-ball": half_ball_state, "cubes": cubes_state, "enlarge": enlarge_state, "parallel-cut": parallel_state, "tiles": tiles_state, "pole-shadow": pole_state, "slices": slices_state, "circle-angle": rim_state, "polygon-circle": polygon_state, "cut-slide": cut_state, "slide-top": top_state, "four-triangles": four_state, "triangle": corner_state, "grid": grid_state, "protractor": protractor_state, "angle-arms": arms_state, "crossing": crossing_state,
           "right-triangle": triangle_state, "polar-point": polar_state, "dice-grid": dice_state}
 # The states the controls never stop on: polar-point's O, which has no angle, a triangle with less than 30 at C, and a single strip
 # put above others.
-NEVER = {"parallel-cut": lambda st: int(st["ad"]) >= int(st["ab"]),
+NEVER = {"grown-square": lambda st: st["laid"] == "square" and st["gap"] == "larger",
+         "parallel-cut": lambda st: int(st["ad"]) >= int(st["ab"]),
          "polar-point": lambda st: int(st["x"]) == 0 and int(st["y"]) == 0,
          "triangle": lambda st: int(st["a"]) + int(st["b"]) > 150,
          "circle-angle": lambda st: abs(int(st["at"])) > 170 - int(st["centre"]) // 2,
@@ -1798,7 +1835,7 @@ EXACT = re.compile(r"(?:3\.\d{4}|−?\d+°|\d+(?:\.5)?|\d+ of 36|\d+\.\d\d|\((?:
 def controlled(name, params):
     """Whether a fence's controls apply: polar-point's and grid's only with drag: on (its still points stay still), triangle's,
     four-triangles', cut-slide's, slide-top's and the circle figures' only with move: on, and none on a names-only figure (A226: a still, with no number to read)."""
-    if name in ("triangle", "four-triangles", "cut-slide", "slide-top", "circle-angle", "polygon-circle", "slices", "pole-shadow", "enlarge", "parallel-cut", "tiles", "layers", "unrolled", "three-pyramids", "half-ball", "cubes", "middles", "shore", "slide", "fold", "turn", "circle-parts", "middle-line", "two-lines"):
+    if name in ("triangle", "four-triangles", "cut-slide", "slide-top", "circle-angle", "polygon-circle", "slices", "pole-shadow", "enlarge", "parallel-cut", "tiles", "layers", "unrolled", "three-pyramids", "half-ball", "cubes", "middles", "shore", "slide", "fold", "turn", "circle-parts", "middle-line", "two-lines", "grown-square"):
         return params.get("move") == "on"
     return (name not in ("polar-point", "grid") or params.get("drag") == "on") and params.get("marks") != "names"
 
@@ -1945,6 +1982,21 @@ def second_reading(name, st, shows, drawn):
         for key, length in (("ad", math.dist(A, D)), ("db", math.dist(D, B)), ("ae", math.dist(A, E)), ("ec", math.dist(E, C))):
             if not re.fullmatch(r"\d+(?:\.5)?", shows.get(key) or "") or abs(float(shows[key]) - length) > 1e-9:
                 out.append(f"with D at {st['ad']} {key.upper()} reads {shows.get(key)!r}, and the points make {length:.4f}")
+    elif name == "grown-square":
+        size = lambda p: abs(sum(p[i][0] * p[(i + 1) % len(p)][1] - p[(i + 1) % len(p)][0] * p[i][1] for i in range(len(p)))) / Fraction(2)
+        sides = lambda p: sorted((p[i][0] - p[(i + 1) % len(p)][0]) ** 2 + (p[i][1] - p[(i + 1) % len(p)][1]) ** 2 for i in range(len(p)))
+        whole, pieces = Fraction(shows.get("area") or 0), drawn["pieces"]
+        if whole != max(x for p in pieces for x, y in p) * max(y for p in pieces for x, y in p):
+            out.append(f"{shows.get('area')} isn't the area of the outline")
+        if st["gap"] == "true":
+            if sorted(map(sides, pieces)) != [[9, 25, 25, 29], [9, 25, 25, 29], [9, 64, 73], [9, 64, 73]]:
+                out.append("a piece has other sides than the ones cut from the square")
+            if sum(map(size, pieces)) != 64 or whole - 64 != (st["laid"] == "rectangle"):
+                out.append(f"the pieces make {sum(map(size, pieces))}, and the outline {whole}")
+        elif whole - sum(map(size, pieces)) != GAP_LARGER:
+            out.append(f"the gap isn't drawn {GAP_LARGER} times as wide")
+        if drawn["note"] != (st["gap"] == "larger"):
+            out.append("the picture must say that it isn't to scale when the gap is larger, and only then")
     elif name == "two-lines":
         (ux, uy), (vx, vy) = [(math.cos(math.radians(int(st[k]))), math.sin(math.radians(int(st[k])))) for k in ("left", "right")]
         cross, at = ux * vy - uy * vx, drawn["at"]
@@ -2124,7 +2176,7 @@ def export_states(root=ROOT):
     return out
 
 
-TEXTS = {"two-lines": two_lines_text, "middle-line": middle_line_text, "circle-parts": parts_text, "middles": middles_text, "shore": shore_text, "slide": image_text("slide"), "fold": image_text("fold"), "turn": image_text("turn"), "layers": layers_text, "unrolled": unrolled_text, "three-pyramids": thirds_text, "half-ball": half_ball_text, "cubes": cubes_text, "grid": grid_text, "triangle": corner_text, "swing": swing_text, "four-triangles": four_text, "right-squares": squares_text, "cut-slide": cut_text, "slide-top": top_text, "circle-angle": rim_text, "slices": slices_text, "pole-shadow": pole_text, "tangent": tangent_text, "enlarge": enlarge_text, "parallel-cut": parallel_text, "tiles": tiles_text, "over-water": water_text, "three-triangles": three_text, "polygon-circle": polygon_text}
+TEXTS = {"grown-square": grown_text, "two-lines": two_lines_text, "middle-line": middle_line_text, "circle-parts": parts_text, "middles": middles_text, "shore": shore_text, "slide": image_text("slide"), "fold": image_text("fold"), "turn": image_text("turn"), "layers": layers_text, "unrolled": unrolled_text, "three-pyramids": thirds_text, "half-ball": half_ball_text, "cubes": cubes_text, "grid": grid_text, "triangle": corner_text, "swing": swing_text, "four-triangles": four_text, "right-squares": squares_text, "cut-slide": cut_text, "slide-top": top_text, "circle-angle": rim_text, "slices": slices_text, "pole-shadow": pole_text, "tangent": tangent_text, "enlarge": enlarge_text, "parallel-cut": parallel_text, "tiles": tiles_text, "over-water": water_text, "three-triangles": three_text, "polygon-circle": polygon_text}
 
 
 def export_texts(root=ROOT):
@@ -2141,7 +2193,7 @@ def export_texts(root=ROOT):
 
 # A widget whose parameters limit each other: its rule, given the block's parameters, its shows: lines and the
 # lesson's context (the display's FIX digits), names what is wrong.
-RULES = {"two-lines": two_lines_rule, "middle-line": middle_line_rule, "circle-parts": parts_rule, "middles": middles_rule, "shore": shore_rule, "slide": image_rule("slide"), "fold": image_rule("fold"), "turn": image_rule("turn"), "layers": layers_rule, "unrolled": unrolled_rule, "half-ball": half_ball_rule, "binary-counter": counter_rule,
+RULES = {"grown-square": grown_rule, "two-lines": two_lines_rule, "middle-line": middle_line_rule, "circle-parts": parts_rule, "middles": middles_rule, "shore": shore_rule, "slide": image_rule("slide"), "fold": image_rule("fold"), "turn": image_rule("turn"), "layers": layers_rule, "unrolled": unrolled_rule, "half-ball": half_ball_rule, "binary-counter": counter_rule,
          "three-pyramids": lambda params, shows, ctx=None: no_shows(shows), "cubes": lambda params, shows, ctx=None: _exact(shows, {"count": str(int(params["times"]) ** 3)}), "secant-tangent": secant_rule, "riemann": riemann_rule,
          "unit-circle": circle_rule, "tens-counter": tens_rule, "number-line": line_rule, "two-points": points_rule,
          "fraction-pies": pies_rule, "compounding": compounding_rule, "closing-in": closing_rule,
@@ -2688,6 +2740,11 @@ def selftest():
     parts = "```widget W53 circle-parts\npoints: 6\nmove: on\nshows: parts | 31\n```\n"
     well = "```widget W54 middle-line\npoints: A 0 0, B 8 0, C 2 6\nx: 4\ny: 2\nlines: yes\nmove: on\nshows: pa | 4.47\nshows: pb | 4.47\nshows: pc | 4.47\n```\n"
     lean = "```widget W55 two-lines\nleft: 61\nright: 64\nmove: on\nshows: meet | 3°\n```\n"
+    foil = "```widget W56 grown-square\nlaid: rectangle\ngap: true\nmove: on\nshows: area | 65\n```\n"
+    if "grown-square" in widgets:
+        greens += [foil, foil.replace("true", "larger"), foil.replace("rectangle", "square").replace("65", "64")]
+        plants += [("a square with a gap", foil.replace("rectangle", "square").replace("true", "larger").replace("65", "64"), "has no gap to show larger"),
+                   ("the square's area for the rectangle", foil.replace("65", "64"), "shows area '64', but it shows '65'")]
     if "two-lines" in widgets:
         greens += [lean, lean.replace("64", "61").replace("3°", "never"), lean.replace("64", "170").replace("3°", "71°")]
         plants += [("parallel lines that meet", lean.replace("64", "61"), "shows meet '3°', but it shows 'never'"),
@@ -3019,7 +3076,7 @@ def walk_selftest(widgets):
          "grid": {"points": "P 3 2", "drag": "on"}, "triangle": {"a": "62", "b": "71", "move": "on"}, "four-triangles": {"a": "5", "b": "12", "move": "on"},
          "cut-slide": {"base": "4", "height": "6", "lean": "9", "strips": "3", "move": "on"}, "slide-top": {"kind": "triangle", "base": "9", "height": "5", "copy": "off", "move": "on"},
          "circle-angle": {"centre": "100", "with": "centre", "move": "on"}, "polygon-circle": {"with": "both", "move": "on"}, "slices": {"move": "on"}, "pole-shadow": {"move": "on"}, "enlarge": {"wide": "2", "high": "3", "move": "on"}, "tiles": {"move": "on"},
-         "two-lines": {"left": "61", "move": "on"}, "middle-line": {"points": "A 0 0, B 8 0, C 2 6", "move": "on"}, "circle-parts": {"move": "on"}, "middles": {"points": "A 0 0, B 8 2, C 6 8, D 2 6", "move": "on"}, "shore": {"a": "3", "across": "12", "b": "6", "move": "on"},
+         "grown-square": {"move": "on"}, "two-lines": {"left": "61", "move": "on"}, "middle-line": {"points": "A 0 0, B 8 0, C 2 6", "move": "on"}, "circle-parts": {"move": "on"}, "middles": {"points": "A 0 0, B 8 2, C 6 8, D 2 6", "move": "on"}, "shore": {"a": "3", "across": "12", "b": "6", "move": "on"},
          "slide": {"points": "A 1 1, B 1 5, C 3 4", "move": "on"}, "fold": {"points": "A 1 1, B 1 5, C 3 4", "line": "upright", "move": "on"}, "turn": {"points": "A 1 1, B 1 5, C 3 4", "x": "0", "y": "0", "move": "on"},
          "layers": {"long": "4", "wide": "3", "high": "5", "move": "on"}, "unrolled": {"solid": "tin", "radius": "3.7", "high": "10.8", "move": "on"}, "three-pyramids": {"move": "on"},
          "half-ball": {"radius": "5", "marks": "numbers", "move": "on"}, "cubes": {"move": "on"},
@@ -3027,7 +3084,7 @@ def walk_selftest(widgets):
     ok = True
     sizes = {n: len(reach(c[n], P[n], NEVER.get(n))) for n in STATES}
     want = {"protractor": 360, "angle-arms": 358, "crossing": 179, "right-triangle": 122, "polar-point": 168, "dice-grid": 13,
-            "grid": 169, "triangle": 2136, "four-triangles": 4, "cut-slide": 3, "slide-top": 16, "circle-angle": 241, "polygon-circle": 5, "slices": 8, "pole-shadow": 31, "enlarge": 14, "tiles": 5, "parallel-cut": 9, "circle-parts": 5, "middle-line": 242, "two-lines": 161, "middles": 118, "shore": 26, "slide": 195, "fold": 7, "turn": 4, "layers": 6, "unrolled": 2, "three-pyramids": 2, "half-ball": 6, "cubes": 4}
+            "grid": 169, "triangle": 2136, "four-triangles": 4, "cut-slide": 3, "slide-top": 16, "circle-angle": 241, "polygon-circle": 5, "slices": 8, "pole-shadow": 31, "enlarge": 14, "tiles": 5, "parallel-cut": 9, "circle-parts": 5, "middle-line": 242, "two-lines": 161, "grown-square": 3, "middles": 118, "shore": 26, "slide": 195, "fold": 7, "turn": 4, "layers": 6, "unrolled": 2, "three-pyramids": 2, "half-ball": 6, "cubes": 4}
     hit = sizes == want
     print(f"{'ok  ' if hit else 'FAIL'} the reach: {sizes}" + ("" if hit else f", not {want}"))
     ok &= hit
@@ -3041,7 +3098,7 @@ def walk_selftest(widgets):
     ok &= ends
     clean = [p for n in STATES for p in walk(n, P[n], c[n])]
     hit = not clean
-    print(f"{'ok  ' if hit else 'FAIL'} every state of the thirty-one walks clean" + ("" if hit else f": {clean[:3]}"))
+    print(f"{'ok  ' if hit else 'FAIL'} every state of the thirty-two walks clean" + ("" if hit else f": {clean[:3]}"))
     ok &= hit
     at180 = protractor_state({"angle": "180", "flip": "off"})[0]
     hit = at180 == {"angle": "180°", "other": "0°", "kind": "straight"}
@@ -3124,6 +3181,8 @@ def walk_selftest(widgets):
         ("a line DE that turns as D moves", "parallel-cut", None, mut(parallel_state, lambda st: st["ad"] == "7", lambda st: {"E": Fraction(6, 10)}, 1), None, "isn't parallel"),
         ("a part of AC read off AB", "parallel-cut", None, mut(parallel_state, lambda st: st["ad"] == "4", lambda st: {"ec": "8"}), None, "EC reads '8'"),
         ("a D that reaches B", "parallel-cut", None, None, lambda st: False, "DB reads"),
+        ("pieces that were stretched to fit", "grown-square", None, mut(grown_state, lambda st: st["laid"] == "rectangle" and st["gap"] == "true", lambda st: {"pieces": [[(0, 0), (8, 0), (8, Fraction(40, 13))]] + grown_pieces(st)[1:]}, 1), None, "has other sides than the ones cut"),
+        ("a larger gap without its note", "grown-square", None, mut(grown_state, lambda st: st["gap"] == "larger", lambda st: {"note": False}, 1), None, "must say that it isn't to scale"),
         ("parallel lines that still meet", "two-lines", None, mut(two_lines_state, lambda st: st["right"] == "61", lambda st: {"meet": "0°"}), None, "wrong whether the lines meet"),
         ("the neighbour left out", "two-lines", None, mut(two_lines_state, lambda st: st["right"] == "100", lambda st: {"meet": "19°"}), None, "they meet at 39.0000°"),
         ("a meeting place beside the line", "two-lines", None, mut(two_lines_state, lambda st: st["right"] == "64", lambda st: {"at": (5.0, 9.5)}, 1), None, "isn't on both lines"),

@@ -1,4 +1,4 @@
-"""geometry-unit-9.py: the values of proof-01 to proof-04, worked out here from fractions and square roots, never from the keys. Every wrong
+"""geometry-unit-9.py: the values of proof-01 to proof-05, worked out here from fractions and square roots, never from the keys. Every wrong
 answer comes from what the slip does. unit_vectors.py writes the vectors (run it from the repository's root; `--check` compares and writes nothing)."""
 import os
 import sys
@@ -63,7 +63,7 @@ def well(a, b, c):
 far = lambda p, q: (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2
 assert far((3, 7), (1, 1)) == far((3, 7), (9, 5)) == 40 and [p for p in ((x, y) for x in range(11) for y in range(11)) if far(p, (1, 1)) == far(p, (9, 5))] == [(2, 9), (3, 7), (4, 5), (5, 3), (6, 1)]
 assert well((0, 0), (8, 0), (2, 6)) == (4, 2) and well((0, 0), (16, 0), (2, 14)) == (8, 6) and well((0, 0), (6, 0), (0, 8)) == (3, 4)
-assert 6 * 2 == 4 * 3 and all(far((4, 2), h) == 20 for h in ((0, 0), (8, 0), (2, 6))) and all(far((8, 6), h) == 100 for h in ((0, 0), (16, 0), (2, 14)))
+assert 3 * 4 == 2 * 6 and 3 * 3 + 4 * 4 == 25 and 2 * 2 + 6 * 6 == 40 and all(far((4, 2), h) == 20 for h in ((0, 0), (8, 0), (2, 6))) and all(far((8, 6), h) == 100 for h in ((0, 0), (16, 0), (2, 14)))
 
 
 # proof-04: the primes counted, 30,031 taken apart, and the exercises for many cases (three angles below 60, odd squares, 24 people without three in one month).
@@ -71,6 +71,14 @@ LIST = 2 * 3 * 5 * 7 * 11 * 13
 assert sum(map(prime, range(1, 101))) == 25 and sum(map(prime, range(1001, 1101))) == 16 and all((LIST + 1) % p == 1 for p in (2, 3, 5, 7, 11, 13))
 assert min(d for d in range(2, LIST + 2) if (LIST + 1) % d == 0) == 59 and LIST + 1 == 59 * 509 and prime(59) and prime(509)
 assert max(a + b + c for a in range(1, 60) for b in range(1, 60) for c in range(1, 60)) == 177 and all(n * n % 2 == n % 2 for n in range(1000)) and 12 * 2 == 24 < 25
+
+
+# proof-05: the pieces' areas, both tricks (one square too many, one too few) with their slopes, Pythagoras for 5, 12 and 6, 8, the checkpoint's primes and well.
+trap = lambda a, b, h: F((a + b) * h, 2)
+assert F(8 * 3, 2) == 12 and trap(5, 3, 5) == 20 and 2 * 12 + 2 * 20 == 64 == 5 * 13 - 1 and F(3, 8) < F(2, 5)
+assert F(13 * 5, 2) * 2 + trap(8, 5, 8) * 2 == 169 == 8 * 21 + 1 and F(5, 13) > F(3, 8) and fix4(5 / 13) == F(3846, 10000)
+assert all((a + b) ** 2 - 4 * F(a * b, 2) == a * a + b * b for a in range(1, 40) for b in range(1, 40))
+assert [n for n in range(1, 11) if not prime(n * n + n + 11)] == [10] and not prime(11 * 11 + 11 + 11) and well((0, 0), (10, 0), (4, 8)) == (5, F(5, 2)) and 2 * 3 * 5 * 7 + 13 == 223
 
 
 EXAMPLES = {
@@ -82,6 +90,9 @@ EXAMPLES = {
         "A01": ("from (3, 7) to A", root(40)), "B01": ("the well to A", root(20))},
     "proof-04": {
         "A01": ("nothing left for the third angle", F(0)), "A02": ("two lines that lean by 3", F(3)), "B01": ("the six primes multiplied, and 1", F(30031)), "C01": ("its two primes", F(30031))},
+    "proof-05": {
+        "A01": ("the square", F(64)), "A02": ("the rectangle", F(65)), "B01": ("the long triangle's slope", F(3, 8)), "B02": ("the other piece's", F(2, 5)),
+        "C01": ("the free space for 5 and 12", F(5 * 5 + 12 * 12))},
 }
 
 ITEMS = {
@@ -118,7 +129,7 @@ ITEMS = {
     "proof-04": [
         *item("PF4F1", "from before: 47 less 45", 2, "47 - 9 * 5", "47 ENTER 9 ENTER 5 * -", ("A", "how often", 9), ("B", "50 less 47", 3)),
         *item("PF4F2", "from before: 90 less 34", 56, "180 - 90 - 34", "180 ENTER 90 - 34 -", ("A", "180 less 34", 146), ("B", "90 and 34", 124)),
-        *item("PF4T1", "twin of A01: three times 59", 177, "3 * 59", "3 ENTER 59 *", ("A", "three times 60", 180), ("B", "one", 59)),
+        *item("PF4T1", "twin of A01: three times 59", 177, "3 * 59", "3 ENTER 59 *", ("A", "three times 60", 180), ("B", "one", 59), ("C", "180 less 1", 179)),
         *item("PF4T2", "twin of A02: 180 less 65 and 108", 7, "180 - 65 - 108", "180 ENTER 65 - 108 -", ("A", "added", 137), ("B", "180 less both", 43)),
         *item("PF4T3", "twin of B01: 2,325 divided by 11", F((2 * 3 * 5 * 7 * 11 + 15) % 11), "", "", ("A", "nothing", 0), ("B", "as in the example", 1), ("C", "all of it", 15)),
         *item("PF4T4", "one is enough", 1, "", "", ("A", "none is red", 12), ("B", "nothing", 0)),
@@ -127,5 +138,24 @@ ITEMS = {
         *item("PF4M2", "mixed review: 6 by 250", 1500, "6 * 25000 / 100", "6 ENTER 25000 * 100 /", ("A", "in centimetres", 150000), ("B", "by 1000", 150)),
         *item("PF4M3", "mixed review: 17 and 8", 15, "SQRT 17 * 17 - 8 * 8", "17 ENTER 17 * 8 ENTER 8 * - SQRT", ("A", "17 less 8", 9), ("B", "no root", 225)),
         *item("PF4M4", "mixed review: 6x + 11 = 2x + 59", F(59 - 11, 6 - 2), "() 59 - 11 > / 4", "59 ENTER 11 - 4 /", ("A", "4x = 70", F(70, 4)))],
+    "proof-05": [
+        *item("PF5F1", "from before: 4 up, 8 across", F(4, 8), "() 7 - 3 > / () 9 - 1", "7 ENTER 3 - 9 ENTER 1 - /", ("A", "across by up", 2), ("B", "only up", 4)),
+        *item("PF5F2", "from before: 90 less 27", 63, "180 - 90 - 27", "180 ENTER 90 - 27 -", ("A", "180 less 27", 153), ("B", "90 and 27", 117)),
+        *item("PF5T1", "twin of A02: 8 by 21", 168, "8 * 21", "8 ENTER 21 *", ("A", "13 by 13", 169), ("B", "the way round", 58)),
+        *item("PF5T2", "twin of B02: 2 up, 8 across", F(2, 8), "() 4 - 2 > / () 18 - 10", "4 ENTER 2 - 18 ENTER 10 - /", ("A", "the first piece", F(2, 10)), ("B", "across by up", 4)),
+        *item("PF5T3", "twin of C01: 196 less 96", 6 * 6 + 8 * 8, "14 * 14 - 4 * 24", "14 ENTER 14 * 4 ENTER 24 * -", ("A", "the large square", 196), ("B", "one triangle", 172)),
+        *item("PF5T4", "the first step with the angle sum", 4, "", "", ("A", "congruent", 2), ("B", "the square", 5), ("C", "the pairs", 6)),
+        *item("PF5M1", "mixed review: 4 by 8", 32, "4 * 2 * 2 * 2", "4 ENTER 2 * 2 * 2 *", ("A", "twice", 8), ("B", "four times", 16)),
+        *item("PF5M2", "mixed review: 2 by 12", 24, "36 / 3 * 2", "36 ENTER 3 / 2 *", ("A", "36 by 3 / 2", 54), ("B", "36 less 1", 35)),
+        *item("PF5M3", "mixed review: 41 and 9", 40, "SQRT 41 * 41 - 9 * 9", "41 ENTER 41 * 9 ENTER 9 * - SQRT", ("A", "41 less 9", 32), ("B", "no root", 1600)),
+        *item("PF5M4", "mixed review: 9x - 4 = 5x + 32", F(32 + 4, 9 - 5), "() 32 + 4 > / 4", "32 ENTER 4 + 4 /", ("A", "4x = 28", 7)),
+        *item("CPG9A", "checkpoint: 121 is 11 by 11", 10, "", "", ("1", "11 fails too", 11), ("2", "the number", 121)),
+        *item("CPG9B", "checkpoint: 180 less 110", 70, "180 - 110", "180 ENTER 110 -", ("1", "a square", 90), ("2", "half", 55)),
+        *item("CPG9C", "checkpoint: the step that uses the end", 2, "", "", ("1", "alternate angles", 3), ("2", "the last", 5)),
+        *item("CPG9D", "checkpoint: 5 and 12", 13, "SQRT 5 * 5 + 12 * 12", "5 ENTER 5 * 12 ENTER 12 * + SQRT", ("1", "5 + 12", 17), ("2", "10 + 12", 22), ("3", "no root", 169)),
+        *item("CPG9E", "checkpoint: the well's first number", 5, "10 / 2", "10 ENTER 2 /", ("1", "the third house", 4), ("2", "the second", 10)),
+        *item("CPG9F", "checkpoint: 83 less 74", 9, "180 - 74 - 97", "180 ENTER 74 - 97 -", ("1", "added", 157), ("2", "180 less both", 23)),
+        *item("CPG9G", "checkpoint: 223 divided by 7", F(223 % 7), "", "", ("1", "nothing", 0), ("2", "all of it", 13)),
+        *item("CPG9H", "checkpoint: 3 up, 10 across", F(3, 10), "() 4 - 1 > / () 15 - 5", "4 ENTER 1 - 15 ENTER 5 - /", ("1", "the first piece", F(1, 5)), ("2", "only up", 3))],
 }
 run("geometry unit 9", EXAMPLES, ITEMS)
