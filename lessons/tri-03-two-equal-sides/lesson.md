@@ -80,7 +80,7 @@ Now there are two triangles, one on each side of the line. Compare them:
 
 Two sides and the angle between them agree. So the two triangles are congruent ([Three facts fix a triangle](lesson:tri-02)), and all their other parts agree too. The angle at A is equal to the angle at B.
 
-The two angles at M are equal as well. They lie on a straight line, so each is 90°. That is why the mast stands upright between its two ropes.
+The two angles at M are equal as well. They lie on a straight line, so each is 90°. So if the mast halves the angle between its two ropes, and the ground is level, it stands upright.
 
 ## From the top angle to the base
 
