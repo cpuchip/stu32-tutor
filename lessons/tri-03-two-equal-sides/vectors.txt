@@ -51,10 +51,14 @@ GT3T2W@alg | its working | MODE33 FIX4 180 - 47 - 47 ENTER | N=86 %LINE=180-47-4
 GT3T2W@rpn | its working | MODE33 FIX4 180 ENTER 47 - 47 - | X=86
 GT3T2A@alg | slip: one taken away | MODE33 FIX4 133 ENTER | N=133 %LINE=133
 GT3T2A@rpn | slip: one taken away | MODE33 FIX4 133 ENTER | X=133
-GT3T3@alg | twin of C01: the walk, typed | MODE33 FIX4 35 ENTER | N=35 %LINE=35
-GT3T3@rpn | twin of C01: the walk, typed | MODE33 FIX4 35 ENTER | X=35
-GT3T3A@alg | slip: the angle | MODE33 FIX4 45 ENTER | N=45 %LINE=45
-GT3T3A@rpn | slip: the angle | MODE33 FIX4 45 ENTER | X=45
+GT3T3@alg | twin of C01: both walks, typed | MODE33 FIX4 35 ENTER | N=35 %LINE=35
+GT3T3@rpn | twin of C01: both walks, typed | MODE33 FIX4 35 ENTER | X=35
+GT3T3W@alg | its working | MODE33 FIX4 20 + 15 ENTER | N=35 %LINE=20+15
+GT3T3W@rpn | its working | MODE33 FIX4 20 ENTER 15 + | X=35
+GT3T3A@alg | slip: the first only | MODE33 FIX4 20 ENTER | N=20 %LINE=20
+GT3T3A@rpn | slip: the first only | MODE33 FIX4 20 ENTER | X=20
+GT3T3B@alg | slip: the second only | MODE33 FIX4 15 ENTER | N=15 %LINE=15
+GT3T3B@rpn | slip: the second only | MODE33 FIX4 15 ENTER | X=15
 GT3T4@alg | twin of D01: outside, far angles 60 and 60, typed | MODE33 FIX4 120 ENTER | N=120 %LINE=120
 GT3T4@rpn | twin of D01: outside, far angles 60 and 60, typed | MODE33 FIX4 120 ENTER | X=120
 GT3T4W@alg | its working | MODE33 FIX4 180 - 180 / 3 ENTER | N=120 %LINE=180-180÷3
@@ -123,21 +127,23 @@ CPG2DW@alg | its working | MODE33 FIX4 14 - 6 ENTER | N=8 %LINE=14-6
 CPG2DW@rpn | its working | MODE33 FIX4 14 ENTER 6 - | X=8
 CPG2D1@alg | slip: 14 + 6 | MODE33 FIX4 20 ENTER | N=20 %LINE=20
 CPG2D1@rpn | slip: 14 + 6 | MODE33 FIX4 20 ENTER | X=20
-CPG2E@alg | checkpoint: under 36, typed | MODE33 FIX4 72 ENTER | N=72 %LINE=72
-CPG2E@rpn | checkpoint: under 36, typed | MODE33 FIX4 72 ENTER | X=72
-CPG2EW@alg | its working | MODE33 FIX4 () 180 - 36 > / 2 ENTER | N=72 %LINE=(180-36)÷2
-CPG2EW@rpn | its working | MODE33 FIX4 180 ENTER 36 - 2 / | X=72
-CPG2E1@alg | slip: not halved | MODE33 FIX4 144 ENTER | N=144 %LINE=144
-CPG2E1@rpn | slip: not halved | MODE33 FIX4 144 ENTER | X=144
-CPG2E2@alg | slip: 180 - 36/2 | MODE33 FIX4 162 ENTER | N=162 %LINE=162
-CPG2E2@rpn | slip: 180 - 36/2 | MODE33 FIX4 162 ENTER | X=162
+CPG2E@alg | checkpoint: under 52, typed | MODE33 FIX4 64 ENTER | N=64 %LINE=64
+CPG2E@rpn | checkpoint: under 52, typed | MODE33 FIX4 64 ENTER | X=64
+CPG2EW@alg | its working | MODE33 FIX4 () 180 - 52 > / 2 ENTER | N=64 %LINE=(180-52)÷2
+CPG2EW@rpn | its working | MODE33 FIX4 180 ENTER 52 - 2 / | X=64
+CPG2E1@alg | slip: not halved | MODE33 FIX4 128 ENTER | N=128 %LINE=128
+CPG2E1@rpn | slip: not halved | MODE33 FIX4 128 ENTER | X=128
+CPG2E2@alg | slip: 180 - 52/2 | MODE33 FIX4 154 ENTER | N=154 %LINE=154
+CPG2E2@rpn | slip: 180 - 52/2 | MODE33 FIX4 154 ENTER | X=154
 CPG2F@alg | checkpoint: over 65 and 65, typed | MODE33 FIX4 50 ENTER | N=50 %LINE=50
 CPG2F@rpn | checkpoint: over 65 and 65, typed | MODE33 FIX4 50 ENTER | X=50
 CPG2FW@alg | its working | MODE33 FIX4 180 - 65 - 65 ENTER | N=50 %LINE=180-65-65
 CPG2FW@rpn | its working | MODE33 FIX4 180 ENTER 65 - 65 - | X=50
 CPG2F1@alg | slip: one taken away | MODE33 FIX4 115 ENTER | N=115 %LINE=115
 CPG2F1@rpn | slip: one taken away | MODE33 FIX4 115 ENTER | X=115
-CPG2G@alg | checkpoint: 30 degrees, 12 and 7, typed | MODE33 FIX4 2 ENTER | N=2 %LINE=2
-CPG2G@rpn | checkpoint: 30 degrees, 12 and 7, typed | MODE33 FIX4 2 ENTER | X=2
-CPG2G1@alg | slip: one | MODE33 FIX4 1 ENTER | N=1 %LINE=1
-CPG2G1@rpn | slip: one | MODE33 FIX4 1 ENTER | X=1
+CPG2G@alg | checkpoint: 30 degrees, 12 and 13, typed | MODE33 FIX4 1 ENTER | N=1 %LINE=1
+CPG2G@rpn | checkpoint: 30 degrees, 12 and 13, typed | MODE33 FIX4 1 ENTER | X=1
+CPG2G1@alg | slip: two | MODE33 FIX4 2 ENTER | N=2 %LINE=2
+CPG2G1@rpn | slip: two | MODE33 FIX4 2 ENTER | X=2
+CPG2G2@alg | slip: none | MODE33 FIX4 0 ENTER | N=0 %LINE=0
+CPG2G2@rpn | slip: none | MODE33 FIX4 0 ENTER | X=0

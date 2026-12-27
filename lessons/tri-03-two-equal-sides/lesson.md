@@ -48,7 +48,7 @@ BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4
 
 A triangle with two equal sides is called isosceles. The two equal sides meet at the top angle. The third side is the base, and the angles at its two ends are the base angles.
 
-**Make one.** Fold a sheet of paper. Cut one straight, slanted line across the fold, and open out the corner you cut off. You have a triangle. Two of its sides were cut together, so they are equal.
+**Make one.** Fold a sheet of paper. Cut one straight, slanted line from the fold to the top edge, and open out the corner you cut off. You have a triangle. Two of its sides were cut together, so they are equal.
 
 ```widget W01 triangle
 a: 70
@@ -171,24 +171,35 @@ With that you can measure a distance over water. A boat lies at anchor off a str
 180 ENTER 90 − 45 −
 ```
 
-The screen shows <disp v="C01">45.0000</disp>. Two angles are 45°, so the two sides opposite them are equal. One is the way you walked. The other is the distance from your starting point to the boat.
+The screen shows <disp v="C01">45.0000</disp>. Two angles are 45°, so the two sides opposite them are equal. One is the way you walked. The other is the distance from your starting point to the boat. In this figure you started at C and stopped at B, and the boat lies at A:
+
+```widget W03 triangle
+a: 45
+b: 45
+marks: numbers
+with: nothing
+move: off
+shows: a | 45°
+shows: b | 45°
+shows: c | 90°
+```
 
 ```item GT3T3
-prompt: A buoy lies straight out from where you stand on a straight quay. You walk 35 metres along the quay. Now the line to the buoy makes 45° with the quay. How many metres was the buoy from your starting point?
-operands: 35
+prompt: A buoy lies straight out from where you stand on a straight quay. You walk 20 metres along the quay, and the line to the buoy makes about 60° with it. You walk 15 metres more, and now it makes 45°. How many metres was the buoy from your starting point?
+operands: 20, 60, 15, 45
 twin: C01
 topics: equal-angles-equal-sides
 answer: type
 calculator: no
-working: none
-slip: GT3T3A | the angle, not the length | That is the angle in degrees. Which side is as long as the way you walked?
+slip: GT3T3A | the first walk only | At 60° the triangle doesn't have two equal angles yet. Where is the angle 45°?
+slip: GT3T3B | the second walk only | Count the way from your starting point, not from the first stop.
 ```
 
 ## Three equal sides
 
 A triangle with three equal sides is called equilateral. Draw one on a base of 6 centimetres: open the compass to 6, and draw an arc round each end. This is the very first drawing in Euclid's book.
 
-```widget W03 swing
+```widget W04 swing
 from: arc
 base: 6
 left: 6
@@ -390,12 +401,12 @@ slip: CPG2D1 | the other end | The third side is shorter than $14 + 6$. Longer t
 ```
 
 ```item CPG2E
-prompt: The top angle of an isosceles triangle is 36°. How many degrees is each base angle?
+prompt: The top angle of an isosceles triangle is 52°. How many degrees is each base angle?
 topics: isosceles-angles
 answer: type
 calculator: no
 slip: CPG2E1 | not halved | That is both base angles together. Each is half of it.
-slip: CPG2E2 | only the 36 halved | Take 36 from 180 first, and then halve what is left.
+slip: CPG2E2 | only the 52 halved | Take 52 from 180 first, and then halve what is left.
 ```
 
 ```item CPG2F
@@ -407,10 +418,11 @@ slip: CPG2F1 | one base angle taken away | The angle opposite the other equal si
 ```
 
 ```item CPG2G
-prompt: Draw this one. The angle at A is 30°, AB is 12 centimetres and BC is 7. How many different triangles fit? (One that is only turned over counts as the same.)
+prompt: Draw this one. The angle at A is 30°, AB is 12 centimetres and BC is 13. How many different triangles fit?
 topics: not-enough
 answer: type
 calculator: no
 working: none
-slip: CPG2G1 | only one crossing seen | The angle isn't between the two sides. Draw the arc round B and follow it all the way: it crosses the ray from A more than once.
+slip: CPG2G1 | two, as in the lesson | In the lesson BC was shorter than AB. Draw the arc of 13 centimetres round B, and count only where it crosses the ray from A.
+slip: CPG2G2 | none | Draw the arc of 13 centimetres round B and follow it all the way. Does it cross the ray from A?
 ```

@@ -183,6 +183,7 @@ grid | control | y | number -6 6 | the point moves up and down
 # triangle (geometry unit 2; docs/proposals/2026-12-27-geometry-unit-2.md, abacus #36349): a triangle ABC with C at the top,
 # drawn to scale from its angles at A (bottom left) and B (bottom right). No calculator, and no length is printed. The angle
 # at C is worked out as what is left of 180°, so the figure is never the evidence for the sum: it stands after the reason.
+# With halved, each half at C gets an arc of its own, both alike, and the letter c stands clear of the line.
 # The sides opposite equal angles at A and B carry the same small stroke; all three sides do when every angle is 60°.
 # widgets.py --texts prints its words, as grid's.
 triangle | param | a | number 10 150 | the angle at A, whole degrees

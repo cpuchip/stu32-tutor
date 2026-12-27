@@ -83,7 +83,8 @@ tri-02 introduces the compass (`tools: compass`), so the site's drawing bar gain
 6. 4 + 5 = 9 closes flat.
 
 The checkpoint changed in two places. The third side is asked of 14 and 6 (answer 8), because 12 and 7 gave the 5 that a question in tri-02 already has. The seventh question, congruent or not, was a coin toss with
-two answers; it is now "30° at A, AB 12, BC 7: how many different triangles fit?" (2; slip 1).
+two answers; it is now "30° at A, AB 12, BC 13: how many different triangles fit?" (1; slips 2 and 0). The lesson's own case gives 2 and tri-02's review 0, so no number
+can be guessed from memory. The top angle is 52° and not 36°, because 36° is the one angle where "twice the top angle" gives the right answer.
 
 ### The star, not used
 

@@ -43,8 +43,10 @@ def triangles(p, q, r):
 
 
 def swings(angle_sin, base, side):
-    """How many triangles have this angle at A (its sine, exact), AB = base and BC = side: the angle is acute and BC shorter than AB."""
+    """How many triangles have this angle at A (its sine, exact), AB = base and BC = side: the angle is acute."""
     near = angle_sin * base
+    if side > base:
+        return F(1)                               # one crossing on the ray, the other behind A
     assert side < base
     return F(2 if side > near else 1 if side == near else 0)
 
@@ -65,6 +67,7 @@ def base(top):
 assert third(50, 70) == 60 and math.sin(math.radians(50)) < math.sin(math.radians(60))
 
 # tri-03: the boat, whose two legs are equal at 45 degrees, and the letter's three angles.
+assert round(math.degrees(math.atan(F(35, 20)))) == 60 and swings(F(1, 2), 8, 9) == 1
 assert abs(math.tan(math.radians(45)) - 1) < 1e-12 and [share((1, 2, 2)) * k for k in (1, 2, 2)] == [36, 72, 72]
 
 EXAMPLES = {
@@ -128,7 +131,7 @@ ITEMS = {
         *item("GT3F2", "from before: two equal ones on a line", share((1, 1)), "180 / 2", "180 ENTER 2 /", ("A", "both", 180)),
         *item("GT3T1", "twin of A02: under 56", base(56), "() 180 - 56 > / 2", "180 ENTER 56 - 2 /", ("A", "not halved", 180 - 56), ("B", "180 - 56/2", 180 - F(56, 2))),
         *item("GT3T2", "twin of B01: over 47 and 47", third(47, 47), "180 - 47 - 47", "180 ENTER 47 - 47 -", ("A", "one taken away", 180 - 47)),
-        *item("GT3T3", "twin of C01: the walk", 35, "", "", ("A", "the angle", 45)),
+        *item("GT3T3", "twin of C01: both walks", 20 + 15, "20 + 15", "20 ENTER 15 +", ("A", "the first only", 20), ("B", "the second only", 15)),
         *item("GT3T4", "twin of D01: outside, far angles 60 and 60", outside(60, 60), "180 - 180 / 3", "180 ENTER 180 ENTER 3 / -", ("A", "inside", share((1, 1, 1)))),
         *item("GT3T5", "twin of F01: x, 7x and 7x", share((1, 7, 7)), "180 / 15", "180 ENTER 15 /", ("A", "8x = 180", share((1, 7)))),
         *item("GT3M1", "mixed review: the least third side of 8 and 3", 8 - 3, "8 - 3", "8 ENTER 3 -", ("A", "8 + 3", 8 + 3)),
@@ -139,8 +142,8 @@ ITEMS = {
         *item("CPG2B", "checkpoint: outside, far angles 48 and 65", outside(48, 65), "48 + 65", "48 ENTER 65 +", ("1", "the angle inside", third(48, 65)), ("2", "65 + 67", 65 + 67), ("3", "48 + 67", 48 + 67)),
         *item("CPG2C", "checkpoint: x, x + 10 and x + 20", share((1, 1, 1), 30), "() 180 - 30 > / 3", "180 ENTER 30 - 3 /", ("1", "3x = 180", share((1, 1, 1)))),
         *item("CPG2D", "checkpoint: the least third side of 14 and 6", 14 - 6, "14 - 6", "14 ENTER 6 -", ("1", "14 + 6", 14 + 6)),
-        *item("CPG2E", "checkpoint: under 36", base(36), "() 180 - 36 > / 2", "180 ENTER 36 - 2 /", ("1", "not halved", 180 - 36), ("2", "180 - 36/2", 180 - F(36, 2))),
+        *item("CPG2E", "checkpoint: under 52", base(52), "() 180 - 52 > / 2", "180 ENTER 52 - 2 /", ("1", "not halved", 180 - 52), ("2", "180 - 52/2", 180 - F(52, 2))),
         *item("CPG2F", "checkpoint: over 65 and 65", third(65, 65), "180 - 65 - 65", "180 ENTER 65 - 65 -", ("1", "one taken away", 180 - 65)),
-        *item("CPG2G", "checkpoint: 30 degrees, 12 and 7", swings(F(1, 2), 12, 7), "", "", ("1", "one", 1))],
+        *item("CPG2G", "checkpoint: 30 degrees, 12 and 13", swings(F(1, 2), 12, 13), "", "", ("1", "two", 2), ("2", "none", 0))],
 }
 run("geometry unit 2", EXAMPLES, ITEMS)
