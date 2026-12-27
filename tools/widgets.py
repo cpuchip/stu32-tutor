@@ -561,6 +561,28 @@ def grid_whole_points(line, box, skip=None):
     return [(x, a * x + b) for x in range(xlo, xhi + 1) if ylo <= a * x + b <= yhi and (x, a * x + b) != skip]
 
 
+def turn(p, q, r):
+    """Twice the area of p, q, r, above 0 where the way p, q, r turns left, and 0 where they stand on one line."""
+    return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+
+
+def grid_outline(pts):
+    """What is wrong with points joined in their order and back to the first (geometry unit 4, abacus #36473): each is a real corner,
+    and no side meets another except at the corner they share. Exact, in whole numbers."""
+    n = len(pts)
+    if n < 3:
+        return ["join: on takes three points or more"]
+    if any(turn(pts[i - 1], pts[i], pts[(i + 1) % n]) == 0 for i in range(n)):
+        return ["join: on, and a point that is no corner: it stands on one line with the two beside it"]
+    on = lambda p, q, r: turn(p, q, r) == 0 and min(p[0], q[0]) <= r[0] <= max(p[0], q[0]) and min(p[1], q[1]) <= r[1] <= max(p[1], q[1])
+    for i in range(n):
+        for j in range(i + 2, n - (i == 0)):
+            a, b, c, d = pts[i], pts[i + 1], pts[j], pts[(j + 1) % n]
+            if turn(a, b, c) * turn(a, b, d) < 0 and turn(c, d, a) * turn(c, d, b) < 0 or on(a, b, c) or on(a, b, d) or on(c, d, a) or on(c, d, b):
+                return ["join: on, and two of its sides meet away from their corners"]
+    return []
+
+
 def grid_way(x, y, xstep, ystep):
     """Where a point to be read off lies, as an eye counts it: grid lines from the origin, never the pair and never a sign."""
     ways = [f"{abs(n) // step} {way[n < 0]}" for n, step, way in ((x, xstep, ("to the right", "to the left")), (y, ystep, ("up", "down"))) if n]
@@ -586,6 +608,8 @@ def grid_text(params):
         bare = [point_text(x, y) for n, x, y in pts if not n]
         if bare:
             out.append(f"{'A dot' if len(bare) == 1 else 'Dots'} at {', '.join(bare)}.")
+    if params.get("join") == "on":
+        out.append("They are joined in this order, and the last to the first.")
     meet = grid_meet(lines) if len(lines) == 2 else None
     for i, line in enumerate(lines):
         ends = grid_whole_points(line, box, meet)
@@ -634,6 +658,12 @@ def grid_rule(params, shows, ctx=None):
     if params.get("labels") == "names":     # a pair left to read must be readable: both numbers on grid lines (primer #32426)
         out += [f"labels: names, and {n} {point_text(x, y)} lies between the grid's lines, where nobody can read it"
                 for n, x, y in pts if n and v[2] > 0 and v[5] > 0 and (x % v[2] or y % v[5])]
+    if params.get("join") == "on":
+        out += grid_outline([p[1:] for p in pts])
+        if lines or params.get("drag") == "on":
+            out.append("join: on stands without lines and without drag: on")
+        if 0 < sum(1 for p in pts if p[0]) < len(pts):      # the words list lettered points first, so a mix would lose the order
+            out.append("join: on, and only some of the points have a letter")
     if params.get("labels") == "dots" and letters:
         out.append(f"labels: dots prints no letter, so {letters[0]} would be lost")
     if lines and "names" in params and len(set(params["names"].split())) != len(lines):
@@ -913,7 +943,7 @@ def needed(name, params, key):
         return False
     if name == "right-triangle" and params.get("marks") == "names" and key in ("hyp", "unit"):
         return False
-    if name == "grid" and key in ("points", "labels", "lines", "names", "meet"):       # grid_rule says when each is due
+    if name == "grid" and key in ("points", "labels", "lines", "names", "meet", "join"):       # grid_rule says when each is due
         return False
     return True
 
@@ -1622,6 +1652,18 @@ def selftest():
         ("a dragged point's pair the wrong way round", move.replace("point | (3, 2)", "point | (2, 3)"),
          "shows point '(2, 3)', but it shows '(3, 2)'"),
     ]
+    ell = town.replace("A 3 2, B -4 1, C 0 4", ". 0 0, . 6 0, . 6 2, . 3 2, . 3 5, . 0 5").replace("labels: pairs", "labels: dots\njoin: on")
+    three = town.replace("labels: pairs", "labels: names\njoin: on")
+    if has_grid:
+        greens += [ell, three, three.replace("labels: names", "labels: pairs"), town.replace("labels: pairs", "labels: pairs\njoin: off")]
+        plants += [
+            ("two points joined", three.replace("A 3 2, B -4 1, C 0 4", "A 3 2, B -4 1"), "takes three points or more"),
+            ("a joined point that is no corner", ell.replace(". 6 0,", ". 3 0, . 6 0,"), "a point that is no corner"),
+            ("a joined figure that crosses itself", ell.replace(". 0 0, . 6 0, . 6 2, . 3 2, . 3 5, . 0 5", ". 0 0, . 5 5, . 5 0, . 0 4"), "meet away from their corners"),
+            ("a joined corner that touches another side", ell.replace(". 0 0, . 6 0, . 6 2, . 3 2, . 3 5, . 0 5", ". 0 0, . 6 0, . 6 6, . 3 0, . 0 6"), "meet away from their corners"),
+            ("a joined point that can be dragged", move.replace("labels: pairs", "labels: pairs\njoin: on"), "without drag: on"),
+            ("a joined figure with a letter missing", ell.replace(". 0 0,", "A 0 0,").replace("labels: dots", "labels: pairs"), "only some of the points have a letter"),
+        ]
     clean = [p for g in greens for p in problems(g, widgets, stars, keys_ids=("S01",), digits=4)]
     ok = not clean
     print(f"{'ok  ' if ok else 'FAIL'} the clean widgets pass" + ("" if ok else f": {clean}"))
@@ -1651,6 +1693,7 @@ def selftest():
             (words(price), "A grid. Across: kilometres, from 0 to 6. Up: coins, from 0 to 30, a grid line every 2. A solid straight line, first, through "
                            "(0, 6) and (6, 30). A dashed straight line, second, through (0, 14) and (6, 26). The lines meet at (4, 22)."),
             (words(half)[-28:], "The lines meet at (2.5, 6)."),
+            (words(ell), "Dots at (0, 0), (6, 0), (6, 2), (3, 2), (3, 5), (0, 5). They are joined in this order, and the last to the first."),
             (swing_text({"from": "ray", "base": "8", "left": "30", "right": "5"}), "A ray leaves A at 30° to AB, and an arc of 5 centimetres "
                                                                                    "swings round B. They cross twice, both times above AB."),
             (four_text({"a": "5", "b": "12", "slid": "0", "marks": "numbers", "move": "on"}),

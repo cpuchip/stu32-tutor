@@ -160,7 +160,8 @@ split-angle | shows | other | whole − angle, as 110°
 factor-tree | param | n | number 4 999 | a whole number that is not prime, split by its smallest prime at each step, the primes ringed
 factor-tree | shows | primes | its prime factors, smallest first, as 2 × 2 × 3 × 7
 # grid (pre-algebra unit 10; docs/proposals/2026-12-25-pre-algebra-unit-10.md, abacus #32419): points and straight lines on
-# two axes that cross at 0. No calculator. The points are never joined. The first line is drawn solid and the second dashed.
+# two axes that cross at 0. No calculator. The points are joined only with join: on (geometry unit 4, abacus #36473). The first line is
+# drawn solid and the second dashed.
 # widgets.py --texts prints the words a reader who can't see the figure gets, and the page gives them word for word.
 grid | param | across | words | the axis that runs across, as x or kilometres
 grid | param | xlo | number -100 0 | its left end, a whole number of steps from 0
@@ -175,6 +176,7 @@ grid | param | labels | one-of pairs names dots | pairs: each point's pair is pr
 grid | param | lines | lines 2 | one or two lines y = a x + b, each as a b in whole numbers, as 4 6, 2 14; may be left out
 grid | param | names | words | one word for each line, printed beside it, as first second; given exactly when there are lines
 grid | param | meet | one-of shown hidden | shown: the place where the two lines meet is marked and its pair printed; hidden: neither; given exactly when there are two lines
+grid | param | join | one-of off on | on: three points or more are joined in the order given and the last to the first, and the figure inside is shaded lightly, the grid still showing through; it doesn't cross or touch itself; without lines and drag; may be left out
 grid | param | drag | one-of off on | on: the one point, with labels pairs, moves on whole numbers from -6 to 6, by drag, by arrow keys and by buttons
 grid | shows | point | with drag on, the point's pair with the lesson's minus, as (−4, 1)
 grid | shows | meet | with meet shown, the pair where the lines meet, as (4, 22) or (2.5, 6)
