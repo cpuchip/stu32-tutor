@@ -25,11 +25,12 @@ Three, FIX 4.
    together into two rectangles. What is left is two squares, one on each short side. It is the same large square and the same four triangles, so what is left is equally much. No formula for a triangle's area is needed.
 2. The middle figure really is a square. Its sides are equal, and at each of its corners three angles lie on a straight line; two of them are the triangle's sharp angles, 90° together (tri-01), so the third is 90°. The lesson says this,
    because the picture alone would only suggest it.
-3. **The way back.** The sides a, b and c fit a² + b² = c². Draw a right triangle with the short sides a and b. By the rule its long side is c. Now two triangles have the same three sides, so they are congruent (tri-02), and the first has
+3. **The way back.** The sides a, b and c fit a² + b² = c². Draw a right triangle with the short sides a and b. The square on its long side is a² + b², which is c², and a length is never negative, so its long side is c. Now two triangles have the same three sides, so they are congruent (tri-02), and the first has
    a right angle too. That is Euclid's own way (Book I, proposition 48; the rule itself is 47, where he argues differently from us). Both read in our copy of Casey.
 4. If a² + b² is less or more than c², it is not a right angle, by the rule itself. Which way it leans (5, 6, 8: obtuse) is shown with the figure and not proved.
 
-**A measurement here too.** Sides of 5, 5 and 7 centimetres look right: 50 against 49. A protractor can't tell (the angle is 88.85°), and the sums can. This is the unit's best example that a sum sees more than the eye.
+**A measurement here too.** Sides of 12, 12 and 17 centimetres look like a right triangle. 144 + 144 = 288, and 17² = 289: not right. The angle is 90.20°, a little more than a right angle, and a school protractor can't tell it from 90°.
+This is the unit's best example that a sum sees more than the eye.
 
 **Story.** Corwen, on Gullhaven's quay: the ladder at the sail loft, a rope with knots to set out a right corner, and the map's grid for the last lesson.
 
@@ -47,11 +48,11 @@ The course table also names "a distance program". I'd leave it out: no geometry 
 | Question | Answer | Slips |
 |---|---|---|
 | The short sides of a right triangle are 8 and 15 cm. The long one? | 17 | 23: added; 289: no root |
-| The long side is 25 and one short side 7. The other? | 24 | 18: subtracted the sides; 576: no root |
+| The long side is 25 and one short side 7. The other? | 24 | 18: subtracted the sides; 576: no root; 25.9615: the squares added, and then it would be longer than the long side |
 | A triangle has sides of 20, 21 and 29 cm. How many degrees is its largest angle? | 90 (400 + 441 = 841 = 29²) | 60: all three taken as equal |
 | From (1, 2) to (9, 8)? | 10 | 14: across and up added; 100: no root |
 | From (−4, 3) to (5, −9)? | 15 | 12.0416: −4 to 5 taken as 1; 21: added |
-| Between which two whole numbers does the long side lie, if the short ones are 4 and 6? The smaller one? | 7 | 10: added; 52 |
+| The short sides are 4 and 6 cm. The long side lies between two whole numbers. What is the smaller one? | 7 | 8: the larger one; 10: added; 52: no root |
 
 ## To rule on
 
@@ -61,3 +62,14 @@ The course table also names "a distance program". I'd leave it out: no geometry 
 4. No distance program: yes?
 5. `four-triangles` with a movement, `right-squares` with it or not?
 6. trig-02 says Pythagoras' rule in one sentence without a reason. When this unit is live it could link here. A correction for later, or leave it?
+
+## Ruled (abacus #36393)
+
+Approved: 1 yes. 2 yes. 3 yes. 4 no program. 5 `four-triangles` with its movement, `right-squares` as a still; if only one can be built, the first. 6 yes, trig-02 links here, once this unit is live.
+
+Corrected above: 12, 12 and 17 for 5, 5 and 7 (88.85° is more than a degree off, and a careful child sees that); the length that isn't negative; the slips of 25 and 7, and of 4 and 6. For the lessons:
+
+- pyth-02 says which angle is tested. In a right triangle the side across from the right angle is the longest, since its square is the other two together. So only the longest side can stand alone, and if it doesn't fit there, the triangle has no
+  right angle at all.
+- It says once that 90° is the largest angle of a right triangle, because the other two make 90° together (tri-01). The checkpoint's 20, 21, 29 leans on that.
+- The way back stands on three equal sides, which tri-02 took from the drawing and Euclid proves. The lesson says so in the same words.
