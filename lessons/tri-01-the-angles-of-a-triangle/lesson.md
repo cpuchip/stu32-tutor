@@ -93,7 +93,7 @@ Nothing here depended on this one triangle. You can draw such a line at a corner
 
 ## The third angle
 
-So two angles give you the third. At the lighthouse it is $180 − 62 − 71$:
+So two angles give you the third. Put the harbour wall at A, the church tower at B and the lighthouse at C. The angle at the lighthouse is $180 − 62 − 71$:
 
 ```keys B01 entry=alg
 180 − 62 − 71 ENTER
