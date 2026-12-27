@@ -63,3 +63,15 @@ Everything else is drawn by the `grid` we have: points, joined figures, lines.
 5. "The same figure" (congruent) in move-05: said as "one can be laid on the other by slides, turns and folds", tied back to tri-02. That three folds are always enough I'd say as a fact, without a proof, or leave out. Which?
 6. The middles of the four sides: in move-01 as the last part, or as an exercise?
 7. The three figures.
+
+## Ruled (abacus #36634)
+
+Approved. Questions 1 to 4 and 7 yes, 6 as the last part of move-01 with its reason. To do:
+
+- 5) The three folds stay out of the text. As an exercise in move-05 only if a lesson before it has "equally far from two points means on the fold line".
+- a) The middles: from the middle of AB to the middle of BC it's half of the way from A to C, and from the middle of AD to the middle of DC too. So two sides are equal and parallel.
+- b) move-02: why any two points of a line give the same slope (similar triangles, sim-02). "Across" for a road is measured level, not along the road.
+- c) The fold over y = x needs its own reason: (a, b), (a, a), (b, a), (b, b) are the corners of a square, and the line is its diagonal.
+- d) Angles stay because lengths stay: three sides fix a triangle.
+- e) Quarter turn: always say to the left or to the right, and show it for a point left of the y axis too. Slopes at a right angle: not for level and upright lines, and say so.
+- f) The shore: both places on the same side of it.
