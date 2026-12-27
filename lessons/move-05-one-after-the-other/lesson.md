@@ -94,7 +94,7 @@ The screen shows <disp v="A02">340.0000</disp>. The boat has moved from 40 to 34
 
 Why is it always twice as far? The boat was 60 left of the first line, so it lands 60 right of it. From there it is 90 to the second line, and it lands 90 behind that. So it has gone 60 twice and 90 twice, and 60 and 90 together are the way from one line to the other.
 
-With letters it's right for every point, wherever it lies. From $x$ to the line at $a$ it is $a − x$, and you go the same steps on from $a$. So a fold over it takes $x$ to $2a − x$. The fold over the line at $b$ takes that to $2b − (2a − x)$, and this is $x + 2b − 2a$, or $x + 2(b − a)$. So every $x$ grows by twice the distance from $a$ to $b$.
+With letters it's right for every point, wherever it lies. From $x$ to the line at $a$ it is $a − x$, and you go the same steps on from $a$. So a fold over it takes $x$ to $2a − x$. The fold over the line at $b$ takes that to $2b − (2a − x)$, and this is $x + 2b − 2a$, or $x + 2(b − a)$. So every $x$ grows by twice the distance from $a$ to $b$. If $b$ lies left of $a$, it goes to the left.
 
 ```item MV5T1
 prompt: The point $(3, 6)$ is folded over the upright line at $x = 4$, and then over the one at $x = 10$. What is its first number at the end?
@@ -151,7 +151,7 @@ slip: MV5T2C | the slide forgotten | That is where the point lies after the turn
 
 ## What "the same" means
 
-Slides, folds and turns keep all lengths and angles. So whatever you do with them, and in whatever order, the figure at the end is congruent to the first one.
+Slides, folds and turns keep all lengths and angles. You have seen the reason for slides, for quarter turns, and for folds over upright and level lines and over $y = x$. For every other turn and fold we take it from the paper: it doesn't stretch. So whatever you do with them, and in whatever order, the figure at the end is congruent to the first one.
 
 And the other way round? Say two triangles have the same three sides. Slide the first one until one corner lies on the corner where it belongs. Then turn it about this corner until one side lies on its partner. Now two corners fit. The third corner is now either in its place or on the wrong side of that line. If it's on the wrong side, fold once over the side that fits. It fits, because three sides fix a triangle. So "congruent" means exactly this: you can get from one to the other by sliding, turning and folding.
 
@@ -169,7 +169,7 @@ What if you multiply both numbers of every point by 2? The side from (1, 2) to (
 
 The screen shows <disp v="C01">10.0000</disp>. It has become twice as long. That is so with every side, because the steps across and the steps up become twice as many. So the new triangle has the same shape and is twice as large, as in [The same shape](lesson:sim-01). The slopes stay too, because up and across grow alike.
 
-But you must multiply both numbers. If you multiply only the first ones, a square becomes a long rectangle.
+But you must multiply both numbers. If you multiply only the first ones, a square with level sides becomes a long rectangle.
 
 ```item MV5T3
 prompt: One side of a triangle is 7 steps long. You multiply both numbers of every corner by 4. How many steps long is the side now?
