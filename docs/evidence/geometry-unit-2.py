@@ -140,7 +140,7 @@ ITEMS = {
         *item("GT3M4", "mixed review: 15% of 60", F(15, 100) * 60, "0.15 * 60", "0.15 ENTER 60 *", ("A", "0.015 x 60", F(15, 1000) * 60)),
         *item("CPG2A", "checkpoint: from 35 and 84", third(35, 84), "180 - 35 - 84", "180 ENTER 35 - 84 -", ("1", "from 360", 360 - 35 - 84), ("2", "added", 35 + 84)),
         *item("CPG2B", "checkpoint: outside, far angles 48 and 65", outside(48, 65), "48 + 65", "48 ENTER 65 +", ("1", "the angle inside", third(48, 65)), ("2", "65 + 67", 65 + 67), ("3", "48 + 67", 48 + 67)),
-        *item("CPG2C", "checkpoint: x, x + 20 and x + 25", share((1, 1, 1), 45), "() 180 - 45 > / 3", "180 ENTER 45 - 3 /", ("1", "3x = 180", share((1, 1, 1)))),
+        *item("CPG2C", "checkpoint: x, x + 12 and x + 15", share((1, 1, 1), 27), "() 180 - 27 > / 3", "180 ENTER 27 - 3 /", ("1", "3x = 180", share((1, 1, 1)))),
         *item("CPG2D", "checkpoint: the least third side of 14 and 6", 14 - 6, "14 - 6", "14 ENTER 6 -", ("1", "14 + 6", 14 + 6)),
         *item("CPG2E", "checkpoint: under 52", base(52), "() 180 - 52 > / 2", "180 ENTER 52 - 2 /", ("1", "not halved", 180 - 52), ("2", "180 - 52/2", 180 - F(52, 2))),
         *item("CPG2F", "checkpoint: over 65 and 65", third(65, 65), "180 - 65 - 65", "180 ENTER 65 - 65 -", ("1", "one taken away", 180 - 65)),
