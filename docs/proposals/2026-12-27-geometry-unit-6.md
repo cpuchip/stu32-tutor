@@ -23,7 +23,7 @@ Four, FIX 4.
 ## The reasons, and what stands on what
 
 1. **The parallel in a triangle** (Euclid VI.2). D on AB, E on AC, and DE parallel to BC. The triangles ADE and DBE have the same height from E, so their areas are as AD to DB. The triangles ADE and DEC have the same height from D, so their areas are as AE to EC.
-   And DBE is as large as DEC: the same base DE, and the tops B and C on a line parallel to it, which is the last thing area-02 taught. So AD : DB = AE : EC. This holds for every ratio, roots included, and needs no tiles and no limit.
+   And DBE is as large as DEC: the same base DE, and the tops B and C on a line parallel to it, which is the last thing area-02 taught. So AD : DB = AE : EC. This holds for every ratio, roots included, and needs no tiles and no limit of its own. (For roots it rests on length times width, area-01.)
 2. **Two equal angles.** Lay the small triangle into the corner of the large one where the equal angles are. The second pair of equal angles makes the third sides parallel (corresponding angles, the way back, parallel-01). So reason 1 applies: two pairs of sides have one ratio.
    Lay it into another corner, and the third pair has it too. (Euclid VI.4.)
 3. **From the part to the whole.** Reason 1 speaks of AD and DB, and the use needs AD and AB. If AD : DB = 2 : 3, then AD : AB = 2 : 5, and the same on the other side. One sentence, and one wrong answer that catches it.
@@ -56,8 +56,8 @@ In the order in which I'd miss them:
 
 | Question | Answer | Slips |
 |---|---|---|
-| A photo of 12 by 18 cm is enlarged until it is 30 cm wide. How high is it? | 45 | 36: 18 added; 20: the ratio upside down |
-| A map has the scale 1 : 20,000. How many metres are 7 cm on it? | 1400 | 140000: centimetres; 350: divided |
+| A photo is 12 cm wide and 18 high. It is enlarged until it is 30 cm wide. How high is it? | 45 | 36: 18 added; 20: the ratio upside down |
+| A map has the scale 1 : 20,000. How many metres are 7 cm on it? | 1400 | 140000: centimetres; 14000: divided by 10 and not by 100 |
 | The sides of a triangle are 6, 8 and 11 cm. In a similar one the shortest is 9 cm. How long is its longest? | 16.5 | 14: 3 added; 12: the middle side |
 | A post of 1.2 m has a shadow of 1.6 m. A tree's shadow is 14 m at the same time. How high is it? | 10.5 | 13.6: the difference |
 | DE is parallel to BC. AD is 4, DB is 6, and AE is 5 cm. How long is EC? | 7.5 | 7: 2 added; 12.5: the whole of AC |
@@ -73,3 +73,14 @@ In the order in which I'd miss them:
 4. trig-02 by a link and one sentence, with no TAN in this unit: yes?
 5. The A4 sheet as an example, although many readers have another size at home: yes?
 6. The four figures and their order.
+
+## Ruled (abacus #36573)
+
+Approved, all six as proposed: four lessons, reason 1 by areas, both parts in the definition, trig-02 by a link, the A4 sheet, the figures in this order. To do:
+
+- a), b) corrected above.
+- c) Two angles are enough for TRIANGLES only. A square and a long rectangle have all angles equal and aren't similar. A sentence and a question in sim-02.
+- d) Reason 2: the small triangle may have to be turned over first. Reason 3 in general: AB is AD and DB together, so AB : AD is 1 more than DB : AD, on both sides alike.
+- e) A US letter sheet is the other half of the story: 11 ÷ 8.5 is 1.294, and its half 8.5 ÷ 5.5 is 1.545. Halving changes its shape. Whoever has no A4 folds that one.
+- f) A tower's shadow is measured from the point straight below its top, not from the wall: for a thick tower that is half of its width more. The stick stands upright.
+- g) Photos: say which side is the width.

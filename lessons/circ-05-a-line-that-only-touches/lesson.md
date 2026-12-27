@@ -66,7 +66,7 @@ It is a right angle. Why must it be one?
 
 ## Why there is a right angle
 
-From O, go to the line by the way that meets it at a right angle. Is there a shorter way to the line? Take any other point of the line. The way there is the hypotenuse of a right triangle, and the first way is a short side of it. A hypotenuse is longer than a short side. So the way at a right angle is the shortest of all, and only one point of the line is that close.
+From O, go to the line by the way that meets it at a right angle. Is there a shorter way to the line? Take any other point Q of the line. The way there is the hypotenuse of a right triangle, and the first way is a short side of it. A hypotenuse is longer than a short side. So the way at a right angle is the shortest of all, and only one point of the line is that close.
 
 Which point is it? T lies on the circle, so it's one radius away. All the others lie outside, so they are farther away. So T is the closest point, and the radius to T is the way at a right angle.
 
