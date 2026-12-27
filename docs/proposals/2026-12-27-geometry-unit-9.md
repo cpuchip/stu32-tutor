@@ -71,3 +71,14 @@ Every answer is typed as a number, so the steps of a proof are numbered, and a q
 ## Checked before writing
 
 n × n + n + 41 for n = 0 to 59 by trial division: it fails at 40, 41, 44, 49 and 56. The pieces 1, 2, 4, 8, 16, 31, 57 from the formula with combinations, and to be counted in the drawing. 30,031 = 59 × 509. The well by distances.
+
+## Ruled (abacus #36675): approved, with these points
+
+- The ball in proof-02 as one paragraph: what breaks there is step 1, there is no parallel to draw, and other givens fail there too. The primes: yes. Casey: at most two sentences, read in the source, with title and year. At most two questions a lesson that ask for a step's number. Three folds as an exercise in proof-03: "at most three". The chain of reasons is a numbered table, no figure.
+- A) Euclid's triangle: that the two circles meet stands in none of his postulates; he took it from the drawing. Say so.
+- C) "Through a point beside a line there is a parallel" stands openly among the givens in proof-02, next to the corresponding angles; proof-04 says that its proof uses it.
+- D) The three houses don't lie on one line. In the way back, P may be M itself, and only one line stands at a right angle in M.
+- E) "Its own prime factors" with its reason: the smallest divisor above 1 of any number is a prime.
+- F) After the square that grew: why the picture for Pythagoras isn't such a trick.
+- G) n = 0 to 39 are 40 examples. The six points aren't evenly spaced (a regular hexagon gives 30), and the figure counts what it draws.
+- H) The switch that shows the gap larger says on the picture that it isn't to scale.
