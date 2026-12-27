@@ -1449,7 +1449,7 @@ CONTROLS_FOR["pyth-01-squares-on-the-sides"] = [
     ("the area left free taken for the whole square", "lesson.md", "shows: left | 169", "shows: left | 289", {}, "shows left '289', but it shows '169'"),
 ]
 CONTROLS_FOR["pyth-02-the-rule-turned-round"] = [
-    ("the squares added where the long side is known", "lesson.md", "```keys A01 entry=alg\n6.5 × 6.5 − 2.5 × 2.5 ENTER\n", "```keys A01 entry=alg\n6.5 × 6.5 + 2.5 × 2.5 ENTER\n", {}, "A01: printed keys and vector disagree in STU alg mode"),
+    ("the squares added where the long side is known", "lesson.md", "```keys A01 entry=alg\n6.25 × 6.25 − 1.75 × 1.75 ENTER\n", "```keys A01 entry=alg\n6.25 × 6.25 + 1.75 × 1.75 ENTER\n", {}, "A01: printed keys and vector disagree in STU alg mode"),
     ("a triangle that only looks right, quoted as fitting", "lesson.md", '<disp v="C01">288.0000<', '<disp v="C01">289.0000<', {}, "D-C01: the prose shows '289.0000'"),
 ]
 CONTROLS_FOR["pyth-03-from-point-to-point"] = [
