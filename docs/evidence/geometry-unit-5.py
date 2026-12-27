@@ -37,6 +37,7 @@ assert re.findall(r"^\| (\d+) \| (\d\.\d{4}) \| (\d\.\d{4}) \|$", text, re.M) ==
 assert 3 + F(10, 71) < F(pi) < 3 + F(1, 7) == F(22, 7) and 6 * 60 == 360 and f"{25.1 / 8.1:.2f} {25.1 / 7.9:.2f}" == "3.10 3.18"
 assert abs(2 * pi * 7 - 2 * pi * 6 - 2 * pi) < 1e-12 and str(pi)[:7] == "3.14159"
 half = math.sqrt(1 - 0.25)
+assert f"{3 / 0.8660:.2f}" == "3.46" == rows[0][2][:4]
 assert f"{math.sqrt(10 * 10 - 5 * 5):.3f}" == "8.660" and f"{half:.4f}" == "0.8660"
 
 def typed(v):

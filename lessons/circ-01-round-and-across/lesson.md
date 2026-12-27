@@ -69,7 +69,7 @@ move: off
 
 Each side of the hexagon is as long as the radius. So it is 6 radii round, and that is 3 diameters. The circle is longer, because between two corners the straight way is the shortest.
 
-Now think of a square with the circle just inside it. Each of its sides is as long as the diameter, so it is 4 diameters round. The circle is shorter than that. (That a way round the outside is longer sounds clear, but it needs a rule of its own. Archimedes, who first did what follows, took it as given, and so do we.)
+Now think of a square with the circle just inside it. Each of its sides is as long as the diameter, so it is 4 diameters round. The circle is shorter than that. (That the way round the outside is longer sounds clear, but it needs a rule of its own. It holds because the circle has no dents: a zigzag inside the square could be longer than the square. Archimedes, the first we know of who did what follows, took the rule as given, and so do we.)
 
 So the way round a circle is more than 3 and less than 4 times the way across.
 
@@ -130,7 +130,7 @@ The screen shows <disp v="A03" e="alg">0.5176</disp><disp v="A03" e="rpn">≈0.5
 
 The screen shows <disp v="A04" e="alg">3.1058</disp><disp v="A04" e="rpn">≈3.1058</disp>. The hexagon gave 3, and this is closer already. You can do the same with the 12 sides and get 24, and so on. Nothing new is needed.
 
-From outside it works too. Enlarge the inner polygon until its sides touch the circle. Then the circle is shut in between the two:
+From outside it works too. Enlarge the inner polygon until its sides touch the circle. The sides of the hexagon are OM away from the centre, 0.8660. They have to be 1 away. So divide by OM: $3 ÷ 0.8660$ is about 3.46. (Everything grows by the same factor. The next section says why.) Now the circle is shut in between the two:
 
 ```widget W03 polygon-circle
 sides: 12
@@ -141,6 +141,8 @@ shows: inside | 3.1058
 shows: outside | 3.2154
 ```
 
+Half of the way round, for the radius 1:
+
 | Sides | Inside | Outside |
 |---|---|---|
 | 6 | 3.0000 | 3.4641 |
@@ -148,6 +150,8 @@ shows: outside | 3.2154
 | 24 | 3.1326 | 3.1597 |
 | 48 | 3.1394 | 3.1461 |
 | 96 | 3.1410 | 3.1427 |
+
+With more sides, their distance from the centre comes closer and closer to 1. So inside and outside come as close together as you like.
 
 ```why
 ask: The inner polygons come closer and closer. Why do you need the outer ones as well?
@@ -160,7 +164,7 @@ All that was for a circle with the radius 1. What about a plate, or the lighthou
 
 That holds for every polygon in the table, inside and outside. So for any two circles the number you're looking for lies between the same pairs, and the pairs come as close together as you like. There is no room for a difference. It is one number for every circle.
 
-It is called π, a Greek letter, and you say "pie". With 96 sides Archimedes found, more than 2200 years ago, that it lies between $3 \frac{10}{71}$ and $3 \frac{1}{7}$. It begins with 3.14159, and it is not a fraction. Johann Lambert proved that in the 1760s, and the proof is too hard for this course.
+It is called π, a Greek letter, and you say "pie". With 96 sides Archimedes found, more than 2200 years ago, that it lies between $3 \frac{10}{71}$ and $3 \frac{1}{7}$. It begins with 3.14159, and it is not a fraction, like $\sqrt{2}$ in [Numbers that are not fractions](lesson:root-01). Johann Lambert proved that in the 1760s, and the proof is too hard for this course.
 
 ## The rope
 
