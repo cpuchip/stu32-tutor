@@ -1173,9 +1173,101 @@ def tiles_text(params):
     return out + (" You can change how many times as long the sides are." if params.get("move") == "on" else "")
 
 
-def height_of(params):
-    """The height on the hypotenuse, squared: the product of the two parts (Euclid VI.8)."""
-    return int(params["left"]) * int(params["right"])
+def layers_text(params):
+    """The words for a reader who can't see the box and its cubes."""
+    long, wide, high, up = (int(params[k]) for k in ("long", "wide", "high", "up"))
+    some = "no layer of cubes yet" if up == 0 else "one layer of cubes" if up == 1 else f"{up} layers of cubes"
+    out = (f"A box of glass, {long} long, {wide} wide and {high} high, seen from the front and a little from above. On its floor there is room for "
+           f"{long} by {wide} cubes with sides of 1. There {'are' if up > 1 else 'is'} {some} in it, {long * wide * up} cubes together.")
+    return out + (" You can put layers in and take them out." if params.get("move") == "on" else "")
+
+
+def layers_rule(params, shows, ctx=None):
+    v = _whole(params, "long", "wide", "high", "up")
+    if v is None:
+        return ["long, wide, high and up are whole numbers"]
+    if v[3] > v[2]:
+        return [f"up {v[3]}: more layers than the box is high, {v[2]}"]
+    return _exact(shows, {"count": str(v[0] * v[1] * v[3])})
+
+
+def unrolled_pieces(params):
+    """The flat pieces, width by height; a circle is ("disc", radius). A length round the tin is a number times π."""
+    if params["solid"] == "tin":
+        r, h = float(params["radius"]), float(params["high"])
+        return [("disc", r), ("disc", r), ("side", 2 * math.pi * r, h)]
+    a, b, c = (float(params[k]) for k in ("long", "wide", "high"))
+    return [("side", a, b)] * 2 + [("side", a, c)] * 2 + [("side", b, c)] * 2
+
+
+def unrolled_text(params):
+    """The words for a reader who can't see the solid and its surface laid out flat."""
+    named, laid = names_only(params), params["open"] == "yes"
+    if params["solid"] == "tin":
+        size = "with the radius r and the height h" if named else f"with a radius of {params['radius']} and a height of {params['high']}"
+        way = "2 × π × r" if named else f"2 × π × {params['radius']}"
+        out = (f"A tin {size}, laid out flat. Its side is a rectangle. It is as long as the way round the tin, {way}, and as high as the tin. Above it lies the lid and below it the floor, two equal circles."
+               if laid else f"A tin {size}, closed. A dashed line runs straight up its side. That is where it can be cut.")
+    else:
+        size = "a long, b wide and c high" if named else f"{params['long']} long, {params['wide']} wide and {params['high']} high"
+        out = (f"A box, {size}, laid out flat. It is made of six rectangles, and there are two of each kind: floor and lid, front and back, left and right."
+               if laid else f"A box, {size}, closed. The edges that you can't see are dashed.")
+    return out + (" You can open it and close it." if params.get("move") == "on" else "")
+
+
+def unrolled_rule(params, shows, ctx=None):
+    keys = ("radius", "high") if params.get("solid") == "tin" else ("long", "wide", "high")
+    other = [k for k in ("radius", "long", "wide") if k in params and k not in keys]
+    if other:
+        return [f"solid: {params.get('solid')} takes no {other[0]}"]
+    if any(k not in params for k in keys):
+        return []       # needed() makes the missing one a finding
+    v = [float(params[k]) for k in keys]
+    out = [] if max(v) <= 4 * min(v) else ["one length is more than 4 times another, too thin to read"]
+    return out + [f"unrolled gives no area away, so it takes no shows {k}" for k in shows]
+
+
+# The cube from (0, 0, 0) to (1, 1, 1), and the three pyramids with their tip at (0, 0, 0): each stands on a face that doesn't meet it.
+THIRDS = {"right": [(1, 0, 0), (1, 1, 0), (1, 1, 1), (1, 0, 1)], "back": [(0, 1, 0), (1, 1, 0), (1, 1, 1), (0, 1, 1)], "top": [(0, 0, 1), (1, 0, 1), (1, 1, 1), (0, 1, 1)]}
+
+
+def thirds_text(params):
+    """The words for a reader who can't see the cube and its three pyramids. No number but how many there are."""
+    if params["apart"] == "no":
+        out = ("A cube, made of three pyramids in three tints. All three have their tip in the same corner of the cube, in front at the bottom left. "
+               "Each stands on one of the three faces that don't meet that corner: the one on the right, the one at the back and the one on top.")
+    else:
+        out = ("The three pyramids of the cube, moved apart. They are equal. Each has a square for its base, and its tip stands straight above a corner of that square, as high as the square is wide.")
+    return out + (" You can move them apart and together." if params.get("move") == "on" else "")
+
+
+def half_ball_text(params):
+    """The words for a reader who can't see the half ball, the cylinder with the cone cut out, and their two slices."""
+    r, x, named = int(params["radius"]), int(params["at"]), names_only(params)
+    out = ("Two solids stand on one table, equally high. On the left is half a ball, its flat side down. On the right is a cylinder, as wide as the half ball, and a cone is cut out of it. "
+           "The cone's tip is in the middle of the floor, and at the top it is as wide as the cylinder. A flat cut goes through both at the same height, and under each solid you see its slice from above: a disc on the left and a ring on the right.")
+    if named:
+        return out + " The radius is marked r, and the height of the cut x. In the half ball, x, the radius of the disc and a radius r make a right triangle."
+    out += f" The radius is {r}, and the cut is at the height {x}. The ring has the outer radius {r} and the inner radius {x}. Disc and ring are both {r * r - x * x} times π large."
+    return out + (" You can move the cut up and down." if params.get("move") == "on" else "")
+
+
+def half_ball_rule(params, shows, ctx=None):
+    v = _whole(params, "radius", "at")
+    if v is None:
+        return ["radius and at are whole numbers"]
+    if v[1] > v[0]:
+        return [f"at {v[1]}: above the top, the radius is {v[0]}"]
+    if names_only(params):
+        return no_shows(shows) + (["marks: names is a still, move: off"] if params.get("move") == "on" else []) + ([] if 0 < v[1] < v[0] else ["marks: names needs a cut between floor and top"])
+    return _exact(shows, {"slice": str(v[0] ** 2 - v[1] ** 2)})
+
+
+def cubes_text(params):
+    """The words for a reader who can't see the cube made of small ones."""
+    k = int(params["times"])
+    out = "One small cube." if k == 1 else (f"A large cube made of small ones. Each side of the large one is {k} sides of a small one long. There are {k} layers with {k * k} small cubes in each, together {k ** 3}.")
+    return out + (" You can change how many times as long the sides are." if params.get("move") == "on" else "")
 
 
 def three_text(params):
@@ -1392,12 +1484,35 @@ def polygon_state(st):
     return dict(zip(("inside", "outside"), polygon_ways(int(st["sides"])))), {"corners": int(st["sides"])}
 
 
+def layers_state(st):
+    long, wide, up = (int(st[k]) for k in ("long", "wide", "up"))
+    return {"count": str(long * wide * up)}, {"cubes": [(x, y, z) for z in range(up) for y in range(wide) for x in range(long)]}
+
+
+def unrolled_state(st):
+    return {}, {"pieces": unrolled_pieces(st) if st["open"] == "yes" else []}
+
+
+def thirds_state(st):
+    return {}, {"tip": (0, 0, 0), "bases": dict(THIRDS)}
+
+
+def half_ball_state(st):
+    r, x = int(st["radius"]), int(st["at"])
+    return {"slice": str(r * r - x * x)}, {"disc": math.sqrt(max(0, r * r - x * x)), "outer": r, "inner": x}
+
+
+def cubes_state(st):
+    k = int(st["times"])
+    return {"count": str(k ** 3)}, {"layers": [k * k] * k}
+
+
 def slices_state(st):
     n, laid = int(st["count"]), st["step"] == "1"
     return {}, {"up": n // 2, "down": n // 2, "turn": 360 / n, "long": n // 2 if laid else 0}
 
 
-STATES = {"enlarge": enlarge_state, "parallel-cut": parallel_state, "tiles": tiles_state, "pole-shadow": pole_state, "slices": slices_state, "circle-angle": rim_state, "polygon-circle": polygon_state, "cut-slide": cut_state, "slide-top": top_state, "four-triangles": four_state, "triangle": corner_state, "grid": grid_state, "protractor": protractor_state, "angle-arms": arms_state, "crossing": crossing_state,
+STATES = {"layers": layers_state, "unrolled": unrolled_state, "three-pyramids": thirds_state, "half-ball": half_ball_state, "cubes": cubes_state, "enlarge": enlarge_state, "parallel-cut": parallel_state, "tiles": tiles_state, "pole-shadow": pole_state, "slices": slices_state, "circle-angle": rim_state, "polygon-circle": polygon_state, "cut-slide": cut_state, "slide-top": top_state, "four-triangles": four_state, "triangle": corner_state, "grid": grid_state, "protractor": protractor_state, "angle-arms": arms_state, "crossing": crossing_state,
           "right-triangle": triangle_state, "polar-point": polar_state, "dice-grid": dice_state}
 # The states the controls never stop on: polar-point's O, which has no angle, a triangle with less than 30 at C, and a single strip
 # put above others.
@@ -1405,14 +1520,16 @@ NEVER = {"parallel-cut": lambda st: int(st["ad"]) >= int(st["ab"]),
          "polar-point": lambda st: int(st["x"]) == 0 and int(st["y"]) == 0,
          "triangle": lambda st: int(st["a"]) + int(st["b"]) > 150,
          "circle-angle": lambda st: abs(int(st["at"])) > 170 - int(st["centre"]) // 2,
-         "cut-slide": lambda st: int(st["strips"]) == 1 and int(st["step"]) == 2}
+         "cut-slide": lambda st: int(st["strips"]) == 1 and int(st["step"]) == 2,
+         "layers": lambda st: int(st["up"]) > int(st["high"]),
+         "half-ball": lambda st: int(st["at"]) > int(st["radius"])}
 EXACT = re.compile(r"(?:3\.\d{4}|−?\d+°|\d+(?:\.5)?|\d+ of 36|\((?:−?\d+), (?:−?\d+)\)|acute|right|obtuse|straight)")
 
 
 def controlled(name, params):
     """Whether a fence's controls apply: polar-point's and grid's only with drag: on (its still points stay still), triangle's,
     four-triangles', cut-slide's, slide-top's and the circle figures' only with move: on, and none on a names-only figure (A226: a still, with no number to read)."""
-    if name in ("triangle", "four-triangles", "cut-slide", "slide-top", "circle-angle", "polygon-circle", "slices", "pole-shadow", "enlarge", "parallel-cut", "tiles"):
+    if name in ("triangle", "four-triangles", "cut-slide", "slide-top", "circle-angle", "polygon-circle", "slices", "pole-shadow", "enlarge", "parallel-cut", "tiles", "layers", "unrolled", "three-pyramids", "half-ball", "cubes"):
         return params.get("move") == "on"
     return (name not in ("polar-point", "grid") or params.get("drag") == "on") and params.get("marks") != "names"
 
@@ -1426,6 +1543,8 @@ def needed(name, params, key):
         return False
     if name == "grid" and key in ("points", "labels", "lines", "names", "meet", "join", "cuts"):       # grid_rule says when each is due
         return False
+    if name == "unrolled" and key in ("radius", "long", "wide"):       # the tin has a radius, the box a length and a width
+        return (key == "radius") == (params.get("solid") == "tin")
     return True
 
 
@@ -1557,6 +1676,41 @@ def second_reading(name, st, shows, drawn):
         for key, length in (("ad", math.dist(A, D)), ("db", math.dist(D, B)), ("ae", math.dist(A, E)), ("ec", math.dist(E, C))):
             if not re.fullmatch(r"\d+(?:\.5)?", shows.get(key) or "") or abs(float(shows[key]) - length) > 1e-9:
                 out.append(f"with D at {st['ad']} {key.upper()} reads {shows.get(key)!r}, and the points make {length:.4f}")
+    elif name == "layers":
+        cubes, box = drawn["cubes"], [int(st[k]) for k in ("long", "wide", "up")]
+        if len(set(cubes)) != box[0] * box[1] * box[2] or any(not 0 <= c[i] < box[i] for c in cubes for i in range(3)):
+            out.append(f"{box[2]} layers of {box[0]} by {box[1]} are drawn with {len(set(cubes))} cubes, or with one outside")
+        if shows.get("count") != str(len(cubes)):
+            out.append(f"{len(cubes)} cubes are drawn, and it reads {shows.get('count')}")
+    elif name == "unrolled":
+        flat = sum(math.pi * p[1] ** 2 if p[0] == "disc" else p[1] * p[2] for p in drawn["pieces"])
+        if st["solid"] == "tin":
+            r, h = float(st["radius"]), float(st["high"])
+            whole = 2 * math.pi * r * (r + h)
+        else:
+            a, b, c = (float(st[k]) for k in ("long", "wide", "high"))
+            whole = 2 * (a * b + b * c + a * c)
+        if st["open"] == "yes" and abs(flat - whole) > 1e-9:
+            out.append(f"the {st['solid']} laid out flat has the area {flat:.4f}, and closed it has {whole:.4f}")
+    elif name == "three-pyramids":
+        def volume(tip, base):
+            """A pyramid on a flat base with four corners, as two with three: a sixth of a determinant each."""
+            v = [[p[i] - tip[i] for i in range(3)] for p in base]
+            det = lambda a, b, c: abs(a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0]))
+            return Fraction(det(v[0], v[1], v[2]) + det(v[0], v[2], v[3]), 6)
+        parts = {k: volume(drawn["tip"], b) for k, b in drawn["bases"].items()}
+        if sorted(parts.values()) != [Fraction(1, 3)] * 3 or len({frozenset(b) for b in drawn["bases"].values()}) != 3:
+            out.append("the three pyramids aren't a third of the cube each: " + ", ".join(f"{k} {v}" for k, v in parts.items()))
+    elif name == "half-ball":
+        disc, ring = drawn["disc"] ** 2, drawn["outer"] ** 2 - drawn["inner"] ** 2
+        if abs(disc - ring) > 1e-9 or drawn["inner"] != int(st["at"]) or drawn["outer"] != int(st["radius"]):
+            out.append(f"with the cut at {st['at']} the disc is {disc:.4f} times π and the ring {ring:.4f}")
+        if shows.get("slice") != str(round(ring)):
+            out.append(f"with the cut at {st['at']} it reads {shows.get('slice')}, and the ring is {ring:.4f}")
+    elif name == "cubes":
+        k = int(st["times"])
+        if drawn["layers"] != [k * k] * k or shows.get("count") != str(sum(drawn["layers"])):
+            out.append(f"{k} times as long reads {shows.get('count')} cubes, and {sum(drawn['layers'])} are drawn: {k ** 3}")
     elif name == "tiles":
         k = int(st["times"])
         if drawn["side"] != k or len(drawn["rows"]) != k:
@@ -1627,11 +1781,11 @@ def export_states(root=ROOT):
     return out
 
 
-TEXTS = {"grid": grid_text, "triangle": corner_text, "swing": swing_text, "four-triangles": four_text, "right-squares": squares_text, "cut-slide": cut_text, "slide-top": top_text, "circle-angle": rim_text, "slices": slices_text, "pole-shadow": pole_text, "tangent": tangent_text, "enlarge": enlarge_text, "parallel-cut": parallel_text, "tiles": tiles_text, "over-water": water_text, "three-triangles": three_text, "polygon-circle": polygon_text}
+TEXTS = {"layers": layers_text, "unrolled": unrolled_text, "three-pyramids": thirds_text, "half-ball": half_ball_text, "cubes": cubes_text, "grid": grid_text, "triangle": corner_text, "swing": swing_text, "four-triangles": four_text, "right-squares": squares_text, "cut-slide": cut_text, "slide-top": top_text, "circle-angle": rim_text, "slices": slices_text, "pole-shadow": pole_text, "tangent": tangent_text, "enlarge": enlarge_text, "parallel-cut": parallel_text, "tiles": tiles_text, "over-water": water_text, "three-triangles": three_text, "polygon-circle": polygon_text}
 
 
 def export_texts(root=ROOT):
-    """--texts: every grid, triangle, swing, four-triangles, right-squares, cut-slide, slide-top, circle-angle, polygon-circle, slices, pole-shadow, tangent, enlarge, parallel-cut, tiles, over-water and three-triangles in lessons/ with the words its page must give, word for word, for primer's probe (abacus #32419)."""
+    """--texts: every grid, triangle, swing, four-triangles, right-squares, cut-slide, slide-top, circle-angle, polygon-circle, slices, pole-shadow, tangent, enlarge, parallel-cut, tiles, over-water, three-triangles, layers, unrolled, three-pyramids, half-ball and cubes in lessons/ with the words its page must give, word for word, for primer's probe (abacus #32419)."""
     out = []
     for d in sorted(os.listdir(os.path.join(root, "lessons"))):
         path = os.path.join(root, "lessons", d, "lesson.md")
@@ -1644,7 +1798,8 @@ def export_texts(root=ROOT):
 
 # A widget whose parameters limit each other: its rule, given the block's parameters, its shows: lines and the
 # lesson's context (the display's FIX digits), names what is wrong.
-RULES = {"binary-counter": counter_rule, "secant-tangent": secant_rule, "riemann": riemann_rule,
+RULES = {"layers": layers_rule, "unrolled": unrolled_rule, "half-ball": half_ball_rule, "binary-counter": counter_rule,
+         "three-pyramids": lambda params, shows, ctx=None: no_shows(shows), "cubes": lambda params, shows, ctx=None: _exact(shows, {"count": str(int(params["times"]) ** 3)}), "secant-tangent": secant_rule, "riemann": riemann_rule,
          "unit-circle": circle_rule, "tens-counter": tens_rule, "number-line": line_rule, "two-points": points_rule,
          "fraction-pies": pies_rule, "compounding": compounding_rule, "closing-in": closing_rule,
          "protractor": protractor_rule, "crossing": crossing_rule, "transversal": transversal_rule,
@@ -2181,6 +2336,25 @@ def selftest():
     tile = "```widget W40 tiles\ntimes: 3\nmove: on\nshows: count | 9\n```\n"
     three = "```widget W41 three-triangles\nleft: 9\nright: 16\nwith: angles\nmarks: names\n```\n"
     water = "```widget W42 over-water\nab: 24\nbc: 15\ncd: 18\nmarks: numbers\n```\n"
+    lay = "```widget W43 layers\nlong: 5\nwide: 3\nhigh: 4\nup: 2\nmove: on\nshows: count | 30\n```\n"
+    tin = "```widget W44 unrolled\nsolid: tin\nradius: 3.7\nhigh: 10.8\nopen: no\nmarks: numbers\nmove: on\n```\n"
+    thirds = "```widget W45 three-pyramids\napart: no\nmove: on\n```\n"
+    ball = "```widget W46 half-ball\nradius: 5\nat: 3\nmarks: numbers\nmove: on\nshows: slice | 16\n```\n"
+    cube = "```widget W47 cubes\ntimes: 3\nmove: on\nshows: count | 27\n```\n"
+    if "layers" in widgets:
+        greens += [lay, tin, tin.replace("solid: tin\nradius: 3.7\nhigh: 10.8", "solid: box\nlong: 5\nwide: 4\nhigh: 3").replace("numbers", "names"), thirds, ball,
+                   ball.replace("numbers\nmove: on\nshows: slice | 16", "names\nmove: off"), cube]
+        plants += [
+            ("a box counted by adding its sides", lay.replace("| 30", "| 10"), "shows count '10', but it shows '30'"),
+            ("more layers than the box is high", lay.replace("up: 2", "up: 6"), "more layers than the box is high"),
+            ("a tin with a length and a width", tin.replace("radius: 3.7", "radius: 3.7\nlong: 5"), "solid: tin takes no long"),
+            ("a box without its width", tin.replace("solid: tin\nradius: 3.7", "solid: box\nlong: 12"), "no wide: line"),
+            ("a label that gives its area away", tin.replace("move: on\n", "move: on\nshows: area | 251.1\n"), "shows no 'area'"),
+            ("a slice as wide as the ball at every height", ball.replace("| 16", "| 25"), "shows slice '25', but it shows '16'"),
+            ("a cut above the ball", ball.replace("at: 3", "at: 7"), "above the top"),
+            ("the letters on a figure that moves", ball.replace("numbers", "names").replace("shows: slice | 16\n", ""), "marks: names is a still"),
+            ("three times as long, nine cubes", cube.replace("| 27", "| 9"), "shows count '9', but it shows '27'"),
+        ]
     if "over-water" in widgets:
         greens += [water, water.replace("numbers", "names")]
         plants += [("a width across the water that is given away", water.replace("marks: numbers\n", "marks: numbers\nshows: ap | 28.8\n"), "shows no 'ap'"),
@@ -2449,11 +2623,13 @@ def walk_selftest(widgets):
          "grid": {"points": "P 3 2", "drag": "on"}, "triangle": {"a": "62", "b": "71", "move": "on"}, "four-triangles": {"a": "5", "b": "12", "move": "on"},
          "cut-slide": {"base": "4", "height": "6", "lean": "9", "strips": "3", "move": "on"}, "slide-top": {"kind": "triangle", "base": "9", "height": "5", "copy": "off", "move": "on"},
          "circle-angle": {"centre": "100", "with": "centre", "move": "on"}, "polygon-circle": {"with": "both", "move": "on"}, "slices": {"move": "on"}, "pole-shadow": {"move": "on"}, "enlarge": {"wide": "2", "high": "3", "move": "on"}, "tiles": {"move": "on"},
+         "layers": {"long": "4", "wide": "3", "high": "5", "move": "on"}, "unrolled": {"solid": "tin", "radius": "3.7", "high": "10.8", "move": "on"}, "three-pyramids": {"move": "on"},
+         "half-ball": {"radius": "5", "marks": "numbers", "move": "on"}, "cubes": {"move": "on"},
          "parallel-cut": {"ab": "10", "ac": "15", "with": "nothing", "marks": "numbers", "move": "on"}}
     ok = True
     sizes = {n: len(reach(c[n], P[n], NEVER.get(n))) for n in STATES}
     want = {"protractor": 360, "angle-arms": 358, "crossing": 179, "right-triangle": 122, "polar-point": 168, "dice-grid": 13,
-            "grid": 169, "triangle": 2136, "four-triangles": 4, "cut-slide": 3, "slide-top": 16, "circle-angle": 241, "polygon-circle": 5, "slices": 8, "pole-shadow": 31, "enlarge": 14, "tiles": 5, "parallel-cut": 9}
+            "grid": 169, "triangle": 2136, "four-triangles": 4, "cut-slide": 3, "slide-top": 16, "circle-angle": 241, "polygon-circle": 5, "slices": 8, "pole-shadow": 31, "enlarge": 14, "tiles": 5, "parallel-cut": 9, "layers": 6, "unrolled": 2, "three-pyramids": 2, "half-ball": 6, "cubes": 4}
     hit = sizes == want
     print(f"{'ok  ' if hit else 'FAIL'} the reach: {sizes}" + ("" if hit else f", not {want}"))
     ok &= hit
@@ -2467,7 +2643,7 @@ def walk_selftest(widgets):
     ok &= ends
     clean = [p for n in STATES for p in walk(n, P[n], c[n])]
     hit = not clean
-    print(f"{'ok  ' if hit else 'FAIL'} every state of the eighteen walks clean" + ("" if hit else f": {clean[:3]}"))
+    print(f"{'ok  ' if hit else 'FAIL'} every state of the twenty-three walks clean" + ("" if hit else f": {clean[:3]}"))
     ok &= hit
     at180 = protractor_state({"angle": "180", "flip": "off"})[0]
     hit = at180 == {"angle": "180°", "other": "0°", "kind": "straight"}
@@ -2550,6 +2726,12 @@ def walk_selftest(widgets):
         ("a line DE that turns as D moves", "parallel-cut", None, mut(parallel_state, lambda st: st["ad"] == "7", lambda st: {"E": Fraction(6, 10)}, 1), None, "isn't parallel"),
         ("a part of AC read off AB", "parallel-cut", None, mut(parallel_state, lambda st: st["ad"] == "4", lambda st: {"ec": "8"}), None, "EC reads '8'"),
         ("a D that reaches B", "parallel-cut", None, None, lambda st: False, "DB reads"),
+        ("a layer with a cube missing", "layers", None, mut(layers_state, lambda st: st["up"] == "2", lambda st: {"cubes": [(x, y, z) for z in range(2) for y in range(3) for x in range(4)][:-1]}, 1), None, "drawn with 23 cubes"),
+        ("a label as long as the tin is wide", "unrolled", None, mut(unrolled_state, lambda st: st["open"] == "yes", lambda st: {"pieces": [("disc", 3.7), ("disc", 3.7), ("side", 7.4, 10.8)]}, 1), None, "laid out flat has the area"),
+        ("a pyramid whose base stands on the tip", "three-pyramids", None, mut(thirds_state, lambda st: st["apart"] == "yes", lambda st: {"bases": {**THIRDS, "top": [(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)]}}, 1), None, "aren't a third of the cube each"),
+        ("a disc as wide as the cut is low", "half-ball", None, mut(half_ball_state, lambda st: st["at"] == "2", lambda st: {"disc": 3.0}, 1), None, "the disc is 9.0000 times π"),
+        ("a cut that rises above the ball", "half-ball", None, None, lambda st: False, "the disc is 0.0000 times π and the ring -"),
+        ("a cube four times as long with sixteen small ones", "cubes", None, mut(cubes_state, lambda st: st["times"] == "4", lambda st: {"count": "16"}), None, "reads 16 cubes"),
         ("a row of small triangles left out", "tiles", None, mut(tiles_state, lambda st: st["times"] == "4", lambda st: {"rows": [1, 3, 5]}, 1), None, "drawn with 3 rows"),
         ("sixteen small triangles read as eight", "tiles", None, mut(tiles_state, lambda st: st["times"] == "4", lambda st: {"count": "8"}), None, "reads 8 triangles"),
         ("slices laid out with a long edge from the whole circle", "slices", None, mut(slices_state, lambda st: st["count"] == "24" and st["step"] == "1", lambda st: {"long": 24}, 1), None, "holds 24 pieces"),

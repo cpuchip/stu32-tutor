@@ -349,3 +349,42 @@ pole-shadow | param | marks | one-of numbers names | numbers: both angles in deg
 pole-shadow | param | move | one-of off on | on: A moves along the edge by drag, arrow keys and buttons, the pole upright; with marks numbers
 pole-shadow | shows | angle | both angles, as 30°
 pole-shadow | control | angle | number 10 40 | A along the edge
+# layers (vol-01; abacus #36607): a box as if made of glass, in slanted view, hidden edges dashed, and in it whole layers of cubes with sides of 1. The
+# cubes' faces are tinted in three shades. Length, width and height stand beside the edges.
+layers | param | long | number 1 8 | cubes along the front
+layers | param | wide | number 1 6 | cubes from front to back
+layers | param | high | number 1 6 | the box's height
+layers | param | up | number 0 6 | how many layers are in it, at most high
+layers | param | move | one-of off on | on: a stepper for the layers
+layers | shows | count | how many cubes are in it, as 30
+layers | control | up | number 0 6 | the layers in the box
+# unrolled (vol-02): a closed box or tin in slanted view, and its surface laid out flat. The tin's side is a rectangle, its length marked 2 × π × r
+# (or with the number), the lid above it and the floor below. The box as a cross of six rectangles. Both drawings to one scale.
+unrolled | param | solid | one-of box tin | which one
+unrolled | param | radius | number 1 20 | the tin's
+unrolled | param | long | number 1 20 | the box's
+unrolled | param | wide | number 1 20 | the box's
+unrolled | param | high | number 1 20 | either's
+unrolled | param | open | one-of no yes | no: closed; yes: laid out flat
+unrolled | param | marks | one-of numbers names | numbers: the lengths; names: r and h, or a, b and c
+unrolled | param | move | one-of off on | on: one button opens and closes it, shown as a movement (none where the reader asks for less motion)
+unrolled | control | open | one-of no yes | the button
+# three-pyramids (vol-03): a cube of three equal pyramids in three tints, tips in the corner in front at the bottom left, bases on the right, the back and
+# the top face. apart: yes moves them away from each other along straight lines, unturned.
+three-pyramids | param | apart | one-of no yes | no: together as the cube; yes: moved apart
+three-pyramids | param | move | one-of off on | on: one button for it, shown as a movement (none where the reader asks for less motion)
+three-pyramids | control | apart | one-of no yes | the button
+# half-ball (vol-04): on one table half a ball, flat side down, and a cylinder of its radius and height with a cone cut out, the cone's tip in the middle of
+# the floor. One flat cut goes through both at the height at. Under each its slice from above: a disc, and a ring, in one tint. names adds in the half ball
+# the right triangle of x, the disc's radius and r.
+half-ball | param | radius | number 5 13 | the radius of the ball and of the cylinder, and the cylinder's height
+half-ball | param | at | number 0 13 | the height of the cut, at most the radius
+half-ball | param | marks | one-of numbers names | numbers: the lengths and the slices' size as a number times π; names: r and x, a still
+half-ball | param | move | one-of off on | on: the cut moves by drag, arrow keys and buttons, with marks numbers
+half-ball | shows | slice | how many times π each slice is, as 16
+half-ball | control | at | number 0 13 | the height of the cut
+# cubes (vol-05): a cube with sides 1 to 4 times as long as a small one, made of small ones, in slanted view.
+cubes | param | times | one-of 1 2 3 4 | how many times as long the sides are
+cubes | param | move | one-of off on | on: a stepper for it
+cubes | shows | count | how many small cubes, as 27
+cubes | control | times | one-of 1 2 3 4 | the stepper

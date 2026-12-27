@@ -135,6 +135,9 @@ variants, and is neither tried nor an item.
   the corners lie on one line; added, they don't. parallel-cut is the reason for similar triangles: DE stays parallel to BC, and `with: areas` tints the three
   triangles that show it. over-water is a still, a width measured from one bank.
   tiles counts the small triangles in a large one. three-triangles is a still, the height on the hypotenuse.
+- layers, unrolled, three-pyramids, half-ball and cubes (geometry unit 7; abacus #36607) are solids in slanted view. layers fills a box with cubes, layer by
+  layer. unrolled lays the surface of a box or a tin out flat. three-pyramids takes a cube apart. half-ball cuts half a ball, and a cylinder less a cone, at
+  one height. cubes counts the small cubes in a large one.
 - tangent (circ-05) is a still: one line that touches a circle, or two from one point, or the reason for the right angle.
 - pole-shadow (circ-03) is Eratosthenes' reason: the Earth, parallel rays, a pole at A, and the same angle at its top and at the centre.
 - `shows: <key> | <text>` gives a figure the lesson may quote, as the readout prints it at the starting state the
