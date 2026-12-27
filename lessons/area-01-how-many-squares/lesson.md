@@ -139,7 +139,7 @@ Count the pieces. There are 6 whole squares, 3 halves along the top, 2 halves on
 
 The screen shows <disp v="A01">8.7500</disp>, the same as the pieces together.
 
-It works for every fraction, because you can always take smaller squares, so small that they fit both sides. On the flag, squares of 5 centimetres would do. But no fraction is exactly $\sqrt{2}$. (That can be proved, and it isn't here.) So for a side of $\sqrt{2}$ even tiny squares only come closer and closer. The area is still length times width.
+It works for every fraction, because you can always take smaller squares, so small that they fit both sides. On the flag, squares of 5 centimetres would do. But no fraction is exactly $\sqrt{2}$. ([Numbers that are not fractions](lesson:root-01) shows why.) So for a side of $\sqrt{2}$ even tiny squares only come closer and closer. The area is still length times width.
 
 ```item AR1T2
 prompt: A rectangle is 4.5 centimetres long and 1.5 wide. How many square centimetres is its area?
@@ -185,7 +185,7 @@ So the hatch and the rest are together the whole deck. Take the hatch away from 
 12 ENTER 9 × 5 ENTER 4 × −
 ```
 
-The screen shows <disp v="B01">88.0000</disp>. The cloth has 88 square metres.
+The screen shows <disp v="B01">88.0000</disp>. That is 88 square metres of cloth.
 
 The pieces give you a check as well. Cut the figure in two, straight down beside the hatch. That gives a rectangle 7 metres long and 9 wide, and another 5 metres long and 5 wide:
 
