@@ -30,12 +30,12 @@ slip: PY3F1B | the root forgotten | That is the area of the square on the missin
 ```
 
 ```item PY3F2
-prompt: How many steps apart are the points $(−3, 2)$ and $(4, 2)$?
-operands: 3, 2, 4, 2
+prompt: How many steps apart are the points $(−3, 2)$ and $(5, 2)$?
+operands: 3, 2, 5, 2
 topics: grid-distance
 answer: type
 calculator: no
-slip: PY3F2A | the minus sign lost | From −3 to 0 it is 3 steps, and from there to 4 it is 4 more.
+slip: PY3F2A | the minus sign lost | From −3 to 0 it is 3 steps, and from there to 5 it is 5 more.
 ```
 
 ## Before you start
@@ -120,14 +120,14 @@ The screen shows <disp v="B01">13.0000</disp>.
 If you subtract the other way round, you get −5 and −12. That does no harm, because $−5 × (−5)$ is 25 too. So it doesn't matter which point you start from. The way there is as long as the way back.
 
 ```item PY3T2
-prompt: How many steps is it straight from $(−5, 11)$ to $(3, −4)$?
-operands: 5, 11, 3, 4
+prompt: How many steps is it straight from $(−5, 11)$ to $(10, −9)$?
+operands: 5, 11, 10, 9
 twin: B01
 topics: point-distance distance-signs
 answer: type
 calculator: no
 slip: PY3T2A | across and up added | That is the way along the grid. The straight way is the hypotenuse.
-slip: PY3T2B | the minus sign lost | From −5 to 3 it is 8 steps: five to 0, and three more.
+slip: PY3T2B | the minus sign lost | From −5 to 10 it is 15 steps: five to 0, and ten more.
 ```
 
 ## When it lies between two whole numbers
@@ -236,11 +236,11 @@ slip: PY3M3A | the single $x$ left out | $x + 2x + 7x$ is $10x$.
 ```
 
 ```item PY3M4
-prompt: Solve $4x − 5 = 2x + 9$.
+prompt: Solve $4x − 5 = 2x + 17$.
 topics: letter-and-numbers
 answer: type
 calculator: no
-slip: PY3M4A | the 5 taken away again | Add 5 to both sides. Then $2x = 14$.
+slip: PY3M4A | the 5 taken away again | Add 5 to both sides. Then $2x = 22$.
 ```
 
 ## Checkpoint

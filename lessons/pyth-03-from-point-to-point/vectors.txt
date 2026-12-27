@@ -21,12 +21,12 @@ PY3F1A@alg | slip: 20 - 12 | MODE33 FIX4 8 ENTER | N=8 %LINE=8
 PY3F1A@rpn | slip: 20 - 12 | MODE33 FIX4 8 ENTER | X=8
 PY3F1B@alg | slip: no root | MODE33 FIX4 256 ENTER | N=256 %LINE=256
 PY3F1B@rpn | slip: no root | MODE33 FIX4 256 ENTER | X=256
-PY3F2@alg | from before: -3 to 4, typed | MODE33 FIX4 7 ENTER | N=7 %LINE=7
-PY3F2@rpn | from before: -3 to 4, typed | MODE33 FIX4 7 ENTER | X=7
-PY3F2W@alg | its working | MODE33 FIX4 4 + 3 ENTER | N=7 %LINE=4+3
-PY3F2W@rpn | its working | MODE33 FIX4 4 ENTER 3 + | X=7
-PY3F2A@alg | slip: 4 - 3 | MODE33 FIX4 1 ENTER | N=1 %LINE=1
-PY3F2A@rpn | slip: 4 - 3 | MODE33 FIX4 1 ENTER | X=1
+PY3F2@alg | from before: -3 to 5, typed | MODE33 FIX4 8 ENTER | N=8 %LINE=8
+PY3F2@rpn | from before: -3 to 5, typed | MODE33 FIX4 8 ENTER | X=8
+PY3F2W@alg | its working | MODE33 FIX4 5 + 3 ENTER | N=8 %LINE=5+3
+PY3F2W@rpn | its working | MODE33 FIX4 5 ENTER 3 + | X=8
+PY3F2A@alg | slip: 5 - 3 | MODE33 FIX4 2 ENTER | N=2 %LINE=2
+PY3F2A@rpn | slip: 5 - 3 | MODE33 FIX4 2 ENTER | X=2
 PY3T1@alg | twin of A01: (2, 3) to (14, 19), typed | MODE33 FIX4 20 ENTER | N=20 %LINE=20
 PY3T1@rpn | twin of A01: (2, 3) to (14, 19), typed | MODE33 FIX4 20 ENTER | X=20
 PY3T1W@alg | its working | MODE33 FIX4 SQRT 12 * 12 + 16 * 16 ENTER | N=20 %LINE=SQRT(12×12+16×16)
@@ -35,14 +35,14 @@ PY3T1A@alg | slip: 12 + 16 | MODE33 FIX4 28 ENTER | N=28 %LINE=28
 PY3T1A@rpn | slip: 12 + 16 | MODE33 FIX4 28 ENTER | X=28
 PY3T1B@alg | slip: no root | MODE33 FIX4 400 ENTER | N=400 %LINE=400
 PY3T1B@rpn | slip: no root | MODE33 FIX4 400 ENTER | X=400
-PY3T2@alg | twin of B01: (-5, 11) to (3, -4), typed | MODE33 FIX4 17 ENTER | N=17 %LINE=17
-PY3T2@rpn | twin of B01: (-5, 11) to (3, -4), typed | MODE33 FIX4 17 ENTER | X=17
-PY3T2W@alg | its working | MODE33 FIX4 SQRT 8 * 8 + 15 * 15 ENTER | N=17 %LINE=SQRT(8×8+15×15)
-PY3T2W@rpn | its working | MODE33 FIX4 8 ENTER 8 * 15 ENTER 15 * + SQRT | X=17
-PY3T2A@alg | slip: 8 + 15 | MODE33 FIX4 23 ENTER | N=23 %LINE=23
-PY3T2A@rpn | slip: 8 + 15 | MODE33 FIX4 23 ENTER | X=23
-PY3T2B@alg | slip: 2 across and 7 down, as shown | MODE33 FIX4 7.2801 ENTER | N=7.2801 %LINE=7.2801
-PY3T2B@rpn | slip: 2 across and 7 down, as shown | MODE33 FIX4 7.2801 ENTER | X=7.2801
+PY3T2@alg | twin of B01: (-5, 11) to (10, -9), typed | MODE33 FIX4 25 ENTER | N=25 %LINE=25
+PY3T2@rpn | twin of B01: (-5, 11) to (10, -9), typed | MODE33 FIX4 25 ENTER | X=25
+PY3T2W@alg | its working | MODE33 FIX4 SQRT 15 * 15 + 20 * 20 ENTER | N=25 %LINE=SQRT(15×15+20×20)
+PY3T2W@rpn | its working | MODE33 FIX4 15 ENTER 15 * 20 ENTER 20 * + SQRT | X=25
+PY3T2A@alg | slip: 15 + 20 | MODE33 FIX4 35 ENTER | N=35 %LINE=35
+PY3T2A@rpn | slip: 15 + 20 | MODE33 FIX4 35 ENTER | X=35
+PY3T2B@alg | slip: 5 across and 2 down, as shown | MODE33 FIX4 5.3852 ENTER | N=5.3852 %LINE=5.3852
+PY3T2B@rpn | slip: 5 across and 2 down, as shown | MODE33 FIX4 5.3852 ENTER | X=5.3852
 PY3T3@alg | twin of C01: below the root of 41, typed | MODE33 FIX4 6 ENTER | N=6 %LINE=6
 PY3T3@rpn | twin of C01: below the root of 41, typed | MODE33 FIX4 6 ENTER | X=6
 PY3T3A@alg | slip: 4 + 5 | MODE33 FIX4 9 ENTER | N=9 %LINE=9
@@ -71,12 +71,12 @@ PY3M3W@alg | its working | MODE33 FIX4 180 / 10 ENTER | N=18 %LINE=180÷10
 PY3M3W@rpn | its working | MODE33 FIX4 180 ENTER 10 / | X=18
 PY3M3A@alg | slip: 9x = 180 | MODE33 FIX4 20 ENTER | N=20 %LINE=20
 PY3M3A@rpn | slip: 9x = 180 | MODE33 FIX4 20 ENTER | X=20
-PY3M4@alg | mixed review: 4x - 5 = 2x + 9, typed | MODE33 FIX4 7 ENTER | N=7 %LINE=7
-PY3M4@rpn | mixed review: 4x - 5 = 2x + 9, typed | MODE33 FIX4 7 ENTER | X=7
-PY3M4W@alg | its working | MODE33 FIX4 () 9 + 5 > / 2 ENTER | N=7 %LINE=(9+5)÷2
-PY3M4W@rpn | its working | MODE33 FIX4 9 ENTER 5 + 2 / | X=7
-PY3M4A@alg | slip: 2x = 4 | MODE33 FIX4 2 ENTER | N=2 %LINE=2
-PY3M4A@rpn | slip: 2x = 4 | MODE33 FIX4 2 ENTER | X=2
+PY3M4@alg | mixed review: 4x - 5 = 2x + 17, typed | MODE33 FIX4 11 ENTER | N=11 %LINE=11
+PY3M4@rpn | mixed review: 4x - 5 = 2x + 17, typed | MODE33 FIX4 11 ENTER | X=11
+PY3M4W@alg | its working | MODE33 FIX4 () 17 + 5 > / 2 ENTER | N=11 %LINE=(17+5)÷2
+PY3M4W@rpn | its working | MODE33 FIX4 17 ENTER 5 + 2 / | X=11
+PY3M4A@alg | slip: 2x = 12 | MODE33 FIX4 6 ENTER | N=6 %LINE=6
+PY3M4A@rpn | slip: 2x = 12 | MODE33 FIX4 6 ENTER | X=6
 CPG3A@alg | checkpoint: 8 and 15, typed | MODE33 FIX4 17 ENTER | N=17 %LINE=17
 CPG3A@rpn | checkpoint: 8 and 15, typed | MODE33 FIX4 17 ENTER | X=17
 CPG3AW@alg | its working | MODE33 FIX4 SQRT 8 * 8 + 15 * 15 ENTER | N=17 %LINE=SQRT(8×8+15×15)
