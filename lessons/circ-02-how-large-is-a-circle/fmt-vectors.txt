@@ -1,0 +1,10 @@
+# circ-02 display vectors: D-ID is what X shows after vector ID, the same in both entries (a trailing v is the arrow ▼).
+D-A01 | after A01 | 78.5398 | FIX 4 | w=21 | 78.5398
+D-B01 | after B01 | 706.8583 | FIX 4 | w=21 | 706.8583
+D-B02 | after B02 | 628.3185 | FIX 4 | w=21 | 628.3185
+D-C01 | after C01 | 50.2655 | FIX 4 | w=21 | 50.2655
+D-D01 | after D01 | 3.9894 | FIX 4 | w=21 | 3.9894
+D-E01 | after E01 | 1.131 | FIX 4 | w=21 | 1.1310
+D-E02 | after E02 | 3.1831 | FIX 4 | w=21 | 3.1831
+D-E03 | after E03 | 31.831 | FIX 4 | w=21 | 31.8310
+D-E04 | after E04 | 1.5708 | FIX 4 | w=21 | 1.5708

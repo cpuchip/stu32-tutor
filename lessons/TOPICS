@@ -630,6 +630,13 @@ circumference | The circumference from the diameter or the radius | circ-01 | Th
 diameter-from-circumference | The diameter from the circumference | circ-01 | Back from the way round
 rolling-wheel | A rolling wheel, turn by turn | circ-01 | Back from the way round
 
+# circ-02 How large is a circle? (geometry unit 5)
+circle-between | A circle is between 2 and 4 squares on its radius | circ-02 | Between 2 and 4
+circle-area | A circle's area is π times the square on its radius, and why | circ-02 | Shut in between triangles
+circle-area-scale | Twice the radius, four times the area | circ-02 | One large or two small?
+ring-area | A ring: one circle taken away from another | circ-02 | A ring
+radius-from-area | The radius from the area | circ-02 | Back to the radius
+
 # par-01 Parallax: a distance from an angle (astronomy-how-we-know unit 1)
 parallax | Parallax: a near star's shift as the Earth goes round the Sun | par-01 | -
 parallax-triangle | The distance from the angle: d = 1 ÷ tan p, in AU | par-01 | The triangle

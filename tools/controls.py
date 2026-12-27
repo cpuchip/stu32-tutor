@@ -1476,6 +1476,11 @@ CONTROLS_FOR["circ-01-round-and-across"] = [
     ("the brackets round one turn of the wheel forgotten", "lesson.md", "100 ÷ () GOLD π × 0.7 ▶ ENTER", "100 ÷ GOLD π × 0.7 ENTER", {}, "D01: printed keys and vector disagree in STU alg mode"),
     ("the outer polygon's number a decimal off", "lesson.md", "shows: outside | 3.2154", "shows: outside | 3.2153", {}, "shows outside '3.2153', but it shows '3.2154'"),
 ]
+CONTROLS_FOR["circ-02-how-large-is-a-circle"] = [
+    ("the radius taken only once", "lesson.md", "```keys A01 entry=alg\nGOLD π × 5 × 5 ENTER\n", "```keys A01 entry=alg\nGOLD π × 5 ENTER\n", {}, "A01: printed keys and vector disagree in STU alg mode"),
+    ("the ring's brackets forgotten", "lesson.md", "GOLD π × () 5 × 5 − 3 × 3 ▶ ENTER", "GOLD π × 5 × 5 − 3 × 3 ENTER", {}, "C01: printed keys and vector disagree in STU alg mode"),
+    ("the root forgotten on the way back to the radius", "lesson.md", "50 GOLD π ÷ √x", "50 GOLD π ÷", {}, "D01: printed keys and vector disagree in STU rpn mode"),
+]
 CONTROLS_FOR["angle-02-angle-pairs"] = [
     # A twin may not be another problem run backwards (abacus #7350): S1T1's first draft, 52 giving 128, against
     # exercise 1's 128 giving 52.
