@@ -389,6 +389,19 @@ cubes | param | times | one-of 1 2 3 4 | how many times as long the sides are
 cubes | param | move | one-of off on | on: a stepper for it
 cubes | shows | count | how many small cubes, as 27
 cubes | control | times | one-of 1 2 3 4 | the stepper
+# middle-line (proof-03; abacus #36675): two houses A and B, or three, on a grid from 0 to 10 both ways, and a place P that moves. A thin line joins P to
+# each house, its length beside it. lines: yes draws the middle lines dashed, the ones of AB, AC and BC, each through the middle of its side at a right angle.
+middle-line | param | points | points 3 | the houses, A and B, or A, B and C not on one line
+middle-line | param | x | number 0 10 | P across
+middle-line | param | y | number 0 10 | P up
+middle-line | param | lines | one-of no yes | yes: the middle lines are drawn
+middle-line | param | move | one-of off on | on: P moves by drag, arrow keys and buttons, and a switch shows the lines
+middle-line | shows | pa | from P to A, as 4.47
+middle-line | shows | pb | from P to B
+middle-line | shows | pc | from P to C, with three houses
+middle-line | control | x | number 0 10 | P across
+middle-line | control | y | number 0 10 | P up
+middle-line | control | lines | one-of no yes | the switch
 # circle-parts (proof-01; abacus #36675): a circle with 2 to 6 points on it, not evenly spaced, every point joined to every other by a straight line, and
 # the parts tinted so that neighbours differ. The points stand at 45, 160, 275, 110, 355 and 225 degrees from the right, turning to the left, the first
 # n of them. No three lines meet in one place inside. The number of parts is counted from the drawing, never from a formula.

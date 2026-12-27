@@ -5,7 +5,7 @@ modes: STU
 modes_reason: it uses ALG, which lets you type a calculation the way it is written, and only STU mode has ALG
 # record, algebraic entry is STU mode's alone (firmware 029), and RPN is offered in STU mode too
 entries: alg rpn
-requires: calc-setup calc-shift-keys calc-soft-keys calc-first-calculation letter-and-numbers prime triangle-sum co-interior area-squares quarter-turn right-angle-slopes midpoint
+requires: calc-setup calc-shift-keys calc-soft-keys calc-first-calculation letter-and-numbers prime triangle-sum three-sides area-squares quarter-turn right-angle-slopes midpoint
 status: draft prose (accuracy: lessons/ACCEPTED; not yet read by Michael; Gullhaven and its names are stand-ins, lore/WORLD.md)
 setup: BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4
 display: FIX 4
@@ -111,7 +111,7 @@ slip: PF1T1B | the number, not the $n$ | That is what you get. Which $n$ did you
 
 "It is always so" is a large claim. To show that it's wrong, you need only one case where it isn't so. Such a case is called a counterexample. $n = 40$ is one, and so is the circle with six points.
 
-Here is another claim: "If a figure with four corners has four equal sides, it is a square." Lay four equal sticks on the table, joined at their ends, and push. The sides stay equal, but the figure leans over. It isn't a square any more, and the claim is wrong. The angles aren't right angles any more. But the sides opposite each other stay parallel, so two angles next to each other still make 180°, and angles opposite each other are equal. If one is 65°, the next one is:
+Here is another claim: "If a figure with four corners has four equal sides, it is a square." Lay four equal sticks on the table, joined at their ends, and push. The sides stay equal, but the figure leans over. It isn't a square any more, and the claim is wrong. What do its angles still do? A line from corner to corner cuts it into two triangles with the same three sides. So the two angles that this line doesn't touch are equal. The other line from corner to corner shows the same for the other two. All four together make 360°, twice 180°. So two angles next to each other make 180°. If one is 65°, the next one is:
 
 ```keys B01 entry=alg
 180 − 65 ENTER
@@ -135,13 +135,13 @@ topics: counterexample
 twin: B01
 answer: type
 calculator: no
-slip: PF1T2A | half of the large one | Two angles next to each other lie between parallel sides. How many degrees do they make together?
+slip: PF1T2A | half of the large one | The four angles make 360 degrees together. How many do two neighbours make?
 slip: PF1T2B | a square after all | With 90 degrees all four would be equal. What is missing from 128 to 180?
 ```
 
 ## What a proof does
 
-In [The angles of a triangle](lesson:tri-01) you tore off three corners and laid them side by side. They fitted along a straight line. You could do that with a hundred triangles, and it would be like the forty primes: a hundred examples. And the protractor even said 181°, because each reading was a little off.
+In [The angles of a triangle](lesson:tri-01) you tore off three corners and laid them side by side. They fitted along a straight line. You could do that with a hundred triangles, and it would be like the forty primes: a hundred examples. And the protractor even said 181°, because each reading was rounded a little.
 
 But then came a reason, with a parallel line through one corner. It never said how large the angles are. So it speaks about all triangles at once, also about those that nobody has drawn yet. That is a proof: a reason that holds for every case.
 

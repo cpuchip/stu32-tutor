@@ -1,0 +1,3 @@
+# proof-03 display vectors: D-ID is what X shows after vector ID, the same in both entries (a trailing v is the arrow ▼).
+D-A01 | after A01 | 6.324555320336758663997787088865437 | FIX 4 | w=21 | 6.3246
+D-B01 | after B01 | 4.472135954999579392818347337462552 | FIX 4 | w=21 | 4.4721

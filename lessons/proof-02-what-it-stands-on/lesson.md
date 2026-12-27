@@ -88,6 +88,7 @@ answer: type
 calculator: no
 slip: PF2T1A | the straight line | Step 4 is right for every straight line through C. Which reason needs parallel lines?
 slip: PF2T1B | the last step | Step 5 goes wrong too, but only because an earlier one did.
+slip: PF2T1C | the line itself | That step is the one they changed. Which later step says something about angles that is only true for a parallel?
 ```
 
 ## Down to the ground
@@ -159,7 +160,7 @@ slip: PF2T2B | a straight line | That would be three such angles. How many are t
 
 ## On a ball
 
-Do the givens matter at all? Go from the North Pole straight down to the equator, a quarter of the way round along it, and straight back up to the Pole. You have walked round a triangle. At each corner is a right angle:
+Do the givens matter at all? Go from the North Pole straight down to the equator, a quarter of the way round along it, and straight back up to the Pole. You have walked round a triangle. Every straight path down from the Pole meets the equator at a right angle, and a quarter of the way round makes a right angle at the Pole too:
 
 ```keys C01 entry=alg
 90 × 3 ENTER
@@ -171,22 +172,22 @@ Do the givens matter at all? Go from the North Pole straight down to the equator
 
 The screen shows <disp v="C01">270.0000</disp>, and not 180. Was the proof wrong? No. On a ball it already stops at step 1. The straightest lines there are the largest circles, like the equator. Two of these always meet, so there is no parallel to AB through C. Some of our other givens don't hold there either. So what we have proved is true for flat paper, where we agreed on the givens. For a small field the Earth is flat enough.
 
-```item PF2T4
+```item PF2T3
 prompt: Two paths go straight down from the North Pole to the equator, with 40 degrees between them at the Pole. How many degrees do the three angles of this triangle make together?
 operands: 40
 topics: triangle-on-a-ball
 twin: C01
 answer: type
 calculator: no
-slip: PF2T4A | the rule for flat paper | On a ball there are no parallels. How large are the two angles at the equator?
-slip: PF2T4B | only one right angle | Both paths meet the equator at a right angle.
+slip: PF2T3A | the rule for flat paper | On a ball there are no parallels. How large are the two angles at the equator?
+slip: PF2T3B | only one right angle | Both paths meet the equator at a right angle.
 ```
 
 ## A reason that goes in a circle
 
 "The two angles at the bottom are equal, because the two halves of the triangle are equal. And the two halves are equal, because the angles at the bottom are equal." Each sentence sounds right. But each one leans on the other, and nothing carries both. That is a circle, and no proof.
 
-In a longer proof it's harder to see. Here AC and BC are equal, and somebody wants to show that the angles at A and B are equal too:
+Sometimes such a circle hides inside a longer proof. Here AC and BC are equal, and somebody wants to show that the angles at A and B are equal too:
 
 | Step | What they say |
 |---|---|
@@ -196,14 +197,14 @@ In a longer proof it's harder to see. Here AC and BC are equal, and somebody wan
 | 4 | Two sides and the angle between them agree, so the two halves are congruent. |
 | 5 | So the angle at A is as large as the one at B. |
 
-```item PF2T3
+```item PF2T4
 prompt: Look at the five steps about the angles at A and B. One step already uses what the last one is meant to show. Which one?
 topics: circular-reason
 answer: type
 calculator: no
-slip: PF2T3A | the fourth | Step 4 would be right if everything in it were known. Which step does it take the angle from?
-slip: PF2T3B | the second | M is the middle, so that is known.
-slip: PF2T3C | the last one | That is the sentence to be shown. Where has it stood before?
+slip: PF2T4A | the fourth | Step 4 would be right if everything in it were known. Which step does it take the angle from?
+slip: PF2T4B | the second | M is the middle, so that is known.
+slip: PF2T4C | the last one | That is the sentence to be shown. Where has it stood before?
 ```
 
 ## Exercises

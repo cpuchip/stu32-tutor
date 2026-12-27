@@ -1,0 +1,77 @@
+# proof-03 The other way round (geometry unit 9): ID@alg is the expression line (the result is ANS, N=; %LINE= the line as the
+# core writes it), ID@rpn the stack. Written by docs/evidence/geometry-unit-9.py, which works each value out by hand.
+A01@alg | from (3, 7) to A | MODE33 FIX4 SQRT () 2 * 2 + 6 * 6 ENTER | N=6.324555320336758663997787088865437 %LINE=SQRT((2×2+6×6))
+A01@rpn | from (3, 7) to A | MODE33 FIX4 2 ENTER 2 * 6 ENTER 6 * + SQRT | X=6.324555320336758663997787088865437
+B01@alg | the well to A | MODE33 FIX4 SQRT () 4 * 4 + 2 * 2 ENTER | N=4.472135954999579392818347337462552 %LINE=SQRT((4×4+2×2))
+B01@rpn | the well to A | MODE33 FIX4 4 ENTER 4 * 2 ENTER 2 * + SQRT | X=4.472135954999579392818347337462552
+# Items: each answer typed, its working, and the slips'.
+PF3F1@alg | from before: 4 across, 3 up, typed | MODE33 FIX4 5 ENTER | N=5 %LINE=5
+PF3F1@rpn | from before: 4 across, 3 up, typed | MODE33 FIX4 5 ENTER | X=5
+PF3F1W@alg | its working | MODE33 FIX4 SQRT 4 * 4 + 3 * 3 ENTER | N=5 %LINE=SQRT(4×4+3×3)
+PF3F1W@rpn | its working | MODE33 FIX4 4 ENTER 4 * 3 ENTER 3 * + SQRT | X=5
+PF3F1A@alg | slip: 4 + 3 | MODE33 FIX4 7 ENTER | N=7 %LINE=7
+PF3F1A@rpn | slip: 4 + 3 | MODE33 FIX4 7 ENTER | X=7
+PF3F1B@alg | slip: no root | MODE33 FIX4 25 ENTER | N=25 %LINE=25
+PF3F1B@rpn | slip: no root | MODE33 FIX4 25 ENTER | X=25
+PF3F2@alg | from before: half of 180, typed | MODE33 FIX4 90 ENTER | N=90 %LINE=90
+PF3F2@rpn | from before: half of 180, typed | MODE33 FIX4 90 ENTER | X=90
+PF3F2W@alg | its working | MODE33 FIX4 180 / 2 ENTER | N=90 %LINE=180÷2
+PF3F2W@rpn | its working | MODE33 FIX4 180 ENTER 2 / | X=90
+PF3F2A@alg | slip: both | MODE33 FIX4 180 ENTER | N=180 %LINE=180
+PF3F2A@rpn | slip: both | MODE33 FIX4 180 ENTER | X=180
+PF3F2B@alg | slip: a quarter | MODE33 FIX4 45 ENTER | N=45 %LINE=45
+PF3F2B@rpn | slip: a quarter | MODE33 FIX4 45 ENTER | X=45
+PF3T1@alg | twin of A01: 12 across, 9 up, typed | MODE33 FIX4 15 ENTER | N=15 %LINE=15
+PF3T1@rpn | twin of A01: 12 across, 9 up, typed | MODE33 FIX4 15 ENTER | X=15
+PF3T1W@alg | its working | MODE33 FIX4 SQRT 12 * 12 + 9 * 9 ENTER | N=15 %LINE=SQRT(12×12+9×9)
+PF3T1W@rpn | its working | MODE33 FIX4 12 ENTER 12 * 9 ENTER 9 * + SQRT | X=15
+PF3T1A@alg | slip: 12 + 9 | MODE33 FIX4 21 ENTER | N=21 %LINE=21
+PF3T1A@rpn | slip: 12 + 9 | MODE33 FIX4 21 ENTER | X=21
+PF3T1B@alg | slip: no root | MODE33 FIX4 225 ENTER | N=225 %LINE=225
+PF3T1B@rpn | slip: no root | MODE33 FIX4 225 ENTER | X=225
+PF3T2@alg | twin of B01: 8 across, 6 up, typed | MODE33 FIX4 10 ENTER | N=10 %LINE=10
+PF3T2@rpn | twin of B01: 8 across, 6 up, typed | MODE33 FIX4 10 ENTER | X=10
+PF3T2W@alg | its working | MODE33 FIX4 SQRT 8 * 8 + 6 * 6 ENTER | N=10 %LINE=SQRT(8×8+6×6)
+PF3T2W@rpn | its working | MODE33 FIX4 8 ENTER 8 * 6 ENTER 6 * + SQRT | X=10
+PF3T2A@alg | slip: 8 + 6 | MODE33 FIX4 14 ENTER | N=14 %LINE=14
+PF3T2A@rpn | slip: 8 + 6 | MODE33 FIX4 14 ENTER | X=14
+PF3T2B@alg | slip: no root | MODE33 FIX4 100 ENTER | N=100 %LINE=100
+PF3T2B@rpn | slip: no root | MODE33 FIX4 100 ENTER | X=100
+PF3T3@alg | one of three sentences stays right, typed | MODE33 FIX4 1 ENTER | N=1 %LINE=1
+PF3T3@rpn | one of three sentences stays right, typed | MODE33 FIX4 1 ENTER | X=1
+PF3T3A@alg | slip: two | MODE33 FIX4 2 ENTER | N=2 %LINE=2
+PF3T3A@rpn | slip: two | MODE33 FIX4 2 ENTER | X=2
+PF3T3B@alg | slip: all | MODE33 FIX4 3 ENTER | N=3 %LINE=3
+PF3T3B@rpn | slip: all | MODE33 FIX4 3 ENTER | X=3
+PF3T3C@alg | slip: none | MODE33 FIX4 0 ENTER | N=0 %LINE=0
+PF3T3C@rpn | slip: none | MODE33 FIX4 0 ENTER | X=0
+PF3M1@alg | mixed review: half of 146, typed | MODE33 FIX4 73 ENTER | N=73 %LINE=73
+PF3M1@rpn | mixed review: half of 146, typed | MODE33 FIX4 73 ENTER | X=73
+PF3M1W@alg | its working | MODE33 FIX4 146 / 2 ENTER | N=73 %LINE=146÷2
+PF3M1W@rpn | its working | MODE33 FIX4 146 ENTER 2 / | X=73
+PF3M1A@alg | slip: the same | MODE33 FIX4 146 ENTER | N=146 %LINE=146
+PF3M1A@rpn | slip: the same | MODE33 FIX4 146 ENTER | X=146
+PF3M1B@alg | slip: doubled | MODE33 FIX4 292 ENTER | N=292 %LINE=292
+PF3M1B@rpn | slip: doubled | MODE33 FIX4 292 ENTER | X=292
+PF3M2@alg | mixed review: 5 by 9, typed | MODE33 FIX4 45 ENTER | N=45 %LINE=45
+PF3M2@rpn | mixed review: 5 by 9, typed | MODE33 FIX4 45 ENTER | X=45
+PF3M2W@alg | its working | MODE33 FIX4 5 * 3 * 3 ENTER | N=45 %LINE=5×3×3
+PF3M2W@rpn | its working | MODE33 FIX4 5 ENTER 3 * 3 * | X=45
+PF3M2A@alg | slip: once | MODE33 FIX4 15 ENTER | N=15 %LINE=15
+PF3M2A@rpn | slip: once | MODE33 FIX4 15 ENTER | X=15
+PF3M2B@alg | slip: three times | MODE33 FIX4 135 ENTER | N=135 %LINE=135
+PF3M2B@rpn | slip: three times | MODE33 FIX4 135 ENTER | X=135
+PF3M3@alg | mixed review: half of 14 by 9, typed | MODE33 FIX4 63 ENTER | N=63 %LINE=63
+PF3M3@rpn | mixed review: half of 14 by 9, typed | MODE33 FIX4 63 ENTER | X=63
+PF3M3W@alg | its working | MODE33 FIX4 14 * 9 / 2 ENTER | N=63 %LINE=14×9÷2
+PF3M3W@rpn | its working | MODE33 FIX4 14 ENTER 9 * 2 / | X=63
+PF3M3A@alg | slip: not halved | MODE33 FIX4 126 ENTER | N=126 %LINE=126
+PF3M3A@rpn | slip: not halved | MODE33 FIX4 126 ENTER | X=126
+PF3M3B@alg | slip: added | MODE33 FIX4 23 ENTER | N=23 %LINE=23
+PF3M3B@rpn | slip: added | MODE33 FIX4 23 ENTER | X=23
+PF3M4@alg | mixed review: 7x + 5 = 3x + 49, typed | MODE33 FIX4 11 ENTER | N=11 %LINE=11
+PF3M4@rpn | mixed review: 7x + 5 = 3x + 49, typed | MODE33 FIX4 11 ENTER | X=11
+PF3M4W@alg | its working | MODE33 FIX4 () 49 - 5 > / 4 ENTER | N=11 %LINE=(49-5)÷4
+PF3M4W@rpn | its working | MODE33 FIX4 49 ENTER 5 - 4 / | X=11
+PF3M4A@alg | slip: 4x = 54 | MODE33 FIX4 13.5 ENTER | N=13.5 %LINE=13.5
+PF3M4A@rpn | slip: 4x = 54 | MODE33 FIX4 13.5 ENTER | X=13.5

@@ -140,6 +140,7 @@ variants, and is neither tried nor an item.
   one height. cubes counts the small cubes in a large one.
 - middles, shore, slide, fold and turn (geometry unit 8; abacus #36634) are figures on a grid that move. middles joins the middles of four sides. shore looks
   for the shortest way that touches the x axis. slide, fold and turn show a figure and its image, with the image's pairs.
+- middle-line (proof-03; abacus #36675) has two or three houses and a place P that moves, with its distances and the middle lines.
 - circle-parts (proof-01; abacus #36675) joins 2 to 6 points on a circle and counts the parts from the drawing.
 - tangent (circ-05) is a still: one line that touches a circle, or two from one point, or the reason for the right angle.
 - pole-shadow (circ-03) is Eratosthenes' reason: the Earth, parallel rays, a pole at A, and the same angle at its top and at the centre.

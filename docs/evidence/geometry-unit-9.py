@@ -1,4 +1,4 @@
-"""geometry-unit-9.py: the values of proof-01 and proof-02, worked out here from fractions and square roots, never from the keys. Every wrong
+"""geometry-unit-9.py: the values of proof-01 to proof-03, worked out here from fractions and square roots, never from the keys. Every wrong
 answer comes from what the slip does. unit_vectors.py writes the vectors (run it from the repository's root; `--check` compares and writes nothing)."""
 import os
 import sys
@@ -12,9 +12,10 @@ HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "les
 
 
 def root(n):
-    """The square root of a whole number that has a whole one."""
-    assert isqrt(n) ** 2 == n
-    return F(isqrt(n))
+    """The square root of a whole number: exact if it has a whole one, else to 33 decimals."""
+    if isqrt(n) ** 2 == n:
+        return F(isqrt(n))
+    return F((isqrt(4 * n * 10 ** 66) + 1) // 2, 10 ** 33)
 
 
 def typed(v):
@@ -53,11 +54,25 @@ def ball(turn):
 assert abs(sum(ball(90)) - 270) < 1e-9 and abs(sum(ball(40)) - 220) < 1e-9
 
 
+# proof-03: the places on the middle line, the well and its two twins (from the houses alone), and the areas of exercise 1.
+def well(a, b, c):
+    """The point equally far from three points, from the two equations of their middle lines."""
+    (p, q, r), (s, t, u) = [(2 * (v[0] - a[0]), 2 * (v[1] - a[1]), v[0] ** 2 + v[1] ** 2 - a[0] ** 2 - a[1] ** 2) for v in (b, c)]
+    d = p * t - q * s
+    return F(r * t - q * u, d), F(p * u - r * s, d)
+far = lambda p, q: (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2
+assert far((3, 7), (1, 1)) == far((3, 7), (9, 5)) == 40 and [p for p in ((x, y) for x in range(11) for y in range(11)) if far(p, (1, 1)) == far(p, (9, 5))] == [(2, 9), (3, 7), (4, 5), (5, 3), (6, 1)]
+assert well((0, 0), (8, 0), (2, 6)) == (4, 2) and well((0, 0), (16, 0), (2, 14)) == (8, 6) and well((0, 0), (6, 0), (0, 8)) == (3, 4)
+assert 6 * 2 == 4 * 3 and all(far((4, 2), h) == 20 for h in ((0, 0), (8, 0), (2, 6))) and all(far((8, 6), h) == 100 for h in ((0, 0), (16, 0), (2, 14)))
+
+
 EXAMPLES = {
     "proof-01": {
         "A01": ("the rule at 39, a prime", F(1601)), "A02": ("the rule at 40", F(1681)), "A03": ("its root", root(1681)), "B01": ("the next angle", F(115))},
     "proof-02": {
         "A01": ("the third angle", F(47)), "B01": ("a third of 180", F(60)), "C01": ("three right angles", F(270))},
+    "proof-03": {
+        "A01": ("from (3, 7) to A", root(40)), "B01": ("the well to A", root(20))},
 }
 
 ITEMS = {
@@ -73,13 +88,23 @@ ITEMS = {
     "proof-02": [
         *item("PF2F1", "from before: 180 less 71", 109, "180 - 71", "180 ENTER 71 -", ("A", "the same", 71), ("B", "to 90", 19)),
         *item("PF2F2", "from before: 180 less 76", 104, "180 - 38 - 38", "180 ENTER 38 - 38 -", ("A", "only one", 142), ("B", "half of 142", 71)),
-        *item("PF2T1", "twin of A01: the first step that needs the parallel", 2, "", "", ("A", "the straight line", 4), ("B", "the last", 5)),
+        *item("PF2T1", "twin of A01: the first step that needs the parallel", 2, "", "", ("A", "the straight line", 4), ("B", "the last", 5), ("C", "the wrong line itself", 1)),
         *item("PF2T2", "twin of B01: two angles of 60", 120, "2 * 60", "2 ENTER 60 *", ("A", "one triangle", 60), ("B", "a straight line", 180)),
-        *item("PF2T3", "the step that uses the last one", 3, "", "", ("A", "the fourth", 4), ("B", "the second", 2), ("C", "the last", 5)),
-        *item("PF2T4", "twin of C01: 40 and two right angles", 220, "40 + 90 + 90", "40 ENTER 90 + 90 +", ("A", "180", 180), ("B", "one right angle", 130)),
+        *item("PF2T4", "the step that uses the last one", 3, "", "", ("A", "the fourth", 4), ("B", "the second", 2), ("C", "the last", 5)),
+        *item("PF2T3", "twin of C01: 40 and two right angles", 220, "40 + 90 + 90", "40 ENTER 90 + 90 +", ("A", "180", 180), ("B", "one right angle", 130)),
         *item("PF2M1", "mixed review: 12 and 35", root(1369), "SQRT 12 * 12 + 35 * 35", "12 ENTER 12 * 35 ENTER 35 * + SQRT", ("A", "12 + 35", 47), ("B", "no root", 1369)),
         *item("PF2M2", "mixed review: -10 over 5", -2, "() 2 CHS - 8 > / () 7 - 2", "2 CHS ENTER 8 - 7 ENTER 2 - /", ("A", "the sign", 2), ("B", "only down", -10)),
         *item("PF2M3", "mixed review: 12 by 7", 84, "12 * 7", "12 ENTER 7 *", ("A", "halved", 42), ("B", "the way round", 38)),
         *item("PF2M4", "mixed review: 8x - 3 = 5x + 33", F(33 + 3, 8 - 5), "() 33 + 3 > / 3", "33 ENTER 3 + 3 /", ("A", "3x = 30", 10))],
+    "proof-03": [
+        *item("PF3F1", "from before: 4 across, 3 up", 5, "SQRT 4 * 4 + 3 * 3", "4 ENTER 4 * 3 ENTER 3 * + SQRT", ("A", "4 + 3", 7), ("B", "no root", 25)),
+        *item("PF3F2", "from before: half of 180", 90, "180 / 2", "180 ENTER 2 /", ("A", "both", 180), ("B", "a quarter", 45)),
+        *item("PF3T1", "twin of A01: 12 across, 9 up", 15, "SQRT 12 * 12 + 9 * 9", "12 ENTER 12 * 9 ENTER 9 * + SQRT", ("A", "12 + 9", 21), ("B", "no root", 225)),
+        *item("PF3T2", "twin of B01: 8 across, 6 up", 10, "SQRT 8 * 8 + 6 * 6", "8 ENTER 8 * 6 ENTER 6 * + SQRT", ("A", "8 + 6", 14), ("B", "no root", 100)),
+        *item("PF3T3", "one of three sentences stays right", 1, "", "", ("A", "two", 2), ("B", "all", 3), ("C", "none", 0)),
+        *item("PF3M1", "mixed review: half of 146", 73, "146 / 2", "146 ENTER 2 /", ("A", "the same", 146), ("B", "doubled", 292)),
+        *item("PF3M2", "mixed review: 5 by 9", 45, "5 * 3 * 3", "5 ENTER 3 * 3 *", ("A", "once", 15), ("B", "three times", 135)),
+        *item("PF3M3", "mixed review: half of 14 by 9", 63, "14 * 9 / 2", "14 ENTER 9 * 2 /", ("A", "not halved", 126), ("B", "added", 23)),
+        *item("PF3M4", "mixed review: 7x + 5 = 3x + 49", F(49 - 5, 7 - 3), "() 49 - 5 > / 4", "49 ENTER 5 - 4 /", ("A", "4x = 54", F(54, 4)))],
 }
 run("geometry unit 9", EXAMPLES, ITEMS)

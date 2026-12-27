@@ -1576,6 +1576,11 @@ CONTROLS_FOR["proof-02-what-it-stands-on"] = [
     ("half for a third", "lesson.md", "180 ENTER 3 ÷", "180 ENTER 2 ÷", {}, "B01: printed keys and vector disagree in STU rpn mode"),
     ("two right angles", "lesson.md", "90 × 3 ENTER", "90 × 2 ENTER", {}, "C01: printed keys and vector disagree in STU alg mode"),
 ]
+CONTROLS_FOR["proof-03-the-other-way-round"] = [
+    ("only the way across", "lesson.md", "√x () 2 × 2 + 6 × 6 ENTER", "√x () 2 × 2 + 2 × 6 ENTER", {}, "A01: printed keys and vector disagree in STU alg mode"),
+    ("the root left out", "lesson.md", "2 ENTER 2 × 6 ENTER 6 × + √x", "2 ENTER 2 × 6 ENTER 6 × +", {}, "A01: printed keys and vector disagree in STU rpn mode"),
+    ("the middle of only two houses", "lesson.md", "4 ENTER 4 × 2 ENTER 2 × + √x", "4 ENTER 4 × 0 ENTER 0 × + √x", {}, "B01: printed keys and vector disagree in STU rpn mode"),
+]
 CONTROLS_FOR["angle-02-angle-pairs"] = [
     # A twin may not be another problem run backwards (abacus #7350): S1T1's first draft, 52 giving 128, against
     # exercise 1's 128 giving 52.

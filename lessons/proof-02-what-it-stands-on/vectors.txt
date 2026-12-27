@@ -29,6 +29,8 @@ PF2T1A@alg | slip: the straight line | MODE33 FIX4 4 ENTER | N=4 %LINE=4
 PF2T1A@rpn | slip: the straight line | MODE33 FIX4 4 ENTER | X=4
 PF2T1B@alg | slip: the last | MODE33 FIX4 5 ENTER | N=5 %LINE=5
 PF2T1B@rpn | slip: the last | MODE33 FIX4 5 ENTER | X=5
+PF2T1C@alg | slip: the wrong line itself | MODE33 FIX4 1 ENTER | N=1 %LINE=1
+PF2T1C@rpn | slip: the wrong line itself | MODE33 FIX4 1 ENTER | X=1
 PF2T2@alg | twin of B01: two angles of 60, typed | MODE33 FIX4 120 ENTER | N=120 %LINE=120
 PF2T2@rpn | twin of B01: two angles of 60, typed | MODE33 FIX4 120 ENTER | X=120
 PF2T2W@alg | its working | MODE33 FIX4 2 * 60 ENTER | N=120 %LINE=2×60
@@ -37,22 +39,22 @@ PF2T2A@alg | slip: one triangle | MODE33 FIX4 60 ENTER | N=60 %LINE=60
 PF2T2A@rpn | slip: one triangle | MODE33 FIX4 60 ENTER | X=60
 PF2T2B@alg | slip: a straight line | MODE33 FIX4 180 ENTER | N=180 %LINE=180
 PF2T2B@rpn | slip: a straight line | MODE33 FIX4 180 ENTER | X=180
-PF2T3@alg | the step that uses the last one, typed | MODE33 FIX4 3 ENTER | N=3 %LINE=3
-PF2T3@rpn | the step that uses the last one, typed | MODE33 FIX4 3 ENTER | X=3
-PF2T3A@alg | slip: the fourth | MODE33 FIX4 4 ENTER | N=4 %LINE=4
-PF2T3A@rpn | slip: the fourth | MODE33 FIX4 4 ENTER | X=4
-PF2T3B@alg | slip: the second | MODE33 FIX4 2 ENTER | N=2 %LINE=2
-PF2T3B@rpn | slip: the second | MODE33 FIX4 2 ENTER | X=2
-PF2T3C@alg | slip: the last | MODE33 FIX4 5 ENTER | N=5 %LINE=5
-PF2T3C@rpn | slip: the last | MODE33 FIX4 5 ENTER | X=5
-PF2T4@alg | twin of C01: 40 and two right angles, typed | MODE33 FIX4 220 ENTER | N=220 %LINE=220
-PF2T4@rpn | twin of C01: 40 and two right angles, typed | MODE33 FIX4 220 ENTER | X=220
-PF2T4W@alg | its working | MODE33 FIX4 40 + 90 + 90 ENTER | N=220 %LINE=40+90+90
-PF2T4W@rpn | its working | MODE33 FIX4 40 ENTER 90 + 90 + | X=220
-PF2T4A@alg | slip: 180 | MODE33 FIX4 180 ENTER | N=180 %LINE=180
-PF2T4A@rpn | slip: 180 | MODE33 FIX4 180 ENTER | X=180
-PF2T4B@alg | slip: one right angle | MODE33 FIX4 130 ENTER | N=130 %LINE=130
-PF2T4B@rpn | slip: one right angle | MODE33 FIX4 130 ENTER | X=130
+PF2T4@alg | the step that uses the last one, typed | MODE33 FIX4 3 ENTER | N=3 %LINE=3
+PF2T4@rpn | the step that uses the last one, typed | MODE33 FIX4 3 ENTER | X=3
+PF2T4A@alg | slip: the fourth | MODE33 FIX4 4 ENTER | N=4 %LINE=4
+PF2T4A@rpn | slip: the fourth | MODE33 FIX4 4 ENTER | X=4
+PF2T4B@alg | slip: the second | MODE33 FIX4 2 ENTER | N=2 %LINE=2
+PF2T4B@rpn | slip: the second | MODE33 FIX4 2 ENTER | X=2
+PF2T4C@alg | slip: the last | MODE33 FIX4 5 ENTER | N=5 %LINE=5
+PF2T4C@rpn | slip: the last | MODE33 FIX4 5 ENTER | X=5
+PF2T3@alg | twin of C01: 40 and two right angles, typed | MODE33 FIX4 220 ENTER | N=220 %LINE=220
+PF2T3@rpn | twin of C01: 40 and two right angles, typed | MODE33 FIX4 220 ENTER | X=220
+PF2T3W@alg | its working | MODE33 FIX4 40 + 90 + 90 ENTER | N=220 %LINE=40+90+90
+PF2T3W@rpn | its working | MODE33 FIX4 40 ENTER 90 + 90 + | X=220
+PF2T3A@alg | slip: 180 | MODE33 FIX4 180 ENTER | N=180 %LINE=180
+PF2T3A@rpn | slip: 180 | MODE33 FIX4 180 ENTER | X=180
+PF2T3B@alg | slip: one right angle | MODE33 FIX4 130 ENTER | N=130 %LINE=130
+PF2T3B@rpn | slip: one right angle | MODE33 FIX4 130 ENTER | X=130
 PF2M1@alg | mixed review: 12 and 35, typed | MODE33 FIX4 37 ENTER | N=37 %LINE=37
 PF2M1@rpn | mixed review: 12 and 35, typed | MODE33 FIX4 37 ENTER | X=37
 PF2M1W@alg | its working | MODE33 FIX4 SQRT 12 * 12 + 35 * 35 ENTER | N=37 %LINE=SQRT(12×12+35×35)
