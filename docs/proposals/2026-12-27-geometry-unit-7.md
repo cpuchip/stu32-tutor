@@ -70,5 +70,17 @@ All of them are flat drawings of solids, in slanted view, with the hidden edges 
 3. The surface of the ball by thin pyramids, called a reason and no proof: yes?
 4. The surface of a cone. It is a slice of a circle when unrolled, and circ-03 has slices. I'd leave it out of the lessons and give it as an exercise in vol-03. Yes?
 5. The syllabus says "a formula as a program, SOLVE for a missing dimension". Both belong to the algebra course, which geometry doesn't require. I'd do everything by keys and link eq-02 and fn-01 in one sentence at the end of vol-05. Yes?
-6. The way back in vol-05 only by trying (1.2 is too small, 1.3 too large, 1.26 is close), with a link to num-03 for the key. ˣ√y works in RPN (2 ENTER 3 ˣ√y gives 1.2599 *), but in ALG it answers SYNTAX ERROR *, and there it takes yˣ with 1 ÷ 3 in brackets *. That is too much for one sentence. Yes?
+6. The way back in vol-05 only by trying (1.2 is too small, 1.3 too large, 1.26 is close), with a link to num-03 for the key. Yes?
 7. The five figures, and their order.
+
+## Ruled (abacus #36607)
+
+Approved, all seven as proposed. To do:
+
+- a) The pushed stack of coins shows only that moving slices changes nothing. For the ball the slices have other shapes too, a disc and a ring. So a second picture in words: a stack of round slices beside a stack of square ones, each pair equally large and equally thick.
+- b) Weights: "made of the same clay and solid all through", in the example and in the checkpoint.
+- c) "A cube that holds twice as much", not "twice as large". The glass that is nearly empty at half its height is a cone, tip down: an eighth.
+- d) Archimedes' two thirds for the surface count the cylinder's lid and floor too.
+- e) The third: the cube gives it for one pyramid, with its tip above a corner. Then equal slices carry it to every base and every place of the tip, and stretching carries it to every height. In that order.
+- f) ˣ√y in ALG is no finding: it takes both numbers inside, the index first, with the comma between them: GOLD ˣ√y 3 GOLD , 2 ▶ ENTER gives 1.2599 *. num-03 prints it for RPN only.
+- The cone's surface as an exercise: half of the arc times the radius, from circ-03.
