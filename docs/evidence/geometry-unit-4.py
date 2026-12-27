@@ -101,7 +101,7 @@ ITEMS = {
         *item("AR2T1", "twin of A01: base 12, height 7", 12 * 7, "12 * 7", "12 ENTER 7 *", ("A", "12 * 8", 12 * 8), ("B", "the perimeter", 2 * (12 + 8))),
         *item("AR2T2", "twin of C01: base 14, height 9", F(14 * 9, 2), "14 * 9 / 2", "14 ENTER 9 * 2 /", ("A", "not halved", 14 * 9), ("B", "14 * 11 / 2", F(14 * 11, 2))),
         *item("AR2T3", "twin of D01: 9, 12 and 15", F(9 * 12, 15), "9 * 12 / 15", "9 ENTER 12 * 15 /", ("A", "54 / 15", F(54, 15)), ("B", "the area", F(9 * 12, 2))),
-        *item("AR2M1", "mixed review: 11 by 7 less 5 by 3", 77 - 15, "11 * 7 - 5 * 3", "11 ENTER 7 * 5 ENTER 3 * -", ("A", "added", 77 + 15), ("B", "the whole board", 77)),
+        *item("AR2M1", "mixed review: 11 by 7 less 5 by 3", 77 - 15, "11 * 7 - 5 * 3", "11 ENTER 7 * 5 ENTER 3 * -", ("A", "added", 77 + 15), ("B", "the whole board", 77), ("C", "6 * 4", 24)),
         *item("AR2M2", "mixed review: 5 square metres", 5 * 100 * 100, "5 * 100 * 100", "5 ENTER 100 * 100 *", ("A", "5 * 100", 500)),
         *item("AR2M3", "mixed review: 34 and 16", root(1156 - 256), "SQRT 34 * 34 - 16 * 16", "34 ENTER 34 * 16 ENTER 16 * - SQRT", ("A", "34 - 16", 34 - 16), ("B", "no root", 1156 - 256)),
         *item("AR2M4", "mixed review: beside 124", 180 - 124, "180 - 124", "180 ENTER 124 -", ("A", "taken as equal", 124))],
