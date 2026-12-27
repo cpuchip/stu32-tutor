@@ -1,4 +1,4 @@
-"""geometry-unit-5.py: the values of circ-01 to circ-03, worked out here from Python's own pi and square roots, never from the keys. The table of polygons
+"""geometry-unit-5.py: the values of circ-01 to circ-04, worked out here from Python's own pi and square roots, never from the keys. The table of polygons
 is worked out twice, by halving arcs and by sine and tangent. Every wrong answer comes from what the slip does. unit_vectors.py writes the
 vectors (run it from the repository's root; `--check` compares and writes nothing)."""
 import math
@@ -63,6 +63,30 @@ assert 5 * 72 == 360 and f"{20 * pi:.2f}" == "62.83" and F(40, 360) == F(1, 9) a
 assert F(72, 10) * 50 == 360 and 50 * 5000 == 250000 and 25 * 6 == 150 and abs(20 * pi * 150 / 360 * 12 / 10 - 10 * pi) < 1e-12
 
 
+# circ-04: the angle at the edge against the one at the centre, from coordinates: C all along the far side and on the short way, a ship inside
+# the circle and outside; the bridge over the lake.
+def seen(p, a, b):
+    """The angle at p between the directions to a and b, in degrees."""
+    u, v = math.atan2(a[1] - p[1], a[0] - p[0]), math.atan2(b[1] - p[1], b[0] - p[0])
+    d = abs(math.degrees(u - v)) % 360
+    return min(d, 360 - d)
+
+
+def rim(t, r=1):
+    """The point at t degrees clockwise from the top, r from the centre."""
+    return r * math.sin(math.radians(t)), r * math.cos(math.radians(t))
+
+
+for centre in (84, 100, 110, 134, 180):
+    a, b = rim(180 + centre / 2), rim(180 - centre / 2)
+    assert abs(seen((0, 0), a, b) - centre) < 1e-9
+    for t in range(-int(180 - centre / 2) + 1, int(180 - centre / 2)):
+        assert abs(seen(rim(t), a, b) - centre / 2) < 1e-9 and seen(rim(t, 0.98), a, b) > centre / 2 > seen(rim(t, 1.02), a, b), (centre, t)
+    if centre < 180:
+        assert abs(seen(rim(183), a, b) - (360 - centre) / 2) < 1e-9
+assert abs(2 * 400 * math.sin(math.radians(30)) - 400) < 1e-9
+
+
 EXAMPLES = {
     "circ-01": {
         "A01": ("OM: a radius of 1 and half a side", fix4(half)), "A02": ("MP: what is left of the radius", fix4(1 - half)),
@@ -77,6 +101,9 @@ EXAMPLES = {
         "A01": ("the arc: a fifth of 20 pi", fix4(4 * pi)), "B01": ("the red light: a ninth of 81 pi", fix4(9 * pi)), "B02": ("half of 5 by 8", F(20)),
         "C01": ("the angle: 5 of 20 pi", fix4(1800 / (20 * pi))), "D01": ("the Earth: 50 times 800", F(40000)), "E01": ("exercise 1: 10 pi", fix4(10 * pi)),
         "E02": ("exercise 2: an eighth of 225 pi", fix4(225 * pi / 8)), "E03": ("exercise 3: 40,000 over 360", fix4(40000 / 360))},
+    "circ-04": {
+        "A01": ("half of 110", F(55)), "B01": ("over a diameter: beside 28", F(62)), "C01": ("at the lights: 180 less 84, halved", F(48)),
+        "E01": ("exercise 1: half of 250", F(125)), "E02": ("exercise 2: 676 less 100", F(24)), "E03": ("exercise 3: 180 less 60, halved", F(60))},
 }
 
 
@@ -114,5 +141,15 @@ ITEMS = {
         *item("CI3M2", "mixed review: 21 and 28", root(441 + 784), "SQRT 21 * 21 + 28 * 28", "21 ENTER 21 * 28 ENTER 28 * + SQRT", ("A", "21 + 28", 49), ("B", "no root", 1225)),
         *item("CI3M3", "mixed review: beside 47 and 68", 180 - 47 - 68, "180 - 47 - 68", "180 ENTER 47 - 68 -", ("A", "47 + 68", 115)),
         *item("CI3M4", "mixed review: 8x - 9 = 5x + 24", F(24 + 9, 8 - 5), "() 24 + 9 > / 3", "24 ENTER 9 + 3 /", ("A", "3x = 15", 5))],
+    "circ-04": [
+        *item("CI4F1", "from before: 34 and 34", 68, "2 * 34", "2 ENTER 34 *", ("A", "180 - 68", 112), ("B", "one of them", 34)),
+        *item("CI4F2", "from before: top angle 52", F(180 - 52, 2), "() 180 - 52 > / 2", "180 ENTER 52 - 2 /", ("A", "not halved", 128), ("B", "the top angle", 52)),
+        *item("CI4T1", "twin of A01: half of 134", F(134, 2), "134 / 2", "134 ENTER 2 /", ("A", "doubled", 268), ("B", "the same", 134), ("C", "180 - 134", 46)),
+        *item("CI4T2", "twin of B01: beside 19", 90 - 19, "180 - 90 - 19", "180 ENTER 90 - 19 -", ("A", "180 - 19", 161), ("B", "90 + 19", 109)),
+        *item("CI4T3", "twin of C01: danger angle 39", F(180 - 2 * 39, 2), "() 180 - 2 * 39 > / 2", "180 ENTER 2 ENTER 39 * - 2 /", ("A", "not halved", 102), ("B", "2 * 39", 78), ("C", "(180 - 39) / 2", F(141, 2))),
+        *item("CI4M1", "mixed review: 30 of 360, of 84", F(30 * 84, 360), "30 / 360 * 84", "30 ENTER 360 / 84 *", ("A", "84 / 30", F(84, 30)), ("B", "84 - 7", 77)),
+        *item("CI4M2", "mixed review: 121 times pi", 2 * root(121), "2 * SQRT 121", "121 ENTER SQRT 2 *", ("A", "the radius", 11), ("B", "121 / 2", F(121, 2))),
+        *item("CI4M3", "mixed review: 117 less 48", 117 - 48, "117 - 48", "117 ENTER 48 -", ("A", "117 + 48", 165), ("B", "180 - 117", 63)),
+        *item("CI4M4", "mixed review: 7x + 6 = 4x + 33", F(33 - 6, 7 - 4), "() 33 - 6 > / 3", "33 ENTER 6 - 3 /", ("A", "3x = 39", 13))],
 }
 run("geometry unit 5", EXAMPLES, ITEMS)

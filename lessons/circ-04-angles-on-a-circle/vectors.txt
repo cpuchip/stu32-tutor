@@ -1,0 +1,89 @@
+# circ-04 Angles on a circle (geometry unit 5): ID@alg is the expression line (the result is ANS, N=; %LINE= the line as the
+# core writes it), ID@rpn the stack. Written by docs/evidence/geometry-unit-5.py, which works each value out by hand.
+A01@alg | half of 110 | MODE33 FIX4 110 / 2 ENTER | N=55 %LINE=110÷2
+A01@rpn | half of 110 | MODE33 FIX4 110 ENTER 2 / | X=55
+B01@alg | over a diameter: beside 28 | MODE33 FIX4 180 - 90 - 28 ENTER | N=62 %LINE=180-90-28
+B01@rpn | over a diameter: beside 28 | MODE33 FIX4 180 ENTER 90 - 28 - | X=62
+C01@alg | at the lights: 180 less 84, halved | MODE33 FIX4 () 180 - 2 * 42 > / 2 ENTER | N=48 %LINE=(180-2×42)÷2
+C01@rpn | at the lights: 180 less 84, halved | MODE33 FIX4 180 ENTER 2 ENTER 42 * - 2 / | X=48
+E01@alg | exercise 1: half of 250 | MODE33 FIX4 () 360 - 110 > / 2 ENTER | N=125 %LINE=(360-110)÷2
+E01@rpn | exercise 1: half of 250 | MODE33 FIX4 360 ENTER 110 - 2 / | X=125
+E02@alg | exercise 2: 676 less 100 | MODE33 FIX4 SQRT 26 * 26 - 10 * 10 ENTER | N=24 %LINE=SQRT(26×26-10×10)
+E02@rpn | exercise 2: 676 less 100 | MODE33 FIX4 26 ENTER 26 * 10 ENTER 10 * - SQRT | X=24
+E03@alg | exercise 3: 180 less 60, halved | MODE33 FIX4 () 180 - 60 > / 2 ENTER | N=60 %LINE=(180-60)÷2
+E03@rpn | exercise 3: 180 less 60, halved | MODE33 FIX4 180 ENTER 60 - 2 / | X=60
+# Items: each answer typed, its working, and the slips'.
+CI4F1@alg | from before: 34 and 34, typed | MODE33 FIX4 68 ENTER | N=68 %LINE=68
+CI4F1@rpn | from before: 34 and 34, typed | MODE33 FIX4 68 ENTER | X=68
+CI4F1W@alg | its working | MODE33 FIX4 2 * 34 ENTER | N=68 %LINE=2×34
+CI4F1W@rpn | its working | MODE33 FIX4 2 ENTER 34 * | X=68
+CI4F1A@alg | slip: 180 - 68 | MODE33 FIX4 112 ENTER | N=112 %LINE=112
+CI4F1A@rpn | slip: 180 - 68 | MODE33 FIX4 112 ENTER | X=112
+CI4F1B@alg | slip: one of them | MODE33 FIX4 34 ENTER | N=34 %LINE=34
+CI4F1B@rpn | slip: one of them | MODE33 FIX4 34 ENTER | X=34
+CI4F2@alg | from before: top angle 52, typed | MODE33 FIX4 64 ENTER | N=64 %LINE=64
+CI4F2@rpn | from before: top angle 52, typed | MODE33 FIX4 64 ENTER | X=64
+CI4F2W@alg | its working | MODE33 FIX4 () 180 - 52 > / 2 ENTER | N=64 %LINE=(180-52)÷2
+CI4F2W@rpn | its working | MODE33 FIX4 180 ENTER 52 - 2 / | X=64
+CI4F2A@alg | slip: not halved | MODE33 FIX4 128 ENTER | N=128 %LINE=128
+CI4F2A@rpn | slip: not halved | MODE33 FIX4 128 ENTER | X=128
+CI4F2B@alg | slip: the top angle | MODE33 FIX4 52 ENTER | N=52 %LINE=52
+CI4F2B@rpn | slip: the top angle | MODE33 FIX4 52 ENTER | X=52
+CI4T1@alg | twin of A01: half of 134, typed | MODE33 FIX4 67 ENTER | N=67 %LINE=67
+CI4T1@rpn | twin of A01: half of 134, typed | MODE33 FIX4 67 ENTER | X=67
+CI4T1W@alg | its working | MODE33 FIX4 134 / 2 ENTER | N=67 %LINE=134÷2
+CI4T1W@rpn | its working | MODE33 FIX4 134 ENTER 2 / | X=67
+CI4T1A@alg | slip: doubled | MODE33 FIX4 268 ENTER | N=268 %LINE=268
+CI4T1A@rpn | slip: doubled | MODE33 FIX4 268 ENTER | X=268
+CI4T1B@alg | slip: the same | MODE33 FIX4 134 ENTER | N=134 %LINE=134
+CI4T1B@rpn | slip: the same | MODE33 FIX4 134 ENTER | X=134
+CI4T1C@alg | slip: 180 - 134 | MODE33 FIX4 46 ENTER | N=46 %LINE=46
+CI4T1C@rpn | slip: 180 - 134 | MODE33 FIX4 46 ENTER | X=46
+CI4T2@alg | twin of B01: beside 19, typed | MODE33 FIX4 71 ENTER | N=71 %LINE=71
+CI4T2@rpn | twin of B01: beside 19, typed | MODE33 FIX4 71 ENTER | X=71
+CI4T2W@alg | its working | MODE33 FIX4 180 - 90 - 19 ENTER | N=71 %LINE=180-90-19
+CI4T2W@rpn | its working | MODE33 FIX4 180 ENTER 90 - 19 - | X=71
+CI4T2A@alg | slip: 180 - 19 | MODE33 FIX4 161 ENTER | N=161 %LINE=161
+CI4T2A@rpn | slip: 180 - 19 | MODE33 FIX4 161 ENTER | X=161
+CI4T2B@alg | slip: 90 + 19 | MODE33 FIX4 109 ENTER | N=109 %LINE=109
+CI4T2B@rpn | slip: 90 + 19 | MODE33 FIX4 109 ENTER | X=109
+CI4T3@alg | twin of C01: danger angle 39, typed | MODE33 FIX4 51 ENTER | N=51 %LINE=51
+CI4T3@rpn | twin of C01: danger angle 39, typed | MODE33 FIX4 51 ENTER | X=51
+CI4T3W@alg | its working | MODE33 FIX4 () 180 - 2 * 39 > / 2 ENTER | N=51 %LINE=(180-2×39)÷2
+CI4T3W@rpn | its working | MODE33 FIX4 180 ENTER 2 ENTER 39 * - 2 / | X=51
+CI4T3A@alg | slip: not halved | MODE33 FIX4 102 ENTER | N=102 %LINE=102
+CI4T3A@rpn | slip: not halved | MODE33 FIX4 102 ENTER | X=102
+CI4T3B@alg | slip: 2 * 39 | MODE33 FIX4 78 ENTER | N=78 %LINE=78
+CI4T3B@rpn | slip: 2 * 39 | MODE33 FIX4 78 ENTER | X=78
+CI4T3C@alg | slip: (180 - 39) / 2 | MODE33 FIX4 70.5 ENTER | N=70.5 %LINE=70.5
+CI4T3C@rpn | slip: (180 - 39) / 2 | MODE33 FIX4 70.5 ENTER | X=70.5
+CI4M1@alg | mixed review: 30 of 360, of 84, typed | MODE33 FIX4 7 ENTER | N=7 %LINE=7
+CI4M1@rpn | mixed review: 30 of 360, of 84, typed | MODE33 FIX4 7 ENTER | X=7
+CI4M1W@alg | its working | MODE33 FIX4 30 / 360 * 84 ENTER | N=7 %LINE=30÷360×84
+CI4M1W@rpn | its working | MODE33 FIX4 30 ENTER 360 / 84 * | X=7
+CI4M1A@alg | slip: 84 / 30 | MODE33 FIX4 2.8 ENTER | N=2.8 %LINE=2.8
+CI4M1A@rpn | slip: 84 / 30 | MODE33 FIX4 2.8 ENTER | X=2.8
+CI4M1B@alg | slip: 84 - 7 | MODE33 FIX4 77 ENTER | N=77 %LINE=77
+CI4M1B@rpn | slip: 84 - 7 | MODE33 FIX4 77 ENTER | X=77
+CI4M2@alg | mixed review: 121 times pi, typed | MODE33 FIX4 22 ENTER | N=22 %LINE=22
+CI4M2@rpn | mixed review: 121 times pi, typed | MODE33 FIX4 22 ENTER | X=22
+CI4M2W@alg | its working | MODE33 FIX4 2 * SQRT 121 ENTER | N=22 %LINE=2×SQRT(121)
+CI4M2W@rpn | its working | MODE33 FIX4 121 ENTER SQRT 2 * | X=22
+CI4M2A@alg | slip: the radius | MODE33 FIX4 11 ENTER | N=11 %LINE=11
+CI4M2A@rpn | slip: the radius | MODE33 FIX4 11 ENTER | X=11
+CI4M2B@alg | slip: 121 / 2 | MODE33 FIX4 60.5 ENTER | N=60.5 %LINE=60.5
+CI4M2B@rpn | slip: 121 / 2 | MODE33 FIX4 60.5 ENTER | X=60.5
+CI4M3@alg | mixed review: 117 less 48, typed | MODE33 FIX4 69 ENTER | N=69 %LINE=69
+CI4M3@rpn | mixed review: 117 less 48, typed | MODE33 FIX4 69 ENTER | X=69
+CI4M3W@alg | its working | MODE33 FIX4 117 - 48 ENTER | N=69 %LINE=117-48
+CI4M3W@rpn | its working | MODE33 FIX4 117 ENTER 48 - | X=69
+CI4M3A@alg | slip: 117 + 48 | MODE33 FIX4 165 ENTER | N=165 %LINE=165
+CI4M3A@rpn | slip: 117 + 48 | MODE33 FIX4 165 ENTER | X=165
+CI4M3B@alg | slip: 180 - 117 | MODE33 FIX4 63 ENTER | N=63 %LINE=63
+CI4M3B@rpn | slip: 180 - 117 | MODE33 FIX4 63 ENTER | X=63
+CI4M4@alg | mixed review: 7x + 6 = 4x + 33, typed | MODE33 FIX4 9 ENTER | N=9 %LINE=9
+CI4M4@rpn | mixed review: 7x + 6 = 4x + 33, typed | MODE33 FIX4 9 ENTER | X=9
+CI4M4W@alg | its working | MODE33 FIX4 () 33 - 6 > / 3 ENTER | N=9 %LINE=(33-6)÷3
+CI4M4W@rpn | its working | MODE33 FIX4 33 ENTER 6 - 3 / | X=9
+CI4M4A@alg | slip: 3x = 39 | MODE33 FIX4 13 ENTER | N=13 %LINE=13
+CI4M4A@rpn | slip: 3x = 39 | MODE33 FIX4 13 ENTER | X=13

@@ -83,7 +83,7 @@ marks: names
 move: off
 ```
 
-The circle lies between the two. With more and more sides, both ways round come as close as you like to the circumference, $2 × π × r$, and the inner heights as close as you like to $r$. So both areas come as close as you like to half of $2 × π × r$, times $r$. Half of $2 × π × r$ is $π × r$, so that is $π × r × r$: π times the square on the radius. There is no room for another number between them, so this is the area of the circle. It fits, because π lies between 2 and 4. For the grass, the radius is 5:
+The circle lies between the two. With more and more sides, both ways round come as close as you like to the circumference, $2 × π × r$, and the inner heights as close as you like to $r$. So both areas come as close as you like to half of $2 × π × r$, times $r$. Half of $2 × π × r$ is $π × r$, so that is $π × r × r$: π times the square on the radius. There is no room for another number between them, so this is the area of the circle. And π does lie between 2 and 4. For the grass, the radius is 5:
 
 ```keys A01 entry=alg
 GOLD π × 5 × 5 ENTER

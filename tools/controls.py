@@ -1486,6 +1486,11 @@ CONTROLS_FOR["circ-03-a-part-of-a-circle"] = [
     ("the brackets round the whole way round forgotten", "lesson.md", "360 × 5 ÷ () 2 × GOLD π × 10 ▶ ENTER", "360 × 5 ÷ 2 × GOLD π × 10 ENTER", {}, "C01: printed keys and vector disagree in STU alg mode"),
     ("the Earth's share upside down", "lesson.md", "360 ENTER 7.2 ÷ 800 ×", "7.2 ENTER 360 ÷ 800 ×", {}, "D01: printed keys and vector disagree in STU rpn mode"),
 ]
+CONTROLS_FOR["circ-04-angles-on-a-circle"] = [
+    ("the angle at the edge doubled and not halved", "lesson.md", "110 ÷ 2 ENTER", "110 × 2 ENTER", {}, "A01: printed keys and vector disagree in STU alg mode"),
+    ("the brackets round what is left forgotten", "lesson.md", "() 180 − 2 × 42 ▶ ÷ 2 ENTER", "180 − 2 × 42 ÷ 2 ENTER", {}, "C01: printed keys and vector disagree in STU alg mode"),
+    ("the angle at the centre not doubled", "lesson.md", "180 ENTER 2 ENTER 42 × − 2 ÷", "180 ENTER 42 − 2 ÷", {}, "C01: printed keys and vector disagree in STU rpn mode"),
+]
 CONTROLS_FOR["angle-02-angle-pairs"] = [
     # A twin may not be another problem run backwards (abacus #7350): S1T1's first draft, 52 giving 128, against
     # exercise 1's 128 giving 52.

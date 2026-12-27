@@ -1070,6 +1070,28 @@ def rim_rule(params, shows, ctx=None):
     return out + _exact(shows, {"edge": deg(c // 2), "centre": deg(c)})
 
 
+POLE = 1.35     # how far the pole's top is from O, with the Earth's radius as 1: long enough to see, and its ray still meets the ground at 40
+
+
+def pole_text(params):
+    """The words for a reader who can't see the Earth, the pole and the sun's rays."""
+    a, named = int(params["angle"]), names_only(params)
+    return ("A circle for the Earth, with its centre O. The sun's rays come from the right, all parallel. S is on the edge, straight to the right of O: a ray "
+            "that falls on S points at O. A is farther up on the edge. A pole stands upright there, and a dashed line carries it on down to O. One ray passes "
+            "the pole's top and reaches the ground beyond it. "
+            + ("The angle at the pole's top, between the pole and that ray, is marked a, and so is the angle at O, between OS and OA." if named else
+               f"The angle at the pole's top, between the pole and that ray, is {deg(a)}, and the angle at O, between OS and OA, is {deg(a)} as well.")
+            + (" You can move A along the edge." if params.get("move") == "on" else ""))
+
+
+def pole_rule(params, shows, ctx=None):
+    v = _whole(params, "angle")
+    if v is None:
+        return ["angle is a whole number"]
+    out = ["move: on takes marks: numbers"] if params.get("move") == "on" and names_only(params) else []
+    return out + (no_shows(shows) if names_only(params) else _exact(shows, {"angle": deg(v[0])}))
+
+
 def polygon_ways(n):
     """Half of the way round the polygon of n sides inside a circle of radius 1, and round the one outside: from the hexagon by
     halving its arcs, as circ-01 does it, each new side the hypotenuse over half of the old one and what the radius has beyond it."""
@@ -1192,6 +1214,11 @@ def rim_state(st):
     return {"edge": deg(c // 2), "centre": deg(c)}, {"A": c // 2 - 180, "B": 180 - c // 2, "C": at}
 
 
+def pole_state(st):
+    a = int(st["angle"])
+    return {"angle": deg(a)}, {"A": a, "pole": POLE, "ray": 180}
+
+
 def polygon_state(st):
     return dict(zip(("inside", "outside"), polygon_ways(int(st["sides"])))), {"corners": int(st["sides"])}
 
@@ -1201,7 +1228,7 @@ def slices_state(st):
     return {}, {"up": n // 2, "down": n // 2, "turn": 360 / n, "long": n // 2 if laid else 0}
 
 
-STATES = {"slices": slices_state, "circle-angle": rim_state, "polygon-circle": polygon_state, "cut-slide": cut_state, "slide-top": top_state, "four-triangles": four_state, "triangle": corner_state, "grid": grid_state, "protractor": protractor_state, "angle-arms": arms_state, "crossing": crossing_state,
+STATES = {"pole-shadow": pole_state, "slices": slices_state, "circle-angle": rim_state, "polygon-circle": polygon_state, "cut-slide": cut_state, "slide-top": top_state, "four-triangles": four_state, "triangle": corner_state, "grid": grid_state, "protractor": protractor_state, "angle-arms": arms_state, "crossing": crossing_state,
           "right-triangle": triangle_state, "polar-point": polar_state, "dice-grid": dice_state}
 # The states the controls never stop on: polar-point's O, which has no angle, a triangle with less than 30 at C, and a single strip
 # put above others.
@@ -1215,7 +1242,7 @@ EXACT = re.compile(r"(?:3\.\d{4}|−?\d+°|\d+(?:\.5)?|\d+ of 36|\((?:−?\d+), 
 def controlled(name, params):
     """Whether a fence's controls apply: polar-point's and grid's only with drag: on (its still points stay still), triangle's,
     four-triangles', cut-slide's, slide-top's and the circle figures' only with move: on, and none on a names-only figure (A226: a still, with no number to read)."""
-    if name in ("triangle", "four-triangles", "cut-slide", "slide-top", "circle-angle", "polygon-circle", "slices"):
+    if name in ("triangle", "four-triangles", "cut-slide", "slide-top", "circle-angle", "polygon-circle", "slices", "pole-shadow"):
         return params.get("move") == "on"
     return (name not in ("polar-point", "grid") or params.get("drag") == "on") and params.get("marks") != "names"
 
@@ -1341,6 +1368,15 @@ def second_reading(name, st, shows, drawn):
         for key, o, who in (("edge", p["C"], "C"), ("centre", (0, 0), "O")):
             if num(shows.get(key)) is None or abs(num(shows[key]) - wide(o)) > 1e-6:
                 out.append(f"with C at {st['at']} the angle at {who} reads {shows.get(key)!r}, and the points make {wide(o):.4f}")
+    elif name == "pole-shadow":
+        foot, top = ((r * math.cos(math.radians(drawn["A"])), r * math.sin(math.radians(drawn["A"]))) for r in (1, drawn["pole"]))
+        ray = math.cos(math.radians(drawn["ray"])), math.sin(math.radians(drawn["ray"]))
+        between = lambda u, v: math.degrees(math.acos(max(-1, min(1, (u[0] * v[0] + u[1] * v[1]) / math.hypot(*u) / math.hypot(*v)))))
+        for who, angle in (("the pole's top", between((-top[0], -top[1]), ray)), ("O", between((1, 0), foot))):
+            if num(shows.get("angle")) is None or abs(num(shows["angle"]) - angle) > 1e-6:
+                out.append(f"with A at {st['angle']} the angle at {who} reads {shows.get('angle')!r}, and the points make {angle:.4f}")
+        if not foot[1] < top[1] < 1:
+            out.append(f"with A at {st['angle']} the ray past the pole's top misses the ground")
     elif name == "slices":
         n = int(st["count"])
         if drawn.get("up") != drawn.get("down") or drawn["up"] + drawn["down"] != n or drawn.get("turn") * n != 360:
@@ -1396,11 +1432,11 @@ def export_states(root=ROOT):
     return out
 
 
-TEXTS = {"grid": grid_text, "triangle": corner_text, "swing": swing_text, "four-triangles": four_text, "right-squares": squares_text, "cut-slide": cut_text, "slide-top": top_text, "circle-angle": rim_text, "slices": slices_text, "polygon-circle": polygon_text}
+TEXTS = {"grid": grid_text, "triangle": corner_text, "swing": swing_text, "four-triangles": four_text, "right-squares": squares_text, "cut-slide": cut_text, "slide-top": top_text, "circle-angle": rim_text, "slices": slices_text, "pole-shadow": pole_text, "polygon-circle": polygon_text}
 
 
 def export_texts(root=ROOT):
-    """--texts: every grid, triangle, swing, four-triangles, right-squares, cut-slide, slide-top, circle-angle, polygon-circle and slices in lessons/ with the words its page must give, word for word, for primer's probe (abacus #32419)."""
+    """--texts: every grid, triangle, swing, four-triangles, right-squares, cut-slide, slide-top, circle-angle, polygon-circle, slices and pole-shadow in lessons/ with the words its page must give, word for word, for primer's probe (abacus #32419)."""
     out = []
     for d in sorted(os.listdir(os.path.join(root, "lessons"))):
         path = os.path.join(root, "lessons", d, "lesson.md")
@@ -1419,7 +1455,7 @@ RULES = {"binary-counter": counter_rule, "secant-tangent": secant_rule, "riemann
          "protractor": protractor_rule, "crossing": crossing_rule, "transversal": transversal_rule,
          "right-triangle": triangle_rule, "polar-point": polar_rule, "choice-tree": tree_rule, "dice-grid": dice_rule,
          "split-angle": split_rule, "factor-tree": factor_rule, "grid": grid_rule, "triangle": corner_rule,
-         "swing": swing_rule, "four-triangles": four_rule, "right-squares": squares_rule, "cut-slide": cut_rule, "slide-top": top_rule, "circle-angle": rim_rule, "polygon-circle": polygon_rule}
+         "swing": swing_rule, "four-triangles": four_rule, "right-squares": squares_rule, "cut-slide": cut_rule, "slide-top": top_rule, "circle-angle": rim_rule, "pole-shadow": pole_rule, "polygon-circle": polygon_rule}
 # The widgets whose readouts are the calculator's own text, keyed by check.py's widget_keyrun: only they take a
 # mark: line, and check.py holds each readout's XMARK on keyrun to the fence's mark (none when it has no line).
 KEYED = ("secant-tangent", "riemann", "unit-circle", "two-points", "compounding", "closing-in")
@@ -1938,6 +1974,14 @@ def selftest():
             ("slices that give their area away", pie.replace("move: on\n", "move: on\nshows: area | 78.5\n"), "shows no 'area'"),
             ("a circle in 7 slices", pie.replace("count: 12", "count: 7"), "count"),
         ]
+    pole = "```widget W35 pole-shadow\nangle: 30\nmarks: numbers\nmove: on\nshows: angle | 30°\n```\n"
+    if "pole-shadow" in widgets:
+        greens += [pole, pole.replace("marks: numbers", "marks: names").replace("move: on\nshows: angle | 30°", "move: off")]
+        plants += [
+            ("the angle at the ground for the one at the pole's top", pole.replace("| 30°", "| 60°"), "shows angle '60°', but it shows '30°'"),
+            ("a pole whose ray misses the Earth", pole.replace("angle: 30", "angle: 70").replace("| 30°", "| 70°"), "angle"),
+            ("a names-only pole that moves", pole.replace("marks: numbers", "marks: names").replace("shows: angle | 30°\n", ""), "move: on takes marks: numbers"),
+        ]
     if "polygon-circle" in widgets:
         greens += [poly, first, first.replace("with: step", "with: spokes"), poly.replace("sides: 12", "sides: 96").replace("3.1058", "3.1410").replace("3.2154", "3.1427"), poly.replace("both", "inside").replace("shows: outside | 3.2154\n", "")]
         plants += [
@@ -2098,6 +2142,11 @@ def selftest():
              "along the circle."),
             (polygon_text({"sides": "6", "with": "spokes", "marks": "names", "move": "off"}),
              "A circle of radius 1, and inside it a polygon with 6 equal sides, its corners on the circle. Lines from the centre to the corners cut it into 6 triangles."),
+            (pole_text({"angle": "30", "marks": "names", "move": "off"}),
+             "A circle for the Earth, with its centre O. The sun's rays come from the right, all parallel. S is on the edge, straight to the right of O: a ray that "
+             "falls on S points at O. A is farther up on the edge. A pole stands upright there, and a dashed line carries it on down to O. One ray passes the "
+             "pole's top and reaches the ground beyond it. The angle at the pole's top, between the pole and that ray, is marked a, and so is the angle at O, "
+             "between OS and OA."),
             (slices_text({"count": "12", "step": "1", "move": "off"}),
              "The 12 slices of a circle lie side by side, the light ones with the point up and the dark ones with the point down. A slice's side is the radius r. "
              "Each long edge is made of half of the circle's edge, in 6 curved pieces."),
@@ -2145,11 +2194,11 @@ def walk_selftest(widgets):
          "polar-point": {"x": "3", "y": "4", "twin": "atan", "drag": "on"}, "dice-grid": {"event": "double-six"},
          "grid": {"points": "P 3 2", "drag": "on"}, "triangle": {"a": "62", "b": "71", "move": "on"}, "four-triangles": {"a": "5", "b": "12", "move": "on"},
          "cut-slide": {"base": "4", "height": "6", "lean": "9", "strips": "3", "move": "on"}, "slide-top": {"kind": "triangle", "base": "9", "height": "5", "copy": "off", "move": "on"},
-         "circle-angle": {"centre": "100", "with": "centre", "move": "on"}, "polygon-circle": {"with": "both", "move": "on"}, "slices": {"move": "on"}}
+         "circle-angle": {"centre": "100", "with": "centre", "move": "on"}, "polygon-circle": {"with": "both", "move": "on"}, "slices": {"move": "on"}, "pole-shadow": {"move": "on"}}
     ok = True
     sizes = {n: len(reach(c[n], P[n], NEVER.get(n))) for n in STATES}
     want = {"protractor": 360, "angle-arms": 358, "crossing": 179, "right-triangle": 122, "polar-point": 168, "dice-grid": 13,
-            "grid": 169, "triangle": 2136, "four-triangles": 4, "cut-slide": 3, "slide-top": 16, "circle-angle": 241, "polygon-circle": 5, "slices": 8}
+            "grid": 169, "triangle": 2136, "four-triangles": 4, "cut-slide": 3, "slide-top": 16, "circle-angle": 241, "polygon-circle": 5, "slices": 8, "pole-shadow": 31}
     hit = sizes == want
     print(f"{'ok  ' if hit else 'FAIL'} the reach: {sizes}" + ("" if hit else f", not {want}"))
     ok &= hit
@@ -2163,7 +2212,7 @@ def walk_selftest(widgets):
     ok &= ends
     clean = [p for n in STATES for p in walk(n, P[n], c[n])]
     hit = not clean
-    print(f"{'ok  ' if hit else 'FAIL'} every state of the fourteen walks clean" + ("" if hit else f": {clean[:3]}"))
+    print(f"{'ok  ' if hit else 'FAIL'} every state of the fifteen walks clean" + ("" if hit else f": {clean[:3]}"))
     ok &= hit
     at180 = protractor_state({"angle": "180", "flip": "off"})[0]
     hit = at180 == {"angle": "180°", "other": "0°", "kind": "straight"}
@@ -2239,6 +2288,9 @@ def walk_selftest(widgets):
         ("an angle at the edge that grows as C moves", "circle-angle", None, mut(rim_state, lambda st: st["at"] == "60", lambda st: {"edge": "51°"}), None, "the points make 50.0000"),
         ("a point that leaves the circle's far side", "circle-angle", None, mut(rim_state, lambda st: st["at"] == "120", lambda st: {"C": 140}, 1), None, "off the far side"),
         ("a circle whose C reaches A", "circle-angle", None, None, lambda st: False, "off the far side"),
+        ("a pole that doesn't stand upright on the angle it shows", "pole-shadow", None, mut(pole_state, lambda st: st["angle"] == "20", lambda st: {"A": 25}, 1), None, "the points make 25.0000"),
+        ("rays that aren't parallel to the one at S", "pole-shadow", None, mut(pole_state, lambda st: st["angle"] == "35", lambda st: {"ray": 190}, 1), None, "the angle at the pole's top"),
+        ("a pole so long that its ray misses the ground", "pole-shadow", None, mut(pole_state, lambda st: st["angle"] == "40", lambda st: {"pole": 1.6}, 1), None, "misses the ground"),
         ("slices laid out with a long edge from the whole circle", "slices", None, mut(slices_state, lambda st: st["count"] == "24" and st["step"] == "1", lambda st: {"long": 24}, 1), None, "holds 24 pieces"),
         ("more slices with the point up than down", "slices", None, mut(slices_state, lambda st: st["count"] == "6", lambda st: {"up": 4}, 1), None, "drawn as 4 and 3"),
         ("polygons whose ways round are swapped", "polygon-circle", None,

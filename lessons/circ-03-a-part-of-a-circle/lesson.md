@@ -40,6 +40,8 @@ slip: CI3F2B | the area | That is the radius times itself, for the area. The way
 
 ## Before you start
 
+You need a pencil and paper for a sketch.
+
 ```keys setup
 BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4
 ```
@@ -151,9 +153,17 @@ slip: CI3T4B | the share upside down | Divide the arc by the way round. That is 
 
 ## How large is the Earth?
 
-More than 2200 years ago Eratosthenes measured the whole Earth with a shadow. He knew that in Syene, on the longest day at noon, the sun stood straight above. On the same day and hour in Alexandria, farther north, it did not. A shadow there showed an angle of 7.2°.
+More than 2200 years ago Eratosthenes measured the whole Earth with a shadow. He knew that in Syene, on the longest day at noon, the sun stood straight above. On the same day and hour in Alexandria, farther north, an upright pole did throw a shadow. At the top of the pole, between the pole and the ray of light that passes it, the angle was 7.2°.
 
-Why does that help? Sketch it: a circle for the Earth, its centre O, and the two towns on the edge. The sun is so far away that its light comes to both towns in parallel lines. In Syene the light points straight at O. In Alexandria a pole points straight at O as well, if you carry it on. So the line from Alexandria to O crosses two parallel lines. The angle of the shadow and the angle at O are alternate angles, and they are equal.
+Why does that help? Sketch the Earth as a circle with its centre O, with Syene at S and Alexandria at A. In the picture the pole is far too long and the angle much larger than 7.2°, so that you can see it:
+
+```widget W01 pole-shadow
+angle: 30
+marks: names
+move: off
+```
+
+The sun is so far away that its light comes to both towns in parallel lines. In Syene the light points straight at O. In Alexandria the pole points straight at O as well, if you carry it on. So the line from the pole's top to O crosses two parallel lines. The angle at the top and the angle at O are alternate angles ([Parallel lines and a line across them](lesson:parallel-01)), and they are equal.
 
 So the two towns are 7.2° apart, seen from the centre of the Earth. In today's measure they are roughly 800 kilometres apart. How often does 7.2° fit into the full circle, and how far is it round?
 

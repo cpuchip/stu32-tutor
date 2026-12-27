@@ -286,3 +286,13 @@ slices | param | step | number 0 1 | 0: round the centre; 1: side by side
 slices | param | move | one-of off on | on: one stepper for the number of slices, one button for the step, shown as a movement (none where the reader asks for less motion)
 slices | control | count | one-of 6 12 24 48 | the number of slices
 slices | control | step | number 0 1 | the step
+# pole-shadow (circ-03, how Eratosthenes measured the Earth): a circle for the Earth with its centre O. The sun's rays come from the right, parallel,
+# and one falls on S, straight to the right of O. At A, farther up on the edge, a pole stands upright, with a dashed line from its foot down to O.
+# One ray passes its top and ends on the ground. The angle at the pole's top, between pole and ray, and the one at O, between OS and OA, are marked
+# in one colour. The pole's top is 1.35 radii from O, far too
+# long for a real one, or the angle there couldn't be seen; the circle may run off the frame at the left. The angle is drawn larger than the real 7.2, and the lesson says so.
+pole-shadow | param | angle | number 10 40 | the angle at O, and at the pole's top, a whole number of degrees
+pole-shadow | param | marks | one-of numbers names | numbers: both angles in degrees; names: both marked a, and no number
+pole-shadow | param | move | one-of off on | on: A moves along the edge by drag, arrow keys and buttons, the pole upright; with marks numbers
+pole-shadow | shows | angle | both angles, as 30°
+pole-shadow | control | angle | number 10 40 | A along the edge
