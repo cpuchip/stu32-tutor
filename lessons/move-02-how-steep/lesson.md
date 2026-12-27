@@ -174,7 +174,9 @@ meet: hidden
 drag: off
 ```
 
-But if they have a point in common, they are 0 apart there, and so everywhere. Then they aren't two lines but one. That helps with a question that the eye can't answer. Are A (−2, −3), B (2, 0) and C (10, 6) on one straight line? From A to B it is 4 across and 3 up, so the slope is $3 ÷ 4 = 0.75$. From B to C:
+It goes the other way round too. Parallel lines cross the steps across at equal angles. So the triangles under them are similar, and the slopes are the same. (Upright lines are parallel to each other too, but they have no slope.)
+
+But if two lines with the same slope have a point in common, they are 0 apart there, and so everywhere. Then they aren't two lines but one. That helps with a question that the eye can't answer. Are A (−2, −3), B (2, 0) and C (10, 6) on one straight line? From A to B it is 4 across and 3 up, so the slope is $3 ÷ 4 = 0.75$. From B to C:
 
 ```keys D01 entry=alg
 () 6 − 0 ▶ ÷ () 10 − 2 ENTER

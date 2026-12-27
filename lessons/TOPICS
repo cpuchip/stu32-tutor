@@ -731,6 +731,13 @@ fold | A fold over an upright line or an axis, and why lengths and angles stay |
 fold-swap | A fold over y = x swaps the two numbers, and why | move-03 | Fold over the slanting line
 shortest-way | The shortest way from one point to a line and on to another, by a fold | move-03 | The shortest way
 
+# move-04 A quarter turn (geometry unit 8)
+quarter-turn | A quarter turn about the origin, and why (x, y) goes to (−y, x) | move-04 | Right becomes up
+half-turn | A quarter turn to the right, and a half turn | move-04 | To the right, and half round
+turn-about-point | A quarter turn about any point | move-04 | About another point
+square-from-side | A square from one of its sides | move-04 | A square from one side
+right-angle-slopes | The slopes of two lines at a right angle, and why their product is −1 | move-04 | Slopes at a right angle
+
 # par-01 Parallax: a distance from an angle (astronomy-how-we-know unit 1)
 parallax | Parallax: a near star's shift as the Earth goes round the Sun | par-01 | -
 parallax-triangle | The distance from the angle: d = 1 ÷ tan p, in AU | par-01 | The triangle

@@ -47,7 +47,7 @@ You need squared paper, tracing paper, a pencil and a ruler.
 BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4
 ```
 
-Draw this triangle on the squared paper, copy it onto the tracing paper, and move the copy.
+Draw a triangle with the corners A (−5, 1), B (−1, 2) and C (−3, 6) on the squared paper, copy it onto the tracing paper, and move the copy.
 
 ## Slide
 
@@ -124,7 +124,7 @@ If the fold line is the y axis, it is very simple. Then (−5, 1) lands on (5, 1
 
 ```why
 ask: Why do the lengths and the angles stay the same when you fold?
-because: Between two corners, the steps across turn round, but there are as many of them as before. The steps up stay. So the side is still the hypotenuse of a right triangle with the same short sides. If all three sides of a triangle keep their lengths, then its angles stay too, because three sides fix a triangle.
+because: If the fold line is upright, the steps across between two corners turn round, but there are as many of them as before. The steps up stay. If the line is level, it's the other way round. So the side is still the hypotenuse of a right triangle with the same short sides. If all three sides of a triangle keep their lengths, then its angles stay too, because three sides fix a triangle.
 ```
 
 ```item MV3T2
@@ -151,7 +151,7 @@ move: off
 
 A (2, 6) lands on (6, 2), and B (−4, 3) lands on (3, −4). The two numbers change places. Why? Look at (2, 6), (2, 2), (6, 2) and (6, 6). They are the corners of a square, and each side is 4 long. Two of them, (2, 2) and (6, 6), lie on the fold line. So the line is the square's diagonal. If you fold a square over its diagonal, the other two corners land on each other.
 
-Did the lengths stay here too? From A to B it was 6 across and 3 up or down:
+Did the lengths stay here too? From A to B it was 6 across and 3 down:
 
 ```keys C01 entry=alg
 √x 6 × 6 + 3 × 3 ENTER
@@ -198,7 +198,7 @@ folded: yes
 move: on
 ```
 
-From any place at the shore it's as far to the folded B as to B itself, because a fold keeps the lengths. So every way from A to the shore and on to B is as long as the way from A to the same place and on to the folded B. And the shortest of those is the straight one. It goes 12 across and 9 down:
+A place at the shore lies on the fold line, so it stays where it is, and a fold keeps the lengths. So it's as far from there to the folded B as to B itself. And every way from A to the shore and on to B is as long as the way from A to the same place and on to the folded B. The shortest of those is the straight one. It goes 12 across and 9 down:
 
 ```keys D01 entry=alg
 √x 12 × 12 + 9 × 9 ENTER
@@ -210,7 +210,7 @@ From any place at the shore it's as far to the folded B as to B itself, because 
 
 The screen shows <disp v="D01">15.0000</disp>, so 1500 metres. And where does it cross the shore? A is 3 above it, and the whole way goes 9 down. So a third of the way is done there, and a third of 12 is 4. You fill the bucket at (4, 0), that is 400 metres along the shore.
 
-At this place the way comes to the shore and leaves it at equal angles. For the straight way crosses the shore, and the two angles opposite each other are equal. The fold brings one of them up to the village's side. A ball that bounces off a wall without spinning, and light on a mirror, leave at the same angle too. This works because both places lie on the same side of the shore. If they lay on two sides, you'd just walk straight.
+At this place the way comes to the shore and leaves it at equal angles. For the straight way crosses the shore, and the two angles opposite each other are equal. The fold brings one of them up to the village's side, and a fold keeps the angles. A ball that bounces off a wall without spinning, and light on a mirror, leave at the same angle too. The fold helps here because both places lie on the same side of the shore. If they lay on two sides, you'd just walk straight.
 
 ```item MV3T4
 prompt: The shore is the x axis. How long is the shortest way from $(0, 2)$ to the shore and on to $(24, 5)$?
