@@ -5,7 +5,7 @@ modes: STU
 modes_reason: it uses ALG, which lets you type a calculation the way it is written, and only STU mode has ALG
 # record, algebraic entry is STU mode's alone (firmware 029), and RPN is offered in STU mode too
 entries: alg rpn
-requires: calc-setup calc-shift-keys calc-soft-keys calc-first-calculation parallel co-interior straight-line-angles base-angles isosceles-angles short-side letter-and-numbers area-squares area-part-squares area-pieces area-units parallelogram parallelogram-area triangle-area height-from-area
+requires: calc-setup calc-shift-keys calc-soft-keys calc-first-calculation parallel corresponding-angles co-interior straight-line-angles base-angles isosceles-angles short-side letter-and-numbers area-squares area-part-squares area-pieces area-units parallelogram parallelogram-area triangle-area height-from-area
 status: draft prose (accuracy: lessons/ACCEPTED; not yet read by Michael; Gullhaven and its names are stand-ins, lore/WORLD.md)
 setup: BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4
 display: FIX 4
@@ -64,7 +64,7 @@ join: on
 drag: off
 ```
 
-**Make it.** Cut out two copies. Turn one of them half round, and put them together along the same slanted side:
+**Make it.** Cut out two copies. Turn one of them half round, without flipping it over, and put them together along the same slanted side:
 
 ```widget W02 grid
 across: metres
@@ -82,7 +82,9 @@ cuts: 10 0 6 6
 drag: off
 ```
 
-It is a parallelogram again, as with two triangles. At each end of the slanted side the two angles that meet are co-interior angles of the parallel sides, so together they are 180°. That is why the 10 and the 4 make one straight line there, without a bend.
+It is a parallelogram again, as with two triangles. The half turn has swapped the ends of the slanted side where they meet. So at each end the 10 of one copy meets the 4 of the other. The two angles there are co-interior angles in the sail, so together they are 180°. That is why the 10 and the 4 make one straight line, without a bend.
+
+Are the two slanted ends parallel as well? At the left end of the base stands an angle of the sail. The copy has the same angle at its top right corner. Below that, at the right end of the base, the angle is what is missing to 180°, because the two are co-interior. So beside it, outside, the first angle stands once more. Corresponding angles are equal, so the ends are parallel.
 
 So the base is $4 + 10 = 14$, and the height is 6. The sail is half of that parallelogram:
 
@@ -105,6 +107,7 @@ answer: type
 calculator: no
 slip: AR3T1A | the half forgotten | That is the parallelogram made of two such trapezoids.
 slip: AR3T1B | the parallel sides multiplied | The two parallel sides lie end to end, so add them. Then multiply by the height, and take half.
+slip: AR3T1C | the brackets forgotten | Add the two parallel sides first. The height goes with both of them.
 ```
 
 ## A length is missing
@@ -130,6 +133,8 @@ answer: type
 calculator: no
 slip: AR3T2A | the half forgotten | The area is half of 18 times the height. So 18 times the height is twice 63.
 ```
+
+If you'd like the calculator to find a missing letter in such a formula by itself, see [Solving a formula for any letter](lesson:eq-02).
 
 ## A height that nobody gave
 
@@ -164,6 +169,7 @@ answer: type
 calculator: no
 slip: AR3T3A | a side for the height | The 10 lies on a slant. Find the height first, from a right triangle with 10 and half of 12.
 slip: AR3T3B | the half forgotten | The height is right. A triangle is half of its base times its height.
+slip: AR3T3C | only one half of the triangle | That is the right triangle on one side of the height. There are two of them.
 ```
 
 ## Every figure with straight sides
@@ -229,8 +235,6 @@ drag: off
 
 One picture is no proof, but it is always possible, also for figures with dents. So you can find the area of any field with straight edges: in triangles, one after another.
 
-If you'd like the calculator to find a missing letter in such a formula by itself, see [Solving a formula for any letter](lesson:eq-02).
-
 ## Exercises
 
 Make a quick sketch, work it out, and then check.
@@ -288,8 +292,8 @@ slip: AR3M1A | not halved | That is both base angles together. Each is half of i
 ```
 
 ```item AR3M2
-prompt: Two sides of a parallelogram are 11 centimetres long, and the other two are 7. The height on a side of 11 is 5 centimetres. How many square centimetres is the area?
-operands: 11, 7, 5
+prompt: Two sides of a parallelogram are 7 centimetres long, and the other two are 11. The height on a side of 11 is 5 centimetres. How many square centimetres is the area?
+operands: 7, 11, 5
 topics: parallelogram-area
 answer: type
 calculator: no
@@ -341,11 +345,12 @@ answer: type
 calculator: no
 slip: CPG4C1 | the corner added | The corner is cut out, so the card gets smaller. Take its area away.
 slip: CPG4C2 | the corner not taken away | That is the whole card. The piece of 4 by 3 is gone.
+slip: CPG4C3 | a whole strip cut off each side | You took 4 from the length and 3 from the width. That cuts off two strips. Only the corner is gone.
 ```
 
 ```item CPG4D
-prompt: Two sides of a parallelogram are 14 centimetres long, and the other two are 9. The height on a side of 14 is 8 centimetres. How many square centimetres is the area?
-operands: 14, 9, 8
+prompt: Two sides of a parallelogram are 9 centimetres long, and the other two are 14. The height on a side of 14 is 8 centimetres. How many square centimetres is the area?
+operands: 9, 14, 8
 topics: parallelogram-area
 answer: type
 calculator: no
@@ -371,6 +376,7 @@ answer: type
 calculator: no
 slip: CPG4F1 | the half forgotten | That is the parallelogram made of two such trapezoids.
 slip: CPG4F2 | the parallel sides multiplied | The two parallel sides lie end to end, so add them. Then multiply by the height, and take half.
+slip: CPG4F3 | the brackets forgotten | Add the two parallel sides first. The height goes with both of them.
 ```
 
 ```item CPG4G
@@ -381,4 +387,5 @@ answer: type
 calculator: no
 slip: CPG4G1 | a side for the height | The 17 lies on a slant. Find the height first, from a right triangle with 17 and half of 16.
 slip: CPG4G2 | the half forgotten | The height is right. A triangle is half of its base times its height.
+slip: CPG4G3 | only one half of the triangle | That is the right triangle on one side of the height. There are two of them.
 ```
