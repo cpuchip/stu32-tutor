@@ -94,7 +94,7 @@ The screen shows <disp v="A02">340.0000</disp>. The boat has moved from 40 to 34
 
 Why is it always twice as far? The boat was 60 left of the first line, so it lands 60 right of it. From there it is 90 to the second line, and it lands 90 behind that. So it has gone 60 twice and 90 twice, and 60 and 90 together are the way from one line to the other.
 
-With letters it's right for every point, wherever it lies. A fold over the line at $a$ takes $x$ to $2a − x$. A fold over the line at $b$ takes that to $2b − (2a − x)$, and this is $x + 2b − 2a$. So every $x$ grows by twice the distance from $a$ to $b$.
+With letters it's right for every point, wherever it lies. From $x$ to the line at $a$ it is $a − x$, and you go the same steps on from $a$. So a fold over it takes $x$ to $2a − x$. The fold over the line at $b$ takes that to $2b − (2a − x)$, and this is $x + 2b − 2a$. So every $x$ grows by twice the distance from $a$ to $b$.
 
 ```item MV5T1
 prompt: The point $(3, 6)$ is folded over the upright line at $x = 4$, and then over the one at $x = 10$. What is its first number at the end?

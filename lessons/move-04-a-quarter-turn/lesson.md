@@ -206,6 +206,8 @@ slip: MV4T3B | from A | That is the corner next to A, so D. C is next to B.
 
 In the small square, AB goes 4 across and 2 up, so its slope is $2 ÷ 4 = 0.5$. BC goes 2 to the left and 4 up, so its slope is $4 ÷ (−2) = −2$. That's no accident. In a quarter turn up and across change places, and one of them gets the other sign. So the slope is turned over, and it gets the other sign too. A number times itself turned over makes 1. So if you multiply the two slopes, you always get −1.
 
+It goes the other way round too. Only one slope gives −1 with 0.5, and that is −2. So every line with the slope −2 is parallel to BC. And BC stands at a right angle to AB, so the line does too.
+
 For a line with the slope 0.8, the slope at a right angle to it is:
 
 ```keys D01 entry=alg
