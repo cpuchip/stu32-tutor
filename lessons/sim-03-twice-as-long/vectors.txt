@@ -49,12 +49,14 @@ SI3T3A@alg | slip: 6.25 * 6 | MODE33 FIX4 37.5 ENTER | N=37.5 %LINE=37.5
 SI3T3A@rpn | slip: 6.25 * 6 | MODE33 FIX4 37.5 ENTER | X=37.5
 SI3T3B@alg | slip: 3.125 * 6 | MODE33 FIX4 18.75 ENTER | N=18.75 %LINE=18.75
 SI3T3B@rpn | slip: 3.125 * 6 | MODE33 FIX4 18.75 ENTER | X=18.75
-SI3T4@alg | twin of D01: a sixteenth of the area, four folds, typed | MODE33 FIX4 4 ENTER | N=4 %LINE=4
-SI3T4@rpn | twin of D01: a sixteenth of the area, four folds, typed | MODE33 FIX4 4 ENTER | X=4
-SI3T4A@alg | slip: 2 folds | MODE33 FIX4 2 ENTER | N=2 %LINE=2
-SI3T4A@rpn | slip: 2 folds | MODE33 FIX4 2 ENTER | X=2
-SI3T4B@alg | slip: 16 sheets | MODE33 FIX4 16 ENTER | N=16 %LINE=16
-SI3T4B@rpn | slip: 16 sheets | MODE33 FIX4 16 ENTER | X=16
+SI3T4@alg | twin of D01: a sixty-fourth of the area, six folds, typed | MODE33 FIX4 6 ENTER | N=6 %LINE=6
+SI3T4@rpn | twin of D01: a sixty-fourth of the area, six folds, typed | MODE33 FIX4 6 ENTER | X=6
+SI3T4A@alg | slip: 3 folds | MODE33 FIX4 3 ENTER | N=3 %LINE=3
+SI3T4A@rpn | slip: 3 folds | MODE33 FIX4 3 ENTER | X=3
+SI3T4B@alg | slip: 64 sheets | MODE33 FIX4 64 ENTER | N=64 %LINE=64
+SI3T4B@rpn | slip: 64 sheets | MODE33 FIX4 64 ENTER | X=64
+SI3T4C@alg | slip: 8 folds | MODE33 FIX4 8 ENTER | N=8 %LINE=8
+SI3T4C@rpn | slip: 8 folds | MODE33 FIX4 8 ENTER | X=8
 SI3M1@alg | mixed review: 14 over 4 of 6, typed | MODE33 FIX4 21 ENTER | N=21 %LINE=21
 SI3M1@rpn | mixed review: 14 over 4 of 6, typed | MODE33 FIX4 21 ENTER | X=21
 SI3M1W@alg | its working | MODE33 FIX4 14 / 4 * 6 ENTER | N=21 %LINE=14÷4×6

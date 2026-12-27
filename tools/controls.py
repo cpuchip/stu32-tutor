@@ -1511,6 +1511,11 @@ CONTROLS_FOR["sim-03-twice-as-long"] = [
     ("the zeros of the map lost", "lesson.md", "3 ENTER 0.5 × 0.5 ×", "3 ENTER 5 × 5 ×", {}, "B01: printed keys and vector disagree in STU rpn mode"),
     ("the root forgotten on the way back", "lesson.md", "4 × √x 45 ÷ 20 ENTER", "4 × 45 ÷ 20 ENTER", {}, "C01: printed keys and vector disagree in STU alg mode"),
 ]
+CONTROLS_FOR["sim-04-three-triangles-in-one"] = [
+    ("the parts added and not multiplied", "lesson.md", "√x 9 × 16 ENTER", "√x 9 + 16 ENTER", {}, "A01: printed keys and vector disagree in STU alg mode"),
+    ("the wrong part of the hypotenuse", "lesson.md", "25 ENTER 9 × √x", "25 ENTER 16 × √x", {}, "B01: printed keys and vector disagree in STU rpn mode"),
+    ("the whole line for the other part", "lesson.md", "√x 1 × 7 ENTER", "√x 1 × 8 ENTER", {}, "C01: printed keys and vector disagree in STU alg mode"),
+]
 CONTROLS_FOR["angle-02-angle-pairs"] = [
     # A twin may not be another problem run backwards (abacus #7350): S1T1's first draft, 52 giving 128, against
     # exercise 1's 128 giving 52.

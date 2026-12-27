@@ -1,0 +1,5 @@
+# sim-04 display vectors: D-ID is what X shows after vector ID, the same in both entries (a trailing v is the arrow ▼).
+D-A01 | after A01 | 12 | FIX 4 | w=21 | 12.0000
+D-B01 | after B01 | 15 | FIX 4 | w=21 | 15.0000
+D-C01 | after C01 | 2.6458 | FIX 4 | w=21 | 2.6458
+D-E01 | after E01 | 4.6154 | FIX 4 | w=21 | 4.6154

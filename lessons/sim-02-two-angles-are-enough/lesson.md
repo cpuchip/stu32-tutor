@@ -116,9 +116,9 @@ Lay the small one into the corner B instead. Then the side at AB and the third s
 
 If two angles of a triangle are equal to two angles of another, the triangles are similar.
 
-It works the other way round too. Say every side of a triangle has been divided by the same number, and that gave a small one. Make AD in the large triangle as long as the small one's side there, and draw DE parallel to BC. The triangle ADE has the angles of the large one, so its sides are those of the large one, all divided by one number. It is the same number, because AD fits. So ADE and the small triangle have the same three sides, and three sides fix a triangle ([Three facts fix a triangle](lesson:tri-02)). So the small one has the angles of the large one.
-
 That is true only for triangles. A square and a long rectangle have all four angles equal, and they are not similar.
+
+For triangles it works the other way round too. Say every side of a triangle has been divided by the same number, and that gave a small one. Make AD in the large triangle as long as the small one's side there, and draw DE parallel to BC. The triangle ADE has the angles of the large one, so its sides are those of the large one, all divided by one number. It is the same number, because AD is already as long as that side of the small one. So ADE and the small triangle have the same three sides, and three sides fix a triangle ([Three facts fix a triangle](lesson:tri-02)). So the small one has the angles of the large one. (That too is only for triangles. A square and a slanted diamond have four equal sides each, but not the same angles.)
 
 ## The tower
 
@@ -136,7 +136,7 @@ Stick and tower both make a right angle with the ground. And the sun is so far a
 
 The screen shows <disp v="B01">36.0000</disp>, so the tower is 36 metres high. Its shadow is 46 metres longer than the stick's, but the tower is only 34.5 metres higher.
 
-You can't stand below the top of a tower. So measure the shadow from the wall, and add half of the tower's width. That is right when the shadow falls straight away from the wall, so wait until it does. Whoever forgets that gets a tower that is too low.
+You can't stand below the top of a tower. So measure the shadow from the wall, and add half of the tower's width. That is right when the shadow falls straight away from the wall, so wait until it does. Whoever forgets the half width gets a tower that is too low.
 
 ```why
 ask: The tower's shadow is 46 metres longer than the stick's. Why isn't the tower 46 metres higher than the stick?

@@ -1,4 +1,4 @@
-"""geometry-unit-6.py: the values of sim-01 to sim-03, worked out here from fractions and square roots, never from the keys. Every wrong answer comes
+"""geometry-unit-6.py: the values of sim-01 to sim-04, worked out here from fractions and square roots, never from the keys. Every wrong answer comes
 from what the slip does. unit_vectors.py writes the vectors (run it from the repository's root; `--check` compares and writes nothing)."""
 import os
 import sys
@@ -61,7 +61,15 @@ for k in (F(5, 2), F(1, 4), F(3)):
 assert F(50000, 100000) == F(1, 2) and 3 * 50000 / 10000 == 15 and F(40000, 100000) == F(4, 10) and 10000 / 100 == 100
 x = 2 ** 0.5
 assert abs(x / 1 - 1 / (x / 2)) < 1e-12 and round(210 * x) == 297 and f"{x:.4f} {29.7 / 21:.4f}" == "1.4142 1.4143"
-assert f"{11 / 8.5:.2f} {8.5 / 5.5:.2f}" == "1.29 1.55" and F(1, 2) ** 4 == F(1, 4) ** 2
+assert f"{11 / 8.5:.2f} {8.5 / 5.5:.2f}" == "1.29 1.55" and F(1, 2) ** 6 == F(1, 8) ** 2
+# The ruler test in millimetres: the half turned by a quarter has its corner on the diagonal of A4 (within a millimetre), and far off it on letter paper.
+assert abs(297 / 2 / 210 * 297 - 210) < 0.1 and 11 * (11 / 2) / 8.5 < 8.5 - 1.3
+
+# sim-04: three similar triangles from their sides; both products; Pythagoras from them; exercise 1 by the area as well.
+for p, q in ((9, 16), (1, 7), (F(36, 10), F(64, 10)), (4, 9), (18, 32), (5, 45), (4, 25)):
+    hh, aa, bb, c = p * q, p * p + p * q, q * q + p * q, p + q
+    assert F(aa) == c * p and F(bb) == c * q and aa + bb == c * c and F(hh, 1) / (p * p) == F(q * q, 1) / hh == F(bb, 1) / aa
+assert F(4, 3) * 9 == 12 and F(4, 3) * 12 == 16 and 25 + 144 == 169 and 5 * 12 == 13 * F(60, 13) and 1 * 12 == 2 * 6 == 3 * 4 == 12
 
 
 EXAMPLES = {
@@ -74,6 +82,8 @@ EXAMPLES = {
     "sim-03": {
         "A01": ("the flag: 6.25 times 0.6", F(375, 100)), "B01": ("the red patch: three quarters", F(3, 4)), "C01": ("the bed: 1.5 times 4", 4 * root(225) / 10),
         "D01": ("the sheet: 29.7 over 21", fix4(29.7 / 21)), "E02": ("exercise 2: 12 over 16", F(3, 4)), "E03": ("exercise 3: ten times the root of 2", fix4(10 * 2 ** 0.5))},
+    "sim-04": {
+        "A01": ("the hall: 9 and 16", root(144)), "B01": ("the slope: 25 and 9", root(225)), "C01": ("the root of 7", fix4(7 ** 0.5)), "E01": ("exercise 1: 60 over 13", fix4(60 / 13))},
 }
 ITEMS = {
     "sim-01": [
@@ -103,10 +113,28 @@ ITEMS = {
         *item("SI3T1", "twin of A01: 2.25 times 8", F(3, 2) ** 2 * 8, "8 * 1.5 * 1.5", "8 ENTER 1.5 * 1.5 *", ("A", "once", 12), ("B", "8 * 3", 24)),
         *item("SI3T2", "twin of B01: 50 of 0.4 by 0.4", 50 * F(4, 10) ** 2, "50 * 0.4 * 0.4", "50 ENTER 0.4 * 0.4 *", ("A", "once", 20), ("B", "50 * 4 * 4", 800)),
         *item("SI3T3", "twin of C01: the root of 6.25, times 6", F(5, 2) * 6, "6 * SQRT 75 / 12", "75 ENTER 12 / SQRT 6 *", ("A", "6.25 * 6", F(75, 2)), ("B", "3.125 * 6", F(75, 4))),
-        *item("SI3T4", "twin of D01: a sixteenth of the area, four folds", 4, "", "", ("A", "2 folds", 2), ("B", "16 sheets", 16)),
+        *item("SI3T4", "twin of D01: a sixty-fourth of the area, six folds", 6, "", "", ("A", "3 folds", 3), ("B", "64 sheets", 64), ("C", "8 folds", 8)),
         *item("SI3M1", "mixed review: 14 over 4 of 6", F(14, 4) * 6, "14 / 4 * 6", "14 ENTER 4 / 6 *", ("A", "6 + 10", 16), ("B", "6 + 21", 27)),
         *item("SI3M2", "mixed review: 8 km at 1 to 25,000", F(8 * 100000, 25000), "8 * 100000 / 25000", "8 ENTER 100000 * 25000 /", ("A", "8 * 25000 / 100000", 2), ("B", "8000 / 25000", F(32, 100))),
         *item("SI3M3", "mixed review: 9 and 15, 7 high", F((9 + 15) * 7, 2), "() 9 + 15 > * 7 / 2", "9 ENTER 15 + 7 * 2 /", ("A", "not halved", 168)),
         *item("SI3M4", "mixed review: 8x + 3 = 5x + 24", F(24 - 3, 8 - 5), "() 24 - 3 > / 3", "24 ENTER 3 - 3 /", ("A", "3x = 27", 9))],
+    "sim-04": [
+        *item("SI4F1", "from before: 4 to 10 as 10 to x", F(100, 4), "10 / 4 * 10", "10 ENTER 4 / 10 *", ("A", "10 + 6", 16)),
+        *item("SI4F2", "from before: 90 less 34", 90 - 34, "180 - 90 - 34", "180 ENTER 90 - 34 -", ("A", "180 - 34", 146)),
+        *item("SI4T1", "twin of A01: 5 and 45", root(225), "SQRT 5 * 45", "5 ENTER 45 * SQRT", ("A", "no root", 225), ("B", "halfway", 25)),
+        *item("SI4T2", "twin of B01: 50 and 18", root(900), "SQRT 50 * 18", "50 ENTER 18 * SQRT", ("A", "no root", 900), ("B", "the height: 18 and 32", root(18 * 32))),
+        *item("SI4T3", "twin of C01: 4 and 25", root(100), "SQRT 4 * 25", "4 ENTER 25 * SQRT", ("A", "no root", 100), ("B", "the radius", F(29, 2))),
+        *item("SI4M1", "mixed review: 6.25 times 12", F(5, 2) ** 2 * 12, "12 * 2.5 * 2.5", "12 ENTER 2.5 * 2.5 *", ("A", "once", 30)),
+        *item("SI4M2", "mixed review: 75 of 0.2 by 0.2", 75 * F(2, 10) ** 2, "75 * 0.2 * 0.2", "75 ENTER 0.2 * 0.2 *", ("A", "once", 15)),
+        *item("SI4M3", "mixed review: 101 and 20", root(10201 - 400), "SQRT 101 * 101 - 20 * 20", "101 ENTER 101 * 20 ENTER 20 * - SQRT", ("A", "101 - 20", 81), ("B", "no root", 9801)),
+        *item("SI4M4", "mixed review: 11x - 7 = 4x + 56", F(56 + 7, 11 - 4), "() 56 + 7 > / 7", "56 ENTER 7 + 7 /", ("A", "7x = 49", 7)),
+        *item("CPG6A", "checkpoint: 2.5 times 18", F(30, 12) * 18, "30 / 12 * 18", "30 ENTER 12 / 18 *", ("1", "18 + 18", 36), ("2", "30 * 12 / 18", 20)),
+        *item("CPG6B", "checkpoint: 7 at 1 to 20,000, in metres", F(7 * 20000, 100), "7 * 20000 / 100", "7 ENTER 20000 * 100 /", ("1", "centimetres", 140000), ("2", "over 10", 14000)),
+        *item("CPG6C", "checkpoint: 1.5 times 11", F(9, 6) * 11, "9 / 6 * 11", "9 ENTER 6 / 11 *", ("1", "11 + 3", 14), ("2", "1.5 * 8", 12)),
+        *item("CPG6D", "checkpoint: three quarters of 14", F(12, 16) * 14, "1.2 / 1.6 * 14", "1.2 ENTER 1.6 / 14 *", ("1", "14 - 0.4", F(136, 10))),
+        *item("CPG6E", "checkpoint: 1.5 times 5", F(6, 4) * 5, "6 / 4 * 5", "6 ENTER 4 / 5 *", ("1", "5 + 2", 7), ("2", "5 + 7.5", F(25, 2))),
+        *item("CPG6F", "checkpoint: 9 times 7", 63, "7 * 3 * 3", "7 ENTER 3 * 3 *", ("1", "once", 21)),
+        *item("CPG6G", "checkpoint: the root of 16", root(16), "SQRT 16", "16 ENTER SQRT", ("1", "the same", 16), ("2", "halved", 8)),
+        *item("CPG6H", "checkpoint: 4 and 9", root(36), "SQRT 4 * 9", "4 ENTER 9 * SQRT", ("1", "no root", 36), ("2", "halfway", F(13, 2)))],
 }
 run("geometry unit 6", EXAMPLES, ITEMS)

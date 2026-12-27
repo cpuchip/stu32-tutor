@@ -40,7 +40,7 @@ slip: SI3F2A | the half forgotten | That is the rectangle around it. The triangl
 
 ## Before you start
 
-Have a sheet of paper ready, as it comes out of a printer.
+Have two sheets of paper ready, as they come out of a printer, and a ruler.
 
 ```keys setup
 BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4
@@ -95,7 +95,7 @@ slip: SI3T1B | doubled and not squared | Times 1.5 and times 1.5 again isn't tim
 
 ## The red patch
 
-Back to the map. At a scale of 1 : 50,000 a centimetre is 500 metres, so half a kilometre. A square centimetre of the map is then a square of half a kilometre by half a kilometre. There are 3 of them:
+Back to the map. The 150,000 came from multiplying by 50,000 only once, as for a length. At a scale of 1 : 50,000 a centimetre is 500 metres, so half a kilometre. A square centimetre of the map is then a square of half a kilometre by half a kilometre. There are 3 of them:
 
 ```keys B01 entry=alg
 3 × 0.5 × 0.5 ENTER
@@ -151,7 +151,7 @@ slip: SI3T3B | half instead of the root | Half of 6.25 is 3.125, but $3.125 × 3
 
 In most countries paper comes in sizes such as A4 and A3. Fold an A4 sheet in the middle, so that the long side is halved. The half is a sheet of A5, and it has the same shape as the whole one. Not every sheet can do that. Which one can?
 
-The whole sheet has twice the area of the half. If the two have the same shape, the long side of the whole sheet is $\sqrt{2}$ times as long as the long side of the half. And the long side of the half is the short side of the whole. So the long side of the sheet is $\sqrt{2}$ times its short side, and that is about 1.4142.
+The whole sheet has twice the area of the half. If the two have the same shape, the long side of the whole sheet is $\sqrt{2}$ times as long as the long side of the half. Now look at the fold: it runs across the sheet, as long as the short side. The other side of the half is shorter still. So the long side of the half is the short side of the whole. So the long side of the sheet is $\sqrt{2}$ times its short side, and that is about 1.4142.
 
 An A4 sheet is 29.7 centimetres long and 21 wide:
 
@@ -165,15 +165,16 @@ An A4 sheet is 29.7 centimetres long and 21 wide:
 
 The screen shows <disp v="D01" e="alg">1.4143</disp><disp v="D01" e="rpn">≈1.4143</disp>. The makers of paper round to whole millimetres, so it isn't quite the root.
 
-In the United States and Canada a sheet of paper is 11 inches long and 8.5 wide, and $11 ÷ 8.5$ is about 1.29. Its half is 8.5 by 5.5, and $8.5 ÷ 5.5$ is about 1.55. That is another shape, longer and narrower. Fold your sheet, lay the half into a corner of a whole one, and hold a ruler along the diagonal of the whole one. Does the corner of the half lie on it?
+In the United States and Canada a sheet of paper is 11 inches long and 8.5 wide, and $11 ÷ 8.5$ is about 1.29. Its half is 8.5 by 5.5, and $8.5 ÷ 5.5$ is about 1.55. That is another shape, longer and narrower. Try it with your paper. Fold one sheet in the middle and turn it by a quarter, so that its long side lies along the long side of the other sheet, corner on corner. Hold the ruler along the diagonal of the whole sheet, from that corner. With A4 the opposite corner of the half lies on the ruler. With the American sheet it doesn't.
 
 ```item SI3T4
-prompt: You fold an A4 sheet in the middle, and then the half, and so on, always across the long side. How often do you have to fold until the sides of the small sheet are a quarter as long as those of the A4 sheet?
+prompt: You fold an A4 sheet in the middle, and then the half, and so on, always across the long side. How often do you have to fold until the sides of the small sheet are an eighth as long as those of the A4 sheet?
 topics: paper-sizes
 twin: D01
 answer: type
 calculator: no
-slip: SI3T4A | a quarter of the area | After two folds the area is a quarter, but the sides are only half as long.
+slip: SI3T4A | an eighth of the area | After three folds the area is an eighth, but the sides aren't. How many folds make them half as long?
+slip: SI3T4C | one fold for every eighth | Two folds make the sides half as long. How often do you have to halve them until they are an eighth?
 slip: SI3T4B | the small sheets counted | That is how many of the small sheets fit into the large one. Every fold doubles that number.
 ```
 

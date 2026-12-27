@@ -1,0 +1,133 @@
+# sim-04 Three triangles in one (geometry unit 6): ID@alg is the expression line (the result is ANS, N=; %LINE= the line as the
+# core writes it), ID@rpn the stack. Written by docs/evidence/geometry-unit-6.py, which works each value out by hand.
+A01@alg | the hall: 9 and 16 | MODE33 FIX4 SQRT 9 * 16 ENTER | N=12 %LINE=SQRT(9×16)
+A01@rpn | the hall: 9 and 16 | MODE33 FIX4 9 ENTER 16 * SQRT | X=12
+B01@alg | the slope: 25 and 9 | MODE33 FIX4 SQRT 25 * 9 ENTER | N=15 %LINE=SQRT(25×9)
+B01@rpn | the slope: 25 and 9 | MODE33 FIX4 25 ENTER 9 * SQRT | X=15
+C01@alg | the root of 7 | MODE33 FIX4 SQRT 1 * 7 ENTER | N=2.6458 %LINE=SQRT(1×7)
+C01@rpn | the root of 7 | MODE33 FIX4 1 ENTER 7 * SQRT | X=2.6458
+E01@alg | exercise 1: 60 over 13 | MODE33 FIX4 5 * 12 / 13 ENTER | N=4.6154 %LINE=5×12÷13
+E01@rpn | exercise 1: 60 over 13 | MODE33 FIX4 5 ENTER 12 * 13 / | X=4.6154
+# Items: each answer typed, its working, and the slips'.
+SI4F1@alg | from before: 4 to 10 as 10 to x, typed | MODE33 FIX4 25 ENTER | N=25 %LINE=25
+SI4F1@rpn | from before: 4 to 10 as 10 to x, typed | MODE33 FIX4 25 ENTER | X=25
+SI4F1W@alg | its working | MODE33 FIX4 10 / 4 * 10 ENTER | N=25 %LINE=10÷4×10
+SI4F1W@rpn | its working | MODE33 FIX4 10 ENTER 4 / 10 * | X=25
+SI4F1A@alg | slip: 10 + 6 | MODE33 FIX4 16 ENTER | N=16 %LINE=16
+SI4F1A@rpn | slip: 10 + 6 | MODE33 FIX4 16 ENTER | X=16
+SI4F2@alg | from before: 90 less 34, typed | MODE33 FIX4 56 ENTER | N=56 %LINE=56
+SI4F2@rpn | from before: 90 less 34, typed | MODE33 FIX4 56 ENTER | X=56
+SI4F2W@alg | its working | MODE33 FIX4 180 - 90 - 34 ENTER | N=56 %LINE=180-90-34
+SI4F2W@rpn | its working | MODE33 FIX4 180 ENTER 90 - 34 - | X=56
+SI4F2A@alg | slip: 180 - 34 | MODE33 FIX4 146 ENTER | N=146 %LINE=146
+SI4F2A@rpn | slip: 180 - 34 | MODE33 FIX4 146 ENTER | X=146
+SI4T1@alg | twin of A01: 5 and 45, typed | MODE33 FIX4 15 ENTER | N=15 %LINE=15
+SI4T1@rpn | twin of A01: 5 and 45, typed | MODE33 FIX4 15 ENTER | X=15
+SI4T1W@alg | its working | MODE33 FIX4 SQRT 5 * 45 ENTER | N=15 %LINE=SQRT(5×45)
+SI4T1W@rpn | its working | MODE33 FIX4 5 ENTER 45 * SQRT | X=15
+SI4T1A@alg | slip: no root | MODE33 FIX4 225 ENTER | N=225 %LINE=225
+SI4T1A@rpn | slip: no root | MODE33 FIX4 225 ENTER | X=225
+SI4T1B@alg | slip: halfway | MODE33 FIX4 25 ENTER | N=25 %LINE=25
+SI4T1B@rpn | slip: halfway | MODE33 FIX4 25 ENTER | X=25
+SI4T2@alg | twin of B01: 50 and 18, typed | MODE33 FIX4 30 ENTER | N=30 %LINE=30
+SI4T2@rpn | twin of B01: 50 and 18, typed | MODE33 FIX4 30 ENTER | X=30
+SI4T2W@alg | its working | MODE33 FIX4 SQRT 50 * 18 ENTER | N=30 %LINE=SQRT(50×18)
+SI4T2W@rpn | its working | MODE33 FIX4 50 ENTER 18 * SQRT | X=30
+SI4T2A@alg | slip: no root | MODE33 FIX4 900 ENTER | N=900 %LINE=900
+SI4T2A@rpn | slip: no root | MODE33 FIX4 900 ENTER | X=900
+SI4T2B@alg | slip: the height: 18 and 32 | MODE33 FIX4 24 ENTER | N=24 %LINE=24
+SI4T2B@rpn | slip: the height: 18 and 32 | MODE33 FIX4 24 ENTER | X=24
+SI4T3@alg | twin of C01: 4 and 25, typed | MODE33 FIX4 10 ENTER | N=10 %LINE=10
+SI4T3@rpn | twin of C01: 4 and 25, typed | MODE33 FIX4 10 ENTER | X=10
+SI4T3W@alg | its working | MODE33 FIX4 SQRT 4 * 25 ENTER | N=10 %LINE=SQRT(4×25)
+SI4T3W@rpn | its working | MODE33 FIX4 4 ENTER 25 * SQRT | X=10
+SI4T3A@alg | slip: no root | MODE33 FIX4 100 ENTER | N=100 %LINE=100
+SI4T3A@rpn | slip: no root | MODE33 FIX4 100 ENTER | X=100
+SI4T3B@alg | slip: the radius | MODE33 FIX4 14.5 ENTER | N=14.5 %LINE=14.5
+SI4T3B@rpn | slip: the radius | MODE33 FIX4 14.5 ENTER | X=14.5
+SI4M1@alg | mixed review: 6.25 times 12, typed | MODE33 FIX4 75 ENTER | N=75 %LINE=75
+SI4M1@rpn | mixed review: 6.25 times 12, typed | MODE33 FIX4 75 ENTER | X=75
+SI4M1W@alg | its working | MODE33 FIX4 12 * 2.5 * 2.5 ENTER | N=75 %LINE=12×2.5×2.5
+SI4M1W@rpn | its working | MODE33 FIX4 12 ENTER 2.5 * 2.5 * | X=75
+SI4M1A@alg | slip: once | MODE33 FIX4 30 ENTER | N=30 %LINE=30
+SI4M1A@rpn | slip: once | MODE33 FIX4 30 ENTER | X=30
+SI4M2@alg | mixed review: 75 of 0.2 by 0.2, typed | MODE33 FIX4 3 ENTER | N=3 %LINE=3
+SI4M2@rpn | mixed review: 75 of 0.2 by 0.2, typed | MODE33 FIX4 3 ENTER | X=3
+SI4M2W@alg | its working | MODE33 FIX4 75 * 0.2 * 0.2 ENTER | N=3 %LINE=75×0.2×0.2
+SI4M2W@rpn | its working | MODE33 FIX4 75 ENTER 0.2 * 0.2 * | X=3
+SI4M2A@alg | slip: once | MODE33 FIX4 15 ENTER | N=15 %LINE=15
+SI4M2A@rpn | slip: once | MODE33 FIX4 15 ENTER | X=15
+SI4M3@alg | mixed review: 101 and 20, typed | MODE33 FIX4 99 ENTER | N=99 %LINE=99
+SI4M3@rpn | mixed review: 101 and 20, typed | MODE33 FIX4 99 ENTER | X=99
+SI4M3W@alg | its working | MODE33 FIX4 SQRT 101 * 101 - 20 * 20 ENTER | N=99 %LINE=SQRT(101×101-20×20)
+SI4M3W@rpn | its working | MODE33 FIX4 101 ENTER 101 * 20 ENTER 20 * - SQRT | X=99
+SI4M3A@alg | slip: 101 - 20 | MODE33 FIX4 81 ENTER | N=81 %LINE=81
+SI4M3A@rpn | slip: 101 - 20 | MODE33 FIX4 81 ENTER | X=81
+SI4M3B@alg | slip: no root | MODE33 FIX4 9801 ENTER | N=9801 %LINE=9801
+SI4M3B@rpn | slip: no root | MODE33 FIX4 9801 ENTER | X=9801
+SI4M4@alg | mixed review: 11x - 7 = 4x + 56, typed | MODE33 FIX4 9 ENTER | N=9 %LINE=9
+SI4M4@rpn | mixed review: 11x - 7 = 4x + 56, typed | MODE33 FIX4 9 ENTER | X=9
+SI4M4W@alg | its working | MODE33 FIX4 () 56 + 7 > / 7 ENTER | N=9 %LINE=(56+7)÷7
+SI4M4W@rpn | its working | MODE33 FIX4 56 ENTER 7 + 7 / | X=9
+SI4M4A@alg | slip: 7x = 49 | MODE33 FIX4 7 ENTER | N=7 %LINE=7
+SI4M4A@rpn | slip: 7x = 49 | MODE33 FIX4 7 ENTER | X=7
+CPG6A@alg | checkpoint: 2.5 times 18, typed | MODE33 FIX4 45 ENTER | N=45 %LINE=45
+CPG6A@rpn | checkpoint: 2.5 times 18, typed | MODE33 FIX4 45 ENTER | X=45
+CPG6AW@alg | its working | MODE33 FIX4 30 / 12 * 18 ENTER | N=45 %LINE=30÷12×18
+CPG6AW@rpn | its working | MODE33 FIX4 30 ENTER 12 / 18 * | X=45
+CPG6A1@alg | slip: 18 + 18 | MODE33 FIX4 36 ENTER | N=36 %LINE=36
+CPG6A1@rpn | slip: 18 + 18 | MODE33 FIX4 36 ENTER | X=36
+CPG6A2@alg | slip: 30 * 12 / 18 | MODE33 FIX4 20 ENTER | N=20 %LINE=20
+CPG6A2@rpn | slip: 30 * 12 / 18 | MODE33 FIX4 20 ENTER | X=20
+CPG6B@alg | checkpoint: 7 at 1 to 20,000, in metres, typed | MODE33 FIX4 1400 ENTER | N=1400 %LINE=1400
+CPG6B@rpn | checkpoint: 7 at 1 to 20,000, in metres, typed | MODE33 FIX4 1400 ENTER | X=1400
+CPG6BW@alg | its working | MODE33 FIX4 7 * 20000 / 100 ENTER | N=1400 %LINE=7×20000÷100
+CPG6BW@rpn | its working | MODE33 FIX4 7 ENTER 20000 * 100 / | X=1400
+CPG6B1@alg | slip: centimetres | MODE33 FIX4 140000 ENTER | N=140000 %LINE=140000
+CPG6B1@rpn | slip: centimetres | MODE33 FIX4 140000 ENTER | X=140000
+CPG6B2@alg | slip: over 10 | MODE33 FIX4 14000 ENTER | N=14000 %LINE=14000
+CPG6B2@rpn | slip: over 10 | MODE33 FIX4 14000 ENTER | X=14000
+CPG6C@alg | checkpoint: 1.5 times 11, typed | MODE33 FIX4 16.5 ENTER | N=16.5 %LINE=16.5
+CPG6C@rpn | checkpoint: 1.5 times 11, typed | MODE33 FIX4 16.5 ENTER | X=16.5
+CPG6CW@alg | its working | MODE33 FIX4 9 / 6 * 11 ENTER | N=16.5 %LINE=9÷6×11
+CPG6CW@rpn | its working | MODE33 FIX4 9 ENTER 6 / 11 * | X=16.5
+CPG6C1@alg | slip: 11 + 3 | MODE33 FIX4 14 ENTER | N=14 %LINE=14
+CPG6C1@rpn | slip: 11 + 3 | MODE33 FIX4 14 ENTER | X=14
+CPG6C2@alg | slip: 1.5 * 8 | MODE33 FIX4 12 ENTER | N=12 %LINE=12
+CPG6C2@rpn | slip: 1.5 * 8 | MODE33 FIX4 12 ENTER | X=12
+CPG6D@alg | checkpoint: three quarters of 14, typed | MODE33 FIX4 10.5 ENTER | N=10.5 %LINE=10.5
+CPG6D@rpn | checkpoint: three quarters of 14, typed | MODE33 FIX4 10.5 ENTER | X=10.5
+CPG6DW@alg | its working | MODE33 FIX4 1.2 / 1.6 * 14 ENTER | N=10.5 %LINE=1.2÷1.6×14
+CPG6DW@rpn | its working | MODE33 FIX4 1.2 ENTER 1.6 / 14 * | X=10.5
+CPG6D1@alg | slip: 14 - 0.4 | MODE33 FIX4 13.6 ENTER | N=13.6 %LINE=13.6
+CPG6D1@rpn | slip: 14 - 0.4 | MODE33 FIX4 13.6 ENTER | X=13.6
+CPG6E@alg | checkpoint: 1.5 times 5, typed | MODE33 FIX4 7.5 ENTER | N=7.5 %LINE=7.5
+CPG6E@rpn | checkpoint: 1.5 times 5, typed | MODE33 FIX4 7.5 ENTER | X=7.5
+CPG6EW@alg | its working | MODE33 FIX4 6 / 4 * 5 ENTER | N=7.5 %LINE=6÷4×5
+CPG6EW@rpn | its working | MODE33 FIX4 6 ENTER 4 / 5 * | X=7.5
+CPG6E1@alg | slip: 5 + 2 | MODE33 FIX4 7 ENTER | N=7 %LINE=7
+CPG6E1@rpn | slip: 5 + 2 | MODE33 FIX4 7 ENTER | X=7
+CPG6E2@alg | slip: 5 + 7.5 | MODE33 FIX4 12.5 ENTER | N=12.5 %LINE=12.5
+CPG6E2@rpn | slip: 5 + 7.5 | MODE33 FIX4 12.5 ENTER | X=12.5
+CPG6F@alg | checkpoint: 9 times 7, typed | MODE33 FIX4 63 ENTER | N=63 %LINE=63
+CPG6F@rpn | checkpoint: 9 times 7, typed | MODE33 FIX4 63 ENTER | X=63
+CPG6FW@alg | its working | MODE33 FIX4 7 * 3 * 3 ENTER | N=63 %LINE=7×3×3
+CPG6FW@rpn | its working | MODE33 FIX4 7 ENTER 3 * 3 * | X=63
+CPG6F1@alg | slip: once | MODE33 FIX4 21 ENTER | N=21 %LINE=21
+CPG6F1@rpn | slip: once | MODE33 FIX4 21 ENTER | X=21
+CPG6G@alg | checkpoint: the root of 16, typed | MODE33 FIX4 4 ENTER | N=4 %LINE=4
+CPG6G@rpn | checkpoint: the root of 16, typed | MODE33 FIX4 4 ENTER | X=4
+CPG6GW@alg | its working | MODE33 FIX4 SQRT 16 ENTER | N=4 %LINE=SQRT(16)
+CPG6GW@rpn | its working | MODE33 FIX4 16 ENTER SQRT ENTER | X=4
+CPG6G1@alg | slip: the same | MODE33 FIX4 16 ENTER | N=16 %LINE=16
+CPG6G1@rpn | slip: the same | MODE33 FIX4 16 ENTER | X=16
+CPG6G2@alg | slip: halved | MODE33 FIX4 8 ENTER | N=8 %LINE=8
+CPG6G2@rpn | slip: halved | MODE33 FIX4 8 ENTER | X=8
+CPG6H@alg | checkpoint: 4 and 9, typed | MODE33 FIX4 6 ENTER | N=6 %LINE=6
+CPG6H@rpn | checkpoint: 4 and 9, typed | MODE33 FIX4 6 ENTER | X=6
+CPG6HW@alg | its working | MODE33 FIX4 SQRT 4 * 9 ENTER | N=6 %LINE=SQRT(4×9)
+CPG6HW@rpn | its working | MODE33 FIX4 4 ENTER 9 * SQRT | X=6
+CPG6H1@alg | slip: no root | MODE33 FIX4 36 ENTER | N=36 %LINE=36
+CPG6H1@rpn | slip: no root | MODE33 FIX4 36 ENTER | X=36
+CPG6H2@alg | slip: halfway | MODE33 FIX4 6.5 ENTER | N=6.5 %LINE=6.5
+CPG6H2@rpn | slip: halfway | MODE33 FIX4 6.5 ENTER | X=6.5
