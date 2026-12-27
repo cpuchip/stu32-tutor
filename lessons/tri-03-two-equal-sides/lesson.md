@@ -48,7 +48,7 @@ BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4
 
 A triangle with two equal sides is called isosceles. The two equal sides meet at the top angle. The third side is the base, and the angles at its two ends are the base angles.
 
-**Make one.** Fold a sheet of paper. Cut one straight, slanted line from the fold to the top edge, and open out the corner you cut off. You have a triangle. Two of its sides were cut together, so they are equal.
+**Make one.** Fold a sheet of paper in half, so that the two halves of its top edge lie exactly on each other. Cut one straight, slanted line from the fold to the top edge, and open out the corner you cut off. You have a triangle. Two of its sides were cut together, so they are equal.
 
 ```widget W01 triangle
 a: 70
@@ -80,7 +80,7 @@ Now there are two triangles, one on each side of the line. Compare them:
 
 Two sides and the angle between them agree. So the two triangles are congruent ([Three facts fix a triangle](lesson:tri-02)), and all their other parts agree too. The angle at A is equal to the angle at B.
 
-The two angles at M are equal as well. They lie on a straight line, so each is 90°. So if the mast halves the angle between its two ropes, and the ground is level, it stands upright.
+The two angles at M are equal as well. They lie on a straight line, so each is 90°. So if the mast halves the angle between its two ropes, and the ground is level, it leans neither to the left nor to the right.
 
 ## From the top angle to the base
 
@@ -171,7 +171,7 @@ With that you can measure a distance over water. A boat lies at anchor off a str
 180 ENTER 90 − 45 −
 ```
 
-The screen shows <disp v="C01">45.0000</disp>. Two angles are 45°, so the two sides opposite them are equal. One is the way you walked. The other is the distance from your starting point to the boat. In this figure you started at C and stopped at B, and the boat lies at A:
+The screen shows <disp v="C01">45.0000</disp>. Two angles are 45°, so the two sides opposite them are equal. One is the way you walked. The other is the distance from your starting point to the boat. In this figure you started at C and stopped at B, and the boat lies at A. The quay is the slanted side from C to B:
 
 ```widget W03 triangle
 a: 45
@@ -328,19 +328,19 @@ Make a quick sketch, work it out by hand, and then check.
 ## Mixed review
 
 ```item GT3M1
-prompt: Two sides of a triangle are 8 and 3 centimetres. The third side is longer than how many centimetres?
+prompt: Two sides of a triangle are 9 and 3 centimetres. The third side is longer than how many centimetres?
 topics: third-side
 answer: type
 calculator: no
-slip: GT3M1A | the other end | The third side is shorter than $8 + 3$. Longer than what? The 3 and the third side together must be longer than 8.
+slip: GT3M1A | the other end | The third side is shorter than $9 + 3$. Longer than what? The 3 and the third side together must be longer than 9.
 ```
 
 ```item GT3M2
-prompt: Each base angle of an isosceles triangle is 58°. How many degrees is the top angle?
+prompt: Each base angle of an isosceles triangle is 57°. How many degrees is the top angle?
 topics: isosceles-angles
 answer: type
 calculator: no
-slip: GT3M2A | one base angle taken away | There are two base angles, and both are 58°. Take both from 180°.
+slip: GT3M2A | one base angle taken away | There are two base angles, and both are 57°. Take both from 180°.
 ```
 
 ```item GT3M3
@@ -384,12 +384,12 @@ slip: CPG2B3 | the angle beside it added in | The 67° lies beside the exterior 
 ```
 
 ```item CPG2C
-prompt: The angles of a triangle are $x$, $x + 10$ and $x + 20$ degrees. What is $x$?
-operands: 10, 20
+prompt: The angles of a triangle are $x$, $x + 20$ and $x + 25$ degrees. What is $x$?
+operands: 20, 25
 topics: triangle-equation
 answer: type
 calculator: no
-slip: CPG2C1 | the 10 and 20 left out | The three angles are $3x + 30$ together. Take the 30 from 180 before you divide.
+slip: CPG2C1 | the 20 and 25 left out | The three angles are $3x + 45$ together. Take the 45 from 180 before you divide.
 ```
 
 ```item CPG2D
