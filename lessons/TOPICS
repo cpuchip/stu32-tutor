@@ -607,6 +607,13 @@ area-part-squares | A rectangle whose sides aren't whole | area-01 | When the sq
 area-pieces | A figure made of rectangles, added up or taken away | area-01 | A corner cut out
 area-units | A square metre is 10,000 square centimetres | area-01 | How large is the square?
 
+# area-02 Cut and slide (geometry unit 4)
+parallelogram | A parallelogram, and why its opposite sides are equal | area-02 | Four sides, two and two parallel
+parallelogram-area | A parallelogram is as large as the rectangle with its base and height, and why | area-02 | Make it a rectangle
+triangle-area | A triangle is half of its base times its height, and why | area-02 | Half of it
+height-from-area | A height from the area, with another side as the base | area-02 | Every side can be the base
+same-base-same-height | Base and height stay, and so does the area | area-02 | The top may move
+
 # par-01 Parallax: a distance from an angle (astronomy-how-we-know unit 1)
 parallax | Parallax: a near star's shift as the Earth goes round the Sun | par-01 | -
 parallax-triangle | The distance from the angle: d = 1 ÷ tan p, in AU | par-01 | The triangle

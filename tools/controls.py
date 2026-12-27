@@ -1461,6 +1461,11 @@ CONTROLS_FOR["area-01-how-many-squares"] = [
     ("the halves along the edges left out", "lesson.md", '<disp v="A01">8.7500<', '<disp v="A01">6.2500<', {}, "D-A01: the prose shows '6.2500'"),
     ("the deck's outline crossing itself", "lesson.md", ". 12 0, . 12 5, . 7 5, . 7 9", ". 12 5, . 12 0, . 7 5, . 7 9", {}, "two of its sides meet away from their corners"),
 ]
+CONTROLS_FOR["area-02-cut-and-slide"] = [
+    ("the triangle's half forgotten", "lesson.md", "```keys C01 entry=alg\n9 × 5 ÷ 2 ENTER\n", "```keys C01 entry=alg\n9 × 5 ENTER\n", {}, "C01: printed keys and vector disagree in STU alg mode"),
+    ("a parallelogram that leans past its base in one piece", "lesson.md", "lean: 9\nstrips: 3", "lean: 9\nstrips: 1", {}, "misses the base"),
+    ("the moving top's area with the half forgotten", "lesson.md", "shows: area | 22.5", "shows: area | 45", {}, "shows area '45', but it shows '22.5'"),
+]
 CONTROLS_FOR["angle-02-angle-pairs"] = [
     # A twin may not be another problem run backwards (abacus #7350): S1T1's first draft, 52 giving 128, against
     # exercise 1's 128 giving 52.

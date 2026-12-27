@@ -1,4 +1,4 @@
-"""geometry-unit-4.py: the values of area-01, worked out here in exact numbers, never from the keys. Areas of joined figures are
+"""geometry-unit-4.py: the values of area-01 and area-02, worked out here in exact numbers, never from the keys. Areas of joined figures are
 worked out from their corners, a second way beside length times width. Every wrong answer comes from what the slip does. unit_vectors.py
 writes the vectors (run it from the repository's root; `--check` compares and writes nothing)."""
 import math
@@ -45,10 +45,18 @@ assert drawn("area-01-how-many-squares") == {"W01": 24, "W02": 875, "W03": 88}
 assert 6 + 3 * F(1, 2) + 2 * F(1, 2) + F(1, 4) == F(7, 2) * F(5, 2) == F(35, 4) and F(35, 4) * 100 == 35 * 25 == 875
 assert 2 * (9 + 1) == 2 * (5 + 5) == 2 * (6 + 4) == 20 and 12 * 9 - 5 * 4 == 7 * 9 + 5 * 5 and 15 * 10 * 20 * 20 == 300 * 200
 
+# area-02: the cloth, the one that leans too far, both sides of exercise 1 as the base; heights are never longer than the sides beside them.
+assert corners([(0, 0), (9, 0), (12, 5), (3, 5)]) == 45 and corners([(0, 0), (4, 0), (13, 6), (9, 6)]) == 24 and 9 > 5 and 34 > 25
+assert corners([(0, 0), (9, 0), (2, 5)]) == corners([(0, 0), (9, 0), (-5, 5)]) == F(45, 2) and 10 * F(48, 10) == 6 * 8 == 48 and 6 > F(48, 10) and 10 > 8
+assert 9 * 9 + 12 * 12 == 15 * 15 and 3 * 3 + 4 * 4 == 5 * 5 and 7 < 8 and 9 < 11
+
 EXAMPLES = {
     "area-01": {
         "R01": ("4 rows of 6", F(24)), "P01": ("the way round 6 by 4", F(2 * (6 + 4))), "A01": ("3.5 by 2.5", F(7, 2) * F(5, 2)), "B01": ("the deck less the hatch", F(108 - 20)), "B02": ("the deck in two pieces", F(63 + 25)), "C01": ("100 rows of 100", F(10000)),
         "E01": ("exercise 1: 8 by 4", F(8 * (12 - 8))), "E02": ("exercise 2: the room less the stove", F(9, 2) * F(16, 5) - F(3, 2) * F(3, 5)), "E03": ("exercise 3: 15 by 10 tiles", F(300, 20) * F(200, 20))},
+    "area-02": {
+        "A01": ("the cloth: 9 by 5", F(45)), "B01": ("base 4, height 6", F(24)), "C01": ("half of 9 by 5", F(45, 2)), "D01": ("the height on the 5", F(3 * 4, 5)),
+        "E01": ("exercise 1: 48 over 6", F(48, 6)), "E02": ("exercise 2: half of 7 by 4", F(14)), "E03": ("exercise 3: half of 2.6 by 5", F(26, 10) * 5 / 2)},
 }
 
 
@@ -76,5 +84,15 @@ ITEMS = {
         *item("AR1M2", "mixed review: 41 and 9", root(1681 - 81), "SQRT 41 * 41 - 9 * 9", "41 ENTER 41 * 9 ENTER 9 * - SQRT", ("A", "41 - 9", 41 - 9), ("B", "no root", 1681 - 81)),
         *item("AR1M3", "mixed review: (-1, 7) to (4, -5)", root(25 + 144), "SQRT 5 * 5 + 12 * 12", "5 ENTER 5 * 12 ENTER 12 * + SQRT", ("A", "5 + 12", 5 + 12), ("B", "3 across and 2 down, as shown", read_off(9 + 4))),
         *item("AR1M4", "mixed review: beside 48 and 71", 180 - 48 - 71, "180 - 48 - 71", "180 ENTER 48 - 71 -", ("A", "48 + 71", 48 + 71))],
+    "area-02": [
+        *item("AR2F1", "from before: beside 90 and 58", 180 - 90 - 58, "180 - 90 - 58", "180 ENTER 90 - 58 -", ("A", "180 - 58", 180 - 58)),
+        *item("AR2F2", "from before: 6.5 by 4", F(65, 10) * 4, "6.5 * 4", "6.5 ENTER 4 *", ("A", "the perimeter", 2 * (F(65, 10) + 4))),
+        *item("AR2T1", "twin of A01: base 12, height 7", 12 * 7, "12 * 7", "12 ENTER 7 *", ("A", "12 * 8", 12 * 8), ("B", "the perimeter", 2 * (12 + 8))),
+        *item("AR2T2", "twin of C01: base 14, height 9", F(14 * 9, 2), "14 * 9 / 2", "14 ENTER 9 * 2 /", ("A", "not halved", 14 * 9), ("B", "14 * 11 / 2", F(14 * 11, 2))),
+        *item("AR2T3", "twin of D01: 9, 12 and 15", F(9 * 12, 15), "9 * 12 / 15", "9 ENTER 12 * 15 /", ("A", "54 / 15", F(54, 15)), ("B", "the area", F(9 * 12, 2))),
+        *item("AR2M1", "mixed review: 11 by 7 less 5 by 3", 77 - 15, "11 * 7 - 5 * 3", "11 ENTER 7 * 5 ENTER 3 * -", ("A", "added", 77 + 15), ("B", "the whole board", 77)),
+        *item("AR2M2", "mixed review: 5 square metres", 5 * 100 * 100, "5 * 100 * 100", "5 ENTER 100 * 100 *", ("A", "5 * 100", 500)),
+        *item("AR2M3", "mixed review: 34 and 16", root(1156 - 256), "SQRT 34 * 34 - 16 * 16", "34 ENTER 34 * 16 ENTER 16 * - SQRT", ("A", "34 - 16", 34 - 16), ("B", "no root", 1156 - 256)),
+        *item("AR2M4", "mixed review: beside 124", 180 - 124, "180 - 124", "180 ENTER 124 -", ("A", "taken as equal", 124))],
 }
 run("geometry unit 4", EXAMPLES, ITEMS)
