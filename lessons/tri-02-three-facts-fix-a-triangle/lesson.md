@@ -135,7 +135,7 @@ There is only one line to draw, so again there is only one triangle it can be. I
 
 This is the map. The side is 8 centimetres long, with 62° at one end and 71° at the other. Draw the side, and at each end draw a ray at its angle, both above the side and leaning towards each other. The two rays meet in one point, and that is the lighthouse. So there is only one place where it can go. (Below the line there is another, and that is the map turned over. The sea is on one side only.)
 
-Two angles and a side are always enough, whichever side it is, because the third angle comes from the other two. Say AB is 10 centimetres, ∠A is 50° and ∠C is 60°. To draw it you need ∠B:
+Two angles and a side are always enough, as long as you say which side it is, because the third angle comes from the other two. Say AB is 10 centimetres, ∠A is 50° and ∠C is 60°. To draw it you need ∠B:
 
 ```keys C01 entry=alg
 180 − 50 − 60 ENTER
@@ -160,7 +160,7 @@ slip: GT2T3A | added the two, and stopped | That is ∠A and ∠C together. Take
 
 Three sides, two sides and the angle between them, two angles and a side: each time we drew from the three facts, and there was only one triangle it could be. We take that from the drawing here. Euclid proves all three (his Book I, propositions 8, 4 and 26).
 
-It is worth having. From now on, when two triangles agree in one of these three ways, they are congruent. Then all their other sides and angles agree too, and nobody has to measure them.
+It is worth having. From now on, when two triangles agree in one of these three ways, they are congruent. Then all their other sides and angles agree too, and nobody has to measure them. With two angles and a side, the side must be in the same place in both: between the same two angles, or across from the same one. Angles of 50° and 70° with 10 centimetres between them make one triangle. With the 10 centimetres across from the 50°, they make a larger one.
 
 ## Three facts that are not enough
 
@@ -266,7 +266,7 @@ prompt: Two sides of a triangle are 10 and 7 centimetres. The third side is shor
 topics: third-side
 answer: type
 calculator: no
-slip: GT2M3A | the other end | The third side is longer than $10 − 7$. The question asks how long it can't quite be: all of 10 and 7 together.
+slip: GT2M3A | the other end | The third side is longer than $10 − 7$. The question asks for the other end: it is shorter than 10 and 7 together.
 ```
 
 ```item GT2M4

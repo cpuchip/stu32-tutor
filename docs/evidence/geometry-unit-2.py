@@ -61,6 +61,9 @@ def base(top):
     return b
 
 
+# tri-02: 50 and 70 with a side of 10: between them it lies across from 60, and across from 50 the triangle is larger.
+assert third(50, 70) == 60 and math.sin(math.radians(50)) < math.sin(math.radians(60))
+
 # tri-03: the boat, whose two legs are equal at 45 degrees, and the letter's three angles.
 assert abs(math.tan(math.radians(45)) - 1) < 1e-12 and [share((1, 2, 2)) * k for k in (1, 2, 2)] == [36, 72, 72]
 

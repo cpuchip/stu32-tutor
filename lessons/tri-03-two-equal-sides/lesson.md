@@ -157,9 +157,9 @@ Equal sides give equal angles. Does it work the other way round? Say the angles 
 
 - The angles at A and B are equal. That is how we started this time.
 - The angles at C are equal, because the line halves the angle there.
-- The side CM belongs to both triangles.
+- The side CM belongs to both triangles, and in both it lies across from the angle at the base.
 
-Two angles and a side agree, so the two triangles are congruent. Then AC and BC are equal. So if two angles of a triangle are equal, the sides opposite them are equal too.
+Two angles and a side in the same place agree, so the two triangles are congruent. Then AC and BC are equal. So if two angles of a triangle are equal, the sides opposite them are equal too.
 
 With that you can measure a distance over water. A boat lies at anchor off a straight quay. Start where it is straight out, so that the line to the boat makes a right angle with the quay. Walk along the quay until the line to the boat makes 45° with it. The third angle, at the boat, is
 
