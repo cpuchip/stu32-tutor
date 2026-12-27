@@ -1526,6 +1526,11 @@ CONTROLS_FOR["vol-02-unrolled"] = [
     ("a label as long as half the way round", "lesson.md", "2 GOLD π × 3.7 × 10.8 ×", "GOLD π 3.7 × 10.8 ×", {}, "B01: printed keys and vector disagree in STU rpn mode"),
     ("the radius only once", "lesson.md", "GOLD π × 3.7 × 3.7 × 10.8 ENTER", "GOLD π × 3.7 × 10.8 ENTER", {}, "D01: printed keys and vector disagree in STU alg mode"),
 ]
+CONTROLS_FOR["vol-03-a-third-of-it"] = [
+    ("half of the cylinder", "lesson.md", "GOLD π × 3.2 × 3.2 × 2.1 ÷ 3 ENTER", "GOLD π × 3.2 × 3.2 × 2.1 ÷ 2 ENTER", {}, "A01: printed keys and vector disagree in STU alg mode"),
+    ("the third forgotten", "lesson.md", "230.3 ENTER 230.3 × 146.6 × 3 ÷", "230.3 ENTER 230.3 × 146.6 ×", {}, "B01: printed keys and vector disagree in STU rpn mode"),
+    ("the whole width for the half", "lesson.md", "√x 186.4 × 186.4 − 115.15 × 115.15 ENTER", "√x 186.4 × 186.4 − 115.15 × 230.3 ENTER", {}, "C01: printed keys and vector disagree in STU alg mode"),
+]
 CONTROLS_FOR["angle-02-angle-pairs"] = [
     # A twin may not be another problem run backwards (abacus #7350): S1T1's first draft, 52 giving 128, against
     # exercise 1's 128 giving 52.

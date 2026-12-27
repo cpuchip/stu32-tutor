@@ -87,9 +87,9 @@ slip: VO1T1B | only the floor | That is the floor, in square metres. How deep is
 
 ## A litre
 
-A litre is a cube 10 centimetres long, 10 wide and 10 high. So it is 1000 cubic centimetres.
+A litre is as much as fits into a cube 10 centimetres long, 10 wide and 10 high. So it is 1000 cubic centimetres.
 
-How many of those cubes fit into a cubic metre? A metre is 10 of them long, 10 wide and 10 high. So that is 1000 litres too. A cubic metre holds 1000 litres, and a litre holds 1000 cubic centimetres. The cistern holds 4.32 times 1000, and that is 4320 litres. A litre of water weighs about a kilogram, so the water weighs more than 4 tonnes. Was your guess near it?
+How many of those cubes fit into a cubic metre? A metre is 10 of them long, 10 wide and 10 high. So that is 1000 litres too. A cubic metre holds 1000 litres, and a litre holds 1000 cubic centimetres. The cistern holds 4.32 times 1000, and that is 4320 litres. You can count them too: the water is 24 of these cubes long, 15 wide and 12 deep, and 24 times 15 times 12 is 4320. A litre of water weighs about a kilogram, so the water weighs more than 4 tonnes. Was your guess near it?
 
 For smaller things measure in centimetres, and divide by 1000 at the end. An aquarium is 60 centimetres long and 30 wide, and the water in it is 35 centimetres deep:
 
@@ -104,8 +104,8 @@ For smaller things measure in centimetres, and divide by 1000 at the end. An aqu
 The screen shows <disp v="B01">63.0000</disp>, so 63 litres. The 1000 are the cubes in one litre, 10 by 10 by 10.
 
 ```why
-ask: A litre is only 10 centimetres long. Why do you divide by 1000, and not by 10?
-because: The 10 centimetres are only one edge. The litre is also 10 wide and 10 high, so it holds 10 times 10 times 10 of the small cubes.
+ask: The litre cube is only 10 centimetres long. Why do you divide by 1000, and not by 10?
+because: The 10 centimetres are only one edge. The litre cube is also 10 wide and 10 high, so it holds 10 times 10 times 10 of the small cubes.
 ```
 
 ```item VO1T2
@@ -116,14 +116,14 @@ twin: B01
 answer: type
 calculator: no
 slip: VO1T2A | cubic centimetres and not litres | Those are cubic centimetres. A litre has 1000 of them.
-slip: VO1T2B | divided by 100 | A litre is a cube with sides of 10 centimetres. How many cubic centimetres is that?
+slip: VO1T2B | divided by 100 | A litre fits into a cube with sides of 10 centimetres. How many cubic centimetres is that?
 ```
 
 ## Any floor will do
 
 A tent is 3.5 metres long. In front it's a triangle, 2.4 metres wide and 1.7 high. There is no box in sight. But tip the tent up in your mind, so that it stands on its triangle. Now its floor is the triangle, and it goes straight up for 3.5 metres.
 
-Fill it with layers, each 1 metre high. Over every square on the floor stands one cube, and over a piece of a square stands the same piece of a cube. So a layer holds as many cubic metres as the floor has square metres. And the number of layers is the height. So it's the floor times the height again, for any floor. If the floor has straight edges, such a solid is called a prism.
+Fill it with layers, each 1 metre high. Over every square on the floor stands one cube, and over a piece of a square stands the same piece of a cube. So a layer holds as many cubic metres as the floor has square metres. And the number of layers is the height. Here those are three layers and a half one, and half a layer holds half as much. So it's the floor times the height again, for any floor. If the floor has straight edges, such a solid is called a prism.
 
 The triangle is half of 2.4 times 1.7:
 

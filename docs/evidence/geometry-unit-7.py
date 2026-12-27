@@ -1,4 +1,4 @@
-"""geometry-unit-7.py: the values of vol-01 and vol-02, worked out here from fractions, square roots and Python's own pi, never from the keys. Every wrong
+"""geometry-unit-7.py: the values of vol-01 to vol-03, worked out here from fractions, square roots and Python's own pi, never from the keys. Every wrong
 answer comes from what the slip does. unit_vectors.py writes the vectors (run it from the repository's root; `--check` compares and writes nothing)."""
 import math
 import os
@@ -48,6 +48,16 @@ assert abs(tube(30, 20) - 15 * 15 / math.pi * 20) < 1e-9 and abs(tube(20, 30) - 
 assert 6 * 6 * 6 == 6 * 6 * 6 and 60 * 60 * 6 != 60 ** 3
 
 
+# vol-03: the three pyramids of a cube, each by a determinant; a turn about the diagonal takes one to the next; a pyramid as a thousand slices; the slope; the paper cone.
+det = lambda a, b, c: abs(a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0]))
+faces = [[(1, 0, 0), (1, 1, 0), (1, 1, 1), (1, 0, 1)], [(0, 1, 0), (1, 1, 0), (1, 1, 1), (0, 1, 1)], [(0, 0, 1), (1, 0, 1), (1, 1, 1), (0, 1, 1)]]
+assert all(F(det(f[0], f[1], f[2]) + det(f[0], f[2], f[3]), 6) == F(1, 3) for f in faces)
+turn = lambda p: (p[2], p[0], p[1])
+assert [{turn(p) for p in f} for f in faces] == [set(faces[1]), set(faces[2]), set(faces[0])] and turn((1, 1, 1)) == (1, 1, 1)
+assert abs(sum(F(2 * n + 1, 2000) ** 2 for n in range(1000)) / 1000 - F(1, 3)) < F(1, 10 ** 6)
+assert f"{math.hypot(146.6, 115.15):.1f}" == "186.4" and 230.3 / 2 == 115.15 and abs(math.pi * 100 * (2 * math.pi * 6) / (2 * math.pi * 10) - math.pi * 60) < 1e-9
+
+
 EXAMPLES = {
     "vol-01": {
         "A01": ("the cistern: 24 by 15 by 12 cubes of a tenth", F(24 * 15 * 12, 1000)), "B01": ("the aquarium: 6 by 3 by 3.5 litres", F(63)),
@@ -57,6 +67,9 @@ EXAMPLES = {
         "A01": ("the parcel: twice 1200, 1000 and 750", F(5900)), "B01": ("the label", fix4(2 * math.pi * 3.7 * 10.8)), "C01": ("the tin with lid and floor", fix4(2 * math.pi * 3.7 * 10.8 + 2 * math.pi * 3.7 ** 2)),
         "D01": ("the tin's volume", fix4(math.pi * 3.7 ** 2 * 10.8)), "E02": ("exercise 2: the hose", fix4(math.pi * 0.36 * 2000)), "E03": ("exercise 3: the wide tube", fix4(tube(30, 20))),
         "E04": ("exercise 3: the tall tube", fix4(tube(20, 30)))},
+    "vol-03": {
+        "A01": ("the heap of sand", fix4(math.pi * 3.2 ** 2 * 2.1 / 3)), "B01": ("the Great Pyramid", F(round(F(2303, 10) ** 2 * F(1466, 10) / 3 * 10 ** 4), 10 ** 4)),
+        "C01": ("its height from the slope", fix4(math.sqrt(186.4 ** 2 - 115.15 ** 2))), "E03": ("exercise 3: the paper cone", fix4(math.pi * 60))},
 }
 ITEMS = {
     "vol-01": [
@@ -75,11 +88,21 @@ ITEMS = {
         *item("VO2F2", "from before: 9 by 9", 81, "9 * 9", "9 ENTER 9 *", ("A", "the circumference", 18)),
         *item("VO2T1", "twin of A01: twice 35, 14 and 10", 118, "2 * () 7 * 5 + 7 * 2 + 5 * 2", "7 ENTER 5 * 7 ENTER 2 * + 5 ENTER 2 * + 2 *", ("A", "once", 59), ("B", "the volume", 70)),
         *item("VO2T2", "twin of B01: 10 by 12", 120, "2 * 5 * 12", "2 ENTER 5 * 12 *", ("A", "5 * 12", 60), ("B", "the volume", 300)),
-        *item("VO2T3", "twin of C01: 6 by 11", 66, "2 * 3 * () 8 + 3", "8 ENTER 3 + 2 * 3 *", ("A", "the side", 48), ("B", "one circle", 57)),
+        *item("VO2T3", "twin of C01: 6 by 11", 66, "2 * 3 * () 8 + 3", "8 ENTER 3 + 2 * 3 *", ("A", "the side", 48), ("B", "one circle", 57), ("C", "6 by 14", 84)),
         *item("VO2T4", "twin of D01: 25 by 6", 150, "5 * 5 * 6", "5 ENTER 5 * 6 *", ("A", "5 * 6", 30), ("B", "the side", 60)),
         *item("VO2M1", "mixed review: 20 by 7", 140, "8 * 5 / 2 * 7", "8 ENTER 5 * 2 / 7 *", ("A", "not halved", 280)),
         *item("VO2M2", "mixed review: 240 over 0.6, in centimetres", 40, "240 / 0.6 / 10", "240 ENTER 0.6 / 10 /", ("A", "in metres", F(4, 10)), ("B", "in millimetres", 400)),
         *item("VO2M3", "mixed review: 1.5 over 2.4 of 16", F(15, 24) * 16, "1.5 / 2.4 * 16", "1.5 ENTER 2.4 / 16 *", ("A", "16 - 0.9", F(151, 10))),
         *item("VO2M4", "mixed review: 11x - 9 = 7x + 23", F(23 + 9, 11 - 7), "() 23 + 9 > / 4", "23 ENTER 9 + 4 /", ("A", "4x = 14", F(7, 2)))],
+    "vol-03": [
+        *item("VO3F1", "from before: a quarter of 20", 5, "20 / 4", "20 ENTER 4 /", ("A", "half", 10)),
+        *item("VO3F2", "from before: 16 by 5", 80, "4 * 4 * 5", "4 ENTER 4 * 5 *", ("A", "4 * 5", 20), ("B", "the side", 40)),
+        *item("VO3T1", "twin of A01: a third of 36 by 8", 96, "6 * 6 * 8 / 3", "6 ENTER 6 * 8 * 3 /", ("A", "the cylinder", 288), ("B", "half", 144)),
+        *item("VO3T2", "twin of B01: a third of 144 by 5", 240, "12 * 12 * 5 / 3", "12 ENTER 12 * 5 * 3 /", ("A", "the box", 720), ("B", "half", 360)),
+        *item("VO3T3", "twin of C01: 17 and 8", root(289 - 64), "SQRT 17 * 17 - 8 * 8", "17 ENTER 17 * 8 ENTER 8 * - SQRT", ("A", "17 - 8", 9), ("B", "no root", 225)),
+        *item("VO3M1", "mixed review: 14 by 4", 56, "2 * 7 * 4", "2 ENTER 7 * 4 *", ("A", "7 * 4", 28), ("B", "the volume", 196)),
+        *item("VO3M2", "mixed review: twice 24, 18 and 12", 108, "2 * () 6 * 4 + 6 * 3 + 4 * 3", "6 ENTER 4 * 6 ENTER 3 * + 4 ENTER 3 * + 2 *", ("A", "once", 54), ("B", "the volume", 72)),
+        *item("VO3M3", "mixed review: 7 by 4 by 3 litres", 84, "70 * 40 * 30 / 1000", "70 ENTER 40 * 30 * 1000 /", ("A", "cubic centimetres", 84000), ("B", "over 100", 840)),
+        *item("VO3M4", "mixed review: 8x - 7 = 3x + 48", F(48 + 7, 8 - 3), "() 48 + 7 > / 5", "48 ENTER 7 + 5 /", ("A", "5x = 41", F(41, 5)))],
 }
 run("geometry unit 7", EXAMPLES, ITEMS)

@@ -376,7 +376,7 @@ three-pyramids | param | move | one-of off on | on: one button for it, shown as 
 three-pyramids | control | apart | one-of no yes | the button
 # half-ball (vol-04): on one table half a ball, flat side down, and a cylinder of its radius and height with a cone cut out, the cone's tip in the middle of
 # the floor. One flat cut goes through both at the height at. Under each its slice from above: a disc, and a ring, in one tint. names adds in the half ball
-# the right triangle of x, the disc's radius and r.
+# the right triangle of x, the disc's radius and r, and in the cylinder at the height of the cut x as the radius of the hole and r as the cylinder's.
 half-ball | param | radius | number 5 13 | the radius of the ball and of the cylinder, and the cylinder's height
 half-ball | param | at | number 0 13 | the height of the cut, at most the radius
 half-ball | param | marks | one-of numbers names | numbers: the lengths and the slices' size as a number times π; names: r and x, a still

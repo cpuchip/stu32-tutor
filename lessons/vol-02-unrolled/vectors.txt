@@ -53,6 +53,8 @@ VO2T3A@alg | slip: the side | MODE33 FIX4 48 ENTER | N=48 %LINE=48
 VO2T3A@rpn | slip: the side | MODE33 FIX4 48 ENTER | X=48
 VO2T3B@alg | slip: one circle | MODE33 FIX4 57 ENTER | N=57 %LINE=57
 VO2T3B@rpn | slip: one circle | MODE33 FIX4 57 ENTER | X=57
+VO2T3C@alg | slip: 6 by 14 | MODE33 FIX4 84 ENTER | N=84 %LINE=84
+VO2T3C@rpn | slip: 6 by 14 | MODE33 FIX4 84 ENTER | X=84
 VO2T4@alg | twin of D01: 25 by 6, typed | MODE33 FIX4 150 ENTER | N=150 %LINE=150
 VO2T4@rpn | twin of D01: 25 by 6, typed | MODE33 FIX4 150 ENTER | X=150
 VO2T4W@alg | its working | MODE33 FIX4 5 * 5 * 6 ENTER | N=150 %LINE=5×5×6

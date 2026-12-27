@@ -99,7 +99,7 @@ marks: numbers
 move: on
 ```
 
-The label is a rectangle. It is as high as the tin, 10.8 centimetres. And it goes round exactly once, so it's as long as the way round the tin. That is 2 times π times the radius:
+The label is a rectangle. It is as high as the tin, 10.8 centimetres. And it goes round exactly once, so it's as long as the way round the tin. That is 2 times π times the radius, 3.7 centimetres:
 
 ```keys B01 entry=alg
 2 × GOLD π × 3.7 × 10.8 ENTER
@@ -143,7 +143,7 @@ You have cut a circle into thin slices and laid them side by side ([How large is
 10.8 ENTER 3.7 + 2 × GOLD π × 3.7 ×
 ```
 
-The screen shows <disp v="C01" e="alg">337.0929</disp><disp v="C01" e="rpn">≈337.0929</disp>, so about 337 square centimetres.
+The screen shows <disp v="C01" e="alg">337.0929</disp><disp v="C01" e="rpn">≈337.0929</disp>, so about 337 square centimetres. Check it with three pieces: the side is about 251, and the two circles are about 86 together.
 
 ```item VO2T3
 prompt: A cylinder has a radius of 3 centimetres and a height of 8. Its whole surface, with lid and floor, is how many times π square centimetres?
@@ -154,6 +154,7 @@ answer: type
 calculator: no
 slip: VO2T3A | lid and floor forgotten | That is only the side. A circle at the top and one at the bottom belong to it as well.
 slip: VO2T3B | only one circle | The lid is there. What about the floor?
+slip: VO2T3C | the strip twice as high | The strip is as long as the whole way round. So both circles together give it the height of one radius.
 ```
 
 ## How much is in it?
@@ -203,7 +204,7 @@ slip: VO2T4B | the side | That is the label. The volume is the floor times the h
 
    The screen shows <disp v="E02" e="alg">2,261.9467</disp><disp v="E02" e="rpn">≈2,261.9467</disp>, so about 2.3 litres. In summer that is the water that comes out hot.
 
-3. The radius is half of the way round, divided by π. And a circle's area is half of the way round times the radius. The wide tube has a way round of 30, so half of it is 15, and it is 20 high:
+3. The radius is half of the way round, divided by π. And a circle's area is half of the way round times the radius. The wide tube has a way round of 30, so half of it is 15. Its radius is $15 ÷ π$, and its floor is $15 × 15 ÷ π$. It is 20 high:
 
    ```keys E03 entry=alg
    15 × 15 ÷ GOLD π × 20 ENTER

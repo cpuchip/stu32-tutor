@@ -694,6 +694,13 @@ cylinder-side | A cylinder's side is a rectangle, as long as the way round | vol
 cylinder-surface | A cylinder's whole surface, with lid and floor | vol-02 | With lid and floor
 cylinder-volume | A cylinder's volume: the circle times the height | vol-02 | How much is in it?
 
+# vol-03 A third of it (geometry unit 7)
+cube-thirds | A cube is three equal pyramids | vol-03 | Three from one cube
+equal-slices | Equal slices at every height make equal volumes (taken as given) | vol-03 | Slice by slice
+cone-volume | A cone is a third of its cylinder, and why | vol-03 | Every pyramid and every cone
+pyramid-volume | A pyramid is a third of its floor times its height | vol-03 | The Great Pyramid
+pyramid-height | A pyramid's height from its slope | vol-03 | The Great Pyramid
+
 # par-01 Parallax: a distance from an angle (astronomy-how-we-know unit 1)
 parallax | Parallax: a near star's shift as the Earth goes round the Sun | par-01 | -
 parallax-triangle | The distance from the angle: d = 1 ÷ tan p, in AU | par-01 | The triangle

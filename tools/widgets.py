@@ -1247,7 +1247,7 @@ def half_ball_text(params):
     out = ("Two solids stand on one table, equally high. On the left is half a ball, its flat side down. On the right is a cylinder, as wide as the half ball, and a cone is cut out of it. "
            "The cone's tip is in the middle of the floor, and at the top it is as wide as the cylinder. A flat cut goes through both at the same height, and under each solid you see its slice from above: a disc on the left and a ring on the right.")
     if named:
-        return out + " The radius is marked r, and the height of the cut x. In the half ball, x, the radius of the disc and a radius r make a right triangle."
+        return out + " The radius is marked r, and the height of the cut x. In the half ball, x, the radius of the disc and a radius r make a right triangle. In the cylinder the cone is x wide at the cut, from its middle to its edge, and the cylinder is r wide."
     out += f" The radius is {r}, and the cut is at the height {x}. The ring has the outer radius {r} and the inner radius {x}. Disc and ring are both {r * r - x * x} times π large."
     return out + (" You can move the cut up and down." if params.get("move") == "on" else "")
 
@@ -2557,6 +2557,14 @@ def selftest():
              "Seen from above. Across the top runs the water, and P is a post on its far bank. A, B and C stand in a row on the near bank, A straight opposite P. D "
              "is below C, away from the water. There is a right angle at A and one at C. The line from P to D runs through B. So there are two triangles, ABP "
              "over the water and CBD on the land. AB is 24 long, BC is 15 and CD is 18. The width AP has a question mark."),
+            (half_ball_text({"radius": "5", "at": "3", "marks": "names", "move": "off"}),
+             "Two solids stand on one table, equally high. On the left is half a ball, its flat side down. On the right is a cylinder, as wide as the half ball, and a cone is cut out of it. "
+             "The cone's tip is in the middle of the floor, and at the top it is as wide as the cylinder. A flat cut goes through both at the same height, and under each solid you see its "
+             "slice from above: a disc on the left and a ring on the right. The radius is marked r, and the height of the cut x. In the half ball, x, the radius of the disc and a radius r "
+             "make a right triangle. In the cylinder the cone is x wide at the cut, from its middle to its edge, and the cylinder is r wide."),
+            (unrolled_text({"solid": "tin", "radius": "3.7", "high": "10.8", "open": "yes", "marks": "numbers", "move": "off"}),
+             "A tin with a radius of 3.7 and a height of 10.8, laid out flat. Its side is a rectangle. It is as long as the way round the tin, 2 × π × 3.7, and as high as the tin. "
+             "Above it lies the lid and below it the floor, two equal circles."),
             (tiles_text({"times": "3", "move": "off"}),
              "A large triangle made of small ones, all congruent, in 3 rows. Each side of the large one is 3 sides of a small one long. 6 of them stand the same "
              "way as the large one, and 3 are turned half round. Together they are 9."),
