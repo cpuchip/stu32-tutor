@@ -1566,6 +1566,11 @@ CONTROLS_FOR["move-05-one-after-the-other"] = [
     ("the minus sign lost", "lesson.md", "1 +/− ENTER 4 +", "1 ENTER 4 +", {}, "B01: printed keys and vector disagree in STU rpn mode"),
     ("only one number doubled", "lesson.md", "√x 8 × 8 + 6 × 6 ENTER", "√x 8 × 8 + 3 × 3 ENTER", {}, "C01: printed keys and vector disagree in STU alg mode"),
 ]
+CONTROLS_FOR["proof-01-always"] = [
+    ("41 left out", "lesson.md", "39 × 39 + 39 + 41 ENTER", "39 × 39 + 39 ENTER", {}, "A01: printed keys and vector disagree in STU alg mode"),
+    ("the n left out", "lesson.md", "40 ENTER 40 × 40 + 41 +", "40 ENTER 40 × 41 +", {}, "A02: printed keys and vector disagree in STU rpn mode"),
+    ("the angle itself", "lesson.md", "180 − 65 ENTER", "90 − 65 ENTER", {}, "B01: printed keys and vector disagree in STU alg mode"),
+]
 CONTROLS_FOR["angle-02-angle-pairs"] = [
     # A twin may not be another problem run backwards (abacus #7350): S1T1's first draft, 52 giving 128, against
     # exercise 1's 128 giving 52.

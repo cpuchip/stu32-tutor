@@ -389,6 +389,13 @@ cubes | param | times | one-of 1 2 3 4 | how many times as long the sides are
 cubes | param | move | one-of off on | on: a stepper for it
 cubes | shows | count | how many small cubes, as 27
 cubes | control | times | one-of 1 2 3 4 | the stepper
+# circle-parts (proof-01; abacus #36675): a circle with 2 to 6 points on it, not evenly spaced, every point joined to every other by a straight line, and
+# the parts tinted so that neighbours differ. The points stand at 45, 160, 275, 110, 355 and 225 degrees from the right, turning to the left, the first
+# n of them. No three lines meet in one place inside. The number of parts is counted from the drawing, never from a formula.
+circle-parts | param | points | number 2 6 | how many points
+circle-parts | param | move | one-of off on | on: buttons for one point more and one fewer
+circle-parts | shows | parts | how many parts, as 31
+circle-parts | control | points | number 2 6 | the points
 # middles (move-01; abacus #36634): a figure with the corners A, B, C and D on a grid from 0 to 10 both ways, and the figure made of the middles of its
 # sides, lightly tinted. C can be moved anywhere on the grid but onto another corner; the outer figure may bend in or cross itself, the inner one stays.
 middles | param | points | points 4 | the four corners, A, B, C and D

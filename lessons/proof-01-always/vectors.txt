@@ -1,0 +1,69 @@
+# proof-01 Always? (geometry unit 9): ID@alg is the expression line (the result is ANS, N=; %LINE= the line as the
+# core writes it), ID@rpn the stack. Written by docs/evidence/geometry-unit-9.py, which works each value out by hand.
+A01@alg | the rule at 39, a prime | MODE33 FIX4 39 * 39 + 39 + 41 ENTER | N=1601 %LINE=39×39+39+41
+A01@rpn | the rule at 39, a prime | MODE33 FIX4 39 ENTER 39 * 39 + 41 + | X=1601
+A02@alg | the rule at 40 | MODE33 FIX4 40 * 40 + 40 + 41 ENTER | N=1681 %LINE=40×40+40+41
+A02@rpn | the rule at 40 | MODE33 FIX4 40 ENTER 40 * 40 + 41 + | X=1681
+A03@alg | its root | MODE33 FIX4 SQRT 1681 ENTER | N=41 %LINE=SQRT(1681)
+A03@rpn | its root | MODE33 FIX4 1681 SQRT | X=41
+B01@alg | the next angle | MODE33 FIX4 180 - 65 ENTER | N=115 %LINE=180-65
+B01@rpn | the next angle | MODE33 FIX4 180 ENTER 65 - | X=115
+# Items: each answer typed, its working, and the slips'.
+PF1F1@alg | from before: 91 over 13, typed | MODE33 FIX4 7 ENTER | N=7 %LINE=7
+PF1F1@rpn | from before: 91 over 13, typed | MODE33 FIX4 7 ENTER | X=7
+PF1F1W@alg | its working | MODE33 FIX4 91 / 13 ENTER | N=7 %LINE=91÷13
+PF1F1W@rpn | its working | MODE33 FIX4 91 ENTER 13 / | X=7
+PF1F1A@alg | slip: the larger one | MODE33 FIX4 13 ENTER | N=13 %LINE=13
+PF1F1A@rpn | slip: the larger one | MODE33 FIX4 13 ENTER | X=13
+PF1F1B@alg | slip: 3 tried | MODE33 FIX4 3 ENTER | N=3 %LINE=3
+PF1F1B@rpn | slip: 3 tried | MODE33 FIX4 3 ENTER | X=3
+PF1F2@alg | from before: 180 less 132, typed | MODE33 FIX4 48 ENTER | N=48 %LINE=48
+PF1F2@rpn | from before: 180 less 132, typed | MODE33 FIX4 48 ENTER | X=48
+PF1F2W@alg | its working | MODE33 FIX4 180 - 47 - 85 ENTER | N=48 %LINE=180-47-85
+PF1F2W@rpn | its working | MODE33 FIX4 180 ENTER 47 - 85 - | X=48
+PF1F2A@alg | slip: 47 + 85 | MODE33 FIX4 132 ENTER | N=132 %LINE=132
+PF1F2A@rpn | slip: 47 + 85 | MODE33 FIX4 132 ENTER | X=132
+PF1T1@alg | twin of A03: 16 gives 17 by 17, typed | MODE33 FIX4 16 ENTER | N=16 %LINE=16
+PF1T1@rpn | twin of A03: 16 gives 17 by 17, typed | MODE33 FIX4 16 ENTER | X=16
+PF1T1W@alg | its working | MODE33 FIX4 SQRT 16 * 16 + 16 + 17 > - 1 ENTER | N=16 %LINE=SQRT(16×16+16+17)-1
+PF1T1W@rpn | its working | MODE33 FIX4 16 ENTER 16 * 16 + 17 + SQRT 1 - | X=16
+PF1T1A@alg | slip: 17 fails too | MODE33 FIX4 17 ENTER | N=17 %LINE=17
+PF1T1A@rpn | slip: 17 fails too | MODE33 FIX4 17 ENTER | X=17
+PF1T1B@alg | slip: the number | MODE33 FIX4 289 ENTER | N=289 %LINE=289
+PF1T1B@rpn | slip: the number | MODE33 FIX4 289 ENTER | X=289
+PF1T2@alg | twin of B01: 180 less 128, typed | MODE33 FIX4 52 ENTER | N=52 %LINE=52
+PF1T2@rpn | twin of B01: 180 less 128, typed | MODE33 FIX4 52 ENTER | X=52
+PF1T2W@alg | its working | MODE33 FIX4 180 - 128 ENTER | N=52 %LINE=180-128
+PF1T2W@rpn | its working | MODE33 FIX4 180 ENTER 128 - | X=52
+PF1T2A@alg | slip: half | MODE33 FIX4 64 ENTER | N=64 %LINE=64
+PF1T2A@rpn | slip: half | MODE33 FIX4 64 ENTER | X=64
+PF1T2B@alg | slip: a square | MODE33 FIX4 90 ENTER | N=90 %LINE=90
+PF1T2B@rpn | slip: a square | MODE33 FIX4 90 ENTER | X=90
+PF1M1@alg | mixed review: (5, 8) to (-8, 5), typed | MODE33 FIX4 8 CHS ENTER | N=-8 %LINE=-8
+PF1M1@rpn | mixed review: (5, 8) to (-8, 5), typed | MODE33 FIX4 8 CHS | X=-8
+PF1M1A@alg | slip: to the right | MODE33 FIX4 8 ENTER | N=8 %LINE=8
+PF1M1A@rpn | slip: to the right | MODE33 FIX4 8 ENTER | X=8
+PF1M1B@alg | slip: a half turn | MODE33 FIX4 5 CHS ENTER | N=-5 %LINE=-5
+PF1M1B@rpn | slip: a half turn | MODE33 FIX4 5 CHS | X=-5
+PF1M2@alg | mixed review: at a right angle to -2, typed | MODE33 FIX4 0.5 ENTER | N=0.5 %LINE=0.5
+PF1M2@rpn | mixed review: at a right angle to -2, typed | MODE33 FIX4 0.5 ENTER | X=0.5
+PF1M2W@alg | its working | MODE33 FIX4 1 / 2 ENTER | N=0.5 %LINE=1÷2
+PF1M2W@rpn | its working | MODE33 FIX4 1 ENTER 2 / | X=0.5
+PF1M2A@alg | slip: only turned over | MODE33 FIX4 0.5 CHS ENTER | N=-0.5 %LINE=-0.5
+PF1M2A@rpn | slip: only turned over | MODE33 FIX4 0.5 CHS | X=-0.5
+PF1M2B@alg | slip: only the sign | MODE33 FIX4 2 ENTER | N=2 %LINE=2
+PF1M2B@rpn | slip: only the sign | MODE33 FIX4 2 ENTER | X=2
+PF1M3@alg | mixed review: half of -8, typed | MODE33 FIX4 4 CHS ENTER | N=-4 %LINE=-4
+PF1M3@rpn | mixed review: half of -8, typed | MODE33 FIX4 4 CHS | X=-4
+PF1M3W@alg | its working | MODE33 FIX4 () 11 CHS + 3 > / 2 ENTER | N=-4 %LINE=(-11+3)÷2
+PF1M3W@rpn | its working | MODE33 FIX4 11 CHS ENTER 3 + 2 / | X=-4
+PF1M3A@alg | slip: half of 14 | MODE33 FIX4 7 ENTER | N=7 %LINE=7
+PF1M3A@rpn | slip: half of 14 | MODE33 FIX4 7 ENTER | X=7
+PF1M3B@alg | slip: not halved | MODE33 FIX4 8 CHS ENTER | N=-8 %LINE=-8
+PF1M3B@rpn | slip: not halved | MODE33 FIX4 8 CHS | X=-8
+PF1M4@alg | mixed review: 9x + 7 = 4x + 52, typed | MODE33 FIX4 9 ENTER | N=9 %LINE=9
+PF1M4@rpn | mixed review: 9x + 7 = 4x + 52, typed | MODE33 FIX4 9 ENTER | X=9
+PF1M4W@alg | its working | MODE33 FIX4 () 52 - 7 > / 5 ENTER | N=9 %LINE=(52-7)÷5
+PF1M4W@rpn | its working | MODE33 FIX4 52 ENTER 7 - 5 / | X=9
+PF1M4A@alg | slip: 5x = 59 | MODE33 FIX4 11.8 ENTER | N=11.8 %LINE=11.8
+PF1M4A@rpn | slip: 5x = 59 | MODE33 FIX4 11.8 ENTER | X=11.8
