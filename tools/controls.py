@@ -1571,6 +1571,11 @@ CONTROLS_FOR["proof-01-always"] = [
     ("the n left out", "lesson.md", "40 ENTER 40 × 40 + 41 +", "40 ENTER 40 × 41 +", {}, "A02: printed keys and vector disagree in STU rpn mode"),
     ("the angle itself", "lesson.md", "180 − 65 ENTER", "90 − 65 ENTER", {}, "B01: printed keys and vector disagree in STU alg mode"),
 ]
+CONTROLS_FOR["proof-02-what-it-stands-on"] = [
+    ("one angle left out", "lesson.md", "180 − 62 − 71 ENTER", "180 − 62 ENTER", {}, "A01: printed keys and vector disagree in STU alg mode"),
+    ("half for a third", "lesson.md", "180 ENTER 3 ÷", "180 ENTER 2 ÷", {}, "B01: printed keys and vector disagree in STU rpn mode"),
+    ("two right angles", "lesson.md", "90 × 3 ENTER", "90 × 2 ENTER", {}, "C01: printed keys and vector disagree in STU alg mode"),
+]
 CONTROLS_FOR["angle-02-angle-pairs"] = [
     # A twin may not be another problem run backwards (abacus #7350): S1T1's first draft, 52 giving 128, against
     # exercise 1's 128 giving 52.

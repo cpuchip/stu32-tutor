@@ -750,6 +750,13 @@ not-always | Many examples don't make a rule | proof-01 | Forty examples in a ro
 counterexample | One counterexample ends a claim | proof-01 | One is enough
 what-a-proof-does | A proof holds for every case; what a measurement can do and can't | proof-01 | What a proof does
 
+# proof-02 What it stands on (geometry unit 9)
+steps-and-reasons | A proof in numbered steps, each with its reason: the triangle's angles | proof-02 | Every step has its reason
+definitions-givens | Definitions, and the givens that this course stands on | proof-02 | Down to the ground
+euclids-triangle | Euclid's first proof, the triangle with three equal sides, and its gap | proof-02 | Euclid's first proof
+circular-reason | A reason that goes in a circle | proof-02 | A reason that goes in a circle
+triangle-on-a-ball | On a ball there are no parallels, and a triangle's angles make more than 180° | proof-02 | On a ball
+
 # par-01 Parallax: a distance from an angle (astronomy-how-we-know unit 1)
 parallax | Parallax: a near star's shift as the Earth goes round the Sun | par-01 | -
 parallax-triangle | The distance from the angle: d = 1 ÷ tan p, in AU | par-01 | The triangle

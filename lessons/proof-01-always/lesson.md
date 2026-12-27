@@ -49,7 +49,7 @@ BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4
 
 ## Count the parts
 
-Write down your guess first. Then draw a large circle with six points on it, not evenly spaced. Join every point to every other, and count.
+Write down your guess first. Then draw a large circle with six points on it, not evenly spaced. Leave one gap that is clearly wider than the others. Join every point to every other, and write a number into each part as you count.
 
 ```widget W01 circle-parts
 points: 5
@@ -94,7 +94,7 @@ The screen shows <disp v="A02">1,681.0000</disp>. Is it a prime? Take the root:
 
 The screen shows <disp v="A03">41.0000</disp>. So 1681 is 41 times 41, and no prime.
 
-You could have seen that without trying the first forty. $40 × 40 + 40$ is 40 times 40 and one 40 more, so $41 × 40$. Add 41, and it is $41 × 41$. Somebody who asks for the reason finds the mistake sooner than somebody who collects examples.
+You could have seen that without trying the first forty. $40 × 40 + 40$ is 40 times 40 and one 40 more, so $41 × 40$. Add one more 41, and it is $41 × 41$. Somebody who asks for the reason finds the mistake sooner than somebody who collects examples.
 
 ```item PF1T1
 prompt: Take $n$ times $n$, add $n$, and add 17. You get a prime for $n = 0$, 1, 2 and so on, but not for ever. Which is the first $n$ that doesn't give a prime?
@@ -111,7 +111,7 @@ slip: PF1T1B | the number, not the $n$ | That is what you get. Which $n$ did you
 
 "It is always so" is a large claim. To show that it's wrong, you need only one case where it isn't so. Such a case is called a counterexample. $n = 40$ is one, and so is the circle with six points.
 
-Here is another claim: "If a figure with four corners has four equal sides, it is a square." Lay four equal sticks on the table, joined at their ends, and push. The sides stay equal, but the figure leans over. It isn't a square any more, and the claim is wrong. Only one thing is still true about its angles. The sides opposite each other stay parallel, so two angles next to each other make 180°. If one is 65°, the next one is:
+Here is another claim: "If a figure with four corners has four equal sides, it is a square." Lay four equal sticks on the table, joined at their ends, and push. The sides stay equal, but the figure leans over. It isn't a square any more, and the claim is wrong. The angles aren't right angles any more. But the sides opposite each other stay parallel, so two angles next to each other still make 180°, and angles opposite each other are equal. If one is 65°, the next one is:
 
 ```keys B01 entry=alg
 180 − 65 ENTER
@@ -141,11 +141,11 @@ slip: PF1T2B | a square after all | With 90 degrees all four would be equal. Wha
 
 ## What a proof does
 
-In [The angles of a triangle](lesson:tri-01) you tore off three corners and laid them side by side. They fitted along a straight line. You could do that with a hundred triangles, and it would be like the forty primes: a hundred examples. And the protractor even said 181°.
+In [The angles of a triangle](lesson:tri-01) you tore off three corners and laid them side by side. They fitted along a straight line. You could do that with a hundred triangles, and it would be like the forty primes: a hundred examples. And the protractor even said 181°, because each reading was a little off.
 
 But then came a reason, with a parallel line through one corner. It never said how large the angles are. So it speaks about all triangles at once, also about those that nobody has drawn yet. That is a proof: a reason that holds for every case.
 
-So a measurement can do two things. It can give you an idea of what may be true, and it can find a counterexample. It can't show that something is always so.
+So examples can do two things. They can give you an idea of what may be true, and one of them may be a counterexample. But a counterexample must be exact, and not a slip of the ruler or the protractor. What examples can't do is show that something is always so.
 
 ## Exercises
 
