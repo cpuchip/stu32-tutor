@@ -1,0 +1,65 @@
+# pyth-01 Squares on the sides (geometry unit 3): ID@alg is the expression line (the result is ANS, N=; %LINE= the line as the
+# core writes it), ID@rpn the stack. Written by docs/evidence/geometry-unit-3.py, which works each value out by hand.
+A01@alg | the squares of 5 and 12 together | MODE33 FIX4 5 * 5 + 12 * 12 ENTER | N=169 %LINE=5×5+12×12
+A01@rpn | the squares of 5 and 12 together | MODE33 FIX4 5 ENTER 5 * 12 ENTER 12 * + | X=169
+A02@alg | the number whose square is 169 | MODE33 FIX4 SQRT 169 ENTER | N=13 %LINE=SQRT(169)
+A02@rpn | the number whose square is 169 | MODE33 FIX4 5 ENTER 5 * 12 ENTER 12 * + SQRT | X=13
+A03@alg | the same in one line | MODE33 FIX4 SQRT 5 * 5 + 12 * 12 ENTER | N=13 %LINE=SQRT(5×5+12×12)
+A03@rpn | the same in one line | MODE33 FIX4 5 ENTER 5 * 12 ENTER 12 * + SQRT | X=13
+B01@alg | the root of 13, by isqrt | MODE33 FIX4 SQRT 2 * 2 + 3 * 3 ENTER | N=3.605551275463989293119221267470496 %LINE=SQRT(2×2+3×3)
+B01@rpn | the root of 13, by isqrt | MODE33 FIX4 2 ENTER 2 * 3 ENTER 3 * + SQRT | X=3.605551275463989293119221267470496
+E01@alg | exercise 1: 9 and 12 | MODE33 FIX4 SQRT 9 * 9 + 12 * 12 ENTER | N=15 %LINE=SQRT(9×9+12×12)
+E01@rpn | exercise 1: 9 and 12 | MODE33 FIX4 9 ENTER 9 * 12 ENTER 12 * + SQRT | X=15
+E02@alg | exercise 2: the root of 2, by isqrt | MODE33 FIX4 SQRT 2 ENTER | N=1.414213562373095048801688724209698 %LINE=SQRT(2)
+E02@rpn | exercise 2: the root of 2, by isqrt | MODE33 FIX4 2 SQRT | X=1.414213562373095048801688724209698
+E03@alg | exercise 3: 7 and 24 | MODE33 FIX4 SQRT 7 * 7 + 24 * 24 ENTER | N=25 %LINE=SQRT(7×7+24×24)
+E03@rpn | exercise 3: 7 and 24 | MODE33 FIX4 7 ENTER 7 * 24 ENTER 24 * + SQRT | X=25
+# Items: each answer typed, its working, and the slips'.
+PY1F1@alg | from before: 4 squared and 7 squared, typed | MODE33 FIX4 65 ENTER | N=65 %LINE=65
+PY1F1@rpn | from before: 4 squared and 7 squared, typed | MODE33 FIX4 65 ENTER | X=65
+PY1F1W@alg | its working | MODE33 FIX4 4 * 4 + 7 * 7 ENTER | N=65 %LINE=4×4+7×7
+PY1F1W@rpn | its working | MODE33 FIX4 4 ENTER 4 * 7 ENTER 7 * + | X=65
+PY1F1A@alg | slip: 11 squared | MODE33 FIX4 121 ENTER | N=121 %LINE=121
+PY1F1A@rpn | slip: 11 squared | MODE33 FIX4 121 ENTER | X=121
+PY1F2@alg | from before: beside 90 and 37, typed | MODE33 FIX4 53 ENTER | N=53 %LINE=53
+PY1F2@rpn | from before: beside 90 and 37, typed | MODE33 FIX4 53 ENTER | X=53
+PY1F2W@alg | its working | MODE33 FIX4 180 - 90 - 37 ENTER | N=53 %LINE=180-90-37
+PY1F2W@rpn | its working | MODE33 FIX4 180 ENTER 90 - 37 - | X=53
+PY1F2A@alg | slip: 180 - 37 | MODE33 FIX4 143 ENTER | N=143 %LINE=143
+PY1F2A@rpn | slip: 180 - 37 | MODE33 FIX4 143 ENTER | X=143
+PY1T1@alg | twin of A02: 6 and 8, typed | MODE33 FIX4 10 ENTER | N=10 %LINE=10
+PY1T1@rpn | twin of A02: 6 and 8, typed | MODE33 FIX4 10 ENTER | X=10
+PY1T1W@alg | its working | MODE33 FIX4 SQRT 6 * 6 + 8 * 8 ENTER | N=10 %LINE=SQRT(6×6+8×8)
+PY1T1W@rpn | its working | MODE33 FIX4 6 ENTER 6 * 8 ENTER 8 * + SQRT | X=10
+PY1T1A@alg | slip: 6 + 8 | MODE33 FIX4 14 ENTER | N=14 %LINE=14
+PY1T1A@rpn | slip: 6 + 8 | MODE33 FIX4 14 ENTER | X=14
+PY1T1B@alg | slip: no root | MODE33 FIX4 100 ENTER | N=100 %LINE=100
+PY1T1B@rpn | slip: no root | MODE33 FIX4 100 ENTER | X=100
+PY1T2@alg | twin of B01: closest to the root of 4 + 25, typed | MODE33 FIX4 5 ENTER | N=5 %LINE=5
+PY1T2@rpn | twin of B01: closest to the root of 4 + 25, typed | MODE33 FIX4 5 ENTER | X=5
+PY1T2A@alg | slip: 2 + 5 | MODE33 FIX4 7 ENTER | N=7 %LINE=7
+PY1T2A@rpn | slip: 2 + 5 | MODE33 FIX4 7 ENTER | X=7
+PY1T2B@alg | slip: no root | MODE33 FIX4 29 ENTER | N=29 %LINE=29
+PY1T2B@rpn | slip: no root | MODE33 FIX4 29 ENTER | X=29
+PY1M1@alg | mixed review: the square over 5 and 5, typed | MODE33 FIX4 50 ENTER | N=50 %LINE=50
+PY1M1@rpn | mixed review: the square over 5 and 5, typed | MODE33 FIX4 50 ENTER | X=50
+PY1M1W@alg | its working | MODE33 FIX4 5 * 5 + 5 * 5 ENTER | N=50 %LINE=5×5+5×5
+PY1M1W@rpn | its working | MODE33 FIX4 5 ENTER 5 * 5 ENTER 5 * + | X=50
+PY1M1A@alg | slip: 10 squared | MODE33 FIX4 100 ENTER | N=100 %LINE=100
+PY1M1A@rpn | slip: 10 squared | MODE33 FIX4 100 ENTER | X=100
+PY1M2@alg | mixed review: base angles under 90, typed | MODE33 FIX4 45 ENTER | N=45 %LINE=45
+PY1M2@rpn | mixed review: base angles under 90, typed | MODE33 FIX4 45 ENTER | X=45
+PY1M2W@alg | its working | MODE33 FIX4 () 180 - 90 > / 2 ENTER | N=45 %LINE=(180-90)÷2
+PY1M2W@rpn | its working | MODE33 FIX4 180 ENTER 90 - 2 / | X=45
+PY1M2A@alg | slip: not halved | MODE33 FIX4 90 ENTER | N=90 %LINE=90
+PY1M2A@rpn | slip: not halved | MODE33 FIX4 90 ENTER | X=90
+PY1M3@alg | mixed review: up to (6, 2), typed | MODE33 FIX4 2 ENTER | N=2 %LINE=2
+PY1M3@rpn | mixed review: up to (6, 2), typed | MODE33 FIX4 2 ENTER | X=2
+PY1M3A@alg | slip: the first number | MODE33 FIX4 6 ENTER | N=6 %LINE=6
+PY1M3A@rpn | slip: the first number | MODE33 FIX4 6 ENTER | X=6
+PY1M4@alg | mixed review: from 33 and 57, typed | MODE33 FIX4 90 ENTER | N=90 %LINE=90
+PY1M4@rpn | mixed review: from 33 and 57, typed | MODE33 FIX4 90 ENTER | X=90
+PY1M4W@alg | its working | MODE33 FIX4 180 - 33 - 57 ENTER | N=90 %LINE=180-33-57
+PY1M4W@rpn | its working | MODE33 FIX4 180 ENTER 33 - 57 - | X=90
+PY1M4A@alg | slip: from 360 | MODE33 FIX4 270 ENTER | N=270 %LINE=270
+PY1M4A@rpn | slip: from 360 | MODE33 FIX4 270 ENTER | X=270

@@ -1,0 +1,8 @@
+# pyth-01 display vectors: D-ID is what X shows after vector ID, the same in both entries (a trailing v is the arrow ▼).
+D-A01 | after A01 | 169 | FIX 4 | w=21 | 169.0000
+D-A02 | after A02 | 13 | FIX 4 | w=21 | 13.0000
+D-A03 | after A03 | 13 | FIX 4 | w=21 | 13.0000
+D-B01 | after B01 | 3.605551275463989293119221267470496 | FIX 4 | w=21 | 3.6056
+D-E01 | after E01 | 15 | FIX 4 | w=21 | 15.0000
+D-E02 | after E02 | 1.414213562373095048801688724209698 | FIX 4 | w=21 | 1.4142
+D-E03 | after E03 | 25 | FIX 4 | w=21 | 25.0000
