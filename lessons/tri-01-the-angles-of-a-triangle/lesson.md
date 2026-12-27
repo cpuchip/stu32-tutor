@@ -89,7 +89,7 @@ move: off
 - The side BC crosses them too. The angle marked $b$ at C is alternate to the angle at B, and equal to it.
 - Now $a$, $c$ and $b$ lie side by side at C, along a straight line. So $a + b + c = 180°$.
 
-Nothing here depended on this one triangle. You can draw such a line at a corner of any triangle, even one with an angle of more than 90°. So the three angles of every triangle add to 180°. Euclid gave this reason too, with the line drawn at another corner (his Book I, proposition 32).
+Nothing here depended on this one triangle. You can draw such a line at a corner of any triangle, even one with an angle of more than 90°. So the three angles of every triangle add to 180°. Euclid's reason is close to this one (his Book I, proposition 32). He carries one side on past a corner and draws the parallel line there.
 
 ## The third angle
 
@@ -205,7 +205,7 @@ A triangle takes its name from its largest angle:
 - right, if one angle is 90°;
 - obtuse, if one angle is more than 90°.
 
-One is all there can be. Two right angles would already add to 180° and leave nothing for the third. Two obtuse angles would be more than 180° without it.
+A triangle can have only one angle that is right or obtuse. Two right angles would already add to 180° and leave nothing for the third. Two obtuse angles would be more than 180° without it.
 
 In a right triangle, the right angle takes half of the 180°. So the other two add to 90°. If one of them is 34°, the other is $90 − 34$:
 
