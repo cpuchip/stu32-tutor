@@ -5,7 +5,7 @@ modes: STU
 modes_reason: it uses ALG, which lets you type a calculation the way it is written, and only STU mode has ALG
 # record, algebraic entry is STU mode's alone (firmware 029), and RPN is offered in STU mode too
 entries: alg rpn
-requires: calc-setup calc-shift-keys calc-soft-keys calc-first-calculation parallel corresponding-angles alternate-angles co-interior straight-line-angles triangle-sum triangle-kinds congruent angles-and-side short-side area-squares area-pieces area-units letter-and-numbers
+requires: calc-setup calc-shift-keys calc-soft-keys calc-first-calculation parallel corresponding-angles alternate-angles co-interior straight-line-angles vertical-angles triangle-sum triangle-kinds congruent angles-and-side short-side area-squares area-pieces area-units letter-and-numbers
 status: draft prose (accuracy: lessons/ACCEPTED; not yet read by Michael; Gullhaven and its names are stand-ins, lore/WORLD.md)
 setup: BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4
 display: FIX 4
@@ -145,7 +145,7 @@ marks: names
 move: off
 ```
 
-You always get a parallelogram. The half turn has swapped the ends of the side where they meet. So the angle of one copy at one end is equal to the angle of the other copy at the other end, and these two are alternate angles. If alternate angles are equal, the lines are parallel. You know that for corresponding angles ([Parallel lines and a line across](lesson:parallel-01)), and the angle vertically opposite an alternate one is the corresponding one.
+You always get a parallelogram. The half turn has swapped the ends of the side where they meet. So the angle of one copy at one end is equal to the angle of the other copy at the other end. These two are alternate angles, and the other two angles beside that side are as well. If alternate angles are equal, the lines are parallel. You know that for corresponding angles ([Parallel lines and a line across them](lesson:parallel-01)), and the angle vertically opposite one of the two is equal to it, and is the corresponding angle to the other. So both pairs of opposite sides are parallel.
 
 The parallelogram has the base and the height of the triangle, and it holds two such triangles. So the area of a triangle is half of its base times its height. With the base 9 and the height 5:
 
@@ -197,7 +197,7 @@ slip: AR2T3A | the half forgotten once | The area is half of $9 × 12$. Half of 
 slip: AR2T3B | the area itself | That is the area. Which height, times 15 and halved, gives it?
 ```
 
-**Measure it.** Draw a large triangle. Measure each side and the height on it, and work out the area three times. The three results will be close, and hardly ever equal. But it is one triangle and one area. So if they differ, your measuring is off by at least that much. If they agree, that is a good sign, but no more than that. A ruler that is wrong all along would agree with itself too.
+**Measure it.** Draw a large triangle. Measure each side and the height on it, and work out the area three times. The three results will be close, and hardly ever equal. But it is one triangle and one area. So if two of them differ, at least one is wrong, by at least half of the difference. If they agree, that is a good sign, but no more than that. A ruler that is wrong all along would agree with itself too.
 
 ## The top may move
 

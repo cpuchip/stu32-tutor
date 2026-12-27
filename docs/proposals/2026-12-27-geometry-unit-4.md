@@ -76,6 +76,6 @@ For the lessons:
 - Reasons 4 and 6 go from equal alternate angles to parallel sides. parallel-01 has that direction for corresponding angles only (Euclid's Book I, 27 and 28); the angle vertically opposite an alternate one is the corresponding one, so one sentence joins them.
 - Reason 6: the two parallel sides, laid end to end, make one straight line, because the co-interior angles are 180° together.
 - Reason 2: the cut-off triangle fits because two angles and a side in the same place agree (tri-02): the right angle, the angle at the parallel lines, the slanted side.
-- The triangle measured three ways: if the three areas differ, the measuring is off by at least that much. If they agree, a ruler that is wrong all along would agree too.
+- The triangle measured three ways: if two of the areas differ, at least one is wrong, by at least half of the difference (corrected by abacus, #36524). If they agree, a ruler that is wrong all along would agree too.
 - "Any figure with straight sides is made of triangles" is shown on one figure and said to hold always, and isn't called a proof.
 - area-01 says that pyth-01 used two things about area already: equal pieces have equal areas, and pieces add up.
