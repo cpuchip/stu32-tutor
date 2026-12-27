@@ -384,12 +384,12 @@ slip: CPG2B3 | the angle beside it added in | The 67° lies beside the exterior 
 ```
 
 ```item CPG2C
-prompt: The angles of a triangle are $x$, $x + 20$ and $x + 25$ degrees. What is $x$?
-operands: 20, 25
+prompt: The angles of a triangle are $x$, $x + 12$ and $x + 15$ degrees. What is $x$?
+operands: 12, 15
 topics: triangle-equation
 answer: type
 calculator: no
-slip: CPG2C1 | the 20 and 25 left out | The three angles are $3x + 45$ together. Take the 45 from 180 before you divide.
+slip: CPG2C1 | the 12 and 15 left out | The three angles are $3x + 27$ together. Take the 27 from 180 before you divide.
 ```
 
 ```item CPG2D

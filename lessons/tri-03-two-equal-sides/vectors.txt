@@ -115,10 +115,10 @@ CPG2B2@alg | slip: 65 + 67 | MODE33 FIX4 132 ENTER | N=132 %LINE=132
 CPG2B2@rpn | slip: 65 + 67 | MODE33 FIX4 132 ENTER | X=132
 CPG2B3@alg | slip: 48 + 67 | MODE33 FIX4 115 ENTER | N=115 %LINE=115
 CPG2B3@rpn | slip: 48 + 67 | MODE33 FIX4 115 ENTER | X=115
-CPG2C@alg | checkpoint: x, x + 20 and x + 25, typed | MODE33 FIX4 45 ENTER | N=45 %LINE=45
-CPG2C@rpn | checkpoint: x, x + 20 and x + 25, typed | MODE33 FIX4 45 ENTER | X=45
-CPG2CW@alg | its working | MODE33 FIX4 () 180 - 45 > / 3 ENTER | N=45 %LINE=(180-45)÷3
-CPG2CW@rpn | its working | MODE33 FIX4 180 ENTER 45 - 3 / | X=45
+CPG2C@alg | checkpoint: x, x + 12 and x + 15, typed | MODE33 FIX4 51 ENTER | N=51 %LINE=51
+CPG2C@rpn | checkpoint: x, x + 12 and x + 15, typed | MODE33 FIX4 51 ENTER | X=51
+CPG2CW@alg | its working | MODE33 FIX4 () 180 - 27 > / 3 ENTER | N=51 %LINE=(180-27)÷3
+CPG2CW@rpn | its working | MODE33 FIX4 180 ENTER 27 - 3 / | X=51
 CPG2C1@alg | slip: 3x = 180 | MODE33 FIX4 60 ENTER | N=60 %LINE=60
 CPG2C1@rpn | slip: 3x = 180 | MODE33 FIX4 60 ENTER | X=60
 CPG2D@alg | checkpoint: the least third side of 14 and 6, typed | MODE33 FIX4 8 ENTER | N=8 %LINE=8
