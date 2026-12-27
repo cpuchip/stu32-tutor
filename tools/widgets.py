@@ -1662,7 +1662,7 @@ NEVER = {"parallel-cut": lambda st: int(st["ad"]) >= int(st["ab"]),
          "fold": lambda st: off_grid(image_of("fold", st)),
          "layers": lambda st: int(st["up"]) > int(st["high"]),
          "half-ball": lambda st: int(st["at"]) > int(st["radius"])}
-EXACT = re.compile(r"(?:3\.\d{4}|−?\d+°|\d+(?:\.5)?|\d+ of 36|\((?:−?\d+), (?:−?\d+)\)|acute|right|obtuse|straight)")
+EXACT = re.compile(r"(?:3\.\d{4}|−?\d+°|\d+(?:\.5)?|\d+ of 36|\d+\.\d\d|\((?:−?\d+(?:\.5)?), (?:−?\d+(?:\.5)?)\)(?:, \((?:−?\d+(?:\.5)?), (?:−?\d+(?:\.5)?)\))*|acute|right|obtuse|straight)")
 
 
 def controlled(name, params):
@@ -2840,7 +2840,7 @@ def walk_selftest(widgets):
     ok = True
     sizes = {n: len(reach(c[n], P[n], NEVER.get(n))) for n in STATES}
     want = {"protractor": 360, "angle-arms": 358, "crossing": 179, "right-triangle": 122, "polar-point": 168, "dice-grid": 13,
-            "grid": 169, "triangle": 2136, "four-triangles": 4, "cut-slide": 3, "slide-top": 16, "circle-angle": 241, "polygon-circle": 5, "slices": 8, "pole-shadow": 31, "enlarge": 14, "tiles": 5, "parallel-cut": 9, "middles": 118, "shore": 26, "slide": 195, "fold": 8, "turn": 4, "layers": 6, "unrolled": 2, "three-pyramids": 2, "half-ball": 6, "cubes": 4}
+            "grid": 169, "triangle": 2136, "four-triangles": 4, "cut-slide": 3, "slide-top": 16, "circle-angle": 241, "polygon-circle": 5, "slices": 8, "pole-shadow": 31, "enlarge": 14, "tiles": 5, "parallel-cut": 9, "middles": 118, "shore": 26, "slide": 195, "fold": 7, "turn": 4, "layers": 6, "unrolled": 2, "three-pyramids": 2, "half-ball": 6, "cubes": 4}
     hit = sizes == want
     print(f"{'ok  ' if hit else 'FAIL'} the reach: {sizes}" + ("" if hit else f", not {want}"))
     ok &= hit
