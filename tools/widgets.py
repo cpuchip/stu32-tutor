@@ -2691,11 +2691,11 @@ def selftest():
     ]
     ell = town.replace("A 3 2, B -4 1, C 0 4", ". 0 0, . 6 0, . 6 2, . 3 2, . 3 5, . 0 5").replace("labels: pairs", "labels: dots\njoin: on")
     three = town.replace("labels: pairs", "labels: names\njoin: on")
-    stairs = town.replace("A 3 2, B -4 1, C 0 4", "A -5 -4, B -4 -2, C 4 7").replace("labels: pairs", "labels: pairs\nsteps: on")
+    stairs = town.replace("A 3 2, B -4 1, C 0 4", "A -5 -4, B -4 -2, C 1 4").replace("labels: pairs", "labels: pairs\nsteps: on")
     if has_grid:
         greens += [stairs, ell, ell.replace("join: on", "join: on\ncuts: 3 0 3 2"), ell.replace("join: on", "join: on\ncuts: 0 0 3 2, 0 5 3 2"), three, three.replace("labels: names", "labels: pairs"), town.replace("labels: pairs", "labels: pairs\njoin: off")]
         plants += [
-            ("steps to a point on the same level", stairs.replace("C 4 7", "C 4 3"), "no triangle"),
+            ("steps to a point on the same level", stairs.replace("C 1 4", "C 1 -2"), "no triangle"),
             ("steps with no pairs", stairs.replace("labels: pairs", "labels: names"), "with labels: pairs"),
             ("steps on a joined figure", stairs.replace("steps: on", "steps: on\njoin: on"), "no join"),
             ("a cut that ends inside the figure", ell.replace("join: on", "join: on\ncuts: 3 0 3 1"), "from edge to edge"),
@@ -2740,7 +2740,7 @@ def selftest():
             (words(price), "A grid. Across: kilometres, from 0 to 6. Up: coins, from 0 to 30, a grid line every 2. A solid straight line, first, through "
                            "(0, 6) and (6, 30). A dashed straight line, second, through (0, 14) and (6, 26). The lines meet at (4, 22)."),
             (words(half)[-28:], "The lines meet at (2.5, 6)."),
-            (words(stairs), "Dashed steps from A to B: 1 to the right and 2 up. Dashed steps from B to C: 8 to the right and 9 up."),
+            (words(stairs), "Dashed steps from A to B: 1 to the right and 2 up. Dashed steps from B to C: 5 to the right and 6 up."),
             (words(ell.replace("join: on", "join: on\ncuts: 3 0 3 2")), "and the last to the first. A dashed line cuts the figure from (3, 0) to (3, 2)."),
             (words(ell), "Dots at (0, 0), (6, 0), (6, 2), (3, 2), (3, 5), (0, 5). They are joined in this order, and the last to the first."),
             (swing_text({"from": "ray", "base": "8", "left": "30", "right": "5"}), "A ray leaves A at 30° to AB, and an arc of 5 centimetres "
