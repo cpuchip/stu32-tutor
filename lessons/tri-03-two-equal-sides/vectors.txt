@@ -107,6 +107,10 @@ CPG2BW@alg | its working | MODE33 FIX4 48 + 65 ENTER | N=113 %LINE=48+65
 CPG2BW@rpn | its working | MODE33 FIX4 48 ENTER 65 + | X=113
 CPG2B1@alg | slip: the angle inside | MODE33 FIX4 67 ENTER | N=67 %LINE=67
 CPG2B1@rpn | slip: the angle inside | MODE33 FIX4 67 ENTER | X=67
+CPG2B2@alg | slip: 65 + 67 | MODE33 FIX4 132 ENTER | N=132 %LINE=132
+CPG2B2@rpn | slip: 65 + 67 | MODE33 FIX4 132 ENTER | X=132
+CPG2B3@alg | slip: 48 + 67 | MODE33 FIX4 115 ENTER | N=115 %LINE=115
+CPG2B3@rpn | slip: 48 + 67 | MODE33 FIX4 115 ENTER | X=115
 CPG2C@alg | checkpoint: x, x + 10 and x + 20, typed | MODE33 FIX4 50 ENTER | N=50 %LINE=50
 CPG2C@rpn | checkpoint: x, x + 10 and x + 20, typed | MODE33 FIX4 50 ENTER | X=50
 CPG2CW@alg | its working | MODE33 FIX4 () 180 - 30 > / 3 ENTER | N=50 %LINE=(180-30)÷3
