@@ -1,4 +1,4 @@
-"""geometry-unit-5.py: the values of circ-01 and circ-02, worked out here from Python's own pi and square roots, never from the keys. The table of polygons
+"""geometry-unit-5.py: the values of circ-01 to circ-03, worked out here from Python's own pi and square roots, never from the keys. The table of polygons
 is worked out twice, by halving arcs and by sine and tangent. Every wrong answer comes from what the slip does. unit_vectors.py writes the
 vectors (run it from the repository's root; `--check` compares and writes nothing)."""
 import math
@@ -58,6 +58,10 @@ for n, a, b in rows:
     assert inner < pi < outer and 2 < pi < 4
 assert pi * 15 * 15 > 2 * pi * 10 * 10 and 25 - 9 == 16 and pi * 16 > 50 and (20 / 4) ** 2 == 25 and 6.5 < pi * (10 / pi) ** 2 - 25 < 7
 
+# circ-03: shares; the arc and the slice agree; Eratosthenes.
+assert 5 * 72 == 360 and f"{20 * pi:.2f}" == "62.83" and F(40, 360) == F(1, 9) and abs(9 * pi - 2 * pi * 9 / 9 * 9 / 2) < 1e-12
+assert F(72, 10) * 50 == 360 and 50 * 5000 == 250000 and 25 * 6 == 150 and abs(20 * pi * 150 / 360 * 12 / 10 - 10 * pi) < 1e-12
+
 
 EXAMPLES = {
     "circ-01": {
@@ -68,7 +72,11 @@ EXAMPLES = {
     "circ-02": {
         "A01": ("the grass: radius 5", fix4(25 * pi)), "B01": ("one pizza of 30", fix4(225 * pi)), "B02": ("two of 20", fix4(200 * pi)), "C01": ("the path: 16 pi", fix4(16 * pi)),
         "D01": ("the rope for 50", fix4(math.sqrt(50 / pi))), "E01": ("exercise 1: radius 0.6", fix4(0.36 * pi)), "E02": ("exercise 2: the radius", fix4(10 / pi)),
-        "E03": ("exercise 2: the area", fix4(100 / pi)), "E04": ("exercise 3: half of pi", fix4(pi / 2))},
+        "E03": ("exercise 2: the area", fix4(100 / pi)), "E04": ("exercise 3: half of 2.25 pi", fix4(2.25 * pi / 2))},
+    "circ-03": {
+        "A01": ("the arc: a fifth of 20 pi", fix4(4 * pi)), "B01": ("the red light: a ninth of 81 pi", fix4(9 * pi)), "B02": ("half of 5 by 8", F(20)),
+        "C01": ("the angle: 5 of 20 pi", fix4(1800 / (20 * pi))), "D01": ("the Earth: 50 times 800", F(40000)), "E01": ("exercise 1: 10 pi", fix4(10 * pi)),
+        "E02": ("exercise 2: an eighth of 225 pi", fix4(225 * pi / 8)), "E03": ("exercise 3: 40,000 over 360", fix4(40000 / 360))},
 }
 
 
@@ -94,5 +102,17 @@ ITEMS = {
         *item("CI2M2", "mixed review: 6 and 11, height 4", F(17 * 4, 2), "() 6 + 11 > * 4 / 2", "6 ENTER 11 + 4 * 2 /", ("A", "not halved", 68), ("B", "6 * 11 * 4", 264), ("C", "6 + 11 * 4 / 2", 28)),
         *item("CI2M3", "mixed review: 37 and 12", root(1369 - 144), "SQRT 37 * 37 - 12 * 12", "37 ENTER 37 * 12 ENTER 12 * - SQRT", ("A", "37 - 12", 25), ("B", "no root", 1225)),
         *item("CI2M4", "mixed review: beside 127", 180 - 127, "180 - 127", "180 ENTER 127 -", ("A", "taken as equal", 127))],
+    "circ-03": [
+        *item("CI3F1", "from before: radius 7, times pi", 49, "7 * 7", "7 ENTER 7 *", ("A", "2 * 7", 14), ("B", "14 * 14", 196)),
+        *item("CI3F2", "from before: radius 14, times pi", 28, "2 * 14", "2 ENTER 14 *", ("A", "the radius", 14), ("B", "14 * 14", 196)),
+        *item("CI3T1", "twin of A01: 60 of 360, of 90", F(60 * 90, 360), "60 / 360 * 90", "60 ENTER 360 / 90 *", ("A", "90 * 360 / 60", 540), ("B", "90 - 15", 75)),
+        *item("CI3T2", "twin of B01: 100 of 360, of 36", F(100 * 36, 360), "100 / 360 * 6 * 6", "100 ENTER 360 / 6 * 6 *", ("A", "6 * 6", 36), ("B", "36 - 10", 26)),
+        *item("CI3T3", "twin of B02: half of 7 by 12", F(7 * 12, 2), "7 * 12 / 2", "7 ENTER 12 * 2 /", ("A", "not halved", 84)),
+        *item("CI3T4", "twin of C01: 10 of 48", F(360 * 10, 48), "360 * 10 / 48", "360 ENTER 10 * 48 /", ("A", "360 - 75", 285), ("B", "360 * 48 / 10", 1728)),
+        *item("CI3T5", "twin of D01: 40 times 300", F(360, 9) * 300, "360 / 9 * 300", "360 ENTER 9 / 300 *", ("A", "9 * 300", 2700), ("B", "20 * 300", 6000)),
+        *item("CI3M1", "mixed review: 10 and 4, times pi", 100 - 16, "10 * 10 - 4 * 4", "10 ENTER 10 * 4 ENTER 4 * -", ("A", "6 * 6", 36), ("B", "100 + 16", 116)),
+        *item("CI3M2", "mixed review: 21 and 28", root(441 + 784), "SQRT 21 * 21 + 28 * 28", "21 ENTER 21 * 28 ENTER 28 * + SQRT", ("A", "21 + 28", 49), ("B", "no root", 1225)),
+        *item("CI3M3", "mixed review: beside 47 and 68", 180 - 47 - 68, "180 - 47 - 68", "180 ENTER 47 - 68 -", ("A", "47 + 68", 115)),
+        *item("CI3M4", "mixed review: 8x - 9 = 5x + 24", F(24 + 9, 8 - 5), "() 24 + 9 > / 3", "24 ENTER 9 + 3 /", ("A", "3x = 15", 5))],
 }
 run("geometry unit 5", EXAMPLES, ITEMS)

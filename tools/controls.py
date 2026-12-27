@@ -1481,6 +1481,11 @@ CONTROLS_FOR["circ-02-how-large-is-a-circle"] = [
     ("the ring's brackets forgotten", "lesson.md", "GOLD π × () 5 × 5 − 3 × 3 ▶ ENTER", "GOLD π × 5 × 5 − 3 × 3 ENTER", {}, "C01: printed keys and vector disagree in STU alg mode"),
     ("the root forgotten on the way back to the radius", "lesson.md", "50 GOLD π ÷ √x", "50 GOLD π ÷", {}, "D01: printed keys and vector disagree in STU rpn mode"),
 ]
+CONTROLS_FOR["circ-03-a-part-of-a-circle"] = [
+    ("the slice worked out like the arc", "lesson.md", "40 ÷ 360 × GOLD π × 9 × 9 ENTER", "40 ÷ 360 × 2 × GOLD π × 9 ENTER", {}, "B01: printed keys and vector disagree in STU alg mode"),
+    ("the brackets round the whole way round forgotten", "lesson.md", "360 × 5 ÷ () 2 × GOLD π × 10 ▶ ENTER", "360 × 5 ÷ 2 × GOLD π × 10 ENTER", {}, "C01: printed keys and vector disagree in STU alg mode"),
+    ("the Earth's share upside down", "lesson.md", "360 ENTER 7.2 ÷ 800 ×", "7.2 ENTER 360 ÷ 800 ×", {}, "D01: printed keys and vector disagree in STU rpn mode"),
+]
 CONTROLS_FOR["angle-02-angle-pairs"] = [
     # A twin may not be another problem run backwards (abacus #7350): S1T1's first draft, 52 giving 128, against
     # exercise 1's 128 giving 52.
