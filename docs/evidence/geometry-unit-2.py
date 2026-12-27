@@ -1,4 +1,4 @@
-"""geometry-unit-2.py: the values of tri-01 and tri-02, worked out here in exact numbers, never from the keys. Angles are whole degrees; every wrong
+"""geometry-unit-2.py: the values of tri-01, tri-02 and tri-03, worked out here in exact numbers, never from the keys. Angles are whole degrees; every wrong
 answer comes from what the slip does. unit_vectors.py writes the vectors (run it from the repository's root; `--check`
 compares and writes nothing)."""
 import math
@@ -53,6 +53,16 @@ assert triangles(8, 6, 7) == 1 and triangles(9, 3, 4) == 0 and triangles(9, 4, 5
 at = sorted(8 * math.cos(math.radians(30)) + s * 3 for s in (-1, 1))        # C's two places on the ray, 3 each side of B's foot
 assert all(abs(math.dist((x * math.cos(math.radians(30)), x * math.sin(math.radians(30))), (8, 0)) - 5) < 1e-9 and x > 0 for x in at)
 
+def base(top):
+    """Each base angle under this top angle: half of what it leaves of 180."""
+    b = F(180 - top, 2)
+    assert top + 2 * b == 180 and b > 0
+    return b
+
+
+# tri-03: the boat, whose two legs are equal at 45 degrees, and the letter's three angles.
+assert abs(math.tan(math.radians(45)) - 1) < 1e-12 and [share((1, 2, 2)) * k for k in (1, 2, 2)] == [36, 72, 72]
+
 EXAMPLES = {
     "tri-01": {
         "A01": ("the three readings of the 6, 7, 8 triangle", F(47 + 58 + 76)), "B01": ("the third angle, from 62 and 71", third(62, 71)),
@@ -64,6 +74,11 @@ EXAMPLES = {
         "A01": ("the two short sides, 3 and 4", F(3 + 4)), "B01": ("the least third side of 9 and 5", F(9 - 5)), "C01": ("the angle at B, from 50 and 60", third(50, 60)),
         "E01": ("exercise 1: 5 and 6 together", F(5 + 6)), "E02": ("exercise 2: 13 less 4", F(13 - 4)), "E02B": ("exercise 2: 13 and 4", F(13 + 4)),
         "E03": ("exercise 3: from 25 and 95", third(25, 95))},
+    "tri-03": {
+        "A01": ("both base angles under 40", 2 * base(40)), "A02": ("each base angle under 40", base(40)), "A03": ("the slip: only the 40 halved", F(180) - F(40, 2)),
+        "B01": ("the top angle over 52 and 52", third(52, 52)), "C01": ("at the boat, beside 90 and 45", third(90, 45)), "D01": ("each angle of three equal ones", share((1, 1, 1))),
+        "F01": ("x, 2x and 2x", share((1, 2, 2))), "E01": ("exercise 1: under 110", base(110)), "E02": ("exercise 2: over 38 and 38", third(38, 38)),
+        "E03": ("exercise 3: under 100", base(100)), "E04": ("exercise 4: under 50", base(50)), "E05": ("exercise 4: over 50 and 50", third(50, 50))},
 }
 
 
@@ -104,5 +119,24 @@ ITEMS = {
         *item("GT2M3", "mixed review: the most for 10 and 7", 10 + 7, "10 + 7", "10 ENTER 7 +", ("A", "10 - 7", 10 - 7)),
         *item("GT2M4", "mixed review: 30 degrees, 10 and 6", swings(F(1, 2), 10, 6), "", "", ("A", "one", 1)),
         *item("GT2M5", "mixed review: 4x + 3 = 2x + 15", F(15 - 3, 4 - 2), "() 15 - 3 > / 2", "15 ENTER 3 - 2 /", ("A", "6x = 12", F(15 - 3, 4 + 2)))],
+    "tri-03": [
+        *item("GT3F1", "from before: from 28 and 83", third(28, 83), "180 - 28 - 83", "180 ENTER 28 - 83 -", ("A", "added", 28 + 83)),
+        *item("GT3F2", "from before: two equal ones on a line", share((1, 1)), "180 / 2", "180 ENTER 2 /", ("A", "both", 180)),
+        *item("GT3T1", "twin of A02: under 56", base(56), "() 180 - 56 > / 2", "180 ENTER 56 - 2 /", ("A", "not halved", 180 - 56), ("B", "180 - 56/2", 180 - F(56, 2))),
+        *item("GT3T2", "twin of B01: over 47 and 47", third(47, 47), "180 - 47 - 47", "180 ENTER 47 - 47 -", ("A", "one taken away", 180 - 47)),
+        *item("GT3T3", "twin of C01: the walk", 35, "", "", ("A", "the angle", 45)),
+        *item("GT3T4", "twin of D01: outside, far angles 60 and 60", outside(60, 60), "180 - 180 / 3", "180 ENTER 180 ENTER 3 / -", ("A", "inside", share((1, 1, 1)))),
+        *item("GT3T5", "twin of F01: x, 7x and 7x", share((1, 7, 7)), "180 / 15", "180 ENTER 15 /", ("A", "8x = 180", share((1, 7)))),
+        *item("GT3M1", "mixed review: the least third side of 8 and 3", 8 - 3, "8 - 3", "8 ENTER 3 -", ("A", "8 + 3", 8 + 3)),
+        *item("GT3M2", "mixed review: over 58 and 58", third(58, 58), "180 - 58 - 58", "180 ENTER 58 - 58 -", ("A", "one taken away", 180 - 58)),
+        *item("GT3M3", "mixed review: outside 134, far angle 71", 134 - 71, "134 - 71", "134 ENTER 71 -", ("A", "added", 134 + 71), ("B", "beside the 134", 180 - 134)),
+        *item("GT3M4", "mixed review: 15% of 60", F(15, 100) * 60, "0.15 * 60", "0.15 ENTER 60 *", ("A", "0.015 x 60", F(15, 1000) * 60)),
+        *item("CPG2A", "checkpoint: from 35 and 84", third(35, 84), "180 - 35 - 84", "180 ENTER 35 - 84 -", ("1", "from 360", 360 - 35 - 84), ("2", "added", 35 + 84)),
+        *item("CPG2B", "checkpoint: outside, far angles 48 and 65", outside(48, 65), "48 + 65", "48 ENTER 65 +", ("1", "the angle inside", third(48, 65))),
+        *item("CPG2C", "checkpoint: x, x + 10 and x + 20", share((1, 1, 1), 30), "() 180 - 30 > / 3", "180 ENTER 30 - 3 /", ("1", "3x = 180", share((1, 1, 1)))),
+        *item("CPG2D", "checkpoint: the least third side of 14 and 6", 14 - 6, "14 - 6", "14 ENTER 6 -", ("1", "14 + 6", 14 + 6)),
+        *item("CPG2E", "checkpoint: under 36", base(36), "() 180 - 36 > / 2", "180 ENTER 36 - 2 /", ("1", "not halved", 180 - 36), ("2", "180 - 36/2", 180 - F(36, 2))),
+        *item("CPG2F", "checkpoint: over 65 and 65", third(65, 65), "180 - 65 - 65", "180 ENTER 65 - 65 -", ("1", "one taken away", 180 - 65)),
+        *item("CPG2G", "checkpoint: 30 degrees, 12 and 7", swings(F(1, 2), 12, 7), "", "", ("1", "one", 1))],
 }
 run("geometry unit 2", EXAMPLES, ITEMS)

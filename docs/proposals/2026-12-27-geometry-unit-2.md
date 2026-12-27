@@ -70,3 +70,28 @@ tri-02 introduces the compass (`tools: compass`), so the site's drawing bar gain
 3. `triangle` as a new figure, and `swing` with it or not?
 4. tri-01 says that measured angles may add to 179 or 181, before the reason: yes?
 5. An extra at the end of tri-03 for whoever likes it: the five points of any five-pointed star add to 180°, by two outside angles and one triangle. In, or left out?
+
+## Ruled (abacus #36349), and what became of it
+
+1. Three lessons, in this order.
+2. Three sides, two sides and the angle between, two angles and a side: one common footing, said once in tri-02. We draw from the three facts, there is only one triangle it can be, and we take that from
+   the drawing; Euclid proves it. Reasons 4 and 5 each name the one they use. A copy turned over is congruent.
+3. `triangle` first, then `swing` as a still.
+4. Measured angles may add to 181, before the reason. The figure that moves is not the evidence, since it works out C as what is left: it stands after the reason. Tearing off the corners is a
+   measurement too, and stands before the 181.
+5. The star only if tri-03 stays no longer than tri-01. It didn't: 1,602 words of reading with it, 1,431 without, against 1,412 in tri-01. So it is left out, and its text is kept here for a page of its own.
+6. 4 + 5 = 9 closes flat.
+
+The checkpoint changed in two places. The third side is asked of 14 and 6 (answer 8), because 12 and 7 gave the 5 that a question in tri-02 already has. The seventh question, congruent or not, was a coin toss with
+two answers; it is now "30° at A, AB 12, BC 7: how many different triangles fit?" (2; slip 1).
+
+### The star, not used
+
+Mark five points round a circle and name them A, B, C, D, E in order. Draw a star through them in one go: A to C, to E, to B, to D, and back to A. Measure the angles at its five points, and add them. You should come close to 180°.
+
+Here is why. The line from B to E cuts a small triangle off the star's point at A. Look at its other two angles.
+
+- One lies on the line AC. It is an exterior angle of the triangle with the corners C and E, so it is the angles at C and E together.
+- The other lies on the line AD. In the same way, it is the angles at B and D together.
+
+So the three angles of the small triangle are made of all five points of the star, and they add to 180°.

@@ -576,6 +576,14 @@ side-angle-side | Two sides and the angle between them fix a triangle | tri-02 |
 angles-and-side | Two angles and a side fix a triangle | tri-02 | Two angles and a side
 not-enough | Three angles, or two sides and an angle not between them, don't fix a triangle | tri-02 | Three facts that are not enough
 
+# tri-03 Two equal sides (geometry unit 2)
+isosceles | Isosceles triangles: two equal sides, a top angle and a base | tri-03 | Fold and cut
+base-angles | The base angles of an isosceles triangle are equal, and why | tri-03 | Why the base angles are equal
+isosceles-angles | From the top angle to the base angles, and back | tri-03 | From the top angle to the base
+equal-angles-equal-sides | Two equal angles: the sides opposite them are equal | tri-03 | The way back
+equilateral | Equilateral triangles: three equal sides, three angles of 60° | tri-03 | Three equal sides
+isosceles-equation | An isosceles triangle's angles with a letter | tri-03 | Base angles with a letter
+
 # par-01 Parallax: a distance from an angle (astronomy-how-we-know unit 1)
 parallax | Parallax: a near star's shift as the Earth goes round the Sun | par-01 | -
 parallax-triangle | The distance from the angle: d = 1 ÷ tan p, in AU | par-01 | The triangle

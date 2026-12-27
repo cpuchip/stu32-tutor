@@ -1437,6 +1437,12 @@ CONTROLS_FOR["tri-02-three-facts-fix-a-triangle"] = [
     ("the second triangle left out of the figure", "lesson.md", "left: 30\nright: 5\nshows: meets | 2", "left: 30\nright: 5\nshows: meets | 1", {},
      "shows meets '1', but it shows '2'"),
 ]
+CONTROLS_FOR["tri-03-two-equal-sides"] = [
+    ("the top angle not halved away", "lesson.md", '<disp v="A02">70.0000<', '<disp v="A02">140.0000<', {}, "D-A02: the prose shows '140.0000'"),
+    ("one base angle forgotten in the keys", "lesson.md", "```keys B01 entry=alg\n180 − 52 − 52 ENTER\n", "```keys B01 entry=alg\n180 − 52 ENTER\n", {},
+     "B01: printed keys and vector disagree in STU alg mode"),
+    ("a halving line between unequal sides", "lesson.md", "b: 70\nmarks: names\nwith: halved", "b: 60\nmarks: names\nwith: halved", {}, "halves C between equal sides"),
+]
 CONTROLS_FOR["angle-02-angle-pairs"] = [
     # A twin may not be another problem run backwards (abacus #7350): S1T1's first draft, 52 giving 128, against
     # exercise 1's 128 giving 52.
