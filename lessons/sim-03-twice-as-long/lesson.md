@@ -63,6 +63,8 @@ A triangle is half of its base times its height. If everything becomes 3 times a
 
 That works for a scale factor of 2.5 too, although you can't lay whole copies then. And every figure with straight sides can be cut into triangles ([Cut it up](lesson:area-03)). Each of them grows in the same way, so the whole figure does. For the circle you have seen it already: twice the radius, four times the area.
 
+And a patch with any other edge, like the shallow water? Lay a fine grid over it. Every little square grows in the same way, and the finer the grid, the better the squares fill the patch.
+
 If all lengths of a figure are multiplied by a number, its area is multiplied by that number twice.
 
 A small flag needs 0.6 square metres of cloth. The large one has the same shape, and it is 2.5 times as long and 2.5 times as wide:
@@ -151,7 +153,7 @@ slip: SI3T3B | half instead of the root | Half of 6.25 is 3.125, but $3.125 × 3
 
 In most countries paper comes in sizes such as A4 and A3. Fold an A4 sheet in the middle, so that the long side is halved. The half is a sheet of A5, and it has the same shape as the whole one. Not every sheet can do that. Which one can?
 
-The whole sheet has twice the area of the half. If the two have the same shape, the long side of the whole sheet is $\sqrt{2}$ times as long as the long side of the half. Now look at the fold: it runs across the sheet, as long as the short side. The other side of the half is shorter still. So the long side of the half is the short side of the whole. So the long side of the sheet is $\sqrt{2}$ times its short side, and that is about 1.4142.
+The whole sheet has twice the area of the half. If the two have the same shape, the long side of the whole sheet is $\sqrt{2}$ times as long as the long side of the half. Now look at the fold: it runs across the sheet, as long as the short side. The other side of the half is half of the long side, and it is shorter. (If it were the longer one, the whole sheet would be twice as long as the half and not $\sqrt{2}$ times.) So the long side of the half is the short side of the whole. So the long side of the sheet is $\sqrt{2}$ times its short side, and that is about 1.4142.
 
 An A4 sheet is 29.7 centimetres long and 21 wide:
 
