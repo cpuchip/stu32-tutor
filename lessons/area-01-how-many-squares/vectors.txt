@@ -55,12 +55,16 @@ AR1T3A@alg | slip: added | MODE33 FIX4 66 ENTER | N=66 %LINE=66
 AR1T3A@rpn | slip: added | MODE33 FIX4 66 ENTER | X=66
 AR1T3B@alg | slip: the whole card | MODE33 FIX4 60 ENTER | N=60 %LINE=60
 AR1T3B@rpn | slip: the whole card | MODE33 FIX4 60 ENTER | X=60
-AR1T4@alg | twin of C01: 2 square metres, typed | MODE33 FIX4 20000 ENTER | N=20000 %LINE=20000
-AR1T4@rpn | twin of C01: 2 square metres, typed | MODE33 FIX4 20000 ENTER | X=20000
-AR1T4W@alg | its working | MODE33 FIX4 2 * 100 * 100 ENTER | N=20000 %LINE=2×100×100
-AR1T4W@rpn | its working | MODE33 FIX4 2 ENTER 100 * 100 * | X=20000
-AR1T4A@alg | slip: 2 * 100 | MODE33 FIX4 200 ENTER | N=200 %LINE=200
-AR1T4A@rpn | slip: 2 * 100 | MODE33 FIX4 200 ENTER | X=200
+AR1T3C@alg | slip: 7 * 4 | MODE33 FIX4 28 ENTER | N=28 %LINE=28
+AR1T3C@rpn | slip: 7 * 4 | MODE33 FIX4 28 ENTER | X=28
+AR1T4@alg | twin of C01: a square of 2 metres, typed | MODE33 FIX4 40000 ENTER | N=40000 %LINE=40000
+AR1T4@rpn | twin of C01: a square of 2 metres, typed | MODE33 FIX4 40000 ENTER | X=40000
+AR1T4W@alg | its working | MODE33 FIX4 200 * 200 ENTER | N=40000 %LINE=200×200
+AR1T4W@rpn | its working | MODE33 FIX4 200 ENTER 200 * | X=40000
+AR1T4A@alg | slip: 2 * 10,000 | MODE33 FIX4 20000 ENTER | N=20000 %LINE=20000
+AR1T4A@rpn | slip: 2 * 10,000 | MODE33 FIX4 20000 ENTER | X=20000
+AR1T4B@alg | slip: 4 * 100 | MODE33 FIX4 400 ENTER | N=400 %LINE=400
+AR1T4B@rpn | slip: 4 * 100 | MODE33 FIX4 400 ENTER | X=400
 AR1M1@alg | mixed review: 15 and 20, typed | MODE33 FIX4 25 ENTER | N=25 %LINE=25
 AR1M1@rpn | mixed review: 15 and 20, typed | MODE33 FIX4 25 ENTER | X=25
 AR1M1W@alg | its working | MODE33 FIX4 SQRT 15 * 15 + 20 * 20 ENTER | N=25 %LINE=SQRT(15×15+20×20)

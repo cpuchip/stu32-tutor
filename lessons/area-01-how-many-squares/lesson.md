@@ -139,7 +139,7 @@ Count the pieces. There are 6 whole squares, 3 halves along the top, 2 halves on
 
 The screen shows <disp v="A01">8.7500</disp>, the same as the pieces together.
 
-It works for every fraction, because you can always take smaller squares, so small that they fit both sides. A side like $\sqrt{2}$ fits no such square exactly. There you only come closer and closer, and the area is still length times width.
+It works for every fraction, because you can always take smaller squares, so small that they fit both sides. On the flag, squares of 5 centimetres would do. But no fraction is exactly $\sqrt{2}$. (That can be proved, and it isn't here.) So for a side of $\sqrt{2}$ even tiny squares only come closer and closer. The area is still length times width.
 
 ```item AR1T2
 prompt: A rectangle is 4.5 centimetres long and 1.5 wide. How many square centimetres is its area?
@@ -224,6 +224,7 @@ answer: type
 calculator: no
 slip: AR1T3A | the corner added | The corner is cut out, so the card gets smaller. Take its area away.
 slip: AR1T3B | the corner not taken away | That is the whole card. The piece of 3 by 2 is gone.
+slip: AR1T3C | a whole strip cut off each side | You took 3 from the length and 2 from the width. That cuts off two strips. Only the corner is gone.
 ```
 
 ## How large is the square?
@@ -243,12 +244,13 @@ The screen shows <disp v="C01">10,000.0000</disp>. So a square metre isn't 100 s
 It is the same with the flag. A square with sides of 10 centimetres holds $10 × 10 = 100$ square centimetres. So 8.75 such squares are 875 square centimetres, and $35 × 25$ is 875 too.
 
 ```item AR1T4
-prompt: How many square centimetres are 2 square metres?
+prompt: A square is 2 metres long on every side. How many square centimetres is its area?
 twin: C01
 topics: area-units
 answer: type
 calculator: no
-slip: AR1T4A | 100 for one square metre | That is one row of squares for each square metre. How many rows are there?
+slip: AR1T4A | 2 square metres | A square with sides of 2 metres holds more than two squares of 1 metre. How many are in a row, and how many rows are there?
+slip: AR1T4B | 100 for one square metre | One square metre holds 100 rows of 100 square centimetres.
 ```
 
 ## Exercises
