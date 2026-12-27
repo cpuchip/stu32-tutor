@@ -25,12 +25,12 @@ VO1F2W@alg | its working | MODE33 FIX4 3 * 100 * 100 ENTER | N=30000 %LINE=3×10
 VO1F2W@rpn | its working | MODE33 FIX4 3 ENTER 100 * 100 * | X=30000
 VO1F2A@alg | slip: times 100 | MODE33 FIX4 300 ENTER | N=300 %LINE=300
 VO1F2A@rpn | slip: times 100 | MODE33 FIX4 300 ENTER | X=300
-VO1T1@alg | twin of A01: 4 by 0.7, typed | MODE33 FIX4 2.8 ENTER | N=2.8 %LINE=2.8
-VO1T1@rpn | twin of A01: 4 by 0.7, typed | MODE33 FIX4 2.8 ENTER | X=2.8
-VO1T1W@alg | its working | MODE33 FIX4 2.5 * 1.6 * 0.7 ENTER | N=2.8 %LINE=2.5×1.6×0.7
-VO1T1W@rpn | its working | MODE33 FIX4 2.5 ENTER 1.6 * 0.7 * | X=2.8
-VO1T1A@alg | slip: 2.5 + 1.6 + 0.7 | MODE33 FIX4 4.8 ENTER | N=4.8 %LINE=4.8
-VO1T1A@rpn | slip: 2.5 + 1.6 + 0.7 | MODE33 FIX4 4.8 ENTER | X=4.8
+VO1T1@alg | twin of A01: 4 by 0.3, typed | MODE33 FIX4 1.2 ENTER | N=1.2 %LINE=1.2
+VO1T1@rpn | twin of A01: 4 by 0.3, typed | MODE33 FIX4 1.2 ENTER | X=1.2
+VO1T1W@alg | its working | MODE33 FIX4 2.5 * 1.6 * 0.3 ENTER | N=1.2 %LINE=2.5×1.6×0.3
+VO1T1W@rpn | its working | MODE33 FIX4 2.5 ENTER 1.6 * 0.3 * | X=1.2
+VO1T1A@alg | slip: 2.5 + 1.6 + 0.3 | MODE33 FIX4 4.4 ENTER | N=4.4 %LINE=4.4
+VO1T1A@rpn | slip: 2.5 + 1.6 + 0.3 | MODE33 FIX4 4.4 ENTER | X=4.4
 VO1T1B@alg | slip: 2.5 * 1.6 | MODE33 FIX4 4 ENTER | N=4 %LINE=4
 VO1T1B@rpn | slip: 2.5 * 1.6 | MODE33 FIX4 4 ENTER | X=4
 VO1T2@alg | twin of B01: 8 by 3.5 by 4 litres, typed | MODE33 FIX4 112 ENTER | N=112 %LINE=112

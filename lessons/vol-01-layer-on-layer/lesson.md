@@ -40,6 +40,8 @@ slip: VO1F2A | one side only | A metre has 100 centimetres. A square metre is 10
 
 ## Before you start
 
+Put a milk carton of 1 litre on the table, so that you can see how large a litre is.
+
 ```keys setup
 BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4
 ```
@@ -73,8 +75,8 @@ And if the sides aren't whole numbers? Then take smaller cubes, as you took smal
 The screen shows <disp v="A01">4.3200</disp>, so 4.32 cubic metres.
 
 ```item VO1T1
-prompt: A sandpit is 2.5 metres long and 1.6 metres wide. The sand in it is 0.7 metres deep. How many cubic metres of sand is that?
-operands: 2.5, 1.6, 0.7
+prompt: A sandpit is 2.5 metres long and 1.6 metres wide. The sand in it is 0.3 metres deep. How many cubic metres of sand is that?
+operands: 2.5, 1.6, 0.3
 topics: box-volume
 twin: A01
 answer: type
@@ -87,7 +89,7 @@ slip: VO1T1B | only the floor | That is the floor, in square metres. How deep is
 
 A litre is a cube 10 centimetres long, 10 wide and 10 high. So it is 1000 cubic centimetres.
 
-How many of those cubes fit into a cubic metre? A metre is 10 of them long, 10 wide and 10 high. So that is 1000 litres too. The cistern holds 4.32 times 1000, and that is 4320 litres. A litre of water weighs about a kilogram, so the water weighs more than 4 tonnes. Was your guess near it?
+How many of those cubes fit into a cubic metre? A metre is 10 of them long, 10 wide and 10 high. So that is 1000 litres too. A cubic metre holds 1000 litres, and a litre holds 1000 cubic centimetres. The cistern holds 4.32 times 1000, and that is 4320 litres. A litre of water weighs about a kilogram, so the water weighs more than 4 tonnes. Was your guess near it?
 
 For smaller things measure in centimetres, and divide by 1000 at the end. An aquarium is 60 centimetres long and 30 wide, and the water in it is 35 centimetres deep:
 
@@ -121,7 +123,7 @@ slip: VO1T2B | divided by 100 | A litre is a cube with sides of 10 centimetres. 
 
 A tent is 3.5 metres long. In front it's a triangle, 2.4 metres wide and 1.7 high. There is no box in sight. But tip the tent up in your mind, so that it stands on its triangle. Now its floor is the triangle, and it goes straight up for 3.5 metres.
 
-Fill it with layers, each 1 metre high. A layer holds as many cubic metres as the floor has square metres, if you count the pieces of cubes at the edge too. And the number of layers is the height. So it's the floor times the height again, for any floor. A solid like that, with straight sides, is called a prism.
+Fill it with layers, each 1 metre high. Over every square on the floor stands one cube, and over a piece of a square stands the same piece of a cube. So a layer holds as many cubic metres as the floor has square metres. And the number of layers is the height. So it's the floor times the height again, for any floor. If the floor has straight edges, such a solid is called a prism.
 
 The triangle is half of 2.4 times 1.7:
 
@@ -170,10 +172,10 @@ twin: D01
 answer: type
 calculator: no
 slip: VO1T4A | metres and not centimetres | That is the height in metres. A metre has 100 centimetres.
-slip: VO1T4B | litres divided by the floor | Those are millimetres. A litre on a square metre stands 1 millimetre high.
+slip: VO1T4B | litres divided by the floor | A litre isn't a cubic metre. Turn the litres into cubic metres first.
 ```
 
-Weather reports use that. One litre of rain on one square metre stands 1 millimetre high, because a square metre has 100 times 100 square centimetres, and 1000 cubic centimetres make a tenth of a centimetre on them. So 20 millimetres of rain are 20 litres on every square metre.
+Weather reports use that. One litre is a thousandth of a cubic metre. On a floor of one square metre it stands a thousandth of a metre high, and that is 1 millimetre. So 20 millimetres of rain are 20 litres on every square metre.
 
 ## Exercises
 
