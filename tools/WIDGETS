@@ -278,3 +278,11 @@ polygon-circle | param | move | one-of off on | on: a stepper goes through the n
 polygon-circle | shows | inside | half of the way round the inner polygon, as 3.1058
 polygon-circle | shows | outside | half of the way round the outer one, as 3.2154; with: both
 polygon-circle | control | sides | one-of 6 12 24 48 96 | the number of sides
+# slices (circ-02; abacus #36524): a circle cut into equal slices from the centre, half of them tinted one way and half the other. step 0: they
+# lie round the centre; 1: side by side, points up and points down in turn, the tints apart, so that each long edge holds half of the
+# circle's edge. r stands beside a slice's side at both steps, and it prints no number. Each slice keeps its own curved edge.
+slices | param | count | one-of 6 12 24 48 | how many slices
+slices | param | step | number 0 1 | 0: round the centre; 1: side by side
+slices | param | move | one-of off on | on: one stepper for the number of slices, one button for the step, shown as a movement (none where the reader asks for less motion)
+slices | control | count | one-of 6 12 24 48 | the number of slices
+slices | control | step | number 0 1 | the step

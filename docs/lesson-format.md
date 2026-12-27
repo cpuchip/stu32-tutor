@@ -127,9 +127,9 @@ variants, and is neither tried nor an item.
 - cut-slide and slide-top (geometry unit 4, area-02; abacus #36473). cut-slide cuts a leaning parallelogram, in one piece or in flat strips,
   slides each cut-off triangle to the other end, and puts the strips above each other: a rectangle with the same base and height. It is the
   reason. slide-top moves the top of a triangle or a parallelogram along a line, and base, height and area stay; it comes after the reason.
-- circle-angle and polygon-circle (geometry unit 5; abacus #36524). circle-angle has two fixed points on a circle and one that moves on the far
+- circle-angle, polygon-circle and slices (geometry unit 5; abacus #36524). circle-angle has two fixed points on a circle and one that moves on the far
   side; the angle there stays, and `with: split` draws why it is half of the one at the centre. polygon-circle shuts a circle in between
-  polygons of 6 to 96 sides, and `with: step` draws the first doubling.
+  polygons of 6 to 96 sides, and `with: step` draws the first doubling. slices cuts a circle into slices and lays them side by side.
 - `shows: <key> | <text>` gives a figure the lesson may quote, as the readout prints it at the starting state the
   parameters set; the page's "Back to the lesson's view" returns a learner to that state.
 - A quote is `<disp v="W01" kind="widget" k="ra">18h 37m</disp>`, and must give that key's shows text exactly.

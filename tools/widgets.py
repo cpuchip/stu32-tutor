@@ -1111,6 +1111,16 @@ def polygon_rule(params, shows, ctx=None):
     return out + _exact(shows, dict(zip(("inside", "outside"), polygon_ways(int(params["sides"])))))
 
 
+def slices_text(params):
+    """The words for a reader who can't see the slices. No number but how many there are."""
+    n = int(params["count"])
+    out = f"A circle cut into {n} equal slices from its centre, {n // 2} of them light and {n // 2} dark in turn. A slice's side is the radius r."
+    if params.get("step") == "1":
+        out = (f"The {n} slices of a circle lie side by side, the light ones with the point up and the dark ones with the point down. A slice's side is the "
+               "radius r. Each long edge is made of half of the circle's edge, in " + f"{n // 2} curved pieces.")
+    return out + (" You can change the number of slices, and lay them out or back." if params.get("move") == "on" else "")
+
+
 # T249, the first six controls (A222; docs/proposals/2026-12-11-figures-controls.md, abacus #22253). Each widget with
 # control rows has a state function: given its parameters with the controls' values laid over them, (its readouts,
 # what its drawing must show). walk() calls it at every state the controls reach and holds each readout exact, and
@@ -1184,7 +1194,12 @@ def polygon_state(st):
     return dict(zip(("inside", "outside"), polygon_ways(int(st["sides"])))), {"corners": int(st["sides"])}
 
 
-STATES = {"circle-angle": rim_state, "polygon-circle": polygon_state, "cut-slide": cut_state, "slide-top": top_state, "four-triangles": four_state, "triangle": corner_state, "grid": grid_state, "protractor": protractor_state, "angle-arms": arms_state, "crossing": crossing_state,
+def slices_state(st):
+    n, laid = int(st["count"]), st["step"] == "1"
+    return {}, {"up": n // 2, "down": n // 2, "turn": 360 / n, "long": n // 2 if laid else 0}
+
+
+STATES = {"slices": slices_state, "circle-angle": rim_state, "polygon-circle": polygon_state, "cut-slide": cut_state, "slide-top": top_state, "four-triangles": four_state, "triangle": corner_state, "grid": grid_state, "protractor": protractor_state, "angle-arms": arms_state, "crossing": crossing_state,
           "right-triangle": triangle_state, "polar-point": polar_state, "dice-grid": dice_state}
 # The states the controls never stop on: polar-point's O, which has no angle, a triangle with less than 30 at C, and a single strip
 # put above others.
@@ -1198,7 +1213,7 @@ EXACT = re.compile(r"(?:3\.\d{4}|−?\d+°|\d+(?:\.5)?|\d+ of 36|\((?:−?\d+), 
 def controlled(name, params):
     """Whether a fence's controls apply: polar-point's and grid's only with drag: on (its still points stay still), triangle's,
     four-triangles', cut-slide's, slide-top's and the circle figures' only with move: on, and none on a names-only figure (A226: a still, with no number to read)."""
-    if name in ("triangle", "four-triangles", "cut-slide", "slide-top", "circle-angle", "polygon-circle"):
+    if name in ("triangle", "four-triangles", "cut-slide", "slide-top", "circle-angle", "polygon-circle", "slices"):
         return params.get("move") == "on"
     return (name not in ("polar-point", "grid") or params.get("drag") == "on") and params.get("marks") != "names"
 
@@ -1324,6 +1339,12 @@ def second_reading(name, st, shows, drawn):
         for key, o, who in (("edge", p["C"], "C"), ("centre", (0, 0), "O")):
             if num(shows.get(key)) is None or abs(num(shows[key]) - wide(o)) > 1e-6:
                 out.append(f"with C at {st['at']} the angle at {who} reads {shows.get(key)!r}, and the points make {wide(o):.4f}")
+    elif name == "slices":
+        n = int(st["count"])
+        if drawn.get("up") != drawn.get("down") or drawn["up"] + drawn["down"] != n or drawn.get("turn") * n != 360:
+            out.append(f"{n} slices are drawn as {drawn.get('up')} and {drawn.get('down')} of {drawn.get('turn')} degrees")
+        if drawn.get("long") != (n / 2 if int(st["step"]) else 0):
+            out.append(f"at step {st['step']} a long edge holds {drawn.get('long')} pieces of the circle's edge")
     elif name == "polygon-circle":
         n = int(st["sides"])
         want = (f"{n * math.sin(math.pi / n):.4f}", f"{n * math.tan(math.pi / n):.4f}")
@@ -1373,11 +1394,11 @@ def export_states(root=ROOT):
     return out
 
 
-TEXTS = {"grid": grid_text, "triangle": corner_text, "swing": swing_text, "four-triangles": four_text, "right-squares": squares_text, "cut-slide": cut_text, "slide-top": top_text, "circle-angle": rim_text, "polygon-circle": polygon_text}
+TEXTS = {"grid": grid_text, "triangle": corner_text, "swing": swing_text, "four-triangles": four_text, "right-squares": squares_text, "cut-slide": cut_text, "slide-top": top_text, "circle-angle": rim_text, "slices": slices_text, "polygon-circle": polygon_text}
 
 
 def export_texts(root=ROOT):
-    """--texts: every grid, triangle, swing, four-triangles, right-squares, cut-slide, slide-top, circle-angle and polygon-circle in lessons/ with the words its page must give, word for word, for primer's probe (abacus #32419)."""
+    """--texts: every grid, triangle, swing, four-triangles, right-squares, cut-slide, slide-top, circle-angle, polygon-circle and slices in lessons/ with the words its page must give, word for word, for primer's probe (abacus #32419)."""
     out = []
     for d in sorted(os.listdir(os.path.join(root, "lessons"))):
         path = os.path.join(root, "lessons", d, "lesson.md")
@@ -1908,6 +1929,13 @@ def selftest():
             ("the circle's reason with O almost on a side", why.replace("at: 0", "at: -40"), "too thin to mark"),
             ("a names-only circle that prints its angle", why.replace("move: off\n", "move: off\nshows: edge | 50°\n"), "marks: names prints no number"),
         ]
+    pie = "```widget W34 slices\ncount: 12\nstep: 0\nmove: on\n```\n"
+    if "slices" in widgets:
+        greens += [pie, pie.replace("count: 12", "count: 48").replace("step: 0", "step: 1").replace("move: on", "move: off")]
+        plants += [
+            ("slices that give their area away", pie.replace("move: on\n", "move: on\nshows: area | 78.5\n"), "shows no 'area'"),
+            ("a circle in 7 slices", pie.replace("count: 12", "count: 7"), "count"),
+        ]
     if "polygon-circle" in widgets:
         greens += [poly, first, poly.replace("sides: 12", "sides: 96").replace("3.1058", "3.1410").replace("3.2154", "3.1427"), poly.replace("both", "inside").replace("shows: outside | 3.2154\n", "")]
         plants += [
@@ -2065,6 +2093,9 @@ def selftest():
              "A circle with the centre O. On it are the points A at the bottom left and B at the bottom right, and C on the far side. C is 30° round to the left "
              "of the top. C is joined to A and to B, and the angle there is 50°. O is joined to A and to B, and the angle between them is 100°. You can move C "
              "along the circle."),
+            (slices_text({"count": "12", "step": "1", "move": "off"}),
+             "The 12 slices of a circle lie side by side, the light ones with the point up and the dark ones with the point down. A slice's side is the radius r. "
+             "Each long edge is made of half of the circle's edge, in 6 curved pieces."),
             (polygon_text({"sides": "12", "with": "both", "marks": "numbers", "move": "off"}),
              "A circle of radius 1, and inside it a polygon with 12 equal sides, its corners on the circle. Outside it is another one with 12 equal sides, and each "
              "side touches the circle. Half of the way round the inner one is 3.1058, and round the outer one 3.2154."),
@@ -2109,11 +2140,11 @@ def walk_selftest(widgets):
          "polar-point": {"x": "3", "y": "4", "twin": "atan", "drag": "on"}, "dice-grid": {"event": "double-six"},
          "grid": {"points": "P 3 2", "drag": "on"}, "triangle": {"a": "62", "b": "71", "move": "on"}, "four-triangles": {"a": "5", "b": "12", "move": "on"},
          "cut-slide": {"base": "4", "height": "6", "lean": "9", "strips": "3", "move": "on"}, "slide-top": {"kind": "triangle", "base": "9", "height": "5", "copy": "off", "move": "on"},
-         "circle-angle": {"centre": "100", "with": "centre", "move": "on"}, "polygon-circle": {"with": "both", "move": "on"}}
+         "circle-angle": {"centre": "100", "with": "centre", "move": "on"}, "polygon-circle": {"with": "both", "move": "on"}, "slices": {"move": "on"}}
     ok = True
     sizes = {n: len(reach(c[n], P[n], NEVER.get(n))) for n in STATES}
     want = {"protractor": 360, "angle-arms": 358, "crossing": 179, "right-triangle": 122, "polar-point": 168, "dice-grid": 13,
-            "grid": 169, "triangle": 2136, "four-triangles": 4, "cut-slide": 3, "slide-top": 16, "circle-angle": 241, "polygon-circle": 5}
+            "grid": 169, "triangle": 2136, "four-triangles": 4, "cut-slide": 3, "slide-top": 16, "circle-angle": 241, "polygon-circle": 5, "slices": 8}
     hit = sizes == want
     print(f"{'ok  ' if hit else 'FAIL'} the reach: {sizes}" + ("" if hit else f", not {want}"))
     ok &= hit
@@ -2127,7 +2158,7 @@ def walk_selftest(widgets):
     ok &= ends
     clean = [p for n in STATES for p in walk(n, P[n], c[n])]
     hit = not clean
-    print(f"{'ok  ' if hit else 'FAIL'} every state of the thirteen walks clean" + ("" if hit else f": {clean[:3]}"))
+    print(f"{'ok  ' if hit else 'FAIL'} every state of the fourteen walks clean" + ("" if hit else f": {clean[:3]}"))
     ok &= hit
     at180 = protractor_state({"angle": "180", "flip": "off"})[0]
     hit = at180 == {"angle": "180°", "other": "0°", "kind": "straight"}
@@ -2203,6 +2234,8 @@ def walk_selftest(widgets):
         ("an angle at the edge that grows as C moves", "circle-angle", None, mut(rim_state, lambda st: st["at"] == "60", lambda st: {"edge": "51°"}), None, "the points make 50.0000"),
         ("a point that leaves the circle's far side", "circle-angle", None, mut(rim_state, lambda st: st["at"] == "120", lambda st: {"C": 140}, 1), None, "off the far side"),
         ("a circle whose C reaches A", "circle-angle", None, None, lambda st: False, "off the far side"),
+        ("slices laid out with a long edge from the whole circle", "slices", None, mut(slices_state, lambda st: st["count"] == "24" and st["step"] == "1", lambda st: {"long": 24}, 1), None, "holds 24 pieces"),
+        ("more slices with the point up than down", "slices", None, mut(slices_state, lambda st: st["count"] == "6", lambda st: {"up": 4}, 1), None, "drawn as 4 and 3"),
         ("polygons whose ways round are swapped", "polygon-circle", None,
          mut(polygon_state, lambda st: st["sides"] == "48", lambda st: {"inside": "3.1461", "outside": "3.1394"}), None, "3.1394 and 3.1461"),
         ("a polygon with too few corners", "polygon-circle", None, mut(polygon_state, lambda st: st["sides"] == "24", lambda st: {"corners": 12}, 1), None, "has 12 corners"),
