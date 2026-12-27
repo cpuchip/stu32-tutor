@@ -10,8 +10,8 @@ E01@alg | exercise 1: from 1.7 m | MODE33 FIX4 SQRT 6371.0017 * 6371.0017 - 6371
 E01@rpn | exercise 1: from 1.7 m | MODE33 FIX4 6371.0017 ENTER 6371.0017 * 6371 ENTER 6371 * - SQRT | X=4.6542
 E02@alg | exercise 2: from 10 km | MODE33 FIX4 SQRT 6381 * 6381 - 6371 * 6371 ENTER | N=357.0994 %LINE=SQRT(6381×6381-6371×6371)
 E02@rpn | exercise 2: from 10 km | MODE33 FIX4 6381 ENTER 6381 * 6371 ENTER 6371 * - SQRT | X=357.0994
-E03@alg | exercise 3: half of 130 | MODE33 FIX4 130 / 2 ENTER | N=65 %LINE=130÷2
-E03@rpn | exercise 3: half of 130 | MODE33 FIX4 130 ENTER 2 / | X=65
+E03@alg | exercise 3: 180 less 38, halved | MODE33 FIX4 () 180 - 38 > / 2 ENTER | N=71 %LINE=(180-38)÷2
+E03@rpn | exercise 3: 180 less 38, halved | MODE33 FIX4 180 ENTER 38 - 2 / | X=71
 # Items: each answer typed, its working, and the slips'.
 CI5F1@alg | from before: 20 and 12, typed | MODE33 FIX4 16 ENTER | N=16 %LINE=16
 CI5F1@rpn | from before: 20 and 12, typed | MODE33 FIX4 16 ENTER | X=16

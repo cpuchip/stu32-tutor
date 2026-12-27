@@ -128,7 +128,7 @@ EXAMPLES = {
         "E01": ("exercise 1: half of 250", F(125)), "E02": ("exercise 2: 6.76 less 1", F(12, 5)), "E03": ("exercise 3: 180 less 60, halved", F(60))},
     "circ-05": {
         "A01": ("the tangent: 169 less 25", F(12)), "B01": ("at the centre: 360 less 180 less 50", F(130)), "C01": ("the horizon from 50 m", fix4(far(F("0.05")))),
-        "E01": ("exercise 1: from 1.7 m", fix4(far(F("0.0017")))), "E02": ("exercise 2: from 10 km", fix4(far(10))), "E03": ("exercise 3: half of 130", F(65))},
+        "E01": ("exercise 1: from 1.7 m", fix4(far(F("0.0017")))), "E02": ("exercise 2: from 10 km", fix4(far(10))), "E03": ("exercise 3: 180 less 38, halved", F(71))},
 }
 
 

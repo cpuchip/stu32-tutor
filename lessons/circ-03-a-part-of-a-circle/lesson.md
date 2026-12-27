@@ -177,7 +177,7 @@ So the two towns are 7.2° apart, seen from the centre of the Earth. In today's 
 
 The screen shows <disp v="D01">40,000.0000</disp>. The Earth is about 40,000 kilometres round.
 
-Our 800 is rounded, so the many zeros say nothing. His own book is lost. Cleomedes, a later writer, tells that he found 50 times 5,000 stadia, which is 250,000. Others give 252,000. How long his stadion was, nobody knows for certain. So nobody can say how close he came. But the idea was right.
+Our 800 is rounded, so the many zeros say nothing. Eratosthenes' own book is lost. Cleomedes, a later writer, tells that he found 50 times 5,000 stadia, which is 250,000. Others give 252,000. How long his stadion was, nobody knows for certain. So nobody can say how close he came. But the idea was right.
 
 ```item CI3T5
 prompt: On a small planet the sun stands straight above one town. In another, 300 kilometres away, the angle at the top of an upright pole is 9°. How many kilometres is it round that planet?

@@ -103,7 +103,7 @@ topics: angle-at-the-edge
 twin: A01
 answer: type
 calculator: no
-slip: CI4T1A | doubled | The centre is closer to the two points, so the angle is larger there. Which one is twice the other?
+slip: CI4T1A | doubled | The angle at the centre is the larger one. It is twice the one at the edge. Which of the two do you know?
 slip: CI4T1B | the same angle | That is the angle at the centre. From the edge it is smaller.
 slip: CI4T1C | what is missing to 180° | Those two don't make a straight line. The angle at the edge is half of the one at the centre.
 ```
@@ -162,7 +162,7 @@ marks: names
 move: off
 ```
 
-The line from A through P goes on to the circle, and meets it at C. The angle at C is 42°. The one at P is an exterior angle of the triangle with the corners P, C and B. So it is as large as the angles at C and at B in that triangle together, and that is more than 42°. If the ship is outside, the two change places, and its angle is smaller.
+The line from A through P goes on to the circle, and meets it at C. The angle at C is 42°. The one at P is an exterior angle of the triangle with the corners P, C and B. So it is as large as the angles at C and at B in that triangle together, and that is more than 42°. If the ship is outside, the two change places: the line to it crosses the circle first, at C, and the angle at the ship is smaller. (If the line from A misses the circle, the one from B crosses it.)
 
 So as long as the angle is less than 42°, the ship is outside the circle. Navigators call it a danger angle. It is one part of navigating and not the whole, and a real ship has more to watch than two lights.
 
@@ -186,7 +186,7 @@ answer: type
 calculator: no
 slip: CI4T3A | the same angle | 39° is the angle at the circle's edge. At the centre it is larger.
 slip: CI4T3B | the angle at a light | That is the angle at each of the lights. The question is about the one at the centre.
-slip: CI4T3C | halved | The centre is closer to the lights, so the angle is larger there. Which one is twice the other?
+slip: CI4T3C | halved | The angle at the centre is the larger one. It is twice the one at the edge. Which of the two do you know?
 ```
 
 ## Exercises

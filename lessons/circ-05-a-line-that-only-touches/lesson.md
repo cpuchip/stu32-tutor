@@ -35,7 +35,7 @@ prompt: Seen from the centre of a circle, two points on its edge stand at 96° t
 topics: angle-at-the-edge
 answer: type
 calculator: no
-slip: CI5F2A | doubled | The centre is closer to the two points, so the angle is larger there. Which one is twice the other?
+slip: CI5F2A | doubled | The angle at the centre is the larger one. It is twice the one at the edge. Which of the two do you know?
 slip: CI5F2B | the same angle | That is the angle at the centre. From the edge it is half of that.
 ```
 
@@ -113,7 +113,7 @@ slip: CI5T1B | the root forgotten | That is the area of the square on the tangen
 
 ## Two from one point
 
-From P you can draw a tangent on each side:
+From P you can draw a tangent on each side. One touches the circle at T, the other at S:
 
 ```widget W03 tangent
 radius: 5
@@ -150,7 +150,7 @@ slip: CI5T2B | the right angles left out | The four angles are 360° together, a
 
 Now the line between sea and sky. It is called the horizon. Think of the Earth as a circle again, with its centre O. Your eye is at P, in the lamp room. Where your line of sight only just touches the water, there is the horizon. So the line of sight is a tangent.
 
-The radius of the Earth is about 6371 kilometres. Your eye is 50 metres higher, and that is 0.05 kilometres:
+The radius of the Earth is about 6371 kilometres. Your eye is 50 metres higher, and that is 0.05 kilometres. So OP is 6371.05, and it is the hypotenuse, because the right angle is at the horizon:
 
 ```keys C01 entry=alg
 √x 6371.05 × 6371.05 − 6371 × 6371 ENTER
@@ -179,7 +179,7 @@ slip: CI5T3B | the root forgotten | That is the area of the square on the way to
 
 1. You stand on the beach, and your eyes are 1.7 metres above the water. How far is it to the horizon?
 2. A plane flies at 10 kilometres. How far is it to the horizon from there?
-3. Two tangents from a point P meet at 50°, and each touches the circle at a point. At what angle do these two points stand to each other, seen from the edge of the circle on the far side?
+3. Two tangents from a point P meet at 38°, and each touches the circle at a point. At what angle do these two points stand to each other, seen from the edge of the circle on the far side?
 
 ## Answers
 
@@ -207,17 +207,17 @@ slip: CI5T3B | the root forgotten | That is the area of the square on the way to
 
    The screen shows <disp v="E02" e="alg">357.0994</disp><disp v="E02" e="rpn">≈357.0994</disp>, so about 357 kilometres. You are 200 times as high as in the lamp room, and you see only about 14 times as far.
 
-3. The angle at the centre is 130°, as before. From the edge it is half of that:
+3. The angle at the centre and the one at P are 180° together, because the other two are right angles. From the edge it is half of the one at the centre:
 
    ```keys E03 entry=alg
-   130 ÷ 2 ENTER
+   () 180 − 38 ▶ ÷ 2 ENTER
    ```
 
    ```keys E03 entry=rpn
-   130 ENTER 2 ÷
+   180 ENTER 38 − 2 ÷
    ```
 
-   The screen shows <disp v="E03">65.0000</disp>, so 65°.
+   The screen shows <disp v="E03">71.0000</disp>, so 71°.
 
 ## Mixed review
 
@@ -316,7 +316,7 @@ topics: angle-at-the-edge
 answer: type
 calculator: no
 slip: CPG5F1 | the same angle | That is the angle at the centre. From the edge it is smaller.
-slip: CPG5F2 | doubled | The centre is closer to the two points, so the angle is larger there. Which one is twice the other?
+slip: CPG5F2 | doubled | The angle at the centre is the larger one. It is twice the one at the edge. Which of the two do you know?
 ```
 
 ```item CPG5G
