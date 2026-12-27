@@ -164,23 +164,23 @@ because: The way across and the way up are the two short sides. Pythagoras' pict
 
 Sketch the points first, then work it out and check.
 
-1. How far is it from $(1, 1)$ to $(10, 13)$?
+1. How far is it from $(1, 1)$ to $(11, 25)$?
 2. How far is it from $(−2, −3)$ to $(1, 1)$?
 3. You stand at $(0, 0)$. Which of the points $(7, 1)$ and $(5, 5)$ is closer to you?
 
 ## Answers
 
-1. 9 steps across and 12 up:
+1. 10 steps across and 24 up:
 
    ```keys E01 entry=alg
-   √x 9 × 9 + 12 × 12 ENTER
+   √x 10 × 10 + 24 × 24 ENTER
    ```
 
    ```keys E01 entry=rpn
-   9 ENTER 9 × 12 ENTER 12 × + √x
+   10 ENTER 10 × 24 ENTER 24 × + √x
    ```
 
-   The screen shows <disp v="E01">15.0000</disp>.
+   The screen shows <disp v="E01">26.0000</disp>.
 
 2. From −2 to 1 it is 3 steps, and from −3 to 1 it is 4:
 

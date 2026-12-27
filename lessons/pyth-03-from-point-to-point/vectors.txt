@@ -6,8 +6,8 @@ B01@alg | from (-3, 5) to (2, -7) | MODE33 FIX4 SQRT 5 * 5 + 12 * 12 ENTER | N=1
 B01@rpn | from (-3, 5) to (2, -7) | MODE33 FIX4 5 ENTER 5 * 12 ENTER 12 * + SQRT | X=13
 C01@alg | from (1, 2) to (7, 4), by isqrt | MODE33 FIX4 SQRT 6 * 6 + 2 * 2 ENTER | N=6.324555320336758663997787088865437 %LINE=SQRT(6×6+2×2)
 C01@rpn | from (1, 2) to (7, 4), by isqrt | MODE33 FIX4 6 ENTER 6 * 2 ENTER 2 * + SQRT | X=6.324555320336758663997787088865437
-E01@alg | exercise 1: 9 and 12 | MODE33 FIX4 SQRT 9 * 9 + 12 * 12 ENTER | N=15 %LINE=SQRT(9×9+12×12)
-E01@rpn | exercise 1: 9 and 12 | MODE33 FIX4 9 ENTER 9 * 12 ENTER 12 * + SQRT | X=15
+E01@alg | exercise 1: 10 and 24 | MODE33 FIX4 SQRT 10 * 10 + 24 * 24 ENTER | N=26 %LINE=SQRT(10×10+24×24)
+E01@rpn | exercise 1: 10 and 24 | MODE33 FIX4 10 ENTER 10 * 24 ENTER 24 * + SQRT | X=26
 E02@alg | exercise 2: 3 and 4 | MODE33 FIX4 SQRT 3 * 3 + 4 * 4 ENTER | N=5 %LINE=SQRT(3×3+4×4)
 E02@rpn | exercise 2: 3 and 4 | MODE33 FIX4 3 ENTER 3 * 4 ENTER 4 * + SQRT | X=5
 E03@alg | exercise 3: the square to (7, 1) | MODE33 FIX4 7 * 7 + 1 * 1 ENTER | N=50 %LINE=7×7+1×1

@@ -66,7 +66,7 @@ The two small squares hold 9 and 16 square centimetres. The large one holds 25, 
 
 ## Why it is always so
 
-Call the short sides $a$ and $b$, and the hypotenuse $c$. Draw a large square whose side is $a$ and $b$ end to end. Put four copies of the triangle in it, one in each corner:
+Call the short sides $a$ and $b$, and the hypotenuse $c$. Draw a large square whose side is $a$ and $b$ end to end. Put four copies of the triangle in it, one in each corner, so that on every side of the large square an $a$ meets a $b$:
 
 ```widget W02 four-triangles
 a: 5
@@ -76,9 +76,9 @@ marks: names
 move: off
 ```
 
-What do the four triangles leave free? A tilted shape in the middle, and each of its sides is $c$. Is it really a square? Look at one of its corners. Three angles lie there on a straight line. Two of them are the triangle's two sharp angles, and those make 90° together ([The angles of a triangle](lesson:tri-01)). So the third is 90° too. The shape is a square on $c$, and its area is $c^{2}$.
+What do the four triangles leave free? A tilted shape in the middle, and each of its sides is $c$. Is it really a square? Look at one of its corners. Three angles lie there on a straight line. An $a$ meets a $b$ there, so two of them are the triangle's two different acute angles, and those make 90° together ([The angles of a triangle](lesson:tri-01)). So the third is 90° too. The shape is a square on $c$, and its area is $c^{2}$.
 
-Now slide three of them, one after another, without turning them. Then the four lie in pairs:
+Now leave the triangle at the bottom left where it is, and slide the other three without turning them. The top right one goes across the free square until it lies against the first. The top left one goes to the right, and the bottom right one goes up, each as far as it can. Then the four lie in pairs:
 
 ```widget W03 four-triangles
 a: 5
@@ -94,7 +94,7 @@ It is the same large square, and the same four triangles lie in it. So the space
 
 $a^{2} + b^{2} = c^{2}$
 
-This is called Pythagoras' rule. In a right triangle, the squares on the two short sides are together as large as the square on the hypotenuse. We used nothing about the 5 and the 12, so it holds for every right triangle.
+This is called Pythagoras' rule. In a right triangle, the squares on the two short sides are together as large as the square on the hypotenuse. We never used how long $a$ and $b$ are, so it holds for every right triangle.
 
 Slide the triangles yourself. The number is the space that they leave free:
 
@@ -170,12 +170,12 @@ The hypotenuse is seldom a whole number. Take short sides of 2 and 3 centimetres
 The screen shows <disp v="B01" e="alg">3.6056</disp><disp v="B01" e="rpn">≈3.6056</disp>. As with √2, that is close to the length, but not exactly it. The exact length is $\sqrt{13}$ centimetres.
 
 ```item PY1T2
-prompt: The short sides of a right triangle are 3 and 7 centimetres. Which whole number of centimetres is the hypotenuse closest to?
+prompt: The short sides of a right triangle are 5 and 7 centimetres. Which whole number of centimetres is the hypotenuse closest to?
 twin: B01
 topics: long-side root-between
 answer: type
 calculator: no
-slip: PY1T2A | the sides added | The rule adds the squares of the sides, $9 + 49$, and then asks for the root.
+slip: PY1T2A | the sides added | The rule adds the squares of the sides, $25 + 49$, and then asks for the root.
 slip: PY1T2B | the root forgotten | That is the area of the square on the hypotenuse. Which whole number, times itself, comes closest to it?
 ```
 

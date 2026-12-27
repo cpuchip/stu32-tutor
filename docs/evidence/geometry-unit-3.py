@@ -59,7 +59,7 @@ def along(p, q):
 
 # pyth-03: the prose's points, both ways round; and the two that are equally far.
 assert way((2, 1), (6, 4)) == 5 and way((-3, 5), (2, -7)) == way((2, -7), (-3, 5)) == 13 and way((0, 0), (7, 1)) == way((0, 0), (5, 5)) and 36 < 40 < 49
-assert way((-2, -3), (1, 1)) == 5 and way((1, 1), (10, 13)) == 15
+assert way((-2, -3), (1, 1)) == 5 and way((1, 1), (11, 25)) == 26
 
 EXAMPLES = {
     "pyth-01": {
@@ -71,7 +71,7 @@ EXAMPLES = {
         "C01": ("12 and 12, squared, together", F(144 + 144)), "E01": ("exercise 1: 15 and 9", root(225 - 81)), "E02": ("exercise 2: 11 and 60", F(121 + 3600)), "E03": ("exercise 3: 6 and 8", root(36 + 64))},
     "pyth-03": {
         "A01": ("from (2, 1) to (6, 4)", way((2, 1), (6, 4))), "B01": ("from (-3, 5) to (2, -7)", way((-3, 5), (2, -7))), "C01": ("from (1, 2) to (7, 4), by isqrt", way((1, 2), (7, 4))),
-        "E01": ("exercise 1: 9 and 12", way((1, 1), (10, 13))), "E02": ("exercise 2: 3 and 4", way((-2, -3), (1, 1))), "E03": ("exercise 3: the square to (7, 1)", F(49 + 1))},
+        "E01": ("exercise 1: 10 and 24", way((1, 1), (11, 25))), "E02": ("exercise 2: 3 and 4", way((-2, -3), (1, 1))), "E03": ("exercise 3: the square to (7, 1)", F(49 + 1))},
 }
 
 
@@ -92,7 +92,7 @@ ITEMS = {
         *item("PY1F1", "from before: 4 squared and 7 squared", 16 + 49, "4 * 4 + 7 * 7", "4 ENTER 4 * 7 ENTER 7 * +", ("A", "11 squared", (4 + 7) ** 2)),
         *item("PY1F2", "from before: beside 90 and 37", 180 - 90 - 37, "180 - 90 - 37", "180 ENTER 90 - 37 -", ("A", "180 - 37", 180 - 37)),
         *item("PY1T1", "twin of A02: 6 and 8", root(36 + 64), "SQRT 6 * 6 + 8 * 8", "6 ENTER 6 * 8 ENTER 8 * + SQRT", ("A", "6 + 8", 6 + 8), ("B", "no root", 36 + 64)),
-        *item("PY1T2", "twin of B01: closest to the root of 9 + 49", nearest(9 + 49), "", "", ("A", "3 + 7", 3 + 7), ("B", "no root", 9 + 49)),
+        *item("PY1T2", "twin of B01: closest to the root of 25 + 49", nearest(25 + 49), "", "", ("A", "5 + 7", 5 + 7), ("B", "no root", 25 + 49)),
         *item("PY1M1", "mixed review: the square over 5 and 5", 25 + 25, "5 * 5 + 5 * 5", "5 ENTER 5 * 5 ENTER 5 * +", ("A", "10 squared", (5 + 5) ** 2)),
         *item("PY1M2", "mixed review: base angles under 74", F(180 - 74, 2), "() 180 - 74 > / 2", "180 ENTER 74 - 2 /", ("A", "not halved", 180 - 74)),
         *item("PY1M3", "mixed review: up to (6, 2)", 2, "", "", ("A", "the first number", 6)),

@@ -35,12 +35,12 @@ PY1T1A@alg | slip: 6 + 8 | MODE33 FIX4 14 ENTER | N=14 %LINE=14
 PY1T1A@rpn | slip: 6 + 8 | MODE33 FIX4 14 ENTER | X=14
 PY1T1B@alg | slip: no root | MODE33 FIX4 100 ENTER | N=100 %LINE=100
 PY1T1B@rpn | slip: no root | MODE33 FIX4 100 ENTER | X=100
-PY1T2@alg | twin of B01: closest to the root of 9 + 49, typed | MODE33 FIX4 8 ENTER | N=8 %LINE=8
-PY1T2@rpn | twin of B01: closest to the root of 9 + 49, typed | MODE33 FIX4 8 ENTER | X=8
-PY1T2A@alg | slip: 3 + 7 | MODE33 FIX4 10 ENTER | N=10 %LINE=10
-PY1T2A@rpn | slip: 3 + 7 | MODE33 FIX4 10 ENTER | X=10
-PY1T2B@alg | slip: no root | MODE33 FIX4 58 ENTER | N=58 %LINE=58
-PY1T2B@rpn | slip: no root | MODE33 FIX4 58 ENTER | X=58
+PY1T2@alg | twin of B01: closest to the root of 25 + 49, typed | MODE33 FIX4 9 ENTER | N=9 %LINE=9
+PY1T2@rpn | twin of B01: closest to the root of 25 + 49, typed | MODE33 FIX4 9 ENTER | X=9
+PY1T2A@alg | slip: 5 + 7 | MODE33 FIX4 12 ENTER | N=12 %LINE=12
+PY1T2A@rpn | slip: 5 + 7 | MODE33 FIX4 12 ENTER | X=12
+PY1T2B@alg | slip: no root | MODE33 FIX4 74 ENTER | N=74 %LINE=74
+PY1T2B@rpn | slip: no root | MODE33 FIX4 74 ENTER | X=74
 PY1M1@alg | mixed review: the square over 5 and 5, typed | MODE33 FIX4 50 ENTER | N=50 %LINE=50
 PY1M1@rpn | mixed review: the square over 5 and 5, typed | MODE33 FIX4 50 ENTER | X=50
 PY1M1W@alg | its working | MODE33 FIX4 5 * 5 + 5 * 5 ENTER | N=50 %LINE=5×5+5×5
