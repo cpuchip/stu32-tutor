@@ -1452,6 +1452,10 @@ CONTROLS_FOR["pyth-02-the-rule-turned-round"] = [
     ("the squares added where the long side is known", "lesson.md", "```keys A01 entry=alg\n6.5 × 6.5 − 2.5 × 2.5 ENTER\n", "```keys A01 entry=alg\n6.5 × 6.5 + 2.5 × 2.5 ENTER\n", {}, "A01: printed keys and vector disagree in STU alg mode"),
     ("a triangle that only looks right, quoted as fitting", "lesson.md", '<disp v="C01">288.0000<', '<disp v="C01">289.0000<', {}, "D-C01: the prose shows '289.0000'"),
 ]
+CONTROLS_FOR["pyth-03-from-point-to-point"] = [
+    ("the way across with its minus sign lost", "lesson.md", "```keys B01 entry=alg\n√x 5 × 5 + 12 × 12 ENTER\n", "```keys B01 entry=alg\n√x 1 × 1 + 12 × 12 ENTER\n", {}, "B01: printed keys and vector disagree in STU alg mode"),
+    ("the way along the grid quoted as the straight one", "lesson.md", '<disp v="A01">5.0000<', '<disp v="A01">7.0000<', {}, "D-A01: the prose shows '7.0000'"),
+]
 CONTROLS_FOR["angle-02-angle-pairs"] = [
     # A twin may not be another problem run backwards (abacus #7350): S1T1's first draft, 52 giving 128, against
     # exercise 1's 128 giving 52.

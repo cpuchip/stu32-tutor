@@ -1,5 +1,5 @@
 # Geometry (proposed, docs/courses/geometry.md; draw, measure, then prove). Algebraic entry first, RPN
-# offered (decision 63). Units 1 and 2 are written, and unit 3 begun; the rest are in preparation.
+# offered (decision 63). Units 1 to 3 are written; the rest are in preparation.
 course | geometry | Geometry
 entry | alg rpn
 route | guided
@@ -15,6 +15,7 @@ lesson | tri-03
 unit | 3 | Pythagoras and distance
 lesson | pyth-01
 lesson | pyth-02
+lesson | pyth-03
 unit | 4 | Area
 unit | 5 | Circles
 unit | 6 | Similarity and scale

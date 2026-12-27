@@ -29,16 +29,16 @@ PY2F2@alg | from before: sides 4, 5 and 10, typed | MODE33 FIX4 0 ENTER | N=0 %L
 PY2F2@rpn | from before: sides 4, 5 and 10, typed | MODE33 FIX4 0 ENTER | X=0
 PY2F2A@alg | slip: one | MODE33 FIX4 1 ENTER | N=1 %LINE=1
 PY2F2A@rpn | slip: one | MODE33 FIX4 1 ENTER | X=1
-PY2T1@alg | twin of A02: 17 and 8, typed | MODE33 FIX4 15 ENTER | N=15 %LINE=15
-PY2T1@rpn | twin of A02: 17 and 8, typed | MODE33 FIX4 15 ENTER | X=15
-PY2T1W@alg | its working | MODE33 FIX4 SQRT 17 * 17 - 8 * 8 ENTER | N=15 %LINE=SQRT(17×17-8×8)
-PY2T1W@rpn | its working | MODE33 FIX4 17 ENTER 17 * 8 ENTER 8 * - SQRT | X=15
-PY2T1A@alg | slip: 17 - 8 | MODE33 FIX4 9 ENTER | N=9 %LINE=9
-PY2T1A@rpn | slip: 17 - 8 | MODE33 FIX4 9 ENTER | X=9
-PY2T1B@alg | slip: no root | MODE33 FIX4 225 ENTER | N=225 %LINE=225
-PY2T1B@rpn | slip: no root | MODE33 FIX4 225 ENTER | X=225
-PY2T1C@alg | slip: the root of 289 + 64, as shown | MODE33 FIX4 18.7883 ENTER | N=18.7883 %LINE=18.7883
-PY2T1C@rpn | slip: the root of 289 + 64, as shown | MODE33 FIX4 18.7883 ENTER | X=18.7883
+PY2T1@alg | twin of A02: 37 and 12, typed | MODE33 FIX4 35 ENTER | N=35 %LINE=35
+PY2T1@rpn | twin of A02: 37 and 12, typed | MODE33 FIX4 35 ENTER | X=35
+PY2T1W@alg | its working | MODE33 FIX4 SQRT 37 * 37 - 12 * 12 ENTER | N=35 %LINE=SQRT(37×37-12×12)
+PY2T1W@rpn | its working | MODE33 FIX4 37 ENTER 37 * 12 ENTER 12 * - SQRT | X=35
+PY2T1A@alg | slip: 37 - 12 | MODE33 FIX4 25 ENTER | N=25 %LINE=25
+PY2T1A@rpn | slip: 37 - 12 | MODE33 FIX4 25 ENTER | X=25
+PY2T1B@alg | slip: no root | MODE33 FIX4 1225 ENTER | N=1225 %LINE=1225
+PY2T1B@rpn | slip: no root | MODE33 FIX4 1225 ENTER | X=1225
+PY2T1C@alg | slip: the root of 1369 + 144, as shown | MODE33 FIX4 38.8973 ENTER | N=38.8973 %LINE=38.8973
+PY2T1C@rpn | slip: the root of 1369 + 144, as shown | MODE33 FIX4 38.8973 ENTER | X=38.8973
 PY2T2@alg | twin of B02: how many of the three, typed | MODE33 FIX4 2 ENTER | N=2 %LINE=2
 PY2T2@rpn | twin of B02: how many of the three, typed | MODE33 FIX4 2 ENTER | X=2
 PY2T2A@alg | slip: all three | MODE33 FIX4 3 ENTER | N=3 %LINE=3

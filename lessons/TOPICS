@@ -596,6 +596,11 @@ pythagoras-back | If the squares fit, there is a right angle, and why | pyth-02 
 right-angle-test | Testing three sides for a right angle, the longest one alone | pyth-02 | Is it a right angle?
 nearly-right | A sum tells what a protractor can't | pyth-02 | What the eye can't see
 
+# pyth-03 From point to point (geometry unit 3)
+point-distance | How far apart two points are, by the right triangle between them | pyth-03 | The corner between
+distance-signs | Distances left of 0 and below it | pyth-03 | Left of 0, and below it
+distance-between | A distance between two whole numbers | pyth-03 | When it lies between two whole numbers
+
 # par-01 Parallax: a distance from an angle (astronomy-how-we-know unit 1)
 parallax | Parallax: a near star's shift as the Earth goes round the Sun | par-01 | -
 parallax-triangle | The distance from the angle: d = 1 ÷ tan p, in AU | par-01 | The triangle

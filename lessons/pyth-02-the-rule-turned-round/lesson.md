@@ -85,14 +85,14 @@ In one go:
 The screen shows <disp v="A02">6.0000</disp>.
 
 ```item PY2T1
-prompt: The hypotenuse of a right triangle is 17 centimetres long, and one short side is 8. How many centimetres long is the other?
+prompt: The hypotenuse of a right triangle is 37 centimetres long, and one short side is 12. How many centimetres long is the other?
 twin: A02
 topics: short-side
 answer: type
 calculator: no
-slip: PY2T1A | the sides subtracted | The rule is about the squares of the sides, $289 − 64$, and then asks for the root.
+slip: PY2T1A | the sides subtracted | The rule is about the squares of the sides, $1369 − 144$, and then asks for the root.
 slip: PY2T1B | the root forgotten | That is the area of the square on the missing side. Which number times itself is that?
-slip: PY2T1C | the squares added | That would be longer than the hypotenuse, and no short side is. Take the square of 8 away from the square of 17.
+slip: PY2T1C | the squares added | That would be longer than the hypotenuse, and no short side is. Take the square of 12 away from the square of 37.
 ```
 
 ```why
