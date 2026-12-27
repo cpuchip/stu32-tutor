@@ -142,14 +142,15 @@ RCL X 5 ÷
 
 The screen shows <disp v="B03">4.0000</disp>.
 
-```item SL3T2
-prompt: Solve $\frac{x}{4} − 6 = \frac{x}{10}$.
+```item SL3T4
+was: SL3T2
+prompt: Solve $\frac{x}{4} − 12 = \frac{x}{10}$.
 twin: B03
-operands: 4, 6, 10
+operands: 4, 12, 10
 topics: fractions-both-sides
 answer: type
 calculator: no
-slip: SL3T2A | the 6 not multiplied | 20 multiplies every part, the 6 as well: $5x − 120 = 2x$.
+slip: SL3T4A | the 12 not multiplied | 20 multiplies every part, the 12 as well: $5x − 240 = 2x$.
 ```
 
 ## Decimals
@@ -254,13 +255,14 @@ By hand first, then check.
 
 ## Mixed review
 
-```item SL3M1
-prompt: Solve $\frac{x}{2} + \frac{x}{8} = 10$.
-operands: 2, 8, 10
+```item SL3M5
+was: SL3M1
+prompt: Solve $\frac{x}{2} + \frac{x}{8} = 20$.
+operands: 2, 8, 20
 topics: clear-fractions
 answer: type
 calculator: no
-slip: SL3M1A | the 10 not multiplied | 8 multiplies both sides: $4x + x = 80$.
+slip: SL3M5A | the 20 not multiplied | 8 multiplies both sides: $4x + x = 160$.
 ```
 
 ```item SL3M2

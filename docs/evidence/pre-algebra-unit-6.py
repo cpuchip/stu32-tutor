@@ -129,8 +129,8 @@ ITEMS = {
         ("CPP6B2", "slip: one place", "3.1", "3.1", F(31, 10)),
         ("CPP6C", "checkpoint: 32 coins for 20 kg, typed", "1.6", "1.6", F(16, 10)), ("CPP6CW", "its working: 32 / 20", "32 / 20", "32 ENTER 20 /", F(32, 20)),
         ("CPP6C1", "slip: kilograms per coin", "20 / 32", "20 ENTER 32 /", F(5, 8)),
-        ("CPP6D", "checkpoint: the mean of 7, 0, 12, 5, typed", "6", "6", 6), ("CPP6DW", "its working: 24 / 4", "7 + 0 + 12 + 5 ENTER / 4", "7 ENTER 0 + 12 + 5 + 4 /", F(24, 4)),
-        ("CPP6D1", "slip: the 0 left out", "7 + 12 + 5 ENTER / 3", "7 ENTER 12 + 5 + 3 /", 8), ("CPP6D2", "slip: only the 5 divided", "7 + 0 + 12 + 5 / 4", "7 ENTER 0 + 12 + 5 ENTER 4 / +", 19 + F(5, 4))],
+        ("CPP6E", "checkpoint: the mean of 7, 0, 16, 13, typed", "9", "9", 9), ("CPP6EW", "its working: 36 / 4", "7 + 0 + 16 + 13 ENTER / 4", "7 ENTER 0 + 16 + 13 + 4 /", F(36, 4)),
+        ("CPP6E1", "slip: the 0 left out", "7 + 16 + 13 ENTER / 3", "7 ENTER 16 + 13 + 3 /", 12), ("CPP6E2", "slip: only the 13 divided", "7 + 0 + 16 + 13 / 4", "7 ENTER 0 + 16 + 13 ENTER 4 / +", 23 + F(13, 4))],
 }
 OPS = {"×": "*", "÷": "/", "−": "-", "+/−": "CHS"}
 BLOCK = re.compile(r"^[ \t]*```keys (\S+)((?: [a-z]+=\S+)*)\n(.*?)^[ \t]*```", re.M | re.S)

@@ -27,3 +27,8 @@ Found by a read of units 6 to 10 in one go: decimals are taught in unit 6. FR3F1
 because a question that changes takes a new one.
 A learner who had finished the lesson keeps it: each new question names the old one in a `was:` line, and a right answer to the old one
 still counts. The new question shows no tick until it is answered. An old question left open or wrong leaves the lesson open.
+
+## Notes from a blind read (2026-12-27)
+
+CPP5C asked for the lesson's own example, 3/8s in 3/4. It is CPP5D now: 3/16s in 3/4, which is 4; multiplied it gives 9/64 = 0.140625, the wrong one flipped 1/4. The second slip of FR3F4 (4) is also the bottom number
+of the right fraction, so its hint names both.

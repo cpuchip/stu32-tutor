@@ -47,24 +47,24 @@ SL3T1B@alg | slip: x/7 = 35 | MODE33 FIX4 245 ENTER | N=245 %LINE=245
 SL3T1B@rpn | slip: x/7 = 35 | MODE33 FIX4 245 ENTER | X=245
 SL3T1C@alg | slip: 2x/7 = 35 | MODE33 FIX4 122.5 ENTER | N=122.5 %LINE=122.5
 SL3T1C@rpn | slip: 2x/7 = 35 | MODE33 FIX4 122.5 ENTER | X=122.5
-SL3T2@alg | twin of B03: x/4 - 6 = x/10, typed | MODE33 FIX4 40 ENTER | N=40 %LINE=40
-SL3T2@rpn | twin of B03: x/4 - 6 = x/10, typed | MODE33 FIX4 40 ENTER | X=40
-SL3T2W@alg | its working | MODE33 FIX4 120 / 3 ENTER | N=40 %LINE=120÷3
-SL3T2W@rpn | its working | MODE33 FIX4 120 ENTER 3 / | X=40
-SL3T2A@alg | slip: 5x - 6 = 2x | MODE33 FIX4 2 ENTER | N=2 %LINE=2
-SL3T2A@rpn | slip: 5x - 6 = 2x | MODE33 FIX4 2 ENTER | X=2
+SL3T4@alg | twin of B03: x/4 - 12 = x/10, typed | MODE33 FIX4 80 ENTER | N=80 %LINE=80
+SL3T4@rpn | twin of B03: x/4 - 12 = x/10, typed | MODE33 FIX4 80 ENTER | X=80
+SL3T4W@alg | its working | MODE33 FIX4 240 / 3 ENTER | N=80 %LINE=240÷3
+SL3T4W@rpn | its working | MODE33 FIX4 240 ENTER 3 / | X=80
+SL3T4A@alg | slip: 5x - 12 = 2x | MODE33 FIX4 4 ENTER | N=4 %LINE=4
+SL3T4A@rpn | slip: 5x - 12 = 2x | MODE33 FIX4 4 ENTER | X=4
 SL3T3@alg | twin of C01: 0.3x + 0.8 = 2.9, typed | MODE33 FIX4 7 ENTER | N=7 %LINE=7
 SL3T3@rpn | twin of C01: 0.3x + 0.8 = 2.9, typed | MODE33 FIX4 7 ENTER | X=7
 SL3T3W@alg | its working | MODE33 FIX4 () 29 - 8 > / 3 ENTER | N=7 %LINE=(29-8)÷3
 SL3T3W@rpn | its working | MODE33 FIX4 29 ENTER 8 - 3 / | X=7
 SL3T3A@alg | slip: 3x + 0.8 = 2.9 | MODE33 FIX4 0.7 ENTER | N=0.7 %LINE=0.7
 SL3T3A@rpn | slip: 3x + 0.8 = 2.9 | MODE33 FIX4 0.7 ENTER | X=0.7
-SL3M1@alg | mixed review: x/2 + x/8 = 10, typed | MODE33 FIX4 16 ENTER | N=16 %LINE=16
-SL3M1@rpn | mixed review: x/2 + x/8 = 10, typed | MODE33 FIX4 16 ENTER | X=16
-SL3M1W@alg | its working | MODE33 FIX4 80 / 5 ENTER | N=16 %LINE=80÷5
-SL3M1W@rpn | its working | MODE33 FIX4 80 ENTER 5 / | X=16
-SL3M1A@alg | slip: 4x + x = 10 | MODE33 FIX4 2 ENTER | N=2 %LINE=2
-SL3M1A@rpn | slip: 4x + x = 10 | MODE33 FIX4 2 ENTER | X=2
+SL3M5@alg | mixed review: x/2 + x/8 = 20, typed | MODE33 FIX4 32 ENTER | N=32 %LINE=32
+SL3M5@rpn | mixed review: x/2 + x/8 = 20, typed | MODE33 FIX4 32 ENTER | X=32
+SL3M5W@alg | its working | MODE33 FIX4 160 / 5 ENTER | N=32 %LINE=160÷5
+SL3M5W@rpn | its working | MODE33 FIX4 160 ENTER 5 / | X=32
+SL3M5A@alg | slip: 4x + x = 20 | MODE33 FIX4 4 ENTER | N=4 %LINE=4
+SL3M5A@rpn | slip: 4x + x = 20 | MODE33 FIX4 4 ENTER | X=4
 SL3M2@alg | mixed review: 6x + 5 = 4x - 3, typed | MODE33 FIX4 4 CHS ENTER | N=-4 %LINE=-4
 SL3M2@rpn | mixed review: 6x + 5 = 4x - 3, typed | MODE33 FIX4 4 CHS | X=-4
 SL3M2W@alg | its working | MODE33 FIX4 () 3 CHS - 5 > / 2 ENTER | N=-4 %LINE=(-3-5)÷2

@@ -81,11 +81,11 @@ CPP5B1@alg | slip: tops added as they are, 2 + 1 | MODE33 FIX4 FDISP 2 + 1 ENTER
 CPP5B1@rpn | slip: tops added as they are, 2 + 1 | MODE33 FIX4 FDISP 2 ENTER 1 + | X=3
 CPP5B2@alg | slip: one top changed, 2 x 4 + 1 | MODE33 FIX4 FDISP 2 * 4 + 1 ENTER | N=9 %LINE=2×4+1
 CPP5B2@rpn | slip: one top changed, 2 x 4 + 1 | MODE33 FIX4 FDISP 2 ENTER 4 * 1 + | X=9
-CPP5C@alg | checkpoint: 3/8s in 3/4, typed | MODE33 FIX4 FDISP 2 ENTER | N=2 %LINE=2
-CPP5C@rpn | checkpoint: 3/8s in 3/4, typed | MODE33 FIX4 FDISP 2 ENTER | X=2
-CPP5CW@alg | its working: 3/4 x 8/3 | MODE33 FIX4 FDISP 3 / 4 * 8 / 3 ENTER | N=2 %LINE=3÷4×8÷3
-CPP5CW@rpn | its working: 3/4 x 8/3 | MODE33 FIX4 FDISP 3 ENTER 4 / 8 * 3 / | X=2
-CPP5C1@alg | slip: multiplied, 3/4 x 3/8 | MODE33 FIX4 FDISP 3 / 4 * 3 / 8 ENTER | N=0.28125 %LINE=3÷4×3÷8
-CPP5C1@rpn | slip: multiplied, 3/4 x 3/8 | MODE33 FIX4 FDISP 3 ENTER 4 / 3 * 8 / | X=0.28125
-CPP5C2@alg | slip: the wrong one flipped, 4/3 x 3/8, tops over bottoms (4 x 3) / (3 x 8) | MODE33 FIX4 FDISP 3 * 8 ENTER 4 * 3 / LASTX ENTER | N=0.5 %LINE=4×3÷ANS
-CPP5C2@rpn | slip: the wrong one flipped, 4/3 x 3/8, tops over bottoms (4 x 3) / (3 x 8) | MODE33 FIX4 FDISP 4 ENTER 3 * 3 ENTER 8 * / | X=0.5
+CPP5D@alg | checkpoint: 3/16s in 3/4, typed | MODE33 FIX4 FDISP 4 ENTER | N=4 %LINE=4
+CPP5D@rpn | checkpoint: 3/16s in 3/4, typed | MODE33 FIX4 FDISP 4 ENTER | X=4
+CPP5DW@alg | its working: 3/4 x 16/3 | MODE33 FIX4 FDISP 3 / 4 * 16 / 3 ENTER | N=4 %LINE=3÷4×16÷3
+CPP5DW@rpn | its working: 3/4 x 16/3 | MODE33 FIX4 FDISP 3 ENTER 4 / 16 * 3 / | X=4
+CPP5D1@alg | slip: multiplied, 3/4 x 3/16 | MODE33 FIX4 FDISP 3 / 4 * 3 / 16 ENTER | N=0.140625 %LINE=3÷4×3÷16
+CPP5D1@rpn | slip: multiplied, 3/4 x 3/16 | MODE33 FIX4 FDISP 3 ENTER 4 / 3 * 16 / | X=0.140625
+CPP5D2@alg | slip: the wrong one flipped, 4/3 x 3/16, tops over bottoms (4 x 3) / (3 x 16) | MODE33 FIX4 FDISP 3 * 16 ENTER 4 * 3 / LASTX ENTER | N=0.25 %LINE=4×3÷ANS
+CPP5D2@rpn | slip: the wrong one flipped, 4/3 x 3/16, tops over bottoms (4 x 3) / (3 x 16) | MODE33 FIX4 FDISP 4 ENTER 3 * 3 ENTER 16 * / | X=0.25

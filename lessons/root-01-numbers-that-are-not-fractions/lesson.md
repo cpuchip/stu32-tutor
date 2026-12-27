@@ -206,7 +206,7 @@ The side of the plot is exactly $\sqrt{2}$ metres long. But no fraction, and no 
 
 You can skip this part, but it is short, and it settles the matter for ever.
 
-Suppose some fraction $\frac{a}{b}$, multiplied by itself, gave 2, with $a$ and $b$ whole numbers and neither of them 0. Then $\frac{a}{b} × \frac{a}{b} = 2$, and multiplying both sides by $b × b$ gives
+Suppose some fraction $\frac{a}{b}$, multiplied by itself, gave 2, with $a$ and $b$ whole numbers and neither of them 0. Then $\frac{a}{b} × \frac{a}{b} = 2$. Tops and bottoms multiplied, that is $\frac{a × a}{b × b} = 2$. Multiply both sides by $b × b$:
 
 $a × a = 2 × b × b$
 
