@@ -1,4 +1,4 @@
-"""geometry-unit-7.py: the values of vol-01 to vol-03, worked out here from fractions, square roots and Python's own pi, never from the keys. Every wrong
+"""geometry-unit-7.py: the values of vol-01 to vol-04, worked out here from fractions, square roots and Python's own pi, never from the keys. Every wrong
 answer comes from what the slip does. unit_vectors.py writes the vectors (run it from the repository's root; `--check` compares and writes nothing)."""
 import math
 import os
@@ -58,6 +58,14 @@ assert abs(sum(F(2 * n + 1, 2000) ** 2 for n in range(1000)) / 1000 - F(1, 3)) <
 assert f"{math.hypot(146.6, 115.15):.1f}" == "186.4" and 230.3 / 2 == 115.15 and abs(math.pi * 100 * (2 * math.pi * 6) / (2 * math.pi * 10) - math.pi * 60) < 1e-9
 
 
+# vol-04: disc and ring at every tenth of the height; the half ball as a thousand slices; the skin from two balls a hair apart; Archimedes' two thirds, twice.
+assert all(r * r - x * x == (r * r) - (x * x) and abs(math.sqrt(r * r - x * x) ** 2 - (r * r - x * x)) < 1e-9 for r in range(5, 14) for x in range(r + 1)) and 25 - 9 == 16
+assert abs(sum(1 - F(2 * n + 1, 2000) ** 2 for n in range(1000)) / 1000 - F(2, 3)) < F(1, 10 ** 6)
+ball, skin = (lambda r: 4 / 3 * math.pi * r ** 3), (lambda r: 4 * math.pi * r ** 2)
+assert abs((ball(5 + 1e-6) - ball(5 - 1e-6)) / 2e-6 - skin(5)) < 1e-4 and abs(skin(5) * 5 / 3 - ball(5)) < 1e-9
+assert F(4, 3) / 2 == F(2, 3) == F(4, 4 + 2) and abs(2 * math.pi * 11 * 22 - skin(11)) < 1e-9 and 5.5 < ball(11) / 1000 < 5.6 and 0.4 < skin(0.6) / 10 < 0.5
+
+
 EXAMPLES = {
     "vol-01": {
         "A01": ("the cistern: 24 by 15 by 12 cubes of a tenth", F(24 * 15 * 12, 1000)), "B01": ("the aquarium: 6 by 3 by 3.5 litres", F(63)),
@@ -70,6 +78,9 @@ EXAMPLES = {
     "vol-03": {
         "A01": ("the heap of sand", fix4(math.pi * 3.2 ** 2 * 2.1 / 3)), "B01": ("the Great Pyramid", F(round(F(2303, 10) ** 2 * F(1466, 10) / 3 * 10 ** 4), 10 ** 4)),
         "C01": ("its height from the slope", fix4(math.sqrt(186.4 ** 2 - 115.15 ** 2))), "E03": ("exercise 3: the paper cone", fix4(math.pi * 60))},
+    "vol-04": {
+        "A01": ("the football", fix4(ball(11))), "B01": ("the buoy's skin", fix4(skin(0.6))), "C01": ("two thirds of the cylinder round the football", fix4(2 / 3 * math.pi * 121 * 22)),
+        "E01": ("exercise 1: the bowl", fix4(ball(12) / 2)), "E03": ("exercise 3: the Earth", fix4(skin(6371)))},
 }
 ITEMS = {
     "vol-01": [
@@ -104,5 +115,15 @@ ITEMS = {
         *item("VO3M2", "mixed review: twice 24, 18 and 12", 108, "2 * () 6 * 4 + 6 * 3 + 4 * 3", "6 ENTER 4 * 6 ENTER 3 * + 4 ENTER 3 * + 2 *", ("A", "once", 54), ("B", "the volume", 72)),
         *item("VO3M3", "mixed review: 7 by 4 by 3 litres", 84, "70 * 40 * 30 / 1000", "70 ENTER 40 * 30 * 1000 /", ("A", "cubic centimetres", 84000), ("B", "over 100", 840)),
         *item("VO3M4", "mixed review: 8x - 7 = 3x + 48", F(48 + 7, 8 - 3), "() 48 + 7 > / 5", "48 ENTER 7 + 5 /", ("A", "5x = 41", F(41, 5)))],
+    "vol-04": [
+        *item("VO4F1", "from before: 100 less 36", 64, "10 * 10 - 6 * 6", "10 ENTER 10 * 6 ENTER 6 * -", ("A", "the length", 8), ("B", "4 by 4", 16)),
+        *item("VO4F2", "from before: a third of 81 by 4", 108, "9 * 9 * 4 / 3", "9 ENTER 9 * 4 * 3 /", ("A", "the cylinder", 324), ("B", "half", 162)),
+        *item("VO4T1", "twin of A01: 4 thirds of 27000", 36000, "30 * 30 * 30 / 3 * 4", "30 ENTER 30 * 30 * 3 / 4 *", ("A", "half a ball", 18000), ("B", "the radius twice", 1200), ("C", "60 for 30", 288000)),
+        *item("VO4T2", "twin of B01: 4 by 49", 196, "4 * 7 * 7", "4 ENTER 7 * 7 *", ("A", "one circle", 49), ("B", "14 for 7", 784), ("C", "two circles", 98)),
+        *item("VO4T3", "twin of C01: two thirds of 750", 500, "750 / 3 * 2", "750 ENTER 3 / 2 *", ("A", "a third", 250), ("B", "half", 375)),
+        *item("VO4M1", "mixed review: 15 and 9", root(225 - 81), "SQRT 15 * 15 - 9 * 9", "15 ENTER 15 * 9 ENTER 9 * - SQRT", ("A", "15 - 9", 6), ("B", "no root", 144)),
+        *item("VO4M2", "mixed review: 10 by 14", 140, "2 * 5 * () 9 + 5", "9 ENTER 5 + 2 * 5 *", ("A", "the side", 90), ("B", "one circle", 115)),
+        *item("VO4M3", "mixed review: 180 over 0.4, in centimetres", 45, "180 / 0.4 / 10", "180 ENTER 0.4 / 10 /", ("A", "in metres", F(45, 100)), ("B", "in millimetres", 450)),
+        *item("VO4M4", "mixed review: 8x - 9 = 3x + 56", F(56 + 9, 8 - 3), "() 56 + 9 > / 5", "56 ENTER 9 + 5 /", ("A", "5x = 47", F(47, 5)))],
 }
 run("geometry unit 7", EXAMPLES, ITEMS)

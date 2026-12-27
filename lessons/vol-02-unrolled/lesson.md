@@ -184,7 +184,7 @@ slip: VO2T4B | the side | That is the label. The volume is the floor times the h
 
 ## Exercises
 
-1. A cube has edges of 6 centimetres. How large is its surface, and how large is its volume? What do you notice, and is it worth anything?
+1. A cube has edges of 6 centimetres. How large is its surface, and how large is its volume? What do you notice, and does it mean anything?
 2. A garden hose is 20 metres long, and 1.2 centimetres wide inside. How much water is in it when it's full?
 3. A sheet of paper is 30 centimetres long and 20 wide. You can roll it into a tube in two ways, a tall narrow one and a short wide one. Do both hold equally much?
 
@@ -224,7 +224,7 @@ slip: VO2T4B | the side | That is the label. The volume is the floor times the h
    10 ENTER 10 × GOLD π ÷ 30 ×
    ```
 
-   The screen shows <disp v="E04" e="alg">954.9297</disp><disp v="E04" e="rpn">≈954.9297</disp>. So the wide one holds one and a half times as much, from the same sheet. Try it with rice.
+   The screen shows <disp v="E04" e="alg">954.9297</disp><disp v="E04" e="rpn">≈954.9297</disp>. So the wide one holds one and a half times as much, from the same sheet. It is 1.5 times as wide, and that counts twice in the floor. The tall one is 1.5 times as high, and that counts only once. Try it with rice.
 
 ## Mixed review
 

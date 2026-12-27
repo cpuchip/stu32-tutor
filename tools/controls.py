@@ -1531,6 +1531,11 @@ CONTROLS_FOR["vol-03-a-third-of-it"] = [
     ("the third forgotten", "lesson.md", "230.3 ENTER 230.3 × 146.6 × 3 ÷", "230.3 ENTER 230.3 × 146.6 ×", {}, "B01: printed keys and vector disagree in STU rpn mode"),
     ("the whole width for the half", "lesson.md", "√x 186.4 × 186.4 − 115.15 × 115.15 ENTER", "√x 186.4 × 186.4 − 115.15 × 230.3 ENTER", {}, "C01: printed keys and vector disagree in STU alg mode"),
 ]
+CONTROLS_FOR["vol-04-the-ball"] = [
+    ("half a ball for the whole", "lesson.md", "4 ÷ 3 × GOLD π × 11 × 11 × 11 ENTER", "2 ÷ 3 × GOLD π × 11 × 11 × 11 ENTER", {}, "A01: printed keys and vector disagree in STU alg mode"),
+    ("one circle for the skin", "lesson.md", "4 GOLD π × 0.6 × 0.6 ×", "GOLD π 0.6 × 0.6 ×", {}, "B01: printed keys and vector disagree in STU rpn mode"),
+    ("a cylinder only as high as the radius", "lesson.md", "2 ÷ 3 × GOLD π × 11 × 11 × 22 ENTER", "2 ÷ 3 × GOLD π × 11 × 11 × 11 ENTER", {}, "C01: printed keys and vector disagree in STU alg mode"),
+]
 CONTROLS_FOR["angle-02-angle-pairs"] = [
     # A twin may not be another problem run backwards (abacus #7350): S1T1's first draft, 52 giving 128, against
     # exercise 1's 128 giving 52.

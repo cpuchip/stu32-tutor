@@ -701,6 +701,12 @@ cone-volume | A cone is a third of its cylinder, and why | vol-03 | Every pyrami
 pyramid-volume | A pyramid is a third of its floor times its height | vol-03 | The Great Pyramid
 pyramid-height | A pyramid's height from its slope | vol-03 | The Great Pyramid
 
+# vol-04 The ball (geometry unit 7)
+ball-slices | Half a ball is a cylinder without its cone, slice by slice | vol-04 | Half a ball and a cylinder
+ball-volume | A ball's volume from its radius | vol-04 | A whole ball
+ball-surface | A ball's surface is as large as four circles | vol-04 | The skin
+ball-in-cylinder | A ball is two thirds of the cylinder round it | vol-04 | Archimedes' tomb
+
 # par-01 Parallax: a distance from an angle (astronomy-how-we-know unit 1)
 parallax | Parallax: a near star's shift as the Earth goes round the Sun | par-01 | -
 parallax-triangle | The distance from the angle: d = 1 ÷ tan p, in AU | par-01 | The triangle
