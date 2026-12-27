@@ -1,4 +1,4 @@
-"""geometry-unit-4.py: the values of area-01 and area-02, worked out here in exact numbers, never from the keys. Areas of joined figures are
+"""geometry-unit-4.py: the values of area-01, area-02 and area-03, worked out here in exact numbers, never from the keys. Areas of joined figures are
 worked out from their corners, a second way beside length times width. Every wrong answer comes from what the slip does. unit_vectors.py
 writes the vectors (run it from the repository's root; `--check` compares and writes nothing)."""
 import math
@@ -41,7 +41,8 @@ def read_off(n):
 
 
 # area-01: what the figures hold; the flag's pieces; the same way round with two areas; the tiles.
-assert drawn("area-01-how-many-squares") == {"W01": 24, "W02": 875, "W03": 88}
+assert drawn("area-01-how-many-squares") == {"W01": 24, "W02": 875, "W03": 88, "W04": 88}
+assert drawn("area-03-cut-it-up") == {"W01": 42, "W02": 84, "W03": 56, "W04": F(135, 2)} and 20 + F(65, 2) + 15 == F(135, 2)
 assert 6 + 3 * F(1, 2) + 2 * F(1, 2) + F(1, 4) == F(7, 2) * F(5, 2) == F(35, 4) and F(35, 4) * 100 == 35 * 25 == 875
 assert 2 * (9 + 1) == 2 * (5 + 5) == 2 * (6 + 4) == 20 and 12 * 9 - 5 * 4 == 7 * 9 + 5 * 5 and 15 * 10 * 20 * 20 == 300 * 200
 
@@ -50,6 +51,12 @@ assert corners([(0, 0), (9, 0), (12, 5), (3, 5)]) == 45 and corners([(0, 0), (4,
 assert corners([(0, 0), (9, 0), (2, 5)]) == corners([(0, 0), (9, 0), (-5, 5)]) == F(45, 2) and 10 * F(48, 10) == 6 * 8 == 48 and 6 > F(48, 10) and 10 > 8
 assert 9 * 9 + 12 * 12 == 15 * 15 and 3 * 3 + 4 * 4 == 5 * 5 and 7 < 8 and 9 < 11
 
+# area-03: the sail, its two copies as one parallelogram, the end wall, and every example forwards again.
+assert corners([(0, 0), (10, 0), (6, 6), (2, 6)]) == 42 and corners([(0, 0), (14, 0), (16, 6), (2, 6)]) == 84
+assert corners([(10, 0), (14, 0), (16, 6), (6, 6)]) == 42 and (6 - 10, 6) == (2 - 6, 0 + 6) and corners([(0, 0), (8, 0), (8, 5), (4, 9), (0, 5)]) == 56
+assert corners([(0, 0), (8, 0), (10, 5)]) + corners([(0, 0), (10, 5), (5, 9)]) + corners([(0, 0), (5, 9), (0, 6)]) == corners([(0, 0), (8, 0), (10, 5), (5, 9), (0, 6)])
+assert F(20 * 8, 2) == 80 and F(18 * 7, 2) == 63 and F((3 + 8) * 8, 2) == 44 and 12 * 12 + 5 * 5 == 13 * 13 and 8 * 8 + 6 * 6 == 100 and 15 * 15 + 8 * 8 == 17 * 17
+
 EXAMPLES = {
     "area-01": {
         "R01": ("4 rows of 6", F(24)), "P01": ("the way round 6 by 4", F(2 * (6 + 4))), "A01": ("3.5 by 2.5", F(7, 2) * F(5, 2)), "B01": ("the deck less the hatch", F(108 - 20)), "B02": ("the deck in two pieces", F(63 + 25)), "C01": ("100 rows of 100", F(10000)),
@@ -57,6 +64,10 @@ EXAMPLES = {
     "area-02": {
         "A01": ("the cloth: 9 by 5", F(45)), "B01": ("base 4, height 6", F(24)), "C01": ("half of 9 by 5", F(45, 2)), "D01": ("the height on the 5", F(3 * 4, 5)),
         "E01": ("exercise 1: 48 over 6", F(48, 6)), "E02": ("exercise 2: half of 7 by 4", F(14)), "E03": ("exercise 3: half of 2.6 by 5", F(26, 10) * 5 / 2)},
+    "area-03": {
+        "A01": ("the sail: 4 and 10, height 6", F(42)), "B01": ("the field's height: twice 80 over 20", F(8)), "C01": ("the pennant's height: 13 and 5", root(169 - 25)),
+        "C02": ("half of 10 by 12", F(60)), "D01": ("the end wall: 8 by 5 and half of 8 by 4", F(56)), "E01": ("exercise 1: half of 6 by 5", F(15)),
+        "E02": ("exercise 2: twice 44 over 8, less 3", F(8)), "E03": ("exercise 3: 5 times the root of 75, which is the root of 1875", read_off(1875))},
 }
 
 
@@ -94,5 +105,23 @@ ITEMS = {
         *item("AR2M2", "mixed review: 5 square metres", 5 * 100 * 100, "5 * 100 * 100", "5 ENTER 100 * 100 *", ("A", "5 * 100", 500)),
         *item("AR2M3", "mixed review: 34 and 16", root(1156 - 256), "SQRT 34 * 34 - 16 * 16", "34 ENTER 34 * 16 ENTER 16 * - SQRT", ("A", "34 - 16", 34 - 16), ("B", "no root", 1156 - 256)),
         *item("AR2M4", "mixed review: beside 124", 180 - 124, "180 - 124", "180 ENTER 124 -", ("A", "taken as equal", 124))],
+    "area-03": [
+        *item("AR3F1", "from before: half of 16 by 5", F(16 * 5, 2), "16 * 5 / 2", "16 ENTER 5 * 2 /", ("A", "not halved", 80)),
+        *item("AR3F2", "from before: 29 and 21", root(841 - 441), "SQRT 29 * 29 - 21 * 21", "29 ENTER 29 * 21 ENTER 21 * - SQRT", ("A", "29 - 21", 8), ("B", "no root", 400)),
+        *item("AR3T1", "twin of A01: 3 and 8, height 4", F(11 * 4, 2), "() 3 + 8 > * 4 / 2", "3 ENTER 8 + 4 * 2 /", ("A", "not halved", 44), ("B", "3 * 8 * 4", 96)),
+        *item("AR3T2", "twin of B01: 63 over 18, twice", F(2 * 63, 18), "2 * 63 / () 5 + 13 >", "2 ENTER 63 * 5 ENTER 13 + /", ("A", "63 / 18", F(63, 18))),
+        *item("AR3T3", "twin of C02: 10, 10 and 12", 12 * root(100 - 36) / 2, "6 * SQRT 10 * 10 - 6 * 6", "10 ENTER 10 * 6 ENTER 6 * - SQRT 6 *", ("A", "12 * 10 / 2", 60), ("B", "12 * 8", 96)),
+        *item("AR3T4", "twin of D01: 6 by 4 and half of 6 by 3", 24 + 9, "6 * 4 + 6 * 3 / 2", "6 ENTER 4 * 6 ENTER 3 * 2 / +", ("A", "24 + 18", 42), ("B", "6 * 4", 24)),
+        *item("AR3M1", "mixed review: under 88", F(180 - 88, 2), "() 180 - 88 > / 2", "180 ENTER 88 - 2 /", ("A", "not halved", 92)),
+        *item("AR3M2", "mixed review: 11 by 5", 55, "11 * 5", "11 ENTER 5 *", ("A", "11 * 7", 77), ("B", "halved", F(55, 2))),
+        *item("AR3M3", "mixed review: 90,000 square centimetres", F(90000, 100 * 100), "90000 / 100 / 100", "90000 ENTER 100 / 100 /", ("A", "90000 / 100", 900)),
+        *item("AR3M4", "mixed review: 5x + 4 = 3x + 26", F(26 - 4, 5 - 3), "() 26 - 4 > / 2", "26 ENTER 4 - 2 /", ("A", "2x = 30", 15)),
+        *item("CPG4A", "checkpoint: 2.5 by 1.8", F(25, 10) * F(18, 10), "2.5 * 1.8", "2.5 ENTER 1.8 *", ("1", "the perimeter", 2 * (F(25, 10) + F(18, 10)))),
+        *item("CPG4B", "checkpoint: 3 square metres", 30000, "3 * 100 * 100", "3 ENTER 100 * 100 *", ("1", "3 * 100", 300)),
+        *item("CPG4C", "checkpoint: 11 by 8 less 4 by 3", 88 - 12, "11 * 8 - 4 * 3", "11 ENTER 8 * 4 ENTER 3 * -", ("1", "added", 100), ("2", "the whole card", 88)),
+        *item("CPG4D", "checkpoint: base 14, height 8", 112, "14 * 8", "14 ENTER 8 *", ("1", "14 * 9", 126), ("2", "halved", 56)),
+        *item("CPG4E", "checkpoint: 12, 16 and 20", F(12 * 16, 20), "12 * 16 / 20", "12 ENTER 16 * 20 /", ("1", "96 / 20", F(96, 20)), ("2", "the area", 96)),
+        *item("CPG4F", "checkpoint: 5 and 12, height 8", F(17 * 8, 2), "() 5 + 12 > * 8 / 2", "5 ENTER 12 + 8 * 2 /", ("1", "not halved", 136), ("2", "5 * 12 * 8", 480)),
+        *item("CPG4G", "checkpoint: 17, 17 and 16", 16 * root(289 - 64) / 2, "8 * SQRT 17 * 17 - 8 * 8", "17 ENTER 17 * 8 ENTER 8 * - SQRT 8 *", ("1", "16 * 17 / 2", 136), ("2", "16 * 15", 240))],
 }
 run("geometry unit 4", EXAMPLES, ITEMS)

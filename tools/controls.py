@@ -1466,6 +1466,11 @@ CONTROLS_FOR["area-02-cut-and-slide"] = [
     ("a parallelogram that leans past its base in one piece", "lesson.md", "lean: 9\nstrips: 3", "lean: 9\nstrips: 1", {}, "misses the base"),
     ("the moving top's area with the half forgotten", "lesson.md", "shows: area | 22.5", "shows: area | 45", {}, "shows area '45', but it shows '22.5'"),
 ]
+CONTROLS_FOR["area-03-cut-it-up"] = [
+    ("the brackets round the parallel sides forgotten", "lesson.md", "```keys A01 entry=alg\n() 4 + 10 ▶ × 6 ÷ 2 ENTER\n", "```keys A01 entry=alg\n4 + 10 × 6 ÷ 2 ENTER\n", {}, "A01: printed keys and vector disagree in STU alg mode"),
+    ("a cut that misses the trapezoids' common side", "lesson.md", "cuts: 10 0 6 6", "cuts: 10 0 6 5", {}, "from edge to edge"),
+    ("the end wall's roof not halved", "lesson.md", "```keys D01 entry=rpn\n8 ENTER 5 × 8 ENTER 4 × 2 ÷ +\n", "```keys D01 entry=rpn\n8 ENTER 5 × 8 ENTER 4 × +\n", {}, "D01: printed keys and vector disagree in STU rpn mode"),
+]
 CONTROLS_FOR["angle-02-angle-pairs"] = [
     # A twin may not be another problem run backwards (abacus #7350): S1T1's first draft, 52 giving 128, against
     # exercise 1's 128 giving 52.

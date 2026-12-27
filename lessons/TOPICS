@@ -614,6 +614,13 @@ triangle-area | A triangle is half of its base times its height, and why | area-
 height-from-area | A height from the area, with another side as the base | area-02 | Every side can be the base
 same-base-same-height | Base and height stay, and so does the area | area-02 | The top may move
 
+# area-03 Cut it up (geometry unit 4)
+trapezoid | A trapezoid: four sides, two of them parallel | area-03 | Two parallel sides
+trapezoid-area | A trapezoid is half of a parallelogram, and why | area-03 | Two parallel sides
+trapezoid-height | A trapezoid's height from its area | area-03 | A length is missing
+height-by-pythagoras | A triangle's height that nobody gave, by Pythagoras | area-03 | A height that nobody gave
+cut-into-triangles | Every figure with straight sides, cut into triangles | area-03 | Every figure with straight sides
+
 # par-01 Parallax: a distance from an angle (astronomy-how-we-know unit 1)
 parallax | Parallax: a near star's shift as the Earth goes round the Sun | par-01 | -
 parallax-triangle | The distance from the angle: d = 1 ÷ tan p, in AU | par-01 | The triangle
