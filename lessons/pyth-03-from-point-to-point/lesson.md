@@ -48,7 +48,7 @@ BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4
 
 ## The corner between
 
-Two points on one grid line are easy: you count the steps. A and B don't lie on one line. So go there along the grid, first across and then up, and mark the corner C where you turn:
+Two points on one grid line are easy: you count the steps. A and B don't lie on one line. So go there along the grid, first across and then up, and mark the corner C where you turn. Do it on your own squared paper too, and join the three points:
 
 ```widget W01 grid
 across: x
