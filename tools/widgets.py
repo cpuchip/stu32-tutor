@@ -679,8 +679,8 @@ def corner_text(params):
     marks: names they give no number."""
     (a, b), named = _whole(params, "a", "b"), names_only(params)
     at = [f"{n} {'marked ' + n.lower() if named else deg(v)}" for n, v in (("A", a), ("B", b), ("C", 180 - a - b))]
-    out = [f"A triangle with the corner A at the bottom left, B at the bottom right and C at the top. Its angles: at {at[0]}, "
-           f"at {at[1]}, at {at[2]}."]
+    out = [f"A triangle with the corner A at the bottom left, B at the bottom right and C at the top. Its angles: at "
+           + ", at ".join(at[:2] if params.get("with") == "halved" else at) + "."]
     if a == b == 60:
         out.append("All three sides carry the same stroke: they are equal.")
     elif a == b:
@@ -693,7 +693,7 @@ def corner_text(params):
         out.append("The side AC is carried on past C as a dashed line. The angle between that line and CB, outside the triangle, "
                    "is marked exterior" + ("." if named else f", {deg(a + b)}."))
     elif has == "halved":
-        out.append("A line from C to the point M on AB cuts the angle at C into two equal halves.")
+        out.append("A line from C to the point M on AB cuts the angle at C into two equal halves, each with the same small arc and stroke.")
     if params.get("move") == "on":
         out.append("You can move C.")
     return " ".join(out)
@@ -720,6 +720,10 @@ def corner_rule(params, shows, ctx=None):
                    "turn the triangle round")
     if has == "halved" and a != b:
         out.append(f"with: halved and angles of {a} and {b}: the lesson's line halves C between equal sides")
+    if has == "halved" and a == b == 60:
+        out.append("with: halved at 60 and 60: AB's stroke would stand on the halving line's foot")
+    if has == "halved" and not names_only(params):
+        out.append("with: halved takes marks: names, so that no number has to stand for a half or for the whole")
     if names_only(params):
         return out + no_shows(shows)
     if "out" in shows and has != "outside":
@@ -1467,6 +1471,8 @@ def selftest():
             ("a triangle that opens where its controls don't reach", tri.replace("a: 62", "a: 85").replace("b: 71", "b: 75"), "which its controls never reach"),
             ("a names-only triangle that prints a number", named_.replace("move: off\n", "move: off\nshows: c | 47°\n"), "marks: names prints no number"),
             ("equal angles where no stroke is drawn", named_.replace("b: 71", "b: 56"), "turn the triangle round"),
+            ("a halving line in a triangle with three equal sides", cut.replace("a: 70\nb: 70", "a: 60\nb: 60"), "the halving line's foot"),
+            ("a halving line with numbers", cut.replace("marks: names", "marks: numbers"), "takes marks: names"),
             ("a halving line between unequal sides", cut.replace("b: 70", "b: 60"), "halves C between equal sides"),
             ("an exterior angle that is not drawn", out_.replace("with: outside", "with: nothing"), "shows out without with: outside"),
             ("a triangle with no marks line", tri.replace("marks: numbers\n", ""), "no marks: line"),
@@ -1552,8 +1558,8 @@ def selftest():
             (swing_text({"from": "ray", "base": "8", "left": "30", "right": "5"}), "A ray leaves A at 30° to AB, and an arc of 5 centimetres "
                                                                                    "swings round B. They cross twice, both times above AB."),
             (tells(tri), "at A 62°, at B 71°, at C 47°. You can move C."),
-            (tells(cut), "at A marked a, at B marked b, at C marked c. The sides AC and BC carry the same stroke: they are equal. "
-                         "A line from C to the point M on AB cuts the angle at C into two equal halves."),
+            (tells(cut), "at A marked a, at B marked b. The sides AC and BC carry the same stroke: they are equal. "
+                         "A line from C to the point M on AB cuts the angle at C into two equal halves, each with the same small arc and stroke."),
             (tells(out_), "is marked exterior, 133°.")]
         hit = all(a.endswith(b) for a, b in told)
         print(f"{'ok  ' if hit else 'FAIL'} a grid's words" + ("" if hit else f": {[a for a, b in told if not a.endswith(b)]}"))
