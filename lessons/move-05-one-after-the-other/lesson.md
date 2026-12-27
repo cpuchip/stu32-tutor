@@ -94,7 +94,7 @@ The screen shows <disp v="A02">340.0000</disp>. The boat has moved from 40 to 34
 
 Why is it always twice as far? The boat was 60 left of the first line, so it lands 60 right of it. From there it is 90 to the second line, and it lands 90 behind that. So it has gone 60 twice and 90 twice, and 60 and 90 together are the way from one line to the other.
 
-With letters it's right for every point, wherever it lies. From $x$ to the line at $a$ it is $a − x$, and you go the same steps on from $a$. So a fold over it takes $x$ to $2a − x$. The fold over the line at $b$ takes that to $2b − (2a − x)$, and this is $x + 2b − 2a$. So every $x$ grows by twice the distance from $a$ to $b$.
+With letters it's right for every point, wherever it lies. From $x$ to the line at $a$ it is $a − x$, and you go the same steps on from $a$. So a fold over it takes $x$ to $2a − x$. The fold over the line at $b$ takes that to $2b − (2a − x)$, and this is $x + 2b − 2a$, or $x + 2(b − a)$. So every $x$ grows by twice the distance from $a$ to $b$.
 
 ```item MV5T1
 prompt: The point $(3, 6)$ is folded over the upright line at $x = 4$, and then over the one at $x = 10$. What is its first number at the end?
@@ -138,21 +138,22 @@ The screen shows <disp v="B01">3.0000</disp>. So now it ends at (3, 3), and not 
 Sometimes it doesn't matter, though. Two slides come out the same in either order, because it doesn't matter in which order you add.
 
 ```item MV5T2
-prompt: The point $(6, 2)$ is first turned a quarter turn to the left about $(0, 0)$, and then slid 9 to the right. What is its first number at the end?
-operands: 6, 2, 0, 0, 9
+prompt: The point $(6, 2)$ is first turned a quarter turn to the left about $(0, 0)$, and then slid 9 to the right and 3 up. What is its first number at the end?
+operands: 6, 2, 0, 0, 9, 3
 topics: order-matters
 twin: B01
 answer: type
 calculator: no
 slip: MV5T2A | first slid, then turned | Do it in the order that is asked for. First the turn.
 slip: MV5T2B | turned to the right | Up becomes left, if you turn to the left.
+slip: MV5T2C | the slide forgotten | That is where the point lies after the turn. Now slide it.
 ```
 
 ## What "the same" means
 
 Slides, folds and turns keep all lengths and angles. So whatever you do with them, and in whatever order, the figure at the end is congruent to the first one.
 
-And the other way round? Say two triangles have the same three sides. Slide the first one until one corner lies on the corner where it belongs. Then turn it about this corner until one side lies on its partner. The third corner is now either in its place or on the wrong side of that line. If it's on the wrong side, fold once. It fits, because three sides fix a triangle. So "congruent" means exactly this: you can get from one to the other by sliding, turning and folding.
+And the other way round? Say two triangles have the same three sides. Slide the first one until one corner lies on the corner where it belongs. Then turn it about this corner until one side lies on its partner. Now two corners fit. The third corner is now either in its place or on the wrong side of that line. If it's on the wrong side, fold once over the side that fits. It fits, because three sides fix a triangle. So "congruent" means exactly this: you can get from one to the other by sliding, turning and folding.
 
 ## Every number times 2
 
@@ -193,7 +194,7 @@ slip: MV5T3B | multiplied twice | That would be right for an area. A length grow
 
 2. It was 3 long and 2 wide, so its area was 6. Now it goes from (3, 3) to (12, 9), 9 long and 6 wide, and its area is 54. That's 9 times as much, because it has become 3 times as long and 3 times as wide.
 
-3. The turn takes $(x, y)$ to $(−y, x)$, and after the slide the point is at $(6 − y, x)$. If that is $(x, y)$ again, then $y = x$ and $x = 6 − y$. So $2x = 6$, and the point is (3, 3). Try it: (3, 3) goes to (−3, 3), and then to (3, 3).
+3. The turn takes $(x, y)$ to $(−y, x)$, and after the slide the point is at $(6 − y, x)$. If that is $(x, y)$ again, then $y = x$ and $x = 6 − y$. Put $x$ in place of $y$, and $x = 6 − x$. So $2x = 6$, and the point is (3, 3). Try it: (3, 3) goes to (−3, 3), and then to (3, 3).
 
 ## Mixed review
 
@@ -239,12 +240,12 @@ slip: MV5M4A | the 9 taken away on the right | Add 9 on both sides. Then $6x = 6
 Questions on the whole unit.
 
 ```item CPG8A
-prompt: What is the first number of the point in the middle between $(−5, 2)$ and $(13, 7)$?
-operands: 5, 2, 13, 7
+prompt: What is the first number of the point in the middle between $(−13, 2)$ and $(5, 7)$?
+operands: 13, 2, 5, 7
 topics: midpoint
 answer: type
 calculator: no
-slip: CPG8A1 | half of the way | That is the step from −5 to the middle. Where do you end up if you go it?
+slip: CPG8A1 | the minus sign lost, or half of the way | One point is left of 0. Take $−13 + 5$, and then half of it.
 slip: CPG8A2 | not halved | Add the two first numbers, and then take half.
 ```
 
