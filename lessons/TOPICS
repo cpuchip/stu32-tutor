@@ -651,6 +651,12 @@ edge-angle-why | Why it is half: two isosceles triangles and their exterior angl
 angle-over-diameter | A right angle over every diameter, and the way back to the centre | circ-04 | Over a diameter
 danger-angle | Two lights and an angle that keeps a ship clear of a rock | circ-04 | Keeping clear of a rock
 
+# circ-05 A line that only touches (geometry unit 5)
+circle-tangent | A tangent touches a circle at one point, at a right angle to the radius, and why | circ-05 | Why there is a right angle
+tangent-length | The length of a tangent, by Pythagoras | circ-05 | How long is it?
+two-tangents | Two tangents from one point are equal, and their angle with the centre's makes 180° | circ-05 | Two from one point
+horizon | How far it is to the horizon | circ-05 | How far to the horizon?
+
 # par-01 Parallax: a distance from an angle (astronomy-how-we-know unit 1)
 parallax | Parallax: a near star's shift as the Earth goes round the Sun | par-01 | -
 parallax-triangle | The distance from the angle: d = 1 ÷ tan p, in AU | par-01 | The triangle

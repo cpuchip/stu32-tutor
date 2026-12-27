@@ -128,8 +128,10 @@ variants, and is neither tried nor an item.
   slides each cut-off triangle to the other end, and puts the strips above each other: a rectangle with the same base and height. It is the
   reason. slide-top moves the top of a triangle or a parallelogram along a line, and base, height and area stay; it comes after the reason.
 - circle-angle, polygon-circle and slices (geometry unit 5; abacus #36524). circle-angle has two fixed points on a circle and one that moves on the far
-  side; the angle there stays, and `with: split` draws why it is half of the one at the centre. polygon-circle shuts a circle in between
+  side; the angle there stays, and `with: split` draws why it is half of the one at the centre;
+  `with: inside` shows a point P inside, where the angle is larger. polygon-circle shuts a circle in between
   polygons of 6 to 96 sides, and `with: step` draws the first doubling. slices cuts a circle into slices and lays them side by side.
+- tangent (circ-05) is a still: one line that touches a circle, or two from one point, or the reason for the right angle.
 - pole-shadow (circ-03) is Eratosthenes' reason: the Earth, parallel rays, a pole at A, and the same angle at its top and at the centre.
 - `shows: <key> | <text>` gives a figure the lesson may quote, as the readout prints it at the starting state the
   parameters set; the page's "Back to the lesson's view" returns a learner to that state.

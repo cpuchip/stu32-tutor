@@ -8,8 +8,8 @@ C01@alg | at the lights: 180 less 84, halved | MODE33 FIX4 () 180 - 2 * 42 > / 2
 C01@rpn | at the lights: 180 less 84, halved | MODE33 FIX4 180 ENTER 2 ENTER 42 * - 2 / | X=48
 E01@alg | exercise 1: half of 250 | MODE33 FIX4 () 360 - 110 > / 2 ENTER | N=125 %LINE=(360-110)÷2
 E01@rpn | exercise 1: half of 250 | MODE33 FIX4 360 ENTER 110 - 2 / | X=125
-E02@alg | exercise 2: 676 less 100 | MODE33 FIX4 SQRT 26 * 26 - 10 * 10 ENTER | N=24 %LINE=SQRT(26×26-10×10)
-E02@rpn | exercise 2: 676 less 100 | MODE33 FIX4 26 ENTER 26 * 10 ENTER 10 * - SQRT | X=24
+E02@alg | exercise 2: 6.76 less 1 | MODE33 FIX4 SQRT 2.6 * 2.6 - 1 * 1 ENTER | N=2.4 %LINE=SQRT(2.6×2.6-1×1)
+E02@rpn | exercise 2: 6.76 less 1 | MODE33 FIX4 2.6 ENTER 2.6 * 1 ENTER 1 * - SQRT | X=2.4
 E03@alg | exercise 3: 180 less 60, halved | MODE33 FIX4 () 180 - 60 > / 2 ENTER | N=60 %LINE=(180-60)÷2
 E03@rpn | exercise 3: 180 less 60, halved | MODE33 FIX4 180 ENTER 60 - 2 / | X=60
 # Items: each answer typed, its working, and the slips'.
@@ -47,16 +47,16 @@ CI4T2A@alg | slip: 180 - 19 | MODE33 FIX4 161 ENTER | N=161 %LINE=161
 CI4T2A@rpn | slip: 180 - 19 | MODE33 FIX4 161 ENTER | X=161
 CI4T2B@alg | slip: 90 + 19 | MODE33 FIX4 109 ENTER | N=109 %LINE=109
 CI4T2B@rpn | slip: 90 + 19 | MODE33 FIX4 109 ENTER | X=109
-CI4T3@alg | twin of C01: danger angle 39, typed | MODE33 FIX4 51 ENTER | N=51 %LINE=51
-CI4T3@rpn | twin of C01: danger angle 39, typed | MODE33 FIX4 51 ENTER | X=51
-CI4T3W@alg | its working | MODE33 FIX4 () 180 - 2 * 39 > / 2 ENTER | N=51 %LINE=(180-2×39)÷2
-CI4T3W@rpn | its working | MODE33 FIX4 180 ENTER 2 ENTER 39 * - 2 / | X=51
-CI4T3A@alg | slip: not halved | MODE33 FIX4 102 ENTER | N=102 %LINE=102
-CI4T3A@rpn | slip: not halved | MODE33 FIX4 102 ENTER | X=102
-CI4T3B@alg | slip: 2 * 39 | MODE33 FIX4 78 ENTER | N=78 %LINE=78
-CI4T3B@rpn | slip: 2 * 39 | MODE33 FIX4 78 ENTER | X=78
-CI4T3C@alg | slip: (180 - 39) / 2 | MODE33 FIX4 70.5 ENTER | N=70.5 %LINE=70.5
-CI4T3C@rpn | slip: (180 - 39) / 2 | MODE33 FIX4 70.5 ENTER | X=70.5
+CI4T3@alg | twin of C01: danger angle 39, typed | MODE33 FIX4 78 ENTER | N=78 %LINE=78
+CI4T3@rpn | twin of C01: danger angle 39, typed | MODE33 FIX4 78 ENTER | X=78
+CI4T3W@alg | its working | MODE33 FIX4 2 * 39 ENTER | N=78 %LINE=2×39
+CI4T3W@rpn | its working | MODE33 FIX4 2 ENTER 39 * | X=78
+CI4T3A@alg | slip: the same | MODE33 FIX4 39 ENTER | N=39 %LINE=39
+CI4T3A@rpn | slip: the same | MODE33 FIX4 39 ENTER | X=39
+CI4T3B@alg | slip: at a light: (180 - 78) / 2 | MODE33 FIX4 51 ENTER | N=51 %LINE=51
+CI4T3B@rpn | slip: at a light: (180 - 78) / 2 | MODE33 FIX4 51 ENTER | X=51
+CI4T3C@alg | slip: 39 / 2 | MODE33 FIX4 19.5 ENTER | N=19.5 %LINE=19.5
+CI4T3C@rpn | slip: 39 / 2 | MODE33 FIX4 19.5 ENTER | X=19.5
 CI4M1@alg | mixed review: 30 of 360, of 84, typed | MODE33 FIX4 7 ENTER | N=7 %LINE=7
 CI4M1@rpn | mixed review: 30 of 360, of 84, typed | MODE33 FIX4 7 ENTER | X=7
 CI4M1W@alg | its working | MODE33 FIX4 30 / 360 * 84 ENTER | N=7 %LINE=30÷360×84

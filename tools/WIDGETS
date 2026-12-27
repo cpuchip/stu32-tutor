@@ -262,12 +262,20 @@ slide-top | control | top | number -5 10 | the top along its line
 # dashed, OA, OB and OC with the same stroke, and the letter a at A and at C on A's side, b at B and at C on B's side.
 circle-angle | param | centre | number 40 180 | the angle AOB at the centre, an even number of degrees; at 180 AB is a diameter through O
 circle-angle | param | at | number -150 150 | where C stands: degrees along the circle from the top, to the right; below 0 to the left; at least 10 from A and from B
-circle-angle | param | with | one-of nothing centre split | centre: OA and OB, and the angle between them marked; split: the reason, as above, with marks names, no move, and C at the top or left of it
+circle-angle | param | with | one-of nothing centre split inside | inside: P in the middle of AC, joined to B, and the angles APB at P and ACB at C marked, with marks names and no move; centre: OA and OB, and the angle between them marked; split: the reason, as above, with marks names, no move, and C at the top or left of it
 circle-angle | param | marks | one-of numbers names | numbers: the angles in degrees; names: no number
 circle-angle | param | move | one-of off on | on: C moves along the far side by drag, arrow keys and buttons; with marks numbers
 circle-angle | shows | edge | the angle at C, as 50°: the same wherever C stands
 circle-angle | shows | centre | the angle at O, as 100°; with: centre
 circle-angle | control | at | number -150 150 | C along the circle, as far as 10 degrees from A and from B
+# tangent (geometry unit 5, circ-05): a still, a circle with its centre O dotted and named, and the lines that touch it. one: P to the right of O,
+# the tangent from P touching at T above, OT and OP, a right angle at T. both: the second tangent as well, touching at S below, right angles at S and T,
+# and the same stroke on PS and PT. why: T straight above O, a level line through it across the figure, OT with a right angle at T, and OQ dashed to
+# another point Q of the line; distance is OQ.
+tangent | param | radius | number 1 20 | the radius, a whole number
+tangent | param | distance | number 2 60 | how far P (why: Q) is from O, a whole number, between 1.2 and 3 times the radius
+tangent | param | with | one-of one both why | which lines, as above
+tangent | param | marks | one-of numbers names | numbers: the lengths of OT and OP beside them, with: one; names: no number
 # polygon-circle (circ-01; abacus #36524): a circle of radius 1 and polygons with equal sides, one corner of each straight up. Inside, the
 # corners lie on the circle; outside, the sides touch it. step is a still, for the first doubling: O, two neighbouring corners A and B of the
 # hexagon inside, M in the middle of AB, the line OM carried on to P on the circle, and the new side AP dashed; right angles at M.

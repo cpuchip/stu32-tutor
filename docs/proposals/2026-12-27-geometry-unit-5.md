@@ -97,3 +97,9 @@ Approved: 1 five lessons. 2 yes, with the first step on the calculator. 3 yes, w
 - d) From the short arc the two points stand at more than 90°, and the angle at the centre is then the one over 180°. One sentence, or the lesson says that it takes the far side only.
 - e) The horizon: about 8% farther (corrected above).
 - f) The danger circle holds the rock and everything shallow round it. And it is one part of navigating, not the whole.
+
+## Added while writing
+
+- `pole-shadow` (circ-03): Eratosthenes' reason, after a blind read put the angle at the wrong end of the pole. Wanted by abacus (#36562), after `slices`.
+- `circle-angle` with `with: inside` (circ-04): why the angle is larger inside the danger circle. `tangent` (circ-05): a still with three views.
+- The 800 km are the way north, not the way straight across, and Eratosthenes took Syene and Alexandria to lie on one north-south line. Source: Cleomedes I.7 in Nathan Sidoli's translation (archive.nyu.edu, 2451/61288), which also has the pointer of a sundial, the fiftieth, the 5,000 and the 250,000 stadia; the others who give 252,000 are listed in MPIWG preprint 464, footnote 4.

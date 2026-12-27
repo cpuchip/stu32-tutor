@@ -52,7 +52,7 @@ Cut a circle from the centre to the edge, twice. The piece between the cuts is a
 
 A full turn is 360°. If a slice has 72° at the centre, 5 of them make the whole circle, because $5 × 72 = 360$. All five are congruent. So each has a fifth of the edge, and a fifth of the area.
 
-It works for every angle. A slice of 1° is one of 360 equal ones, and a slice of 40° is 40 of those. So the share is always the angle divided by 360, for the arc as for the area.
+It works for every angle. A slice of 1° is one of 360 equal ones, and a slice of 40° is 40 of those. For parts of a degree, take thinner slices. So the share is always the angle divided by 360, for the arc as for the area.
 
 ## The arc
 
@@ -153,9 +153,9 @@ slip: CI3T4B | the share upside down | Divide the arc by the way round. That is 
 
 ## How large is the Earth?
 
-More than 2200 years ago Eratosthenes measured the whole Earth with a shadow. He knew that in Syene, on the longest day at noon, the sun stood straight above. On the same day and hour in Alexandria, farther north, an upright pole did throw a shadow. At the top of the pole, between the pole and the ray of light that passes it, the angle was 7.2°.
+More than 2200 years ago Eratosthenes measured the whole Earth with a shadow. He knew that in Syene, on the longest day at noon, the sun stood straight above. Alexandria lies farther north, and he took it to be straight north. There, on the same day at noon, the upright pointer of a sundial did throw a shadow. At the pointer's top, between it and the ray of light that passes it, the angle was a fiftieth of a full turn. That is 7.2°.
 
-Why does that help? Sketch the Earth as a circle with its centre O, with Syene at S and Alexandria at A. In the picture the pole is far too long and the angle much larger than 7.2°, so that you can see it:
+Why does that help? Sketch the Earth as a circle with its centre O, with Syene at S and Alexandria at A. The pointer is a pole standing at A. In the picture the pole is far too long and the angle much larger than 7.2°, so that you can see it:
 
 ```widget W01 pole-shadow
 angle: 30
@@ -165,7 +165,7 @@ move: off
 
 The sun is so far away that its light comes to both towns in parallel lines. In Syene the light points straight at O. In Alexandria the pole points straight at O as well, if you carry it on. So the line from the pole's top to O crosses two parallel lines. The angle at the top and the angle at O are alternate angles ([Parallel lines and a line across them](lesson:parallel-01)), and they are equal.
 
-So the two towns are 7.2° apart, seen from the centre of the Earth. In today's measure they are roughly 800 kilometres apart. How often does 7.2° fit into the full circle, and how far is it round?
+So the two towns are 7.2° apart, seen from the centre of the Earth. In today's measure Alexandria lies roughly 800 kilometres farther north. How often does 7.2° fit into the full circle, and how far is it round?
 
 ```keys D01 entry=alg
 360 ÷ 7.2 × 800 ENTER
@@ -177,11 +177,11 @@ So the two towns are 7.2° apart, seen from the centre of the Earth. In today's 
 
 The screen shows <disp v="D01">40,000.0000</disp>. The Earth is about 40,000 kilometres round.
 
-Our 800 is rounded, so the many zeros say nothing. Eratosthenes himself found 50 times 5,000 stadia, which is 250,000. How long his stadion was, nobody knows for certain. So nobody can say how close he came. But the idea was right.
+Our 800 is rounded, so the many zeros say nothing. His own book is lost. Cleomedes, a later writer, tells that he found 50 times 5,000 stadia, which is 250,000. Others give 252,000. How long his stadion was, nobody knows for certain. So nobody can say how close he came. But the idea was right.
 
 ```item CI3T5
-prompt: On a small planet the same shadow is 9°, in a town 300 kilometres away. How many kilometres is it round that planet?
-operands: 9, 300
+prompt: On a small planet the sun stands straight above one town. In another, 300 kilometres away, the angle at the top of an upright pole is 9°. How many kilometres is it round that planet?
+operands: 300, 9
 twin: D01
 topics: size-of-the-earth
 answer: type

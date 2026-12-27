@@ -1491,6 +1491,11 @@ CONTROLS_FOR["circ-04-angles-on-a-circle"] = [
     ("the brackets round what is left forgotten", "lesson.md", "() 180 − 2 × 42 ▶ ÷ 2 ENTER", "180 − 2 × 42 ÷ 2 ENTER", {}, "C01: printed keys and vector disagree in STU alg mode"),
     ("the angle at the centre not doubled", "lesson.md", "180 ENTER 2 ENTER 42 × − 2 ÷", "180 ENTER 42 − 2 ÷", {}, "C01: printed keys and vector disagree in STU rpn mode"),
 ]
+CONTROLS_FOR["circ-05-a-line-that-only-touches"] = [
+    ("the squares added on the way to the tangent", "lesson.md", "√x 13 × 13 − 5 × 5 ENTER", "√x 13 × 13 + 5 × 5 ENTER", {}, "A01: printed keys and vector disagree in STU alg mode"),
+    ("one right angle forgotten", "lesson.md", "360 − 2 × 90 − 50 ENTER", "360 − 90 − 50 ENTER", {}, "B01: printed keys and vector disagree in STU alg mode"),
+    ("metres added to kilometres", "lesson.md", "6371.05 ENTER 6371.05 × 6371 ENTER 6371 × − √x", "6421 ENTER 6421 × 6371 ENTER 6371 × − √x", {}, "C01: printed keys and vector disagree in STU rpn mode"),
+]
 CONTROLS_FOR["angle-02-angle-pairs"] = [
     # A twin may not be another problem run backwards (abacus #7350): S1T1's first draft, 52 giving 128, against
     # exercise 1's 128 giving 52.

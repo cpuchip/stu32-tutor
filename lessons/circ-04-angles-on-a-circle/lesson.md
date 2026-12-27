@@ -78,7 +78,7 @@ On the other side it's the same: two angles $b$, and an exterior angle of $2b$ a
 
 At C the whole angle is $a + b$. At O it is $2a + 2b$, exactly twice as much.
 
-If C stands far to one side, the line from C through O no longer runs between A and B. Then you take one part from the other, at C as at O. So it is still twice as much.
+If C stands far to one side, the line from C through O no longer runs between A and B. Then you take one part from the other. It is $b − a$ at C and $2b − 2a$ at O, or the other way round, so it is still twice as much.
 
 Seen from the centre, two points stand at 110° to each other. That is the angle between the lines to them. Seen from the edge, on the far side, it is half:
 
@@ -152,11 +152,21 @@ Two lights stand on the shore, A and B. Out in the water before them lies a rock
 
 Draw a circle on the map that goes through both lights, and make it so large that the rock and everything shallow lies inside. Say the lights stand at 42° to each other, seen from the edge of that circle. Then they stand at 42° from everywhere on its edge, out at sea.
 
-Inside the circle the angle is larger. Take a ship at P, inside. Carry the line from A through P on to the circle, and call that point C. The angle at C is 42°. The one at P is an exterior angle of the triangle with the corners P, C and B. So it is 42° and the angle at B together. Outside it's the other way round, and the angle is smaller.
+Inside the circle the angle is larger. In the picture the shore is at the bottom, and a ship is at P, inside:
+
+```widget W04 circle-angle
+centre: 84
+at: 0
+with: inside
+marks: names
+move: off
+```
+
+The line from A through P goes on to the circle, and meets it at C. The angle at C is 42°. The one at P is an exterior angle of the triangle with the corners P, C and B. So it is as large as the angles at C and at B in that triangle together, and that is more than 42°. If the ship is outside, the two change places, and its angle is smaller.
 
 So as long as the angle is less than 42°, the ship is outside the circle. Navigators call it a danger angle. It is one part of navigating and not the whole, and a real ship has more to watch than two lights.
 
-How do you draw the circle, if somebody gives you only the lights and the 42°? You need its centre O. There the lights stand at 2 times 42°. The triangle with the corners A, B and O is isosceles, so what is left of 180° is shared by two equal angles, at A and at B:
+How do you draw the circle, if somebody gives you only the lights and the 42°? You need its centre O. There the lights stand at 2 times 42° to each other. The triangle with the corners A, B and O is isosceles, so what is left of 180° is shared by two equal angles, at A and at B:
 
 ```keys C01 entry=alg
 () 180 − 2 × 42 ▶ ÷ 2 ENTER
@@ -166,23 +176,23 @@ How do you draw the circle, if somebody gives you only the lights and the 42°? 
 180 ENTER 2 ENTER 42 × − 2 ÷
 ```
 
-The screen shows <disp v="C01">48.0000</disp>. Draw a line at 48° to AB from each of the lights. They cross at O.
+The screen shows <disp v="C01">48.0000</disp>. Draw a line at 48° to AB from each of the lights, on the side of the sea. They cross at O.
 
 ```item CI4T3
-prompt: The danger angle for another rock is 39°. You draw a line from each of the two lights to the centre of the circle. How many degrees is the angle between such a line and the line from light to light?
+prompt: The danger angle for another rock is 39°. Its circle goes through both lights. At how many degrees do the lights stand to each other, seen from the circle's centre?
 topics: danger-angle
 twin: C01
 answer: type
 calculator: no
-slip: CI4T3A | the half forgotten | That is what is left for both lights together. Their angles are equal.
-slip: CI4T3B | the angle at the centre | That is how the lights stand to each other, seen from O. What is left for the other two angles?
-slip: CI4T3C | not doubled | 39° is the angle at the edge. At the centre it is twice as large.
+slip: CI4T3A | the same angle | 39° is the angle at the circle's edge. At the centre it is larger.
+slip: CI4T3B | the angle at a light | That is the angle at each of the lights. The question is about the one at the centre.
+slip: CI4T3C | halved | The centre is closer to the lights, so the angle is larger there. Which one is twice the other?
 ```
 
 ## Exercises
 
 1. Two points stand at 110° to each other, seen from the centre. Now C lies on the short way between them, and not on the far side. How large is the angle there?
-2. A round table is 26 decimetres across. From one end of a diameter it is 10 decimetres straight to a point C on the edge. How far is it from C to the other end?
+2. A round table is 2.6 metres across. From one end of a diameter it is 1 metre straight to a point C on the edge. How far is it from C to the other end?
 3. A straight bridge crosses a round lake, and it is 400 metres long. From a place on the shore, on the far side, its two ends stand at 30° to each other. How long is the radius of the lake?
 
 ## Answers
@@ -202,14 +212,14 @@ slip: CI4T3C | not doubled | 39° is the angle at the edge. At the centre it is 
 2. At C there is a right angle, and the diameter is the hypotenuse:
 
    ```keys E02 entry=alg
-   √x 26 × 26 − 10 × 10 ENTER
+   √x 2.6 × 2.6 − 1 × 1 ENTER
    ```
 
    ```keys E02 entry=rpn
-   26 ENTER 26 × 10 ENTER 10 × − √x
+   2.6 ENTER 2.6 × 1 ENTER 1 × − √x
    ```
 
-   The screen shows <disp v="E02">24.0000</disp>, so 24 decimetres.
+   The screen shows <disp v="E02">2.4000</disp>, so 2.4 metres.
 
 3. Seen from the centre, the ends stand at twice 30°. That is 60°. The two radii to the ends are equal, so each of the angles there has half of what is left:
 

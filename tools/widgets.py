@@ -1032,6 +1032,8 @@ def rim_text(params):
            "C is joined to A and to B" + ("." if named else f", and the angle there is {deg(c // 2)}.")]
     if has == "centre":
         out.append("O is joined to A and to B" + (", and the angle between them is marked." if named else f", and the angle between them is {deg(c)}."))
+    elif has == "inside":
+        out.append("P lies in the middle of AC, inside the circle, and is joined to B. The angle at P between PA and PB is marked, and so is the one at C.")
     elif has == "split":
         half = c // 2
         out.append("A dashed line runs from C through O and on." if -at != half else "O lies on the side CB.")
@@ -1058,9 +1060,11 @@ def rim_rule(params, shows, ctx=None):
         out.append(f"C at {at} stands on A or B or nearer than 10 degrees: at most {170 - c // 2} to either side")
     if params.get("move") == "on" and names_only(params):
         out.append("move: on takes marks: numbers")
+    if has in ("split", "inside") and not names_only(params):
+        out.append(f"with: {has} takes marks: names")
+    if has == "inside" and at > c // 2 - 25:
+        out.append(f"with: inside and C at {at}: AC runs through O or close by, and P would lie on O; at most {c // 2 - 25}")
     if has == "split":
-        if not names_only(params):
-            out.append("with: split takes marks: names")
         if at > 0 or 0 < abs(-at - c // 2) < 20 or (c == 180 and -at > 70):
             out.append(f"with: split and C at {at}: at the top or left of it, and with O on the side CB or well off it, or the angles are too thin to mark")
     if names_only(params):
@@ -1068,6 +1072,31 @@ def rim_rule(params, shows, ctx=None):
     if "centre" in shows and has != "centre":
         out.append("shows centre without with: centre")
     return out + _exact(shows, {"edge": deg(c // 2), "centre": deg(c)})
+
+
+def tangent_text(params):
+    """The words for a reader who can't see the circle and the lines that touch it."""
+    r, d, has = int(params["radius"]), int(params["distance"]), params.get("with")
+    if has == "why":
+        return ("A circle with the centre O, and a line that touches it at T. OT is a radius, and there is a right angle at T. Q is another point of the line. "
+                "It lies outside the circle, and a dashed line joins it to O.")
+    if has == "both":
+        return ("A circle with the centre O, and a point P outside it. Two lines from P touch the circle, one at S and one at T. OS, OT and OP are drawn, "
+                "with a right angle at S and one at T. PS and PT carry the same stroke: they are equal.")
+    return ("A circle with the centre O, and a point P outside it. A line from P touches the circle at T. OT and OP are drawn, with a right angle at T."
+            + ("" if names_only(params) else f" OT is {r} long, and OP is {d}."))
+
+
+def tangent_rule(params, shows, ctx=None):
+    v = _whole(params, "radius", "distance")
+    if v is None:
+        return ["radius and distance are whole numbers"]
+    (r, d), out = v, []
+    if not 1.2 * r <= d <= 3 * r:
+        out.append(f"a point {d} from the centre of a circle of radius {r}: between 1.2 and 3 times the radius, or the figure can't be read")
+    if params.get("with") != "one" and not names_only(params):
+        out.append(f"with: {params.get('with')} takes marks: names")
+    return out + (no_shows(shows) if names_only(params) else [f"tangent prints the two lengths it was given, so it takes no shows {k}" for k in shows])
 
 
 POLE = 1.35     # how far the pole's top is from O, with the Earth's radius as 1: long enough to see, and its ray still meets the ground at 40
@@ -1432,11 +1461,11 @@ def export_states(root=ROOT):
     return out
 
 
-TEXTS = {"grid": grid_text, "triangle": corner_text, "swing": swing_text, "four-triangles": four_text, "right-squares": squares_text, "cut-slide": cut_text, "slide-top": top_text, "circle-angle": rim_text, "slices": slices_text, "pole-shadow": pole_text, "polygon-circle": polygon_text}
+TEXTS = {"grid": grid_text, "triangle": corner_text, "swing": swing_text, "four-triangles": four_text, "right-squares": squares_text, "cut-slide": cut_text, "slide-top": top_text, "circle-angle": rim_text, "slices": slices_text, "pole-shadow": pole_text, "tangent": tangent_text, "polygon-circle": polygon_text}
 
 
 def export_texts(root=ROOT):
-    """--texts: every grid, triangle, swing, four-triangles, right-squares, cut-slide, slide-top, circle-angle, polygon-circle, slices and pole-shadow in lessons/ with the words its page must give, word for word, for primer's probe (abacus #32419)."""
+    """--texts: every grid, triangle, swing, four-triangles, right-squares, cut-slide, slide-top, circle-angle, polygon-circle, slices, pole-shadow and tangent in lessons/ with the words its page must give, word for word, for primer's probe (abacus #32419)."""
     out = []
     for d in sorted(os.listdir(os.path.join(root, "lessons"))):
         path = os.path.join(root, "lessons", d, "lesson.md")
@@ -1455,7 +1484,7 @@ RULES = {"binary-counter": counter_rule, "secant-tangent": secant_rule, "riemann
          "protractor": protractor_rule, "crossing": crossing_rule, "transversal": transversal_rule,
          "right-triangle": triangle_rule, "polar-point": polar_rule, "choice-tree": tree_rule, "dice-grid": dice_rule,
          "split-angle": split_rule, "factor-tree": factor_rule, "grid": grid_rule, "triangle": corner_rule,
-         "swing": swing_rule, "four-triangles": four_rule, "right-squares": squares_rule, "cut-slide": cut_rule, "slide-top": top_rule, "circle-angle": rim_rule, "pole-shadow": pole_rule, "polygon-circle": polygon_rule}
+         "swing": swing_rule, "four-triangles": four_rule, "right-squares": squares_rule, "cut-slide": cut_rule, "slide-top": top_rule, "circle-angle": rim_rule, "pole-shadow": pole_rule, "tangent": tangent_rule, "polygon-circle": polygon_rule}
 # The widgets whose readouts are the calculator's own text, keyed by check.py's widget_keyrun: only they take a
 # mark: line, and check.py holds each readout's XMARK on keyrun to the fence's mark (none when it has no line).
 KEYED = ("secant-tangent", "riemann", "unit-circle", "two-points", "compounding", "closing-in")
@@ -1967,6 +1996,18 @@ def selftest():
             ("the circle's reason with O almost on a side", why.replace("at: 0", "at: -40"), "too thin to mark"),
             ("a names-only circle that prints its angle", why.replace("move: off\n", "move: off\nshows: edge | 50°\n"), "marks: names prints no number"),
         ]
+    if "circle-angle" in widgets:
+        greens += [why.replace("with: split", "with: inside")]
+        plants += [("a ship inside the circle with numbers", why.replace("with: split", "with: inside").replace("marks: names", "marks: numbers"), "with: inside takes marks: names"),
+                   ("a ship inside that lies on the centre", why.replace("with: split", "with: inside").replace("at: 0", "at: 50"), "P would lie on O")]
+    touch = "```widget W36 tangent\nradius: 5\ndistance: 13\nwith: one\nmarks: numbers\n```\n"
+    if "tangent" in widgets:
+        greens += [touch, touch.replace("with: one", "with: both").replace("numbers", "names"), touch.replace("with: one", "with: why").replace("numbers", "names")]
+        plants += [
+            ("a tangent from a point inside the circle", touch.replace("distance: 13", "distance: 4"), "between 1.2 and 3 times"),
+            ("a tangent that gives its length away", touch.replace("marks: numbers\n", "marks: numbers\nshows: length | 12\n"), "shows no 'length'"),
+            ("two tangents with numbers", touch.replace("with: one", "with: both"), "with: both takes marks: names"),
+        ]
     pie = "```widget W34 slices\ncount: 12\nstep: 0\nmove: on\n```\n"
     if "slices" in widgets:
         greens += [pie, pie.replace("count: 12", "count: 48").replace("step: 0", "step: 1").replace("move: on", "move: off")]
@@ -2142,6 +2183,13 @@ def selftest():
              "along the circle."),
             (polygon_text({"sides": "6", "with": "spokes", "marks": "names", "move": "off"}),
              "A circle of radius 1, and inside it a polygon with 6 equal sides, its corners on the circle. Lines from the centre to the corners cut it into 6 triangles."),
+            (tangent_text({"radius": "5", "distance": "13", "with": "one", "marks": "numbers"}),
+             "A circle with the centre O, and a point P outside it. A line from P touches the circle at T. OT and OP are drawn, with a right angle at T. OT is 5 "
+             "long, and OP is 13."),
+            (rim_text({"centre": "84", "at": "0", "with": "inside", "marks": "names", "move": "off"}),
+             "A circle with the centre O. On it are the points A at the bottom left and B at the bottom right, and C on the far side. C is at the top. "
+             "C is joined to A and to B. P lies in the middle of AC, inside the circle, and is joined to B. The angle at P between PA and PB is marked, and "
+             "so is the one at C."),
             (pole_text({"angle": "30", "marks": "names", "move": "off"}),
              "A circle for the Earth, with its centre O. The sun's rays come from the right, all parallel. S is on the edge, straight to the right of O: a ray that "
              "falls on S points at O. A is farther up on the edge. A pole stands upright there, and a dashed line carries it on down to O. One ray passes the "
