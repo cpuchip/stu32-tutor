@@ -1,9 +1,9 @@
 # pyth-02 The rule turned round (geometry unit 3): ID@alg is the expression line (the result is ANS, N=; %LINE= the line as the
 # core writes it), ID@rpn the stack. Written by docs/evidence/geometry-unit-3.py, which works each value out by hand.
-A01@alg | the square on the wall's side | MODE33 FIX4 6.5 * 6.5 - 2.5 * 2.5 ENTER | N=36 %LINE=6.5×6.5-2.5×2.5
-A01@rpn | the square on the wall's side | MODE33 FIX4 6.5 ENTER 6.5 * 2.5 ENTER 2.5 * - | X=36
-A02@alg | its root | MODE33 FIX4 SQRT 6.5 * 6.5 - 2.5 * 2.5 ENTER | N=6 %LINE=SQRT(6.5×6.5-2.5×2.5)
-A02@rpn | its root | MODE33 FIX4 6.5 ENTER 6.5 * 2.5 ENTER 2.5 * - SQRT | X=6
+A01@alg | the square on the wall's side | MODE33 FIX4 6.25 * 6.25 - 1.75 * 1.75 ENTER | N=36 %LINE=6.25×6.25-1.75×1.75
+A01@rpn | the square on the wall's side | MODE33 FIX4 6.25 ENTER 6.25 * 1.75 ENTER 1.75 * - | X=36
+A02@alg | its root | MODE33 FIX4 SQRT 6.25 * 6.25 - 1.75 * 1.75 ENTER | N=6 %LINE=SQRT(6.25×6.25-1.75×1.75)
+A02@rpn | its root | MODE33 FIX4 6.25 ENTER 6.25 * 1.75 ENTER 1.75 * - SQRT | X=6
 B01@alg | 9 and 40, squared, together | MODE33 FIX4 9 * 9 + 40 * 40 ENTER | N=1681 %LINE=9×9+40×40
 B01@rpn | 9 and 40, squared, together | MODE33 FIX4 9 ENTER 9 * 40 ENTER 40 * + | X=1681
 B02@alg | 41 squared | MODE33 FIX4 41 * 41 ENTER | N=1681 %LINE=41×41

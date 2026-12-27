@@ -44,7 +44,7 @@ def fits(p, q, r):
 
 
 # pyth-02: the ladder; the triangles named in the prose and the exercises; the one that only looks right.
-assert F(13, 2) ** 2 - F(5, 2) ** 2 == 36 and fits(3, 4, 5) and fits(9, 40, 41) and fits(11, 60, 61) and not fits(12, 12, 17)
+assert F(25, 4) ** 2 - F(7, 4) ** 2 == 36 and 73 < math.degrees(math.atan(6 / 1.75)) < 75 and fits(3, 4, 5) and fits(9, 40, 41) and fits(11, 60, 61) and not fits(12, 12, 17)
 assert round(math.degrees(math.acos(F(144 + 144 - 289, 2 * 144))), 1) == 90.2 and 61 * 61 == 3721 and 17 * 17 == 289
 
 # Whoever puts the last side named alone, and not the longest, finds one of pyth-02's three and none of the checkpoint's.
@@ -72,7 +72,7 @@ EXAMPLES = {
         "B01": ("the root of 13, by isqrt", root(2 * 2 + 3 * 3)), "E01": ("exercise 1: 9 and 12", root(81 + 144)), "E02": ("exercise 2: the root of 2, by isqrt", root(2)),
         "E03": ("exercise 3: 7 and 24", root(49 + 576))},
     "pyth-02": {
-        "A01": ("the square on the wall's side", F(13, 2) ** 2 - F(5, 2) ** 2), "A02": ("its root", root(36)), "B01": ("9 and 40, squared, together", F(81 + 1600)), "B02": ("41 squared", F(1681)),
+        "A01": ("the square on the wall's side", F(25, 4) ** 2 - F(7, 4) ** 2), "A02": ("its root", root(36)), "B01": ("9 and 40, squared, together", F(81 + 1600)), "B02": ("41 squared", F(1681)),
         "C01": ("12 and 12, squared, together", F(144 + 144)), "E01": ("exercise 1: 15 and 9", root(225 - 81)), "E02": ("exercise 2: 11 and 60", F(121 + 3600)), "E03": ("exercise 3: 60 and 80", root(3600 + 6400))},
     "pyth-03": {
         "A01": ("from (2, 1) to (6, 4)", way((2, 1), (6, 4))), "B01": ("from (-3, 5) to (2, -7)", way((-3, 5), (2, -7))), "C01": ("from (1, 2) to (7, 4), by isqrt", way((1, 2), (7, 4))),

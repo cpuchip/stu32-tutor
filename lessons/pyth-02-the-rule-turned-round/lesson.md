@@ -15,7 +15,7 @@ voices: story plain
 
 # The rule turned round
 
-<voice v="story">The window of Gullhaven's sail loft is 6 metres above the quay. Corwen's ladder is 6.5 metres long, and its foot must stand 2.5 metres from the wall so that it doesn't tip.</voice><voice v="plain">A window is 6 metres above the ground. A ladder is 6.5 metres long, and its foot must stand 2.5 metres from the wall so that it doesn't tip.</voice>
+<voice v="story">The window of Gullhaven's sail loft is 6 metres above the quay. Corwen's ladder is 6.25 metres long, and its foot stands 1.75 metres from the wall.</voice><voice v="plain">A window is 6 metres above the ground. A ladder is 6.25 metres long, and its foot stands 1.75 metres from the wall.</voice>
 Does the ladder reach the window?
 
 ## From before
@@ -63,11 +63,11 @@ $b^{2} = c^{2} − a^{2}$
 For the ladder that is
 
 ```keys A01 entry=alg
-6.5 × 6.5 − 2.5 × 2.5 ENTER
+6.25 × 6.25 − 1.75 × 1.75 ENTER
 ```
 
 ```keys A01 entry=rpn
-6.5 ENTER 6.5 × 2.5 ENTER 2.5 × −
+6.25 ENTER 6.25 × 1.75 ENTER 1.75 × −
 ```
 
 The screen shows <disp v="A01">36.0000</disp>. The root of 36 is 6, so the ladder reaches 6 metres up the wall. It just reaches the window.
@@ -75,11 +75,11 @@ The screen shows <disp v="A01">36.0000</disp>. The root of 36 is 6, so the ladde
 In one go:
 
 ```keys A02 entry=alg
-√x 6.5 × 6.5 − 2.5 × 2.5 ENTER
+√x 6.25 × 6.25 − 1.75 × 1.75 ENTER
 ```
 
 ```keys A02 entry=rpn
-6.5 ENTER 6.5 × 2.5 ENTER 2.5 × − √x
+6.25 ENTER 6.25 × 1.75 ENTER 1.75 × − √x
 ```
 
 The screen shows <disp v="A02">6.0000</disp>.
@@ -129,7 +129,7 @@ That three sides fix a triangle, we took from a drawing, and Euclid proves it. T
 
 ## Is it a right angle?
 
-So three lengths are enough to tell. Only the angle opposite the longest side can be a right angle, because the hypotenuse is the longest side. So the longest side always stands alone. Take 9, 40 and 41. The two short ones first:
+So three lengths are enough to tell. Only the angle opposite the longest side can be a right angle, because the hypotenuse is the longest side. So the longest side always stands alone. If the squares don't fit there, the triangle has no right angle at all. Take 9, 40 and 41. The two short ones first:
 
 ```keys B01 entry=alg
 9 × 9 + 40 × 40 ENTER
