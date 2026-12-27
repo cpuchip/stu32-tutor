@@ -16,8 +16,8 @@ E02@alg | exercise 2: the radius | MODE33 FIX4 20 / () 2 * GOLD π > ENTER | N=3
 E02@rpn | exercise 2: the radius | MODE33 FIX4 20 ENTER 2 GOLD π * / | X=3.1831
 E03@alg | exercise 2: the area | MODE33 FIX4 20 / () 2 * GOLD π > ENTER GOLD π * GOLD LASTx * GOLD LASTx ENTER | N=31.831 %LINE=GOLDπ×GOLDLASTx×GOLDLASTx
 E03@rpn | exercise 2: the area | MODE33 FIX4 20 ENTER 2 GOLD π * / ENTER * GOLD π * | X=31.831
-E04@alg | exercise 3: half of pi | MODE33 FIX4 GOLD π / 2 ENTER | N=1.5708 %LINE=GOLDπ÷2
-E04@rpn | exercise 3: half of pi | MODE33 FIX4 GOLD π 2 / | X=1.5708
+E04@alg | exercise 3: half of 2.25 pi | MODE33 FIX4 GOLD π * 1.5 * 1.5 / 2 ENTER | N=3.5343 %LINE=GOLDπ×1.5×1.5÷2
+E04@rpn | exercise 3: half of 2.25 pi | MODE33 FIX4 GOLD π 1.5 * 1.5 * 2 / | X=3.5343
 # Items: each answer typed, its working, and the slips'.
 CI2F1@alg | from before: radius 11, times pi, typed | MODE33 FIX4 22 ENTER | N=22 %LINE=22
 CI2F1@rpn | from before: radius 11, times pi, typed | MODE33 FIX4 22 ENTER | X=22

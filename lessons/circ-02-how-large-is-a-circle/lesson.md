@@ -72,9 +72,9 @@ But "almost" is no reason. Can it be shut in, like the way round?
 
 ## Shut in between triangles
 
-Take an outer polygon, as in [Round and across](lesson:circ-01). Join its corners to the centre, and it falls into triangles, each with a side of the polygon as its base. The polygon was enlarged until the middles of its sides reached the circle. So the height of every triangle is exactly $r$. Each is half of its base times $r$, and all together they are half of the polygon's way round, times $r$.
+Take an outer polygon, as in [Round and across](lesson:circ-01). Join its corners to the centre, and it falls into triangles, each with a side of the polygon as its base. The polygon was enlarged until the middles of its sides reached the circle. The line from the centre to such a middle is $r$ long, and it meets the side at a right angle, because the triangle's two other sides are equal. So the height of every triangle is exactly $r$. Each is half of its base times $r$, and all together they are half of the polygon's way round, times $r$.
 
-Now take the inner polygon. It falls into triangles too. But their bases are shorter, and their heights are a little less than $r$.
+Now take the inner polygon. It falls into triangles too. But their bases are shorter, and their heights are a little less than $r$, like OM in the last lesson.
 
 ```widget W02 polygon-circle
 sides: 12
@@ -83,7 +83,7 @@ marks: names
 move: off
 ```
 
-The circle lies between the two. With more and more sides, both ways round come as close as you like to the circumference, $2 × π × r$, and the inner heights as close as you like to $r$. So both areas come as close as you like to half of $2 × π × r$, times $r$. Only one number always lies between them, and that is $π × r × r$: π times the square on the radius. It fits, because π lies between 2 and 4. For the grass, the radius is 5:
+The circle lies between the two. With more and more sides, both ways round come as close as you like to the circumference, $2 × π × r$, and the inner heights as close as you like to $r$. So both areas come as close as you like to half of $2 × π × r$, times $r$. Half of $2 × π × r$ is $π × r$, so that is $π × r × r$: π times the square on the radius. There is no room for another number between them, so this is the area of the circle. It fits, because π lies between 2 and 4. For the grass, the radius is 5:
 
 ```keys A01 entry=alg
 GOLD π × 5 × 5 ENTER
@@ -197,7 +197,7 @@ slip: CI2T4B | halved, and no root | 144 is the radius times itself. Which numbe
 
 1. A round table is 1.2 metres across. How many square metres is it?
 2. A rope is 20 metres long. Laid out as a square, it goes round 25 square metres. How many does it go round as a circle?
-3. A window is half of a circle, and it is 2 metres wide at the bottom. How many square metres is it?
+3. A window is half of a circle, and it is 3 metres wide at the bottom. How many square metres is it?
 
 ## Answers
 
@@ -235,17 +235,17 @@ slip: CI2T4B | halved, and no root | 144 is the radius times itself. Which numbe
 
    The screen shows <disp v="E03" e="alg">31.8310</disp><disp v="E03" e="rpn">≈31.8310</disp>. That is almost 7 square metres more than the square, with the same rope. No figure with the same way round holds more than the circle. (That can be proved, but it is hard.)
 
-3. The radius is 1, so it is half of $π × 1 × 1$:
+3. The radius is 1.5 metres. Take half of the circle:
 
    ```keys E04 entry=alg
-   GOLD π ÷ 2 ENTER
+   GOLD π × 1.5 × 1.5 ÷ 2 ENTER
    ```
 
    ```keys E04 entry=rpn
-   GOLD π 2 ÷
+   GOLD π 1.5 × 1.5 × 2 ÷
    ```
 
-   The screen shows <disp v="E04" e="alg">1.5708</disp><disp v="E04" e="rpn">≈1.5708</disp>, so about 1.57 square metres.
+   The screen shows <disp v="E04" e="alg">3.5343</disp><disp v="E04" e="rpn">≈3.5343</disp>, so about 3.53 square metres.
 
 ## Mixed review
 
