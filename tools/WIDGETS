@@ -228,3 +228,28 @@ right-squares | param | marks | one-of numbers names | numbers: each square's ar
 right-squares | shows | first | the area of the square on a, as 9
 right-squares | shows | second | the area of the square on b, as 16
 right-squares | shows | long | the area of the square on the hypotenuse, as 25
+# cut-slide (geometry unit 4, area-02; abacus #36473): why a parallelogram is as large as the rectangle with its base and height. It
+# stands on its base, its top leaning to the right. step 0: a cut straight down from the top left corner of each strip, dashed; 1: the
+# triangle cut off has slid along the base to the strip's right end; 2: the strips slide straight above each other. The pieces never
+# lie on each other, at no step. Each triangle keeps a tint of its own, so an eye can follow it. widgets.py --texts prints the words.
+cut-slide | param | base | number 1 12 | the base, a whole number; with the lean at most 16
+cut-slide | param | height | number 1 12 | the height, a whole number of times the strips
+cut-slide | param | lean | number 1 12 | how far the top leans over to the right, a whole number of times the strips; each strip leans less than the base
+cut-slide | param | strips | number 1 4 | how many flat strips it is sliced into; 1 is the easy case
+cut-slide | param | step | number 0 2 | the step it opens on; 2 only with more than one strip
+cut-slide | param | marks | one-of numbers names | numbers: base and height by their lengths; names: b and h, and no number
+cut-slide | param | move | one-of off on | on: a stepper and arrow keys go through the steps and back, each shown as a movement (none where the reader asks for less motion); with marks numbers and step 0
+cut-slide | shows | area | the area of all the pieces, as 45: the same at every step
+cut-slide | control | step | number 0 2 | the step; with one strip it ends at 1
+# slide-top (area-02, area-03): a triangle or a parallelogram on a base, its top on a line parallel to it, dashed. The height is drawn from
+# the top corner (a parallelogram's left one) square to the base's line, dotted, with its small square at the foot; where the foot
+# misses the base, the base's line is carried on, dotted. It stands after the reason, never as evidence.
+slide-top | param | kind | one-of parallelogram triangle | the figure
+slide-top | param | base | number 1 12 | the base, a whole number
+slide-top | param | height | number 1 10 | the height, a whole number
+slide-top | param | top | number -5 10 | how far the top corner (a parallelogram's left one) stands to the right of the base's left end; below 0 to the left
+slide-top | param | copy | one-of off on | on: a copy of the triangle, turned half round about the middle of its right side, lies against it, tinted differently
+slide-top | param | marks | one-of numbers names | numbers: base and height by their lengths; names: b and h, and no number
+slide-top | param | move | one-of off on | on: the top moves along its line by drag, arrow keys and buttons; with marks numbers and copy off
+slide-top | shows | area | the area, as 45 or 22.5: the same wherever the top stands
+slide-top | control | top | number -5 10 | the top along its line

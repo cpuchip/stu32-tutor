@@ -867,6 +867,114 @@ def squares_rule(params, shows, ctx=None):
     return _exact(shows, {"first": str(a * a), "second": str(b * b), "long": str(a * a + b * b)})
 
 
+# cut-slide and slide-top (geometry unit 4, area-02, abacus #36473). Every corner is a whole number, or the exact half of one.
+def cut_pieces(base, height, lean, strips, step):
+    """The pieces of a parallelogram, two for each strip from the bottom up: the triangle cut off at its left end, and the rest. step 0:
+    cut, and still in place; 1: every triangle has slid to its strip's right end; 2: the strips lie straight above each other."""
+    high, over, out = height // strips, lean // strips, []
+    for i in range(strips):
+        x, y = 0 if step == 2 else i * over, i * high
+        t = [(x, y), (x + over, y), (x + over, y + high)]
+        rest = [(x + over, y), (x + base, y), (x + base + over, y + high), (x + over, y + high)]
+        out += [[(p + base, q) for p, q in t] if step else t, rest]
+    return out
+
+
+def inside_area(pts):
+    """The area inside a figure from its corners, going round, exact."""
+    return abs(sum(Fraction(a[0]) * b[1] - Fraction(b[0]) * a[1] for a, b in zip(pts, pts[1:] + pts[:1]))) / 2
+
+
+def no_overlap(p, q):
+    """Whether two figures without a dent share no area: some side of one has all of the other on its far side."""
+    for s, t in ((p, q), (q, p)):
+        for k in range(len(s)):
+            a, b = s[k], s[(k + 1) % len(s)]
+            own = next(v for v in (turn(a, b, c) for c in s) if v)
+            if all(turn(a, b, c) * own <= 0 for c in t):
+                return True
+    return False
+
+
+def half_text(q):
+    """A whole number, or one and a half, as 45 or 22.5."""
+    q = Fraction(q)
+    return str(q.numerator) if q.denominator == 1 else f"{q.numerator // 2}.5"
+
+
+def cut_text(params):
+    """The words for a reader who can't see the pieces."""
+    (base, height, lean, n, step), named = _whole(params, "base", "height", "lean", "strips", "step"), names_only(params)
+    size = "the base b and the height h" if named else f"the base {base} and the height {height}"
+    flat = lambda high: "with the base b" if named else f"{base} long and {high} high"
+    out = [f"A parallelogram with {size}. Its top leans over to the right" + ("." if named else f" by {lean}.")]
+    if n > 1:
+        out.append(f"It is sliced into {n} flat strips of the same height.")
+    where = "in each strip" if n > 1 else "at the left end"
+    out.append(["In each strip, a cut straight down from its top left corner takes off a right triangle at the left end." if n > 1 else
+                "A cut straight down from the top left corner takes off a right triangle at the left end.",
+                f"The right triangle {where} has slid to the right end. " + (f"Each strip is a rectangle now, {flat(height // n)}, and they lie like stairs."
+                                                                          if n > 1 else f"The pieces make a rectangle now, with {size}."),
+                f"The right triangles have slid to the right end, and the strips lie straight above each other. The pieces make a rectangle now, with {size}."][step])
+    return " ".join(out) + (" You can move the pieces." if params.get("move") == "on" else "")
+
+
+def cut_rule(params, shows, ctx=None):
+    v = _whole(params, "base", "height", "lean", "strips", "step")
+    if v is None:
+        return ["base, height, lean, strips and step are whole numbers"]
+    base, height, lean, n, step = v
+    out = []
+    if height % n or lean % n:
+        out.append(f"{n} strips of a height of {height} that lean {lean}: each strip's height and lean are whole numbers")
+    elif lean // n >= base:
+        out.append(f"each strip leans {lean // n}, and its base is {base}: a cut straight down misses the base")
+    if base + lean > 16:
+        out.append(f"it is {base + lean} wide: at most 16")
+    if step == 2 and n == 1:
+        out.append("step: 2 puts strips above each other, and there is only one")
+    if params.get("move") == "on" and (names_only(params) or step):
+        out.append("move: on takes marks: numbers and step: 0")
+    return out + (no_shows(shows) if names_only(params) else _exact(shows, {"area": str(base * height)}))
+
+
+def top_corners(kind, base, height, top):
+    """The corners of the figure on the base from (0, 0) to (base, 0), whose top starts top to the right of the base's left end."""
+    return [(0, 0), (base, 0)] + ([(top, height)] if kind == "triangle" else [(top + base, height), (top, height)])
+
+
+def top_text(params):
+    """The words for a reader who can't see the figure and the line its top moves on."""
+    (base, height, top), named, tri = _whole(params, "base", "height", "top"), names_only(params), params["kind"] == "triangle"
+    way = "straight above the base's left end" if top == 0 else f"to the {'right' if top > 0 else 'left'} of the base's left end"
+    out = [f"A {params['kind']} on a base" + (" b." if named else f" of {base}."),
+           f"Its top {'corner' if tri else 'side'} lies on a line parallel to the base, " + ("the height h above it." if named else f"{height} above it.")]
+    if named:
+        out.append(f"The {'corner' if tri else 'left end of that side'} is {way}.")
+    else:
+        out.append(f"The {'corner' if tri else 'left end of that side'} is {'' if top == 0 else str(abs(top)) + ' '}{way}.")
+    if not 0 <= top <= base:
+        out.append("The height stands outside the figure, on the base's line carried on.")
+    if params.get("copy") == "on":
+        out.append("A copy, turned half round, lies against its right side, and the two make a parallelogram.")
+    return " ".join(out) + (" You can move the top along its line." if params.get("move") == "on" else "")
+
+
+def top_rule(params, shows, ctx=None):
+    v = _whole(params, "base", "height", "top")
+    if v is None:
+        return ["base, height and top are whole numbers"]
+    base, height, top = v
+    tri, out = params.get("kind") == "triangle", []
+    if params.get("copy") == "on" and not tri:
+        out.append("copy: on is a triangle's")
+    if params.get("move") == "on" and (names_only(params) or params.get("copy") == "on"):
+        out.append("move: on takes marks: numbers and copy: off")
+    if names_only(params):
+        return out + no_shows(shows)
+    return out + _exact(shows, {"area": half_text(Fraction(base * height, 2 if tri else 1))})
+
+
 # T249, the first six controls (A222; docs/proposals/2026-12-11-figures-controls.md, abacus #22253). Each widget with
 # control rows has a state function: given its parameters with the controls' values laid over them, (its readouts,
 # what its drawing must show). walk() calls it at every state the controls reach and holds each readout exact, and
@@ -920,18 +1028,31 @@ def four_state(st):
     return {"left": str((a + b) ** 2 - 2 * a * b)}, {"triangles": four_places(a, b, slid)}
 
 
-STATES = {"four-triangles": four_state, "triangle": corner_state, "grid": grid_state, "protractor": protractor_state, "angle-arms": arms_state, "crossing": crossing_state,
+def cut_state(st):
+    v = [int(st[k]) for k in ("base", "height", "lean", "strips", "step")]
+    return {"area": str(v[0] * v[1])}, {"pieces": cut_pieces(*v)}
+
+
+def top_state(st):
+    base, height, top = (int(st[k]) for k in ("base", "height", "top"))
+    return ({"area": half_text(Fraction(base * height, 2 if st["kind"] == "triangle" else 1))},
+            {"corners": top_corners(st["kind"], base, height, top), "foot": top, "outside": not 0 <= top <= base})
+
+
+STATES = {"cut-slide": cut_state, "slide-top": top_state, "four-triangles": four_state, "triangle": corner_state, "grid": grid_state, "protractor": protractor_state, "angle-arms": arms_state, "crossing": crossing_state,
           "right-triangle": triangle_state, "polar-point": polar_state, "dice-grid": dice_state}
-# The states the controls never stop on: polar-point's O, which has no angle, and a triangle with less than 30 at C.
+# The states the controls never stop on: polar-point's O, which has no angle, a triangle with less than 30 at C, and a single strip
+# put above others.
 NEVER = {"polar-point": lambda st: int(st["x"]) == 0 and int(st["y"]) == 0,
-         "triangle": lambda st: int(st["a"]) + int(st["b"]) > 150}
-EXACT = re.compile(r"(?:−?\d+°|\d+|\d+ of 36|\((?:−?\d+), (?:−?\d+)\)|acute|right|obtuse|straight)")
+         "triangle": lambda st: int(st["a"]) + int(st["b"]) > 150,
+         "cut-slide": lambda st: int(st["strips"]) == 1 and int(st["step"]) == 2}
+EXACT = re.compile(r"(?:−?\d+°|\d+(?:\.5)?|\d+ of 36|\((?:−?\d+), (?:−?\d+)\)|acute|right|obtuse|straight)")
 
 
 def controlled(name, params):
-    """Whether a fence's controls apply: polar-point's and grid's only with drag: on (its still points stay still), triangle's and
-    four-triangles' only with move: on, and none on a names-only figure (A226: a still, with no number to read)."""
-    if name in ("triangle", "four-triangles"):
+    """Whether a fence's controls apply: polar-point's and grid's only with drag: on (its still points stay still), triangle's,
+    four-triangles', cut-slide's and slide-top's only with move: on, and none on a names-only figure (A226: a still, with no number to read)."""
+    if name in ("triangle", "four-triangles", "cut-slide", "slide-top"):
         return params.get("move") == "on"
     return (name not in ("polar-point", "grid") or params.get("drag") == "on") and params.get("marks") != "names"
 
@@ -1031,6 +1152,23 @@ def second_reading(name, st, shows, drawn):
             out.append(f"after {st['slid']} slides two triangles lie on each other")
         if shows.get("left") != str(a * a + b * b):
             out.append(f"after {st['slid']} slides {shows.get('left')} is left free: a² + b² is {a * a + b * b}")
+    elif name == "cut-slide":
+        base, height, n, step, pieces = int(st["base"]), int(st["height"]), int(st["strips"]), int(st["step"]), drawn.get("pieces") or []
+        if sum(inside_area(p) for p in pieces) != base * height or shows.get("area") != str(base * height):
+            out.append(f"at step {step} the pieces hold {sum(inside_area(p) for p in pieces)}, and it reads {shows.get('area')}: {base} by {height}")
+        if not all(no_overlap(p, q) for k, p in enumerate(pieces) for q in pieces[k + 1:]):
+            out.append(f"at step {step} two pieces lie on each other")
+        xs, ys = [x for p in pieces for x, y in p], [y for p in pieces for x, y in p]
+        if step == (1 if n == 1 else 2) and (max(xs) - min(xs), max(ys) - min(ys)) != (base, height):
+            out.append(f"at the last step the pieces don't make a rectangle of {base} by {height}")
+    elif name == "slide-top":
+        base, height, pts = int(st["base"]), int(st["height"]), drawn.get("corners") or []
+        if shows.get("area") != half_text(inside_area(pts)):
+            out.append(f"with the top at {st['top']} it reads {shows.get('area')!r}, and the corners hold {half_text(inside_area(pts))}")
+        if {y for x, y in pts} != {0, height} or pts[:2] != [(0, 0), (base, 0)]:
+            out.append(f"with the top at {st['top']} the base or the height has changed")
+        if drawn.get("outside") != (drawn.get("foot") < 0 or drawn.get("foot") > base):
+            out.append(f"with the top at {st['top']} the height is said to stand on the wrong side")
     elif name == "dice-grid":
         e = st["event"]
         n = {"double-six": 1, "even-first": 18}.get(e) or (6 - abs(int(e[4:]) - 7) if e.startswith("sum-") else None)
@@ -1075,11 +1213,11 @@ def export_states(root=ROOT):
     return out
 
 
-TEXTS = {"grid": grid_text, "triangle": corner_text, "swing": swing_text, "four-triangles": four_text, "right-squares": squares_text}
+TEXTS = {"grid": grid_text, "triangle": corner_text, "swing": swing_text, "four-triangles": four_text, "right-squares": squares_text, "cut-slide": cut_text, "slide-top": top_text}
 
 
 def export_texts(root=ROOT):
-    """--texts: every grid, triangle, swing, four-triangles and right-squares in lessons/ with the words its page must give, word for word, for primer's probe (abacus #32419)."""
+    """--texts: every grid, triangle, swing, four-triangles, right-squares, cut-slide and slide-top in lessons/ with the words its page must give, word for word, for primer's probe (abacus #32419)."""
     out = []
     for d in sorted(os.listdir(os.path.join(root, "lessons"))):
         path = os.path.join(root, "lessons", d, "lesson.md")
@@ -1098,7 +1236,7 @@ RULES = {"binary-counter": counter_rule, "secant-tangent": secant_rule, "riemann
          "protractor": protractor_rule, "crossing": crossing_rule, "transversal": transversal_rule,
          "right-triangle": triangle_rule, "polar-point": polar_rule, "choice-tree": tree_rule, "dice-grid": dice_rule,
          "split-angle": split_rule, "factor-tree": factor_rule, "grid": grid_rule, "triangle": corner_rule,
-         "swing": swing_rule, "four-triangles": four_rule, "right-squares": squares_rule}
+         "swing": swing_rule, "four-triangles": four_rule, "right-squares": squares_rule, "cut-slide": cut_rule, "slide-top": top_rule}
 # The widgets whose readouts are the calculator's own text, keyed by check.py's widget_keyrun: only they take a
 # mark: line, and check.py holds each readout's XMARK on keyrun to the fence's mark (none when it has no line).
 KEYED = ("secant-tangent", "riemann", "unit-circle", "two-points", "compounding", "closing-in")
@@ -1577,6 +1715,29 @@ def selftest():
             ("letters on two equal short sides", fnames.replace("b: 12", "b: 5"), "two different short sides"),
             ("the square on the hypotenuse from the sides added", three.replace("long | 25", "long | 49"), "shows long '49', but it shows '25'"),
         ]
+    slide = "```widget W28 cut-slide\nbase: 9\nheight: 5\nlean: 3\nstrips: 1\nstep: 0\nmarks: numbers\nmove: on\nshows: area | 45\n```\n"
+    flat3 = slide.replace("base: 9", "base: 4").replace("height: 5", "height: 6").replace("lean: 3", "lean: 9").replace("strips: 1", "strips: 3").replace("| 45", "| 24")
+    top = "```widget W29 slide-top\nkind: triangle\nbase: 9\nheight: 5\ntop: 2\ncopy: off\nmarks: numbers\nmove: on\nshows: area | 22.5\n```\n"
+    twins = top.replace("copy: off", "copy: on").replace("marks: numbers", "marks: names").replace("move: on\nshows: area | 22.5", "move: off")
+    if "cut-slide" in widgets:
+        greens += [slide, flat3, flat3.replace("step: 0", "step: 2").replace("move: on", "move: off"),
+                   slide.replace("marks: numbers", "marks: names").replace("move: on\nshows: area | 45", "move: off")]
+        plants += [
+            ("a parallelogram's area from its slanted side", slide.replace("| 45", "| 54"), "shows area '54', but it shows '45'"),
+            ("a parallelogram that leans past its base in one strip", slide.replace("base: 9", "base: 4").replace("lean: 3", "lean: 9").replace("| 45", "| 20"), "misses the base"),
+            ("strips of a height that isn't whole", flat3.replace("height: 6", "height: 5").replace("| 24", "| 20"), "are whole numbers"),
+            ("one strip put above others", slide.replace("step: 0", "step: 2").replace("move: on", "move: off"), "there is only one"),
+            ("pieces that move with names only", slide.replace("marks: numbers", "marks: names").replace("shows: area | 45\n", ""), "move: on takes marks: numbers"),
+            ("a parallelogram too wide for a phone", slide.replace("base: 9", "base: 12").replace("lean: 3", "lean: 5").replace("| 45", "| 60"), "17 wide"),
+        ]
+    if "slide-top" in widgets:
+        greens += [top, twins, top.replace("top: 2", "top: -3"), top.replace("kind: triangle", "kind: parallelogram").replace("22.5", "45")]
+        plants += [
+            ("a triangle's area with the half forgotten", top.replace("| 22.5", "| 45"), "shows area '45', but it shows '22.5'"),
+            ("a parallelogram with a turned copy", top.replace("kind: triangle", "kind: parallelogram").replace("copy: off", "copy: on").replace("move: on", "move: off").replace("22.5", "45"), "is a triangle's"),
+            ("a turned copy that moves", top.replace("copy: off", "copy: on"), "copy: off"),
+            ("a names-only figure on a base that prints its area", twins.replace("move: off\n", "move: off\nshows: area | 22.5\n"), "marks: names prints no number"),
+        ]
     if "swing" in widgets:
         greens += [sss, ssa, sss.replace("base: 8", "base: 14").replace("| 2", "| 0"), ssa.replace("right: 5", "right: 9").replace("| 2", "| 1"),
                    ssa.replace("right: 5", "right: 3").replace("| 2", "| 0"), ssa.replace("left: 30", "left: 110").replace("| 2", "| 0")]
@@ -1699,6 +1860,15 @@ def selftest():
             (four_text({"a": "5", "b": "12", "slid": "0", "marks": "numbers", "move": "on"}),
              "with the short sides 5 and 12. One lies in each corner. They leave a tilted square free in the middle. You can slide the triangles."),
             (squares_text({"a": "3", "b": "4", "marks": "numbers"}), "its area written in it: 9, 16, and 25 on the hypotenuse."),
+            (cut_text({"base": "9", "height": "5", "lean": "3", "strips": "1", "step": "0", "marks": "numbers", "move": "on"}),
+             "A parallelogram with the base 9 and the height 5. Its top leans over to the right by 3. A cut straight down from the top left corner "
+             "takes off a right triangle at the left end. You can move the pieces."),
+            (cut_text({"base": "4", "height": "6", "lean": "9", "strips": "3", "step": "1", "marks": "numbers", "move": "off"}),
+             "It is sliced into 3 flat strips of the same height. The right triangle in each strip has slid to the right end. Each strip is a rectangle now, "
+             "4 long and 2 high, and they lie like stairs."),
+            (top_text({"kind": "triangle", "base": "9", "height": "5", "top": "-3", "copy": "off", "marks": "numbers", "move": "on"}),
+             "A triangle on a base of 9. Its top corner lies on a line parallel to the base, 5 above it. The corner is 3 to the left of the base's left end. "
+             "The height stands outside the figure, on the base's line carried on. You can move the top along its line."),
             (tells(tri), "at A 62°, at B 71°, at C 47°. You can move C."),
             (tells(cut), "at A marked a, at B marked b, at C marked c. The sides AC and BC carry the same stroke: they are equal. "
                          "A line from C to the point M on AB cuts the angle at C into two equal halves."),
@@ -1735,11 +1905,12 @@ def walk_selftest(widgets):
     P = {"protractor": {"angle": "50"}, "angle-arms": {"angle": "40"}, "crossing": {"b": "70"},
          "right-triangle": {"hyp": "5", "angle": "70", "unit": "m", "from": "a"},
          "polar-point": {"x": "3", "y": "4", "twin": "atan", "drag": "on"}, "dice-grid": {"event": "double-six"},
-         "grid": {"points": "P 3 2", "drag": "on"}, "triangle": {"a": "62", "b": "71", "move": "on"}, "four-triangles": {"a": "5", "b": "12", "move": "on"}}
+         "grid": {"points": "P 3 2", "drag": "on"}, "triangle": {"a": "62", "b": "71", "move": "on"}, "four-triangles": {"a": "5", "b": "12", "move": "on"},
+         "cut-slide": {"base": "4", "height": "6", "lean": "9", "strips": "3", "move": "on"}, "slide-top": {"kind": "triangle", "base": "9", "height": "5", "copy": "off", "move": "on"}}
     ok = True
     sizes = {n: len(reach(c[n], P[n], NEVER.get(n))) for n in STATES}
     want = {"protractor": 360, "angle-arms": 358, "crossing": 179, "right-triangle": 122, "polar-point": 168, "dice-grid": 13,
-            "grid": 169, "triangle": 2136, "four-triangles": 4}
+            "grid": 169, "triangle": 2136, "four-triangles": 4, "cut-slide": 3, "slide-top": 16}
     hit = sizes == want
     print(f"{'ok  ' if hit else 'FAIL'} the reach: {sizes}" + ("" if hit else f", not {want}"))
     ok &= hit
@@ -1753,7 +1924,7 @@ def walk_selftest(widgets):
     ok &= ends
     clean = [p for n in STATES for p in walk(n, P[n], c[n])]
     hit = not clean
-    print(f"{'ok  ' if hit else 'FAIL'} every state of the nine walks clean" + ("" if hit else f": {clean[:3]}"))
+    print(f"{'ok  ' if hit else 'FAIL'} every state of the eleven walks clean" + ("" if hit else f": {clean[:3]}"))
     ok &= hit
     at180 = protractor_state({"angle": "180", "flip": "off"})[0]
     hit = at180 == {"angle": "180°", "other": "0°", "kind": "straight"}
@@ -1816,6 +1987,16 @@ def walk_selftest(widgets):
          mut(four_state, lambda st: st["slid"] == "3", lambda st: {"triangles": four_places(5, 12, 0)[:3] + [[(x, y - 12) for x, y in four_places(5, 12, 0)[3]]]}, 1),
          None, "lies outside the square"),
         ("less left free after a slide", "four-triangles", None, mut(four_state, lambda st: st["slid"] == "2", lambda st: {"left": "144"}), None, "is left free"),
+        ("a triangle cut off and slid one step too far", "cut-slide", None,
+         mut(cut_state, lambda st: st["step"] == "1", lambda st: {"pieces": [[(x + 1, y) for x, y in p] if k == 0 else p for k, p in enumerate(cut_pieces(4, 6, 9, 3, 0))]}, 1), None, "lie on each other"),
+        ("strips that still lie like stairs at the end", "cut-slide", None,
+         mut(cut_state, lambda st: st["step"] == "2", lambda st: {"pieces": cut_pieces(4, 6, 9, 3, 1)}, 1), None, "don't make a rectangle"),
+        ("an area that grows as the pieces move", "cut-slide", None, mut(cut_state, lambda st: st["step"] == "2", lambda st: {"area": "33"}), None, "it reads 33"),
+        ("an area that shrinks as the top moves out", "slide-top", None, mut(top_state, lambda st: st["top"] == "-4", lambda st: {"area": "20"}), None, "the corners hold 22.5"),
+        ("a top that sinks as it moves", "slide-top", None,
+         mut(top_state, lambda st: st["top"] == "10", lambda st: {"corners": top_corners("triangle", 9, 4, 10)}, 1), None, "the base or the height has changed"),
+        ("a height that falls outside, said to stand inside", "slide-top", None,
+         mut(top_state, lambda st: st["top"] == "10", lambda st: {"outside": False}, 1), None, "on the wrong side"),
         ("a triangle whose angles add to 181", "triangle", None,
          mut(corner_state, lambda st: st["a"] == "50", lambda st: {"c": deg(131 - int(st["b"]))}), None, "the rest of 180"),
         ("a triangle that closes to nothing at C", "triangle", None, None, lambda st: False, "the controls leave it at least 30"),

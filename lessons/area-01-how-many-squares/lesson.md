@@ -222,7 +222,7 @@ A square metre is a square with sides of 1 metre. That is 100 centimetres. How m
 100 ENTER 100 ×
 ```
 
-The screen shows <disp v="C01">10,000.0000</disp>. So a square metre isn't 100 square centimetres. It is 10,000 of them, because the squares are 100 times smaller both ways.
+The screen shows <disp v="C01">10,000.0000</disp>. So a square metre isn't 100 square centimetres. It is 10,000 of them: 100 along the side, and 100 such rows.
 
 It is the same with the flag. A square with sides of 10 centimetres holds $10 × 10 = 100$ square centimetres. So 8.75 such squares are 875 square centimetres, and $35 × 25$ is 875 too.
 
