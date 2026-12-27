@@ -1546,6 +1546,11 @@ CONTROLS_FOR["move-01-halfway"] = [
     ("the minus sign lost", "lesson.md", "5 +/− ENTER 8 + 2 ÷", "5 ENTER 8 + 2 ÷", {}, "B01: printed keys and vector disagree in STU rpn mode"),
     ("only the step", "lesson.md", "4 +/− + 9 ÷ 3 ENTER", "9 ÷ 3 ENTER", {}, "C01: printed keys and vector disagree in STU alg mode"),
 ]
+CONTROLS_FOR["move-02-how-steep"] = [
+    ("across divided by up", "lesson.md", "84 ÷ 1200 ENTER", "1200 ÷ 84 ENTER", {}, "A01: printed keys and vector disagree in STU alg mode"),
+    ("the two orders mixed", "lesson.md", "2 ENTER 7 − 9 ENTER 1 − ÷", "7 ENTER 2 − 9 ENTER 1 − ÷", {}, "C01: printed keys and vector disagree in STU rpn mode"),
+    ("the wrong point taken", "lesson.md", "() 6 − 0 ▶ ÷ () 10 − 2 ENTER", "() 6 − 0 ▶ ÷ () 10 − 0 ENTER", {}, "D01: printed keys and vector disagree in STU alg mode"),
+]
 CONTROLS_FOR["angle-02-angle-pairs"] = [
     # A twin may not be another problem run backwards (abacus #7350): S1T1's first draft, 52 giving 128, against
     # exercise 1's 128 giving 52.

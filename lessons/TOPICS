@@ -719,6 +719,12 @@ part-of-the-way | A third or a quarter of the way between two points | move-01 |
 fourth-corner | A parallelogram's fourth corner; its diagonals halve each other | move-01 | The fourth corner
 four-middles | The middles of any four sides make a parallelogram, and why | move-01 | The middles of four sides
 
+# move-02 How steep? (geometry unit 8)
+steepness | How steep a road is, in percent: up for 100 across, measured level | move-02 | Up for each step across
+slope-any-points | A line's slope from any two of its points, and why it is the same for all | move-02 | Any two points
+slope-down | A line that goes down, a level one and an upright one | move-02 | Down, level and upright
+same-slope | The same slope: parallel lines, or one line | move-02 | The same slope
+
 # par-01 Parallax: a distance from an angle (astronomy-how-we-know unit 1)
 parallax | Parallax: a near star's shift as the Earth goes round the Sun | par-01 | -
 parallax-triangle | The distance from the angle: d = 1 ÷ tan p, in AU | par-01 | The triangle

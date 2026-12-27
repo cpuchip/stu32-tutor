@@ -65,7 +65,7 @@ labels: pairs
 drag: off
 ```
 
-From A to B it is 6 steps across and 4 up. Go only half of each, 3 across and 2 up, and you are at M (5, 3). From there the same 3 across and 2 up bring you to B. Each time the steps are the short sides of a right triangle, and the two triangles are equal, because two sides and the angle between them are the same. So M is as far from A as from B, and the way doesn't bend there.
+From A (2, 1) to B (8, 5) it is 6 steps across and 4 up. Go only half of each, 3 across and 2 up, and you are at M (5, 3). From there the same 3 across and 2 up bring you to B. Each time the steps are the short sides of a right triangle, and the two triangles are equal, because two sides and the angle between them are the same. So M is as far from A as from B. And both triangles lie the same way on the grid, so the line leaves M at the same angle at which it came. The way doesn't bend there.
 
 You can find 5 without counting steps. It is halfway between 2 and 8, so add them and take half: $(2 + 8) ÷ 2 = 5$. And 3 is halfway between 1 and 5.
 
@@ -147,19 +147,19 @@ The middle is only one place on the way. Go from (−4, 1) to (5, 7), but only a
 The screen shows <disp v="C01">-1.0000</disp>. Up it is $1 + 2 = 3$, so you are at (−1, 3).
 
 ```item MV1T3
-prompt: You go from $(2, 3)$ straight to $(14, 11)$, but only a quarter of the way. What is the first number of the point where you stop?
-operands: 2, 3, 14, 11
+prompt: You go from $(2, 3)$ straight to $(14, 15)$, but only a quarter of the way. What is the first number of the point where you stop?
+operands: 2, 3, 14, 15
 topics: part-of-the-way
 twin: C01
 answer: type
 calculator: no
 slip: MV1T3A | only the step | That is a quarter of the way across. You didn't start at 0.
-slip: MV1T3B | from the other end | That is a quarter of the way back from (14, 11).
+slip: MV1T3B | from the other end | That is a quarter of the way back from (14, 15).
 ```
 
 ## The fourth corner
 
-Of a parallelogram you know only the corners A, B and C. How do you find D?
+Of a parallelogram you know only the corners A (1, 1), B (6, 2) and C (8, 6). How do you find D?
 
 ```widget W02 grid
 across: x
@@ -176,7 +176,9 @@ join: on
 drag: off
 ```
 
-The side AD is as long as BC and parallel to it. So from A to D you take the same steps as from B to C: 2 across and 4 up. That brings you from (1, 1) to (3, 5). In one line for the first number, A and C together less B:
+The side AD is as long as BC and parallel to it. So from A to D you take the same steps as from B to C: 2 across and 4 up. That brings you from (1, 1) to (3, 5).
+
+In one line, for the first number: the step from B to C is $8 − 6$, and you take it from 1. That makes $1 + 8 − 6$, so A and C together less B:
 
 ```keys D01 entry=alg
 1 + 8 − 6 ENTER
@@ -186,7 +188,7 @@ The side AD is as long as BC and parallel to it. So from A to D you take the sam
 1 ENTER 8 + 6 −
 ```
 
-The screen shows <disp v="D01">3.0000</disp>.
+The screen shows <disp v="D01">3.0000</disp>. The second number goes the same way.
 
 Now draw the two diagonals, AC and BD. The middle between A and C is (4.5, 3.5), and between B and D it is (4.5, 3.5) too. That is so in every parallelogram: its diagonals cut each other in half. For D is A and C together less B. So B and D together are as much as A and C together, and half of it is the same too.
 
@@ -210,7 +212,13 @@ points: A 0 0, B 8 2, C 6 8, D 2 6
 move: on
 ```
 
-However you move the corner, the figure inside is a parallelogram. Why? Go from the middle of AB to the middle of BC. That is half of the way from A to B, and then half of the way from B to C. Together it is half of the way from A to C. Now go from the middle of AD to the middle of DC. That is half of the way from A to D and half of the way from D to C, so it's half of the way from A to C again. These two sides have the same steps, so they are equally long and parallel. And then it is a parallelogram, whatever the outer figure looks like.
+However you move the corner, the figure inside is a parallelogram. Why?
+
+Go from the middle of AB to the middle of BC, by way of B. That is half of the steps from A to B, and then half of the steps from B to C. Together they make half of the steps from A to C.
+
+Now go from the middle of AD to the middle of DC, by way of D. That is half of the steps from A to D, and then half of the steps from D to C. Together they make half of the steps from A to C again. So these two sides have the same steps, and they are parallel.
+
+The other two sides are both half of the steps from B to D, in the same way. So they are parallel too, and the figure is a parallelogram, whatever the outer one looks like.
 
 ## Exercises
 
