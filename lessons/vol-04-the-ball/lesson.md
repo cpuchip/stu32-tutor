@@ -111,9 +111,9 @@ slip: VO4T1C | the diameter for the radius | The radius goes only from the middl
 
 Now the paint. Think of the ball as made of very many thin pyramids. All their tips are in the middle of the ball, and their floors lie side by side and make the skin. Each one is as high as the radius.
 
-Each pyramid is a third of its floor times its height. So all of them together are a third of the whole skin times the radius. And together they are the ball, $4/3$ times π times $r × r × r$:
+Each pyramid is a third of its floor times its height. So all of them together are a third of the whole skin times the radius. And together they are the ball, $4/3$ times π times $r × r × r$. With s for the skin:
 
-skin × $r ÷ 3$ = 4 × π × $r × r × r ÷ 3$
+$s × r ÷ 3 = 4 × π × r × r × r ÷ 3$
 
 Leave out the third and one r on both sides, and the skin is left: 4 times π times $r × r$. That is as large as four circles as wide as the ball.
 
