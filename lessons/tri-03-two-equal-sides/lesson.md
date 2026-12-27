@@ -247,7 +247,7 @@ slip: GT3T5A | one base angle counted | There are two base angles, so it is $x +
 
 ## Exercises
 
-Draw first, then check.
+Make a quick sketch, work it out by hand, and then check.
 
 1. The top angle of an isosceles triangle is 110°. How big is each base angle?
 2. Each base angle of an isosceles triangle is 38°. How big is the top angle?
