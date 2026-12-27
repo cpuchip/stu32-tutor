@@ -707,6 +707,12 @@ ball-volume | A ball's volume from its radius | vol-04 | A whole ball
 ball-surface | A ball's surface is as large as four circles | vol-04 | The skin
 ball-in-cylinder | A ball is two thirds of the cylinder round it | vol-04 | Archimedes' tomb
 
+# vol-05 Eight times as heavy (geometry unit 7, with its checkpoint)
+volume-scale | Every length k times as long: the volume k times k times k | vol-05 | Longer, wider and higher
+scale-from-volume | From two volumes to the scale factor, by trying | vol-05 | And back
+part-of-a-cone | A cone filled to a part of its height | vol-05 | The glass that is nearly empty
+surface-and-volume | Small things have more surface for their volume | vol-05 | More skin for less inside
+
 # par-01 Parallax: a distance from an angle (astronomy-how-we-know unit 1)
 parallax | Parallax: a near star's shift as the Earth goes round the Sun | par-01 | -
 parallax-triangle | The distance from the angle: d = 1 ÷ tan p, in AU | par-01 | The triangle

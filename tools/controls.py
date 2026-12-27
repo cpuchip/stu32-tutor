@@ -1536,6 +1536,11 @@ CONTROLS_FOR["vol-04-the-ball"] = [
     ("one circle for the skin", "lesson.md", "4 GOLD π × 0.6 × 0.6 ×", "GOLD π 0.6 × 0.6 ×", {}, "B01: printed keys and vector disagree in STU rpn mode"),
     ("a cylinder only as high as the radius", "lesson.md", "2 ÷ 3 × GOLD π × 11 × 11 × 22 ENTER", "2 ÷ 3 × GOLD π × 11 × 11 × 11 ENTER", {}, "C01: printed keys and vector disagree in STU alg mode"),
 ]
+CONTROLS_FOR["vol-05-eight-times-as-heavy"] = [
+    ("the factor only twice", "lesson.md", "0.4 × 1.5 × 1.5 × 1.5 ENTER", "0.4 × 1.5 × 1.5 ENTER", {}, "A01: printed keys and vector disagree in STU alg mode"),
+    ("a half in place of an eighth", "lesson.md", "120 ENTER 0.5 × 0.5 × 0.5 ×", "120 ENTER 0.5 ×", {}, "C01: printed keys and vector disagree in STU rpn mode"),
+    ("the ice still in one piece", "lesson.md", "8 × 6 × 4 × 4 ENTER", "6 × 8 × 8 ENTER", {}, "D01: printed keys and vector disagree in STU alg mode"),
+]
 CONTROLS_FOR["angle-02-angle-pairs"] = [
     # A twin may not be another problem run backwards (abacus #7350): S1T1's first draft, 52 giving 128, against
     # exercise 1's 128 giving 52.

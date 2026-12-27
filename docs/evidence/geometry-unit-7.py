@@ -1,4 +1,4 @@
-"""geometry-unit-7.py: the values of vol-01 to vol-04, worked out here from fractions, square roots and Python's own pi, never from the keys. Every wrong
+"""geometry-unit-7.py: the values of vol-01 to vol-05, worked out here from fractions, square roots and Python's own pi, never from the keys. Every wrong
 answer comes from what the slip does. unit_vectors.py writes the vectors (run it from the repository's root; `--check` compares and writes nothing)."""
 import math
 import os
@@ -66,6 +66,13 @@ assert abs((ball(5 + 1e-6) - ball(5 - 1e-6)) / 2e-6 - skin(5)) < 1e-4 and abs(sk
 assert F(4, 3) / 2 == F(2, 3) == F(4, 4 + 2) and abs(2 * math.pi * 11 * 22 - skin(11)) < 1e-9 and 5.5 < ball(11) / 1000 < 5.6 and 0.4 < skin(0.6) / 10 < 0.5
 
 
+# vol-05: the tries for a cube that holds twice as much; the ice, once broken; the glass; the orange; the giant.
+cube = lambda n: n * n * n
+assert cube(F(12, 10)) == F(1728, 1000) < 2 < cube(F(13, 10)) == F(2197, 1000) and cube(F(126, 100)) == F(2000376, 10 ** 6) and abs(2 ** (1 / 3) - 1.26) < 1e-4
+assert 6 * 8 * 8 == 384 and 8 * 6 * 4 * 4 == 2 * 384 and cube(F(8, 10)) == F(512, 1000) and F(1, 2) ** 2 == F(1, 4) and cube(F(1, 2)) == F(1, 8)
+assert cube(F(10, 8)) > F(90, 50) == F(18, 10) and cube(10) / 10 ** 2 == 10 and cube(F(15, 10)) > 3
+
+
 EXAMPLES = {
     "vol-01": {
         "A01": ("the cistern: 24 by 15 by 12 cubes of a tenth", F(24 * 15 * 12, 1000)), "B01": ("the aquarium: 6 by 3 by 3.5 litres", F(63)),
@@ -81,6 +88,9 @@ EXAMPLES = {
     "vol-04": {
         "A01": ("the football", fix4(ball(11))), "B01": ("the buoy's skin", fix4(skin(0.6))), "C01": ("two thirds of the cylinder round the football", fix4(2 / 3 * math.pi * 121 * 22)),
         "E01": ("exercise 1: the bowl", fix4(ball(12) / 2)), "E03": ("exercise 3: the Earth", fix4(skin(6371)))},
+    "vol-05": {
+        "A01": ("the gull: 0.4 by 3.375", F(4, 10) * cube(F(15, 10))), "B01": ("1.26 three times", F(round(cube(F(126, 100)) * 10 ** 4), 10 ** 4)), "C01": ("an eighth of 120", F(120, 8)),
+        "D01": ("the broken ice", F(768)), "E01": ("exercise 1: 160 over 8000", F(160, 8000)), "E02": ("exercise 2: the orange", F(round(cube(F(125, 100)) * 10 ** 4), 10 ** 4))},
 }
 ITEMS = {
     "vol-01": [
@@ -125,5 +135,24 @@ ITEMS = {
         *item("VO4M2", "mixed review: 10 by 14", 140, "2 * 5 * () 9 + 5", "9 ENTER 5 + 2 * 5 *", ("A", "the side", 90), ("B", "one circle", 115)),
         *item("VO4M3", "mixed review: 180 over 0.4, in centimetres", 45, "180 / 0.4 / 10", "180 ENTER 0.4 / 10 /", ("A", "in metres", F(45, 100)), ("B", "in millimetres", 450)),
         *item("VO4M4", "mixed review: 8x - 9 = 3x + 56", F(56 + 9, 8 - 3), "() 56 + 9 > / 5", "56 ENTER 9 + 5 /", ("A", "5x = 47", F(47, 5)))],
+    "vol-05": [
+        *item("VO5F1", "from before: 25 by 3", 75, "3 * 5 * 5", "3 ENTER 5 * 5 *", ("A", "once", 15)),
+        *item("VO5F2", "from before: 4 by 121", 484, "4 * 11 * 11", "4 ENTER 11 * 11 *", ("A", "one circle", 121), ("B", "22 for 11", 1936)),
+        *item("VO5T1", "twin of A01: 8 by 3", 24, "3 * 2 * 2 * 2", "3 ENTER 2 * 2 * 2 *", ("A", "once", 6), ("B", "twice", 12), ("C", "3 by 6", 18)),
+        *item("VO5T2", "twin of B01: 4 by 4 by 4 is 64", 4, "64 / 4 / 4", "64 ENTER 4 / 4 /", ("A", "8 by 8", 8), ("B", "half", 32)),
+        *item("VO5T3", "twin of C01: 270 over 27", 10, "270 / 3 / 3 / 3", "270 ENTER 3 / 3 / 3 /", ("A", "a third", 90), ("B", "a ninth", 30)),
+        *item("VO5T4", "twin of D01: 8 by 6 by 25", 1200, "8 * 6 * 5 * 5", "8 ENTER 6 * 5 * 5 *", ("A", "the whole cube", 600), ("B", "one of the 8", 150)),
+        *item("VO5M1", "mixed review: two thirds of 420", 280, "420 / 3 * 2", "420 ENTER 3 / 2 *", ("A", "a third", 140), ("B", "half", 210)),
+        *item("VO5M2", "mixed review: a third of 16 by 15", 80, "4 * 4 * 15 / 3", "4 ENTER 4 * 15 * 3 /", ("A", "the cylinder", 240), ("B", "half", 120)),
+        *item("VO5M3", "mixed review: twice 36, 18 and 8", 124, "2 * () 9 * 4 + 9 * 2 + 4 * 2", "9 ENTER 4 * 9 ENTER 2 * + 4 ENTER 2 * + 2 *", ("A", "once", 62), ("B", "the volume", 72)),
+        *item("VO5M4", "mixed review: 9x - 7 = 4x + 63", F(63 + 7, 9 - 4), "() 63 + 7 > / 5", "63 ENTER 7 + 5 /", ("A", "5x = 56", F(56, 5))),
+        *item("CPG7A", "checkpoint: 20 by 3.5", 70, "5 * 4 * 3.5", "5 ENTER 4 * 3.5 *", ("1", "5 + 4 + 3.5", F(125, 10)), ("2", "the surface", 103)),
+        *item("CPG7B", "checkpoint: 15 by 8", 120, "6 * 5 / 2 * 8", "6 ENTER 5 * 2 / 8 *", ("1", "not halved", 240)),
+        *item("CPG7C", "checkpoint: 900 over 1.5, in centimetres", 60, "900 / 1.5 / 10", "900 ENTER 1.5 / 10 /", ("1", "in metres", F(6, 10)), ("2", "in millimetres", 600)),
+        *item("CPG7D", "checkpoint: 9 by 7", 63, "3 * 3 * 7", "3 ENTER 3 * 7 *", ("1", "3 * 7", 21), ("2", "the side", 42)),
+        *item("CPG7E", "checkpoint: 8 by 9", 72, "2 * 4 * 9", "2 ENTER 4 * 9 *", ("1", "4 * 9", 36), ("2", "the volume", 144)),
+        *item("CPG7F", "checkpoint: a third of 81 by 10", 270, "9 * 9 * 10 / 3", "9 ENTER 9 * 10 * 3 /", ("1", "the box", 810), ("2", "half", 405)),
+        *item("CPG7G", "checkpoint: 4 thirds of 216", 288, "6 * 6 * 6 / 3 * 4", "6 ENTER 6 * 6 * 3 / 4 *", ("1", "half a ball", 144), ("2", "6 * 6 * 6", 216)),
+        *item("CPG7H", "checkpoint: 27 by 2", 54, "2 * 3 * 3 * 3", "2 ENTER 3 * 3 * 3 *", ("1", "once", 6), ("2", "twice", 18))],
 }
 run("geometry unit 7", EXAMPLES, ITEMS)
