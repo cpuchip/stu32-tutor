@@ -1143,6 +1143,24 @@ def parallel_cut_rule(params, shows, ctx=None):
     return out + (no_shows(shows) if names_only(params) or out else _exact(shows, cut_lengths(params)))
 
 
+def water_text(params):
+    """The words for a reader who can't see how a width across the water is found from one bank."""
+    ab, bc, cd = params["ab"], params["bc"], params["cd"]
+    out = ("Seen from above. Across the top runs the water, and P is a post on its far bank. A, B and C stand in a row on the near bank, A straight opposite P. "
+           "D is below C, away from the water. There is a right angle at A and one at C. The line from P to D runs through B. "
+           "So there are two triangles, ABP over the water and CBD on the land.")
+    return out + ("" if names_only(params) else f" AB is {ab} long, BC is {bc} and CD is {cd}. The width AP has a question mark.")
+
+
+def water_rule(params, shows, ctx=None):
+    v = _whole(params, "ab", "bc", "cd")
+    if v is None:
+        return ["ab, bc and cd are whole numbers"]
+    ab, bc, cd = v
+    out = [] if Fraction(1, 2) <= Fraction(bc, ab) <= 2 and Fraction(1, 2) <= Fraction(cd, bc) <= 2 else ["BC is between half of AB and twice AB, and CD the same to BC, or a triangle is too thin to read"]
+    return out + (no_shows(shows) if names_only(params) else [f"over-water doesn't give the width away, so it takes no shows {k}" for k in shows])
+
+
 def tiles_text(params):
     """The words for a reader who can't see the triangle made of small ones."""
     k = int(params["times"])
@@ -1609,11 +1627,11 @@ def export_states(root=ROOT):
     return out
 
 
-TEXTS = {"grid": grid_text, "triangle": corner_text, "swing": swing_text, "four-triangles": four_text, "right-squares": squares_text, "cut-slide": cut_text, "slide-top": top_text, "circle-angle": rim_text, "slices": slices_text, "pole-shadow": pole_text, "tangent": tangent_text, "enlarge": enlarge_text, "parallel-cut": parallel_text, "tiles": tiles_text, "three-triangles": three_text, "polygon-circle": polygon_text}
+TEXTS = {"grid": grid_text, "triangle": corner_text, "swing": swing_text, "four-triangles": four_text, "right-squares": squares_text, "cut-slide": cut_text, "slide-top": top_text, "circle-angle": rim_text, "slices": slices_text, "pole-shadow": pole_text, "tangent": tangent_text, "enlarge": enlarge_text, "parallel-cut": parallel_text, "tiles": tiles_text, "over-water": water_text, "three-triangles": three_text, "polygon-circle": polygon_text}
 
 
 def export_texts(root=ROOT):
-    """--texts: every grid, triangle, swing, four-triangles, right-squares, cut-slide, slide-top, circle-angle, polygon-circle, slices, pole-shadow, tangent, enlarge, parallel-cut, tiles and three-triangles in lessons/ with the words its page must give, word for word, for primer's probe (abacus #32419)."""
+    """--texts: every grid, triangle, swing, four-triangles, right-squares, cut-slide, slide-top, circle-angle, polygon-circle, slices, pole-shadow, tangent, enlarge, parallel-cut, tiles, over-water and three-triangles in lessons/ with the words its page must give, word for word, for primer's probe (abacus #32419)."""
     out = []
     for d in sorted(os.listdir(os.path.join(root, "lessons"))):
         path = os.path.join(root, "lessons", d, "lesson.md")
@@ -1632,7 +1650,7 @@ RULES = {"binary-counter": counter_rule, "secant-tangent": secant_rule, "riemann
          "protractor": protractor_rule, "crossing": crossing_rule, "transversal": transversal_rule,
          "right-triangle": triangle_rule, "polar-point": polar_rule, "choice-tree": tree_rule, "dice-grid": dice_rule,
          "split-angle": split_rule, "factor-tree": factor_rule, "grid": grid_rule, "triangle": corner_rule,
-         "swing": swing_rule, "four-triangles": four_rule, "right-squares": squares_rule, "cut-slide": cut_rule, "slide-top": top_rule, "circle-angle": rim_rule, "pole-shadow": pole_rule, "tangent": tangent_rule, "enlarge": enlarge_rule, "parallel-cut": parallel_cut_rule, "three-triangles": three_rule,
+         "swing": swing_rule, "four-triangles": four_rule, "right-squares": squares_rule, "cut-slide": cut_rule, "slide-top": top_rule, "circle-angle": rim_rule, "pole-shadow": pole_rule, "tangent": tangent_rule, "enlarge": enlarge_rule, "parallel-cut": parallel_cut_rule, "over-water": water_rule, "three-triangles": three_rule,
          "tiles": lambda params, shows, ctx=None: _exact(shows, {"count": str(int(params["times"]) ** 2)}), "polygon-circle": polygon_rule}
 # The widgets whose readouts are the calculator's own text, keyed by check.py's widget_keyrun: only they take a
 # mark: line, and check.py holds each readout's XMARK on keyrun to the fence's mark (none when it has no line).
@@ -2162,6 +2180,11 @@ def selftest():
     why6 = "```widget W39 parallel-cut\nab: 8\nac: 12\nad: 3\nwith: areas\nmarks: names\nmove: off\n```\n"
     tile = "```widget W40 tiles\ntimes: 3\nmove: on\nshows: count | 9\n```\n"
     three = "```widget W41 three-triangles\nleft: 9\nright: 16\nwith: angles\nmarks: names\n```\n"
+    water = "```widget W42 over-water\nab: 24\nbc: 15\ncd: 18\nmarks: numbers\n```\n"
+    if "over-water" in widgets:
+        greens += [water, water.replace("numbers", "names")]
+        plants += [("a width across the water that is given away", water.replace("marks: numbers\n", "marks: numbers\nshows: ap | 28.8\n"), "shows no 'ap'"),
+                   ("a triangle on the land too thin to see", water.replace("bc: 15", "bc: 5"), "too thin to read")]
     if "enlarge" in widgets:
         greens += [big, big.replace("by: times", "by: plus").replace("| 3\n", "| 3.5\n"), cutp, why6, tile, three, three.replace("with: angles", "with: circle").replace("names", "numbers")]
         plants += [
@@ -2356,6 +2379,10 @@ def selftest():
             (parallel_text({"ab": "10", "ac": "15", "ad": "4", "with": "nothing", "marks": "numbers", "move": "off"}),
              "A triangle ABC, with A at the bottom left, C at the bottom right and B at the top. D is on the side AB and E on the side AC. The line DE is parallel "
              "to BC, and both carry the same arrow. AD is 4 long and DB is 6. AE is 6 and EC is 9."),
+            (water_text({"ab": "24", "bc": "15", "cd": "18", "marks": "numbers"}),
+             "Seen from above. Across the top runs the water, and P is a post on its far bank. A, B and C stand in a row on the near bank, A straight opposite P. D "
+             "is below C, away from the water. There is a right angle at A and one at C. The line from P to D runs through B. So there are two triangles, ABP "
+             "over the water and CBD on the land. AB is 24 long, BC is 15 and CD is 18. The width AP has a question mark."),
             (tiles_text({"times": "3", "move": "off"}),
              "A large triangle made of small ones, all congruent, in 3 rows. Each side of the large one is 3 sides of a small one long. 6 of them stand the same "
              "way as the large one, and 3 are turned half round. Together they are 9."),

@@ -49,7 +49,7 @@ BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4
 
 ## Times, or plus?
 
-Here is a small rectangle, and a larger one in the same corner. Change the amount, and switch between "times" and "plus":
+Here is a small rectangle, and a larger one in the same corner. The dashed line is the diagonal of the small one, carried on. Change the amount, and switch between "times" and "plus":
 
 ```widget W01 enlarge
 wide: 2
@@ -59,13 +59,13 @@ amount: 1.5
 move: on
 ```
 
-Multiply both sides by the same number, and the corner of the large one always lies on the dashed line. Add the same length to both, and it doesn't. The rectangle gets fatter and fatter, and looks more and more like a square.
+Multiply both sides by the same number, and the corner of the large one always lies on the dashed line. Add the same length to both, and it doesn't. The rectangle gets fatter and fatter. Add 100 to 2 and to 3, and you have 102 by 103, almost a square. Multiply them by 100, and you have 200 by 300. That is still one and a half times as high as wide.
 
 So a figure keeps its shape only if every length in it is multiplied by the same number. That number is the scale factor. The angles stay as they are.
 
 Two such figures are called similar. In everyday speech, similar things are only a little alike. In geometry the word is strict: all angles are equal, and all lengths have grown by one factor.
 
-Does that hold for a slanted line too? A rectangle of 3 by 4 has a diagonal of 5, because $9 + 16 = 25$. Double the sides to 6 and 8. Now it's $36 + 64 = 100$, and the diagonal is 10. It has doubled as well.
+Does that hold for a slanted line too? A rectangle of 3 by 4 has a diagonal of 5, because $9 + 16 = 25$. Double the sides to 6 and 8. Now it's $36 + 64 = 100$, and the diagonal is 10. It has doubled as well. Every slanted line on a grid goes so far across and so far up, and it is the hypotenuse over the two. So a figure of any shape grows with all its lines.
 
 ## On the wall
 
@@ -119,11 +119,12 @@ twin: B01
 answer: type
 calculator: no
 slip: SI1T2A | the same difference | The house is 6 metres less high than long. But the model isn't 6 centimetres less. Which part of the length is the height?
+slip: SI1T2B | metres and not centimetres | That is the model in metres. A metre has 100 centimetres.
 ```
 
 ## The scale of a map
 
-A map is a drawing that is similar to the land. At its edge stands a scale, such as 1 : 25,000. That is a ratio, 1 to 25,000. It says that 1 centimetre on the map is 25,000 centimetres in the real world.
+A map is a drawing that is similar to the land. At its edge stands a scale, such as 1 : 25,000. That is a ratio, 1 to 25,000. It says that 1 centimetre on the map is 25,000 centimetres in the real world. That is 250 metres, so 4 centimetres on the map are 1 kilometre. The land is always much larger than the map: from the map to the land you multiply by the scale, and back you divide.
 
 A path is 6.4 centimetres long on the map. Multiply by 25,000, and you have centimetres. A metre has 100 of them, and a kilometre has 1,000 metres. So a kilometre has 100,000 centimetres:
 
@@ -135,7 +136,7 @@ A path is 6.4 centimetres long on the map. Multiply by 25,000, and you have cent
 6.4 ENTER 25000 × 100000 ÷
 ```
 
-The screen shows <disp v="C01">1.6000</disp>, so the path is 1.6 kilometres long.
+The screen shows <disp v="C01">1.6000</disp>, so the path is 1.6 kilometres long. That fits: 6.4 centimetres are a little more than one and a half times 4.
 
 ```item SI1T3
 prompt: A map has the scale 1 : 30,000. A road is 9 centimetres long on it. How many kilometres long is the road?
@@ -168,6 +169,7 @@ twin: D01
 answer: type
 calculator: no
 slip: SI1T4A | multiplied by the scale | On the map everything is smaller. So divide by 40,000.
+slip: SI1T4B | metres and not centimetres | 2 kilometres are 2,000 metres, and each of those has 100 centimetres.
 ```
 
 ## Exercises

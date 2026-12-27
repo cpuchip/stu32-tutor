@@ -294,6 +294,12 @@ parallel-cut | shows | db | the part DB, as 6
 parallel-cut | shows | ae | the part AE, as 6 or 7.5
 parallel-cut | shows | ec | the part EC
 parallel-cut | control | ad | number 1 19 | D along AB, never at B
+# over-water (sim-02), a still seen from above: the water as a band across the top, P a post on its far bank, A straight opposite on the near bank, B and C
+# farther along that bank, D below C on the land, right angles at A and C, and the line PD through B.
+over-water | param | ab | number 1 60 | from A to the stake B, a whole number
+over-water | param | bc | number 1 60 | from B on to C, between half of AB and twice AB
+over-water | param | cd | number 1 60 | from C to D, between half of BC and twice BC
+over-water | param | marks | one-of numbers names | numbers: the three lengths, and a question mark at AP; names: the letters only
 # tiles (sim-03): a triangle with three different sides, and the same one with sides 1 to 5 times as long, made of copies of the small one in rows; those
 # turned half round are tinted.
 tiles | param | times | one-of 1 2 3 4 5 | how many times as long the sides are

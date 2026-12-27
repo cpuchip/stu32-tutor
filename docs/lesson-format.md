@@ -133,7 +133,8 @@ variants, and is neither tried nor an item.
   polygons of 6 to 96 sides, and `with: step` draws the first doubling. slices cuts a circle into slices and lays them side by side.
 - enlarge, parallel-cut, tiles and three-triangles (geometry unit 6; abacus #36573). enlarge puts a rectangle and a larger one into one corner: multiplied,
   the corners lie on one line; added, they don't. parallel-cut is the reason for similar triangles: DE stays parallel to BC, and `with: areas` tints the three
-  triangles that show it. tiles counts the small triangles in a large one. three-triangles is a still, the height on the hypotenuse.
+  triangles that show it. over-water is a still, a width measured from one bank.
+  tiles counts the small triangles in a large one. three-triangles is a still, the height on the hypotenuse.
 - tangent (circ-05) is a still: one line that touches a circle, or two from one point, or the reason for the right angle.
 - pole-shadow (circ-03) is Eratosthenes' reason: the Earth, parallel rays, a pole at A, and the same angle at its top and at the centre.
 - `shows: <key> | <text>` gives a figure the lesson may quote, as the readout prints it at the starting state the
