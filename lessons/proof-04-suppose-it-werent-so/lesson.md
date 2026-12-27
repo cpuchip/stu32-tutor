@@ -124,7 +124,7 @@ slip: PF4T2A | the two added | Only one of the two lies in the triangle. In plac
 slip: PF4T2B | both taken into the triangle | That would be the third angle if both lay in the triangle. At one crossing it's the neighbour, on a straight line.
 ```
 
-Now go down to the ground, as in the lesson before last. Step 4 stands on the angle sum. That stands on corresponding angles between parallels, and on the given that through a point beside a line there is a parallel. So our proof needs those two. You mustn't take it as a reason for them, or you would go in a circle. And on the ball, where the parallel is missing, the proof fails. All the straight paths down from the North Pole cross the equator at the same right angle, and yet they meet at the Pole.
+Now go down to the ground, as in the lesson before last. Step 4 stands on the angle sum. That stands on corresponding angles between parallels, and on the given that through a point beside a line there is a parallel. So our proof needs those two. You mustn't take it as a reason for them, or you would go in a circle. And on the ball, where the parallel is missing, the proof fails. All the straight paths down from the North Pole cross the equator at the same right angle, and yet they meet at the Pole. Euclid found a proof that does without the angle sum.
 
 ## The opposite
 
@@ -169,7 +169,7 @@ Now take the smallest number above 1 that divides 30,031. It is a prime. For if 
 
 It's the same with every list, however long it is. You multiply, add 1, and find a prime that is missing. So no list has all the primes, and there is no largest one. Euclid already knew that.
 
-Is 30,031 a prime itself? You may think so, but nobody said it. Its smallest divisor is 59:
+Is 30,031 a prime itself? You may think so, but nobody said it. Its smallest divisor above 1 is 59:
 
 ```keys C01 entry=alg
 59 × 509 ENTER
@@ -185,7 +185,7 @@ The screen shows <disp v="C01">30,031.0000</disp>. Both 59 and 509 are primes, a
 
 You know another proof of this kind already. [Numbers that are not fractions](lesson:root-01) shows that $\sqrt{2}$ is not a fraction. It begins: suppose it were one.
 
-But don't use the opposite where you can do without. The shortest way from a point to a line is the one at a right angle. Every other way is the hypotenuse of a right triangle, and the first one is its short side. That says at once why, and nothing has to be supposed.
+But don't use the opposite where you can do without. The shortest way from a point to a line is the one at a right angle. Every other way is the hypotenuse of a right triangle, and the first one is one of its short sides. That says at once why, and nothing has to be supposed.
 
 ```item PF4T4
 prompt: In a box are 12 balls. Somebody says: "All 12 are red." The opposite is: "At least … of them are not red." Which number belongs in the gap?

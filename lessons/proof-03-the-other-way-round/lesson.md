@@ -80,7 +80,7 @@ One of them is (3, 7). From A it's 2 across and 6 up:
 
 The screen shows <disp v="A01" e="alg">6.3246</disp><disp v="A01" e="rpn">≈6.3246</disp>. From B it's 6 across and 2 up, so the same two numbers and the same distance.
 
-Now let the picture show the middle line of AB. That is the line through the middle M of AB, at a right angle to it. Every place that you found lies on it. So here is what we expect: the places equally far from both houses are just the points of the middle line. That makes two claims. Whoever stands on the middle line is equally far from both. And whoever is equally far from both stands on the middle line.
+Now let the picture show the middle line of AB. That is the line through the middle M of AB, at a right angle to it. Every place that you found lies on it. So here is what we expect: the places equally far from both houses are exactly the points of the middle line. That makes two claims. Whoever stands on the middle line is equally far from both. And whoever is equally far from both stands on the middle line.
 
 ```item PF3T1
 prompt: A house stands at $(1, 4)$. The place $(13, 13)$ lies on the middle line of this house and another one. How far is it from the other house?

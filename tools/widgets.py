@@ -1219,13 +1219,13 @@ def grown_rule(params, shows, ctx=None):
 
 
 def two_lines_meet(st):
-    """How many degrees the two lines make where they meet, and that place with A at (0, 0) and B at (1, 0); 0 and None if they are parallel."""
+    """The angle at C of the triangle that the two lines make with AB, and that place C with A at (0, 0) and B at (1, 0); 0 and None if they are parallel."""
     left, right = int(st["left"]), int(st["right"])
     if left == right:
         return 0, None
     a, b = math.radians(left), math.radians(right)
     far = math.sin(b) / math.sin(b - a)
-    return min(abs(left - right), 180 - abs(left - right)), (far * math.cos(a), far * math.sin(a))
+    return abs(left - right), (far * math.cos(a), far * math.sin(a))
 
 
 def two_lines_text(params):
@@ -1233,7 +1233,7 @@ def two_lines_text(params):
     left, right = int(params["left"]), int(params["right"])
     angle, at = two_lines_meet(params)
     out = f"A level line crosses two others, at A on the left and at B on the right. At each crossing the angle above the level line and to its right is marked: {left}° at A and {right}° at B. "
-    out += "The two lines never meet." if at is None else f"The two lines meet {'above' if at[1] > 0 else 'below'} the level line, at an angle of {angle}°" + (", outside the picture." if abs(at[1]) > 2 or not -1 <= at[0] <= 2 else ".")
+    out += "The two lines never meet." if at is None else f"The two lines meet {'above' if at[1] > 0 else 'below'} the level line, and the triangle's angle there is {angle}°" + (", outside the picture." if abs(at[1]) > 2 or not -1 <= at[0] <= 2 else ".")
     return out + (" You can turn the line at B." if params.get("move") == "on" else "")
 
 
@@ -2007,8 +2007,10 @@ def second_reading(name, st, shows, drawn):
                 out.append(f"with {st['left']}° and {st['right']}° the meeting place isn't on both lines")
             if (at[1] > 0) != (int(st["left"]) < int(st["right"])):
                 out.append("the lines meet on the wrong side")
-            if shows.get("meet") != f"{round(math.degrees(math.asin(min(1, abs(cross)))))}°":
-                out.append(f"with {st['left']}° and {st['right']}° they meet at {math.degrees(math.asin(min(1, abs(cross)))):.4f}°, not at {shows.get('meet')}")
+            pa, pb = (-at[0], -at[1]), (1 - at[0], -at[1])
+            corner = math.degrees(math.atan2(abs(pa[0] * pb[1] - pa[1] * pb[0]), pa[0] * pb[0] + pa[1] * pb[1]))
+            if shows.get("meet") != f"{round(corner)}°":
+                out.append(f"with {st['left']}° and {st['right']}° the triangle's angle at C is {corner:.4f}°, not {shows.get('meet')}")
     elif name == "middle-line":
         at, p = {n: (x, y) for n, x, y in grid_points(st["points"])}, (int(st["x"]), int(st["y"]))
         sq = {n: (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 for n, q in at.items()}
@@ -2746,9 +2748,10 @@ def selftest():
         plants += [("a square with a gap", foil.replace("rectangle", "square").replace("true", "larger").replace("65", "64"), "has no gap to show larger"),
                    ("the square's area for the rectangle", foil.replace("65", "64"), "shows area '64', but it shows '65'")]
     if "two-lines" in widgets:
-        greens += [lean, lean.replace("64", "61").replace("3°", "never"), lean.replace("64", "170").replace("3°", "71°")]
+        greens += [lean, lean.replace("64", "61").replace("3°", "never"), lean.replace("64", "170").replace("3°", "109°"), lean.replace("64", "10").replace("3°", "51°")]
         plants += [("parallel lines that meet", lean.replace("64", "61"), "shows meet '3°', but it shows 'never'"),
                    ("both angles taken into the triangle", lean.replace("3°", "55°"), "shows meet '55°', but it shows '3°'"),
+                   ("the smaller angle between the lines for the triangle's", lean.replace("64", "170").replace("3°", "71°"), "shows meet '71°', but it shows '109°'"),
                    ("a line that lies on the line across", lean.replace("64", "180"), "not a number from 10 to 170")]
     if "middle-line" in widgets:
         greens += [well, well.replace(", C 2 6", "").replace("shows: pc | 4.47\n", "").replace("lines: yes", "lines: no")]
@@ -3184,7 +3187,8 @@ def walk_selftest(widgets):
         ("pieces that were stretched to fit", "grown-square", None, mut(grown_state, lambda st: st["laid"] == "rectangle" and st["gap"] == "true", lambda st: {"pieces": [[(0, 0), (8, 0), (8, Fraction(40, 13))]] + grown_pieces(st)[1:]}, 1), None, "has other sides than the ones cut"),
         ("a larger gap without its note", "grown-square", None, mut(grown_state, lambda st: st["gap"] == "larger", lambda st: {"note": False}, 1), None, "must say that it isn't to scale"),
         ("parallel lines that still meet", "two-lines", None, mut(two_lines_state, lambda st: st["right"] == "61", lambda st: {"meet": "0°"}), None, "wrong whether the lines meet"),
-        ("the neighbour left out", "two-lines", None, mut(two_lines_state, lambda st: st["right"] == "100", lambda st: {"meet": "19°"}), None, "they meet at 39.0000°"),
+        ("the neighbour left out", "two-lines", None, mut(two_lines_state, lambda st: st["right"] == "100", lambda st: {"meet": "19°"}), None, "angle at C is 39.0000°"),
+        ("the smaller angle at C", "two-lines", None, mut(two_lines_state, lambda st: st["right"] == "170", lambda st: {"meet": "71°"}), None, "angle at C is 109.0000°"),
         ("a meeting place beside the line", "two-lines", None, mut(two_lines_state, lambda st: st["right"] == "64", lambda st: {"at": (5.0, 9.5)}, 1), None, "isn't on both lines"),
         ("a middle line through the middle, but slanting", "middle-line", None, mut(middle_line_state, lambda st: st["lines"] == "yes" and st["x"] == "4" and st["y"] == "2", lambda st: {"lines": [("A", "B", (4, 0), (1, 8))] + middle_lines(grid_points(st["points"]))[1:]}, 1), None, "isn't equally far from both"),
         ("a distance to the wrong house", "middle-line", None, mut(middle_line_state, lambda st: st["x"] == "0" and st["y"] == "0", lambda st: {"pb": "0.00"}), None, "the way to B reads 0.00"),
