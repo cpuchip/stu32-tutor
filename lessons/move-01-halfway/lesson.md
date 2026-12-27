@@ -205,7 +205,7 @@ slip: MV1T4B | on the wrong side | You went from C the same way as from A to B. 
 
 ## The middles of four sides
 
-Draw a figure with any four corners, as crooked as you like. Mark the middle of each side, and join the four middles in their order. Here is one to move:
+Draw a figure with any four corners, as crooked as you like, only its sides mustn't cross. Mark the middle of each side, and join the four middles in their order. Here is one to move:
 
 ```widget W03 middles
 points: A 0 0, B 8 2, C 6 8, D 2 6

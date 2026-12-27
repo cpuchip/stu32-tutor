@@ -1,4 +1,4 @@
-"""geometry-unit-8.py: the values of move-01 and move-02, worked out here from fractions and square roots, never from the keys. Every wrong
+"""geometry-unit-8.py: the values of move-01 to move-03, worked out here from fractions and square roots, never from the keys. Every wrong
 answer comes from what the slip does. unit_vectors.py writes the vectors (run it from the repository's root; `--check` compares and writes nothing)."""
 import os
 import sys
@@ -55,12 +55,34 @@ assert 2.9 < (1200 ** 2 + 84 ** 2) ** 0.5 - 1200 < 3 and 290 < 17.5 / 0.06 < 300
 fix4 = lambda x: F(round(x * 10 ** 4), 10 ** 4)
 
 
+# move-03: a slide, three folds (each keeps every length), the square on the diagonal, the way by the shore by trying every hundredth of a step, the exercises.
+slide = lambda p, a, b: (p[0] + a, p[1] + b)
+upright = lambda p, k: (2 * k - p[0], p[1])
+level = lambda p, k: (p[0], 2 * k - p[1])
+swap = lambda p: (p[1], p[0])
+square = lambda p, q: (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2
+T, S = [(-5, 1), (-1, 2), (-3, 6)], [(2, 6), (-4, 3), (-1, 7)]
+assert [slide(p, 7, -8) for p in T] == [(2, -7), (6, -6), (4, -2)] and [upright(p, 1) for p in T] == [(7, 1), (3, 2), (5, 6)] and upright((-5, 1), 0) == (5, 1) and level((-5, 1), 0) == (-5, -1)
+assert [swap(p) for p in S] == [(6, 2), (3, -4), (7, -1)] and square((2, 6), (-4, 3)) == square((6, 2), (3, -4)) == 45 and slide((-135, 260), 480, -375) == (345, -115)
+assert {square((2, 6), (2, 2)), square((2, 2), (6, 2)), square((6, 2), (6, 6)), square((6, 6), (2, 6))} == {16}
+for move in (lambda p: slide(p, 7, -8), lambda p: upright(p, 1), lambda p: level(p, 0), swap):
+    assert all(square(move(p), move(q)) == square(p, q) for p in T + S for q in T + S)
+way = lambda a, x, b, t: (t * t + a * a) ** 0.5 + ((x - t) ** 2 + b * b) ** 0.5
+for a, x, b, at, length in ((3, 12, 6, 4, 15), (9, 16, 3, 12, 20)):
+    assert min((way(a, x, b, t / 100), t) for t in range(100 * x + 1))[1] == 100 * at and abs(way(a, x, b, at) - length) < 1e-9 and F(a, at) == F(b, x - at)
+turned = lambda a, b, c: (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0])
+E1 = [(1, 1), (4, 2), (2, 5)]
+assert [level(p, 0) for p in E1] == [(1, -1), (4, -2), (2, -5)] and turned(*E1) > 0 > turned(*[level(p, 0) for p in E1]) and all(upright((x, 0), 3)[0] == 6 - x for x in range(-9, 9))
+
+
 EXAMPLES = {
     "move-01": {
         "A01": ("the lantern, across", F(300)), "A02": ("the lantern, up", F(215)), "B01": ("the middle of -5 and 8", F(3, 2)), "C01": ("a third of the way, across", F(-1)), "D01": ("the fourth corner, across", F(3))},
     "move-02": {
         "A01": ("the road, up for each metre across", F(84, 1200)), "B01": ("from (3, 2) to (9, 5)", slope((3, 2), (9, 5))), "C01": ("from (1, 7) to (9, 2)", slope((1, 7), (9, 2))),
         "D01": ("from B to C", F(3, 4)), "E01": ("exercise 1: the stair", F(625, 10)), "E02": ("exercise 1: the ramp", fix4(F(1750, 6))), "E03": ("exercise 3: the road on the ground", fix4((1200 ** 2 + 84 ** 2) ** 0.5))},
+    "move-03": {
+        "A01": ("the buoy, across", F(345)), "A02": ("the buoy, up", F(-115)), "B01": ("-5 folded over 1", F(7)), "C01": ("from A to B", fix4(45 ** 0.5)), "D01": ("the shortest way", root(225)), "E01": ("exercise 3", root(400))},
 }
 
 ITEMS = {
@@ -79,12 +101,23 @@ ITEMS = {
         *item("MV2F1", "from before: 6 over 50", 12, "6 / 50 * 100", "6 ENTER 50 / 100 *", ("A", "as a decimal", F(12, 100))),
         *item("MV2F2", "from before: 4 and 5 by 3", 19, "4 + 5 * 3", "4 ENTER 5 ENTER 3 * +", ("A", "5 * 3", 15), ("B", "7 * 5", 35)),
         *item("MV2T1", "twin of A01: 45 over 300", 15, "45 / 300 * 100", "45 ENTER 300 / 100 *", ("A", "as a decimal", F(15, 100))),
-        *item("MV2T2", "twin of B01: 4 over 5", F(4, 5), "() 7 - 3 > / () 7 - 2", "7 ENTER 3 - 7 ENTER 2 - /", ("A", "5 over 4", F(5, 4)), ("B", "only up", 4)),
+        *item("MV2T2", "twin of B01: 4 over 5", F(4, 5), "() 7 - 3 > / () 6 - 1", "7 ENTER 3 - 6 ENTER 1 - /", ("A", "5 over 4", F(5, 4)), ("B", "only up", 4)),
         *item("MV2T3", "twin of C01: -6 over 10", F(-6, 10), "() 3 - 9 > / () 12 - 2", "3 ENTER 9 - 12 ENTER 2 - /", ("A", "the sign", F(6, 10)), ("B", "only down", -6)),
         *item("MV2T4", "twin of D01: 4 and 10 by a half", 9, "4 + 10 * 0.5", "4 ENTER 10 ENTER 0.5 * +", ("A", "4 + 2", 6), ("B", "4 + 10", 14)),
         *item("MV2M1", "mixed review: half of 8", 4, "() 7 CHS + 15 > / 2", "7 CHS ENTER 15 + 2 /", ("A", "half of 22", 11), ("B", "not halved", 8)),
         *item("MV2M2", "mixed review: 4 thirds of 3375", 4500, "15 * 15 * 15 / 3 * 4", "15 ENTER 15 * 15 * 3 / 4 *", ("A", "half a ball", 2250), ("B", "the surface", 900)),
         *item("MV2M3", "mixed review: 180 less 115", 65, "180 - 47 - 68", "180 ENTER 47 - 68 -", ("A", "47 + 68", 115)),
         *item("MV2M4", "mixed review: 9x - 6 = 5x + 50", F(50 + 6, 9 - 5), "() 50 + 6 > / 4", "50 ENTER 6 + 4 /", ("A", "4x = 44", 11))],
+    "move-03": [
+        *item("MV3F1", "from before: 9 and 40", root(1681), "SQRT 9 * 9 + 40 * 40", "9 ENTER 9 * 40 ENTER 40 * + SQRT", ("A", "9 + 40", 49), ("B", "no root", 1681)),
+        *item("MV3F2", "from before: 8 to 0, and 4 more", 12, "8 + 4", "8 ENTER 4 +", ("A", "4 for -4", 4)),
+        *item("MV3T1", "twin of A02: 9 - 15", -6, "9 - 15", "9 ENTER 15 -", ("A", "up", 24), ("B", "-4 + 11", 7)),
+        *item("MV3T2", "twin of B01: -4 over 3", 10, "3 + () 3 - 4 CHS", "3 ENTER 3 ENTER 4 CHS - +", ("A", "over 0", 4), ("B", "only the distance", 7)),
+        *item("MV3T3", "twin of C01: (7, -2) swapped", -2, "", "", ("A", "the sign", 2), ("B", "over the y axis", -7)),
+        *item("MV3T4", "twin of D01: 24 across and 7 down", root(625), "SQRT 24 * 24 + 7 * 7", "24 ENTER 24 * 7 ENTER 7 * + SQRT", ("A", "24 + 7", 31), ("B", "no root", 625)),
+        *item("MV3M1", "mixed review: -6 over 4", F(-3, 2), "() 3 - 9 > / () 5 - 1", "3 ENTER 9 - 5 ENTER 1 - /", ("A", "the sign", F(3, 2)), ("B", "only down", -6)),
+        *item("MV3M2", "mixed review: a third of 81 by 4", 108, "9 * 9 * 4 / 3", "9 ENTER 9 * 4 * 3 /", ("A", "the cylinder", 324), ("B", "half", 162)),
+        *item("MV3M3", "mixed review: half of 146", 73, "() 180 - 34 > / 2", "180 ENTER 34 - 2 /", ("A", "both", 146)),
+        *item("MV3M4", "mixed review: 7x + 4 = 3x + 48", F(48 - 4, 7 - 3), "() 48 - 4 > / 4", "48 ENTER 4 - 4 /", ("A", "4x = 52", 13))],
 }
 run("geometry unit 8", EXAMPLES, ITEMS)

@@ -37,8 +37,8 @@ MV2T1A@alg | slip: as a decimal | MODE33 FIX4 0.15 ENTER | N=0.15 %LINE=0.15
 MV2T1A@rpn | slip: as a decimal | MODE33 FIX4 0.15 ENTER | X=0.15
 MV2T2@alg | twin of B01: 4 over 5, typed | MODE33 FIX4 0.8 ENTER | N=0.8 %LINE=0.8
 MV2T2@rpn | twin of B01: 4 over 5, typed | MODE33 FIX4 0.8 ENTER | X=0.8
-MV2T2W@alg | its working | MODE33 FIX4 () 7 - 3 > / () 7 - 2 ENTER | N=0.8 %LINE=(7-3)÷(7-2)
-MV2T2W@rpn | its working | MODE33 FIX4 7 ENTER 3 - 7 ENTER 2 - / | X=0.8
+MV2T2W@alg | its working | MODE33 FIX4 () 7 - 3 > / () 6 - 1 ENTER | N=0.8 %LINE=(7-3)÷(6-1)
+MV2T2W@rpn | its working | MODE33 FIX4 7 ENTER 3 - 6 ENTER 1 - / | X=0.8
 MV2T2A@alg | slip: 5 over 4 | MODE33 FIX4 1.25 ENTER | N=1.25 %LINE=1.25
 MV2T2A@rpn | slip: 5 over 4 | MODE33 FIX4 1.25 ENTER | X=1.25
 MV2T2B@alg | slip: only up | MODE33 FIX4 4 ENTER | N=4 %LINE=4

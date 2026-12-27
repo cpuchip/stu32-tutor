@@ -1551,6 +1551,11 @@ CONTROLS_FOR["move-02-how-steep"] = [
     ("the two orders mixed", "lesson.md", "2 ENTER 7 − 9 ENTER 1 − ÷", "7 ENTER 2 − 9 ENTER 1 − ÷", {}, "C01: printed keys and vector disagree in STU rpn mode"),
     ("the wrong point taken", "lesson.md", "() 6 − 0 ▶ ÷ () 10 − 2 ENTER", "() 6 − 0 ▶ ÷ () 10 − 0 ENTER", {}, "D01: printed keys and vector disagree in STU alg mode"),
 ]
+CONTROLS_FOR["move-03-slide-and-fold"] = [
+    ("slid up for down", "lesson.md", "260 − 375 ENTER", "260 + 375 ENTER", {}, "A02: printed keys and vector disagree in STU alg mode"),
+    ("folded over 0", "lesson.md", "1 + () 1 − 5 +/− ENTER", "0 + () 0 − 5 +/− ENTER", {}, "B01: printed keys and vector disagree in STU alg mode"),
+    ("the straight way without the fold", "lesson.md", "12 ENTER 12 × 9 ENTER 9 × + √x", "12 ENTER 12 × 3 ENTER 3 × + √x", {}, "D01: printed keys and vector disagree in STU rpn mode"),
+]
 CONTROLS_FOR["angle-02-angle-pairs"] = [
     # A twin may not be another problem run backwards (abacus #7350): S1T1's first draft, 52 giving 128, against
     # exercise 1's 128 giving 52.

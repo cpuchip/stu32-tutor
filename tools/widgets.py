@@ -644,6 +644,8 @@ def grid_text(params):
         out.append("They are joined in this order, and the last to the first.")
     for a, b in grid_cuts(params["cuts"]) if "cuts" in params else []:
         out.append(f"A dashed line cuts the figure from {point_text(*a)} to {point_text(*b)}.")
+    if params.get("steps") == "on":
+        out += [f"Dashed steps from {p[0]} to {q[0]}: {grid_way(q[1] - p[1], q[2] - p[2], 1, 1)}." for p, q in zip(pts, pts[1:])]
     meet = grid_meet(lines) if len(lines) == 2 else None
     for i, line in enumerate(lines):
         ends = grid_whole_points(line, box, meet)
@@ -700,6 +702,11 @@ def grid_rule(params, shows, ctx=None):
             out.append("cuts: goes with join: on, and not with labels: names, whose words give no pair")
         else:
             out += grid_cut_rule([p[1:] for p in pts], cuts)
+    if params.get("steps") == "on":
+        if len(pts) < 2 or len(letters) < len(pts) or params.get("labels") != "pairs" or params.get("join") == "on" or params.get("drag") == "on":
+            out.append("steps: on takes two lettered points or more with labels: pairs, and no join and no drag")
+        elif any(p[1] == q[1] or p[2] == q[2] for p, q in zip(pts, pts[1:])):
+            out.append("steps: on, and two neighbours lie level or upright, so there is no triangle")
     if params.get("join") == "on":
         out += grid_outline([p[1:] for p in pts])
         if lines or params.get("drag") == "on":
@@ -1680,7 +1687,7 @@ def needed(name, params, key):
         return False
     if name == "right-triangle" and params.get("marks") == "names" and key in ("hyp", "unit"):
         return False
-    if name == "grid" and key in ("points", "labels", "lines", "names", "meet", "join", "cuts"):       # grid_rule says when each is due
+    if name == "grid" and key in ("points", "labels", "lines", "names", "meet", "join", "cuts", "steps"):       # grid_rule says when each is due
         return False
     if name == "unrolled" and key in ("radius", "long", "wide"):       # the tin has a radius, the box a length and a width
         return (key == "radius") == (params.get("solid") == "tin")
@@ -2684,9 +2691,13 @@ def selftest():
     ]
     ell = town.replace("A 3 2, B -4 1, C 0 4", ". 0 0, . 6 0, . 6 2, . 3 2, . 3 5, . 0 5").replace("labels: pairs", "labels: dots\njoin: on")
     three = town.replace("labels: pairs", "labels: names\njoin: on")
+    stairs = town.replace("A 3 2, B -4 1, C 0 4", "A -5 -4, B -4 -2, C 4 7").replace("labels: pairs", "labels: pairs\nsteps: on")
     if has_grid:
-        greens += [ell, ell.replace("join: on", "join: on\ncuts: 3 0 3 2"), ell.replace("join: on", "join: on\ncuts: 0 0 3 2, 0 5 3 2"), three, three.replace("labels: names", "labels: pairs"), town.replace("labels: pairs", "labels: pairs\njoin: off")]
+        greens += [stairs, ell, ell.replace("join: on", "join: on\ncuts: 3 0 3 2"), ell.replace("join: on", "join: on\ncuts: 0 0 3 2, 0 5 3 2"), three, three.replace("labels: names", "labels: pairs"), town.replace("labels: pairs", "labels: pairs\njoin: off")]
         plants += [
+            ("steps to a point on the same level", stairs.replace("C 4 7", "C 4 3"), "no triangle"),
+            ("steps with no pairs", stairs.replace("labels: pairs", "labels: names"), "with labels: pairs"),
+            ("steps on a joined figure", stairs.replace("steps: on", "steps: on\njoin: on"), "no join"),
             ("a cut that ends inside the figure", ell.replace("join: on", "join: on\ncuts: 3 0 3 1"), "from edge to edge"),
             ("a cut that leaves the figure", ell.replace("join: on", "join: on\ncuts: 6 2 3 5"), "stay inside the figure"),
             ("a cut along a side", ell.replace("join: on", "join: on\ncuts: 0 0 3 0"), "stay inside the figure"),
@@ -2729,6 +2740,7 @@ def selftest():
             (words(price), "A grid. Across: kilometres, from 0 to 6. Up: coins, from 0 to 30, a grid line every 2. A solid straight line, first, through "
                            "(0, 6) and (6, 30). A dashed straight line, second, through (0, 14) and (6, 26). The lines meet at (4, 22)."),
             (words(half)[-28:], "The lines meet at (2.5, 6)."),
+            (words(stairs), "Dashed steps from A to B: 1 to the right and 2 up. Dashed steps from B to C: 8 to the right and 9 up."),
             (words(ell.replace("join: on", "join: on\ncuts: 3 0 3 2")), "and the last to the first. A dashed line cuts the figure from (3, 0) to (3, 2)."),
             (words(ell), "Dots at (0, 0), (6, 0), (6, 2), (3, 2), (3, 5), (0, 5). They are joined in this order, and the last to the first."),
             (swing_text({"from": "ray", "base": "8", "left": "30", "right": "5"}), "A ray leaves A at 30° to AB, and an arc of 5 centimetres "

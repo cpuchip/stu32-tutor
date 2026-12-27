@@ -178,6 +178,7 @@ grid | param | names | words | one word for each line, printed beside it, as fir
 grid | param | meet | one-of shown hidden | shown: the place where the two lines meet is marked and its pair printed; hidden: neither; given exactly when there are two lines
 grid | param | join | one-of off on | on: three points or more are joined in the order given and the last to the first, and the figure inside is shaded lightly, the grid still showing through; it doesn't cross or touch itself; without lines and drag; may be left out
 grid | param | cuts | cuts 3 | one to three dashed lines that cut a joined figure, each from edge to edge through its inside, as x y x y in whole numbers, as 7 0 7 5; may be left out
+grid | param | steps | one-of off on | on: between each point and the next, dashed, the steps across from the first and then up or down to the second, so a right triangle hangs under each piece; two lettered points or more with labels pairs, no two neighbours level or upright; without join and drag; may be left out
 grid | param | drag | one-of off on | on: the one point, with labels pairs, moves on whole numbers from -6 to 6, by drag, by arrow keys and by buttons
 grid | shows | point | with drag on, the point's pair with the lesson's minus, as (−4, 1)
 grid | shows | meet | with meet shown, the pair where the lines meet, as (4, 22) or (2.5, 6)

@@ -95,14 +95,15 @@ points: A 1 1, B 2 3, C 4 7
 labels: pairs
 lines: 2 -1
 names: line
+steps: on
 drag: off
 ```
 
-From A to B it's 1 across and 2 up, and $2 ÷ 1 = 2$. From B to C it's 2 across and 4 up, and $4 ÷ 2 = 2$ again. From A to C it's 3 across and 6 up: once more 2.
+The dashed lines are the steps. From A (1, 1) to B (2, 3) it's 1 across and 2 up, and $2 ÷ 1 = 2$. From B to C (4, 7) it's 2 across and 4 up, and $4 ÷ 2 = 2$ again. From A to C it's 3 across and 6 up: once more 2.
 
-It is always so. Draw the steps under two pieces of the line, across and up. That gives two right triangles. The steps across are parallel, and the line crosses them at equal angles. So the triangles have two equal angles, and then they are similar ([Two angles are enough](lesson:sim-02)). In similar triangles the ratio of two sides is the same, and here that ratio is up divided by across.
+It is always so. Under each piece of the line, the steps across and up make a right triangle. The steps across are parallel, so the line crosses them at equal angles. And each triangle has a right angle. So they have two equal angles, and then they are similar ([Two angles are enough](lesson:sim-02)). In similar triangles the ratio of two sides is the same, and here that ratio is up divided by across.
 
-This number is called the line's slope. In plane-03 it was the step, how far $y$ goes up when $x$ grows by 1. Now you can find it from any two points. From (3, 2) to (9, 5):
+This number is called the line's slope. In [What a line tells you](lesson:plane-03) it was the step, how far $y$ goes up when $x$ grows by 1. Now you can find it from any two points. From (3, 2) to (9, 5):
 
 ```keys B01 entry=alg
 () 5 − 2 ▶ ÷ () 9 − 3 ENTER
@@ -115,8 +116,8 @@ This number is called the line's slope. In plane-03 it was the step, how far $y$
 The screen shows <disp v="B01">0.5000</disp>.
 
 ```item MV2T2
-prompt: What is the slope of the line through $(2, 3)$ and $(7, 7)$?
-operands: 2, 3, 7, 7
+prompt: What is the slope of the line through $(1, 3)$ and $(6, 7)$?
+operands: 1, 3, 6, 7
 topics: slope-any-points
 twin: B01
 answer: type
@@ -139,7 +140,7 @@ A line can go down too. From (1, 7) to (9, 2):
 
 The screen shows <disp v="C01">-0.6250</disp>. The minus sign says that the line goes down when you go to the right.
 
-For the steps up and for the steps across you must subtract in the same order, here the second point less the first. You may also begin with the other point. That gives $5 ÷ (−8)$, and it is the same number. Only if you mix the two orders is the sign wrong.
+For the steps up and for the steps across you must subtract in the same order, here the second point less the first. You may also begin with the other point. That gives $(7 − 2) ÷ (1 − 9)$, so $5 ÷ (−8)$, and it is the same number. Only if you mix the two orders is the sign wrong.
 
 A level line goes 0 up, and so its slope is 0. A line straight up goes 0 across. You would have to divide by 0, and that has no answer. So a line straight up has no slope.
 

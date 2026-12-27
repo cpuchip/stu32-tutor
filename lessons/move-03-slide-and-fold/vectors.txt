@@ -1,0 +1,87 @@
+# move-03 Slide and fold (geometry unit 8): ID@alg is the expression line (the result is ANS, N=; %LINE= the line as the
+# core writes it), ID@rpn the stack. Written by docs/evidence/geometry-unit-8.py, which works each value out by hand.
+A01@alg | the buoy, across | MODE33 FIX4 135 CHS + 480 ENTER | N=345 %LINE=-135+480
+A01@rpn | the buoy, across | MODE33 FIX4 135 CHS ENTER 480 + | X=345
+A02@alg | the buoy, up | MODE33 FIX4 260 - 375 ENTER | N=-115 %LINE=260-375
+A02@rpn | the buoy, up | MODE33 FIX4 260 ENTER 375 - | X=-115
+B01@alg | -5 folded over 1 | MODE33 FIX4 1 + () 1 - 5 CHS ENTER | N=7 %LINE=1+(1--5)
+B01@rpn | -5 folded over 1 | MODE33 FIX4 1 ENTER 1 ENTER 5 CHS - + | X=7
+C01@alg | from A to B | MODE33 FIX4 SQRT 6 * 6 + 3 * 3 ENTER | N=6.7082 %LINE=SQRT(6×6+3×3)
+C01@rpn | from A to B | MODE33 FIX4 6 ENTER 6 * 3 ENTER 3 * + SQRT | X=6.7082
+D01@alg | the shortest way | MODE33 FIX4 SQRT 12 * 12 + 9 * 9 ENTER | N=15 %LINE=SQRT(12×12+9×9)
+D01@rpn | the shortest way | MODE33 FIX4 12 ENTER 12 * 9 ENTER 9 * + SQRT | X=15
+E01@alg | exercise 3 | MODE33 FIX4 SQRT 16 * 16 + 12 * 12 ENTER | N=20 %LINE=SQRT(16×16+12×12)
+E01@rpn | exercise 3 | MODE33 FIX4 16 ENTER 16 * 12 ENTER 12 * + SQRT | X=20
+# Items: each answer typed, its working, and the slips'.
+MV3F1@alg | from before: 9 and 40, typed | MODE33 FIX4 41 ENTER | N=41 %LINE=41
+MV3F1@rpn | from before: 9 and 40, typed | MODE33 FIX4 41 ENTER | X=41
+MV3F1W@alg | its working | MODE33 FIX4 SQRT 9 * 9 + 40 * 40 ENTER | N=41 %LINE=SQRT(9×9+40×40)
+MV3F1W@rpn | its working | MODE33 FIX4 9 ENTER 9 * 40 ENTER 40 * + SQRT | X=41
+MV3F1A@alg | slip: 9 + 40 | MODE33 FIX4 49 ENTER | N=49 %LINE=49
+MV3F1A@rpn | slip: 9 + 40 | MODE33 FIX4 49 ENTER | X=49
+MV3F1B@alg | slip: no root | MODE33 FIX4 1681 ENTER | N=1681 %LINE=1681
+MV3F1B@rpn | slip: no root | MODE33 FIX4 1681 ENTER | X=1681
+MV3F2@alg | from before: 8 to 0, and 4 more, typed | MODE33 FIX4 12 ENTER | N=12 %LINE=12
+MV3F2@rpn | from before: 8 to 0, and 4 more, typed | MODE33 FIX4 12 ENTER | X=12
+MV3F2W@alg | its working | MODE33 FIX4 8 + 4 ENTER | N=12 %LINE=8+4
+MV3F2W@rpn | its working | MODE33 FIX4 8 ENTER 4 + | X=12
+MV3F2A@alg | slip: 4 for -4 | MODE33 FIX4 4 ENTER | N=4 %LINE=4
+MV3F2A@rpn | slip: 4 for -4 | MODE33 FIX4 4 ENTER | X=4
+MV3T1@alg | twin of A02: 9 - 15, typed | MODE33 FIX4 6 CHS ENTER | N=-6 %LINE=-6
+MV3T1@rpn | twin of A02: 9 - 15, typed | MODE33 FIX4 6 CHS | X=-6
+MV3T1W@alg | its working | MODE33 FIX4 9 - 15 ENTER | N=-6 %LINE=9-15
+MV3T1W@rpn | its working | MODE33 FIX4 9 ENTER 15 - | X=-6
+MV3T1A@alg | slip: up | MODE33 FIX4 24 ENTER | N=24 %LINE=24
+MV3T1A@rpn | slip: up | MODE33 FIX4 24 ENTER | X=24
+MV3T1B@alg | slip: -4 + 11 | MODE33 FIX4 7 ENTER | N=7 %LINE=7
+MV3T1B@rpn | slip: -4 + 11 | MODE33 FIX4 7 ENTER | X=7
+MV3T2@alg | twin of B01: -4 over 3, typed | MODE33 FIX4 10 ENTER | N=10 %LINE=10
+MV3T2@rpn | twin of B01: -4 over 3, typed | MODE33 FIX4 10 ENTER | X=10
+MV3T2W@alg | its working | MODE33 FIX4 3 + () 3 - 4 CHS ENTER | N=10 %LINE=3+(3--4)
+MV3T2W@rpn | its working | MODE33 FIX4 3 ENTER 3 ENTER 4 CHS - + | X=10
+MV3T2A@alg | slip: over 0 | MODE33 FIX4 4 ENTER | N=4 %LINE=4
+MV3T2A@rpn | slip: over 0 | MODE33 FIX4 4 ENTER | X=4
+MV3T2B@alg | slip: only the distance | MODE33 FIX4 7 ENTER | N=7 %LINE=7
+MV3T2B@rpn | slip: only the distance | MODE33 FIX4 7 ENTER | X=7
+MV3T3@alg | twin of C01: (7, -2) swapped, typed | MODE33 FIX4 2 CHS ENTER | N=-2 %LINE=-2
+MV3T3@rpn | twin of C01: (7, -2) swapped, typed | MODE33 FIX4 2 CHS | X=-2
+MV3T3A@alg | slip: the sign | MODE33 FIX4 2 ENTER | N=2 %LINE=2
+MV3T3A@rpn | slip: the sign | MODE33 FIX4 2 ENTER | X=2
+MV3T3B@alg | slip: over the y axis | MODE33 FIX4 7 CHS ENTER | N=-7 %LINE=-7
+MV3T3B@rpn | slip: over the y axis | MODE33 FIX4 7 CHS | X=-7
+MV3T4@alg | twin of D01: 24 across and 7 down, typed | MODE33 FIX4 25 ENTER | N=25 %LINE=25
+MV3T4@rpn | twin of D01: 24 across and 7 down, typed | MODE33 FIX4 25 ENTER | X=25
+MV3T4W@alg | its working | MODE33 FIX4 SQRT 24 * 24 + 7 * 7 ENTER | N=25 %LINE=SQRT(24×24+7×7)
+MV3T4W@rpn | its working | MODE33 FIX4 24 ENTER 24 * 7 ENTER 7 * + SQRT | X=25
+MV3T4A@alg | slip: 24 + 7 | MODE33 FIX4 31 ENTER | N=31 %LINE=31
+MV3T4A@rpn | slip: 24 + 7 | MODE33 FIX4 31 ENTER | X=31
+MV3T4B@alg | slip: no root | MODE33 FIX4 625 ENTER | N=625 %LINE=625
+MV3T4B@rpn | slip: no root | MODE33 FIX4 625 ENTER | X=625
+MV3M1@alg | mixed review: -6 over 4, typed | MODE33 FIX4 1.5 CHS ENTER | N=-1.5 %LINE=-1.5
+MV3M1@rpn | mixed review: -6 over 4, typed | MODE33 FIX4 1.5 CHS | X=-1.5
+MV3M1W@alg | its working | MODE33 FIX4 () 3 - 9 > / () 5 - 1 ENTER | N=-1.5 %LINE=(3-9)÷(5-1)
+MV3M1W@rpn | its working | MODE33 FIX4 3 ENTER 9 - 5 ENTER 1 - / | X=-1.5
+MV3M1A@alg | slip: the sign | MODE33 FIX4 1.5 ENTER | N=1.5 %LINE=1.5
+MV3M1A@rpn | slip: the sign | MODE33 FIX4 1.5 ENTER | X=1.5
+MV3M1B@alg | slip: only down | MODE33 FIX4 6 CHS ENTER | N=-6 %LINE=-6
+MV3M1B@rpn | slip: only down | MODE33 FIX4 6 CHS | X=-6
+MV3M2@alg | mixed review: a third of 81 by 4, typed | MODE33 FIX4 108 ENTER | N=108 %LINE=108
+MV3M2@rpn | mixed review: a third of 81 by 4, typed | MODE33 FIX4 108 ENTER | X=108
+MV3M2W@alg | its working | MODE33 FIX4 9 * 9 * 4 / 3 ENTER | N=108 %LINE=9×9×4÷3
+MV3M2W@rpn | its working | MODE33 FIX4 9 ENTER 9 * 4 * 3 / | X=108
+MV3M2A@alg | slip: the cylinder | MODE33 FIX4 324 ENTER | N=324 %LINE=324
+MV3M2A@rpn | slip: the cylinder | MODE33 FIX4 324 ENTER | X=324
+MV3M2B@alg | slip: half | MODE33 FIX4 162 ENTER | N=162 %LINE=162
+MV3M2B@rpn | slip: half | MODE33 FIX4 162 ENTER | X=162
+MV3M3@alg | mixed review: half of 146, typed | MODE33 FIX4 73 ENTER | N=73 %LINE=73
+MV3M3@rpn | mixed review: half of 146, typed | MODE33 FIX4 73 ENTER | X=73
+MV3M3W@alg | its working | MODE33 FIX4 () 180 - 34 > / 2 ENTER | N=73 %LINE=(180-34)÷2
+MV3M3W@rpn | its working | MODE33 FIX4 180 ENTER 34 - 2 / | X=73
+MV3M3A@alg | slip: both | MODE33 FIX4 146 ENTER | N=146 %LINE=146
+MV3M3A@rpn | slip: both | MODE33 FIX4 146 ENTER | X=146
+MV3M4@alg | mixed review: 7x + 4 = 3x + 48, typed | MODE33 FIX4 11 ENTER | N=11 %LINE=11
+MV3M4@rpn | mixed review: 7x + 4 = 3x + 48, typed | MODE33 FIX4 11 ENTER | X=11
+MV3M4W@alg | its working | MODE33 FIX4 () 48 - 4 > / 4 ENTER | N=11 %LINE=(48-4)÷4
+MV3M4W@rpn | its working | MODE33 FIX4 48 ENTER 4 - 4 / | X=11
+MV3M4A@alg | slip: 4x = 52 | MODE33 FIX4 13 ENTER | N=13 %LINE=13
+MV3M4A@rpn | slip: 4x = 52 | MODE33 FIX4 13 ENTER | X=13
