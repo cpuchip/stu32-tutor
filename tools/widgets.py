@@ -727,6 +727,44 @@ def corner_rule(params, shows, ctx=None):
     return out + _exact(shows, {"a": deg(a), "b": deg(b), "c": deg(c), "out": deg(a + b)})
 
 
+# swing (geometry unit 2, tri-02, abacus #36349): what comes from A, and an arc round B.
+def swing_meets(frm, base, left, right):
+    """How many places they cross, or None where they only touch, or so nearly that a drawing couldn't tell."""
+    if frm == "arc":
+        if left + right == base or abs(left - right) == base:
+            return None                             # they close flat, on the line of AB
+        return 2 if abs(left - right) < base < left + right else 0
+    near = base * math.sin(math.radians(left))      # B's distance from the ray's line
+    if left < 90 and abs(right - near) < base / 50 or right == base:
+        return None
+    return 1 if right > base else 2 if left < 90 and right > near else 0
+
+
+def swing_text(params):
+    """The words for a reader who can't see it, the crossings counted and not placed."""
+    base, left, right = _whole(params, "base", "left", "right")
+    n, arcs = swing_meets(params["from"], base, left, right), params["from"] == "arc"
+    first = f"An arc of {left} centimetres swings round A" if arcs else f"A ray leaves A at {left}° to AB"
+    where = " They don't cross." if n == 0 else " They cross once." if n == 1 else \
+        " They cross twice, once above AB and once below it." if arcs else " They cross twice, both times above AB."
+    return f"A segment AB, {base} centimetres long. {first}, and an arc of {right} centimetres swings round B.{where}"
+
+
+def swing_rule(params, shows, ctx=None):
+    """swing: whole lengths and degrees; no figure whose arcs or ray only touch, since a drawing can't show it."""
+    v = _whole(params, "base", "left", "right")
+    if v is None:
+        return ["base, left and right are whole numbers"]
+    if params.get("from") not in ("arc", "ray"):
+        return []                                   # the type check names it
+    if params["from"] == "arc" and v[1] > 20:
+        return [f"an arc of {v[1]}: at most 20 centimetres"]
+    n = swing_meets(params["from"], *v)
+    if n is None:
+        return [f"{params['from']} {v[1]} and an arc of {v[2]} on {v[0]} only touch, or nearly: a drawing can't show whether they cross"]
+    return _exact(shows, {"meets": str(n)})
+
+
 # T249, the first six controls (A222; docs/proposals/2026-12-11-figures-controls.md, abacus #22253). Each widget with
 # control rows has a state function: given its parameters with the controls' values laid over them, (its readouts,
 # what its drawing must show). walk() calls it at every state the controls reach and holds each readout exact, and
@@ -919,11 +957,11 @@ def export_states(root=ROOT):
     return out
 
 
-TEXTS = {"grid": grid_text, "triangle": corner_text}
+TEXTS = {"grid": grid_text, "triangle": corner_text, "swing": swing_text}
 
 
 def export_texts(root=ROOT):
-    """--texts: every grid and triangle in lessons/ with the words its page must give, word for word, for primer's probe (abacus #32419)."""
+    """--texts: every grid, triangle and swing in lessons/ with the words its page must give, word for word, for primer's probe (abacus #32419)."""
     out = []
     for d in sorted(os.listdir(os.path.join(root, "lessons"))):
         path = os.path.join(root, "lessons", d, "lesson.md")
@@ -941,7 +979,8 @@ RULES = {"binary-counter": counter_rule, "secant-tangent": secant_rule, "riemann
          "fraction-pies": pies_rule, "compounding": compounding_rule, "closing-in": closing_rule,
          "protractor": protractor_rule, "crossing": crossing_rule, "transversal": transversal_rule,
          "right-triangle": triangle_rule, "polar-point": polar_rule, "choice-tree": tree_rule, "dice-grid": dice_rule,
-         "split-angle": split_rule, "factor-tree": factor_rule, "grid": grid_rule, "triangle": corner_rule}
+         "split-angle": split_rule, "factor-tree": factor_rule, "grid": grid_rule, "triangle": corner_rule,
+         "swing": swing_rule}
 # The widgets whose readouts are the calculator's own text, keyed by check.py's widget_keyrun: only they take a
 # mark: line, and check.py holds each readout's XMARK on keyrun to the fence's mark (none when it has no line).
 KEYED = ("secant-tangent", "riemann", "unit-circle", "two-points", "compounding", "closing-in")
@@ -1404,6 +1443,19 @@ def selftest():
     out_ = tri.replace("with: nothing\nmove: on", "with: outside\nmove: off").replace("shows: c | 47°", "shows: out | 133°")
     named_ = "```widget W24 triangle\na: 62\nb: 71\nmarks: names\nwith: parallel\nmove: off\n```\n"
     cut = named_.replace("a: 62\nb: 71", "a: 70\nb: 70").replace("parallel", "halved")
+    sss = "```widget W25 swing\nfrom: arc\nbase: 8\nleft: 6\nright: 7\nshows: meets | 2\n```\n"
+    ssa = sss.replace("from: arc", "from: ray").replace("left: 6", "left: 30").replace("right: 7", "right: 5")
+    if "swing" in widgets:
+        greens += [sss, ssa, sss.replace("base: 8", "base: 14").replace("| 2", "| 0"), ssa.replace("right: 5", "right: 9").replace("| 2", "| 1"),
+                   ssa.replace("right: 5", "right: 3").replace("| 2", "| 0"), ssa.replace("left: 30", "left: 110").replace("| 2", "| 0")]
+        plants += [
+            ("two sides that don't reach, said to meet", sss.replace("base: 8", "base: 14"), "shows meets '2', but it shows '0'"),
+            ("the second triangle overlooked", ssa.replace("| 2", "| 1"), "shows meets '1', but it shows '2'"),
+            ("three sides that close flat", sss.replace("base: 8", "base: 13"), "only touch"),
+            ("an arc that only touches the ray", ssa.replace("right: 5", "right: 4"), "only touch"),
+            ("an arc longer than the figure", sss.replace("left: 6", "left: 30"), "at most 20 centimetres"),
+            ("a side that is not whole", sss.replace("right: 7", "right: 7.5"), "are whole numbers"),
+        ]
     if "triangle" in widgets:
         greens += [tri, out_, named_, cut, named_.replace("parallel", "outside")]
         plants += [
@@ -1497,6 +1549,8 @@ def selftest():
             (words(price), "A grid. Across: kilometres, from 0 to 6. Up: coins, from 0 to 30, a grid line every 2. A solid straight line, first, through "
                            "(0, 6) and (6, 30). A dashed straight line, second, through (0, 14) and (6, 26). The lines meet at (4, 22)."),
             (words(half)[-28:], "The lines meet at (2.5, 6)."),
+            (swing_text({"from": "ray", "base": "8", "left": "30", "right": "5"}), "A ray leaves A at 30° to AB, and an arc of 5 centimetres "
+                                                                                   "swings round B. They cross twice, both times above AB."),
             (tells(tri), "at A 62°, at B 71°, at C 47°. You can move C."),
             (tells(cut), "at A marked a, at B marked b, at C marked c. The sides AC and BC carry the same stroke: they are equal. "
                          "A line from C to the point M on AB cuts the angle at C into two equal halves."),

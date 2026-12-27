@@ -1,0 +1,8 @@
+# tri-02 display vectors: D-ID is what X shows after vector ID, the same in both entries (a trailing v is the arrow ▼).
+D-A01 | after A01 | 7 | FIX 4 | w=21 | 7.0000
+D-B01 | after B01 | 4 | FIX 4 | w=21 | 4.0000
+D-C01 | after C01 | 70 | FIX 4 | w=21 | 70.0000
+D-E01 | after E01 | 11 | FIX 4 | w=21 | 11.0000
+D-E02 | after E02 | 9 | FIX 4 | w=21 | 9.0000
+D-E02B | after E02B | 17 | FIX 4 | w=21 | 17.0000
+D-E03 | after E03 | 60 | FIX 4 | w=21 | 60.0000

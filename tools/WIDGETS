@@ -196,3 +196,11 @@ triangle | shows | c | what is left of 180°, as 47°
 triangle | shows | out | with outside, the exterior angle, 180° − c, as 133°
 triangle | control | a | number 40 90 | the angle at A; C never opens less than 30°
 triangle | control | b | number 40 90 | the angle at B
+# swing (geometry unit 2, tri-02; abacus #36349): a still. The segment AB lies flat and an arc of radius right swings round B.
+# from arc: an arc of radius left swings round A too, both drawn above AB and below it; from ray: a ray leaves A at left degrees,
+# above AB only. Every place where the two cross is dotted and joined to A and to B. Lengths and the angle are printed.
+swing | param | from | one-of arc ray | what comes from A: an arc, or a ray
+swing | param | base | number 1 20 | the length of AB, whole centimetres
+swing | param | left | number 1 150 | arc: its radius in whole centimetres, at most 20; ray: its angle to AB in whole degrees
+swing | param | right | number 1 20 | the radius of the arc round B, whole centimetres
+swing | shows | meets | how many places they cross: 0, 1 or 2 (never one that only touches)

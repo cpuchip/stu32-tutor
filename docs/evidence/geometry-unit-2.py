@@ -1,4 +1,4 @@
-"""geometry-unit-2.py: the values of tri-01, worked out here in exact numbers, never from the keys. Angles are whole degrees; every wrong
+"""geometry-unit-2.py: the values of tri-01 and tri-02, worked out here in exact numbers, never from the keys. Angles are whole degrees; every wrong
 answer comes from what the slip does. unit_vectors.py writes the vectors (run it from the repository's root; `--check`
 compares and writes nothing)."""
 import math
@@ -35,6 +35,24 @@ exact = [math.degrees(math.acos(p / q)) for p, q in sides.values()]
 assert [round(v) for v in exact] == [47, 58, 76] and all(0 < r - v < 0.5 for r, v in zip((47, 58, 76), exact)) and abs(sum(exact) - 180) < 1e-9
 assert [share((1, 2, 3)) * k for k in (1, 2, 3)] == [30, 60, 90] and [share((1, 1, 4)) * k for k in (1, 1, 4)] == [30, 30, 120]
 
+def triangles(p, q, r):
+    """How many triangles, mirror images apart, have these sides."""
+    p, q, r = sorted((p, q, r))
+    return F(1 if p + q > r else 0)
+
+
+def swings(angle_sin, base, side):
+    """How many triangles have this angle at A (its sine, exact), AB = base and BC = side: the angle is acute and BC shorter than AB."""
+    near = angle_sin * base
+    assert side < base
+    return F(2 if side > near else 1 if side == near else 0)
+
+
+# tri-02: the figures and the prose.
+assert triangles(8, 6, 7) == 1 and triangles(9, 3, 4) == 0 and triangles(9, 4, 5) == 0 and swings(F(1, 2), 8, 5) == 2
+at = sorted(8 * math.cos(math.radians(30)) + s * 3 for s in (-1, 1))        # C's two places on the ray, 3 each side of B's foot
+assert all(abs(math.dist((x * math.cos(math.radians(30)), x * math.sin(math.radians(30))), (8, 0)) - 5) < 1e-9 and x > 0 for x in at)
+
 EXAMPLES = {
     "tri-01": {
         "A01": ("the three readings of the 6, 7, 8 triangle", F(47 + 58 + 76)), "B01": ("the third angle, from 62 and 71", third(62, 71)),
@@ -42,6 +60,10 @@ EXAMPLES = {
         "F01": ("beside 34 in a right triangle", third(90, 34)), "E01": ("exercise 1: from 55 and 80", third(55, 80)),
         "E02": ("exercise 2: outside, far angles 29 and 110", outside(29, 110)), "E03": ("exercise 3: 30, 30 and 120 together", F(180)),
         "E04": ("exercise 4: from 25 and 40", third(25, 40))},
+    "tri-02": {
+        "A01": ("the two short sides, 3 and 4", F(3 + 4)), "B01": ("the least third side of 9 and 5", F(9 - 5)), "C01": ("the angle at B, from 50 and 60", third(50, 60)),
+        "E01": ("exercise 1: 5 and 6 together", F(5 + 6)), "E02": ("exercise 2: 13 less 4", F(13 - 4)), "E02B": ("exercise 2: 13 and 4", F(13 + 4)),
+        "E03": ("exercise 3: from 25 and 95", third(25, 95))},
 }
 
 
@@ -71,5 +93,16 @@ ITEMS = {
         *item("GT1M3", "mixed review: outside 120, far angle 45", 120 - 45, "120 - 45", "120 ENTER 45 -", ("A", "added", 120 + 45), ("B", "beside the 120", 180 - 120)),
         *item("GT1M4", "mixed review: 30% of 180", F(30, 100) * 180, "0.3 * 180", "0.3 ENTER 180 *", ("A", "0.03 x 180", F(3, 100) * 180)),
         *item("GT1M5", "mixed review: from 17 and 101", third(17, 101), "180 - 17 - 101", "180 ENTER 17 - 101 -", ("A", "added", 17 + 101))],
+    "tri-02": [
+        *item("GT2F1", "from before: from 64 and 39", third(64, 39), "180 - 64 - 39", "180 ENTER 64 - 39 -", ("A", "added", 64 + 39)),
+        *item("GT2F2", "from before: x, x and 2x", share((1, 1, 2)), "180 / 4", "180 ENTER 4 /", ("A", "3x = 180", share((1, 1, 1)))),
+        *item("GT2T1", "twin of A01: sides 2, 5 and 8", triangles(2, 5, 8), "", "", ("A", "one", 1)),
+        *item("GT2T2", "twin of B01: the least third side of 11 and 6", 11 - 6, "11 - 6", "11 ENTER 6 -", ("A", "11 + 6", 11 + 6)),
+        *item("GT2T3", "twin of C01: from 40 and 85", third(40, 85), "180 - 40 - 85", "180 ENTER 40 - 85 -", ("A", "added", 40 + 85)),
+        *item("GT2M1", "mixed review: sides 6, 8 and 15", triangles(6, 8, 15), "", "", ("A", "one", 1)),
+        *item("GT2M2", "mixed review: outside, far angles 52 and 69", outside(52, 69), "52 + 69", "52 ENTER 69 +", ("A", "the angle inside", third(52, 69))),
+        *item("GT2M3", "mixed review: the most for 10 and 7", 10 + 7, "10 + 7", "10 ENTER 7 +", ("A", "10 - 7", 10 - 7)),
+        *item("GT2M4", "mixed review: 30 degrees, 10 and 6", swings(F(1, 2), 10, 6), "", "", ("A", "one", 1)),
+        *item("GT2M5", "mixed review: 4x + 3 = 2x + 15", F(15 - 3, 4 - 2), "() 15 - 3 > / 2", "15 ENTER 3 - 2 /", ("A", "6x = 12", F(15 - 3, 4 + 2)))],
 }
 run("geometry unit 2", EXAMPLES, ITEMS)

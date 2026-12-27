@@ -1430,6 +1430,13 @@ CONTROLS_FOR["tri-01-the-angles-of-a-triangle"] = [
     ("a figure that prints an angle the lesson asks for", "lesson.md", "marks: names\nwith: outside\nmove: off\n", "marks: names\nwith: outside\nmove: off\nshows: out | 133°\n", {},
      "marks: names prints no number"),
 ]
+CONTROLS_FOR["tri-02-three-facts-fix-a-triangle"] = [
+    ("the least third side taken as the sum", "lesson.md", "```keys B01 entry=alg\n9 − 5 ENTER\n", "```keys B01 entry=alg\n9 + 5 ENTER\n", {},
+     "B01: printed keys and vector disagree in STU alg mode"),
+    ("two short sides quoted as long enough", "lesson.md", '<disp v="A01">7.0000<', '<disp v="A01">9.0000<', {}, "D-A01: the prose shows '9.0000'"),
+    ("the second triangle left out of the figure", "lesson.md", "left: 30\nright: 5\nshows: meets | 2", "left: 30\nright: 5\nshows: meets | 1", {},
+     "shows meets '1', but it shows '2'"),
+]
 CONTROLS_FOR["angle-02-angle-pairs"] = [
     # A twin may not be another problem run backwards (abacus #7350): S1T1's first draft, 52 giving 128, against
     # exercise 1's 128 giving 52.
