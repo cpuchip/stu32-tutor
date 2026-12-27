@@ -58,7 +58,7 @@ move: on
 
 Choose one corner of the cube. Three faces meet there. The three others are the far faces, and they meet at the opposite corner. Now join your corner to the four corners of one far face. That makes a pyramid: the far face is its floor, and your corner is its tip. There are three far faces, so there are three pyramids.
 
-Together they fill the whole cube. From your corner go straight to any point in the cube, and on in the same direction. You come out through one of the far faces, and so that point lies in the pyramid on that face.
+Together they fill the whole cube. From your corner go straight to any point in the cube, and on in the same direction. You come out through one of the far faces, or on an edge between them. So that point lies in the pyramid on that face, and in no other, unless it's on the wall between two.
 
 All three are equal. Hold the cube between two fingers, at your corner and at the opposite one, and turn it a third of the way round. Each far face moves to the place of the next, and each pyramid with it.
 
@@ -74,7 +74,7 @@ If two solids are equally high, and at every height their slices are equally lar
 
 ## Every pyramid and every cone
 
-Cut a pyramid halfway between tip and floor. The cut goes through the middle of every straight line from the tip to the floor. So the slice has the shape of the floor, but every side is only half as long, even if the pyramid leans. Its area is a quarter of the floor ([Twice as long, four times as large](lesson:sim-03)). At a third of the way down from the tip, it's a ninth of the floor. This is so for every shape of the floor, and wherever the tip stands.
+Cut a pyramid halfway between tip and floor. The cut goes through the middle of every straight line from the tip to the floor: halfway down is halfway along, however much the line leans. So the slice has the shape of the floor, but every side is only half as long, even if the pyramid leans. Its area is a quarter of the floor ([Twice as long, four times as large](lesson:sim-03)). At a third of the way down from the tip, it's a ninth of the floor. This is so for every shape of the floor, and wherever the tip stands.
 
 - First take the pyramid from the cube and stretch it straight up, for example to twice its height. Every slice stays as large as it was, but it becomes twice as thick. So the volume becomes twice as large too, and it's still a third of the floor times the height. It's the same with every other height, and also if you squash it.
 - Now take any pyramid you like. Put beside it one from a cube whose face is as large as your pyramid's floor, stretched or squashed until both are equally high. Then all their slices are equally large. So the volumes are equal, and yours is a third of its floor times its height too.
@@ -110,7 +110,7 @@ slip: VO3T1B | a half in place of a third | Three such cones fill the cylinder, 
 
 ## The Great Pyramid
 
-The largest pyramid in Egypt has a square floor. When it was built, it was 230.3 metres wide and 146.6 metres high. (The outer stones are gone, and today it's lower.) How much stone is that?
+The largest pyramid in Egypt has a square floor. When it was built, it was 230.3 metres wide and 146.6 metres high. (The outer stones are gone, and today it's lower.) How large is it?
 
 ```keys B01 entry=alg
 230.3 × 230.3 × 146.6 ÷ 3 ENTER
