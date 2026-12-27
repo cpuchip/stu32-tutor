@@ -120,14 +120,14 @@ The screen shows <disp v="B01">13.0000</disp>.
 If you subtract the other way round, you get −5 and −12. That does no harm, because $−5 × (−5)$ is 25 too. So it doesn't matter which point you start from. The way there is as long as the way back.
 
 ```item PY3T2
-prompt: How many steps is it straight from $(−1, 9)$ to $(2, 5)$?
-operands: 1, 9, 2, 5
+prompt: How many steps is it straight from $(−5, 11)$ to $(3, −4)$?
+operands: 5, 11, 3, 4
 twin: B01
 topics: point-distance distance-signs
 answer: type
 calculator: no
 slip: PY3T2A | across and up added | That is the way along the grid. The straight way is the hypotenuse.
-slip: PY3T2B | the minus sign lost | From −1 to 2 it is 3 steps: one to 0, and two more.
+slip: PY3T2B | the minus sign lost | From −5 to 3 it is 8 steps: five to 0, and three more.
 ```
 
 ## When it lies between two whole numbers

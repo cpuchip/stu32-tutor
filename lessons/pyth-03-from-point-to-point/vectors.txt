@@ -35,14 +35,14 @@ PY3T1A@alg | slip: 12 + 16 | MODE33 FIX4 28 ENTER | N=28 %LINE=28
 PY3T1A@rpn | slip: 12 + 16 | MODE33 FIX4 28 ENTER | X=28
 PY3T1B@alg | slip: no root | MODE33 FIX4 400 ENTER | N=400 %LINE=400
 PY3T1B@rpn | slip: no root | MODE33 FIX4 400 ENTER | X=400
-PY3T2@alg | twin of B01: (-1, 9) to (2, 5), typed | MODE33 FIX4 5 ENTER | N=5 %LINE=5
-PY3T2@rpn | twin of B01: (-1, 9) to (2, 5), typed | MODE33 FIX4 5 ENTER | X=5
-PY3T2W@alg | its working | MODE33 FIX4 SQRT 3 * 3 + 4 * 4 ENTER | N=5 %LINE=SQRT(3×3+4×4)
-PY3T2W@rpn | its working | MODE33 FIX4 3 ENTER 3 * 4 ENTER 4 * + SQRT | X=5
-PY3T2A@alg | slip: 3 + 4 | MODE33 FIX4 7 ENTER | N=7 %LINE=7
-PY3T2A@rpn | slip: 3 + 4 | MODE33 FIX4 7 ENTER | X=7
-PY3T2B@alg | slip: 1 across, as shown | MODE33 FIX4 4.1231 ENTER | N=4.1231 %LINE=4.1231
-PY3T2B@rpn | slip: 1 across, as shown | MODE33 FIX4 4.1231 ENTER | X=4.1231
+PY3T2@alg | twin of B01: (-5, 11) to (3, -4), typed | MODE33 FIX4 17 ENTER | N=17 %LINE=17
+PY3T2@rpn | twin of B01: (-5, 11) to (3, -4), typed | MODE33 FIX4 17 ENTER | X=17
+PY3T2W@alg | its working | MODE33 FIX4 SQRT 8 * 8 + 15 * 15 ENTER | N=17 %LINE=SQRT(8×8+15×15)
+PY3T2W@rpn | its working | MODE33 FIX4 8 ENTER 8 * 15 ENTER 15 * + SQRT | X=17
+PY3T2A@alg | slip: 8 + 15 | MODE33 FIX4 23 ENTER | N=23 %LINE=23
+PY3T2A@rpn | slip: 8 + 15 | MODE33 FIX4 23 ENTER | X=23
+PY3T2B@alg | slip: 2 across and 7 down, as shown | MODE33 FIX4 7.2801 ENTER | N=7.2801 %LINE=7.2801
+PY3T2B@rpn | slip: 2 across and 7 down, as shown | MODE33 FIX4 7.2801 ENTER | X=7.2801
 PY3T3@alg | twin of C01: below the root of 41, typed | MODE33 FIX4 6 ENTER | N=6 %LINE=6
 PY3T3@rpn | twin of C01: below the root of 41, typed | MODE33 FIX4 6 ENTER | X=6
 PY3T3A@alg | slip: 4 + 5 | MODE33 FIX4 9 ENTER | N=9 %LINE=9

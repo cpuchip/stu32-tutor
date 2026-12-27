@@ -170,12 +170,12 @@ The hypotenuse is seldom a whole number. Take short sides of 2 and 3 centimetres
 The screen shows <disp v="B01" e="alg">3.6056</disp><disp v="B01" e="rpn">≈3.6056</disp>. As with √2, that is close to the length, but not exactly it. The exact length is $\sqrt{13}$ centimetres.
 
 ```item PY1T2
-prompt: The short sides of a right triangle are 2 and 5 centimetres. Which whole number of centimetres is the hypotenuse closest to?
+prompt: The short sides of a right triangle are 3 and 7 centimetres. Which whole number of centimetres is the hypotenuse closest to?
 twin: B01
 topics: long-side root-between
 answer: type
 calculator: no
-slip: PY1T2A | the sides added | The rule adds the squares of the sides, $4 + 25$, and then asks for the root.
+slip: PY1T2A | the sides added | The rule adds the squares of the sides, $9 + 49$, and then asks for the root.
 slip: PY1T2B | the root forgotten | That is the area of the square on the hypotenuse. Which whole number, times itself, comes closest to it?
 ```
 
@@ -243,7 +243,7 @@ slip: PY1M1A | sides added, then squared | That is the whole large square. The r
 ```
 
 ```item PY1M2
-prompt: The top angle of an isosceles triangle is 90°. How many degrees is each base angle?
+prompt: The top angle of an isosceles triangle is 74°. How many degrees is each base angle?
 topics: isosceles-angles
 answer: type
 calculator: no
@@ -260,7 +260,7 @@ slip: PY1M3A | the first number taken | The first number says how far across, an
 ```
 
 ```item PY1M4
-prompt: Two angles of a triangle are 33° and 57°. What is the third, in degrees?
+prompt: Two angles of a triangle are 33° and 52°. What is the third, in degrees?
 topics: triangle-sum
 answer: type
 calculator: no

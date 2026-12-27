@@ -53,12 +53,12 @@ PY2M1A@alg | slip: 13 - 12 | MODE33 FIX4 1 ENTER | N=1 %LINE=1
 PY2M1A@rpn | slip: 13 - 12 | MODE33 FIX4 1 ENTER | X=1
 PY2M1B@alg | slip: no root | MODE33 FIX4 25 ENTER | N=25 %LINE=25
 PY2M1B@rpn | slip: no root | MODE33 FIX4 25 ENTER | X=25
-PY2M2@alg | mixed review: 81 against 25 + 49, typed | MODE33 FIX4 7 ENTER | N=7 %LINE=7
-PY2M2@rpn | mixed review: 81 against 25 + 49, typed | MODE33 FIX4 7 ENTER | X=7
-PY2M2W@alg | its working | MODE33 FIX4 9 * 9 - 5 * 5 - 7 * 7 ENTER | N=7 %LINE=9×9-5×5-7×7
-PY2M2W@rpn | its working | MODE33 FIX4 9 ENTER 9 * 5 ENTER 5 * - 7 ENTER 7 * - | X=7
-PY2M2A@alg | slip: 5 + 7 - 9 | MODE33 FIX4 3 ENTER | N=3 %LINE=3
-PY2M2A@rpn | slip: 5 + 7 - 9 | MODE33 FIX4 3 ENTER | X=3
+PY2M2@alg | mixed review: 81 against 25 + 36, typed | MODE33 FIX4 20 ENTER | N=20 %LINE=20
+PY2M2@rpn | mixed review: 81 against 25 + 36, typed | MODE33 FIX4 20 ENTER | X=20
+PY2M2W@alg | its working | MODE33 FIX4 9 * 9 - 5 * 5 - 6 * 6 ENTER | N=20 %LINE=9×9-5×5-6×6
+PY2M2W@rpn | its working | MODE33 FIX4 9 ENTER 9 * 5 ENTER 5 * - 6 ENTER 6 * - | X=20
+PY2M2A@alg | slip: 5 + 6 - 9 | MODE33 FIX4 2 ENTER | N=2 %LINE=2
+PY2M2A@rpn | slip: 5 + 6 - 9 | MODE33 FIX4 2 ENTER | X=2
 PY2M3@alg | mixed review: over 74 and 74, typed | MODE33 FIX4 32 ENTER | N=32 %LINE=32
 PY2M3@rpn | mixed review: over 74 and 74, typed | MODE33 FIX4 32 ENTER | X=32
 PY2M3W@alg | its working | MODE33 FIX4 180 - 74 - 74 ENTER | N=32 %LINE=180-74-74

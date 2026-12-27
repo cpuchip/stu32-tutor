@@ -236,12 +236,12 @@ slip: PY2M1B | the root forgotten | That is the area of the square on the missin
 ```
 
 ```item PY2M2
-prompt: A triangle has sides of 5, 7 and 9 centimetres. By how much is $9^{2}$ more than $5^{2} + 7^{2}$?
-operands: 5, 7, 9
+prompt: A triangle has sides of 5, 6 and 9 centimetres. By how much is $9^{2}$ more than $5^{2} + 6^{2}$?
+operands: 5, 6, 9
 topics: right-angle-test
 answer: type
 calculator: no
-slip: PY2M2A | the sides, not their squares | Square each side first: 25, 49 and 81.
+slip: PY2M2A | the sides, not their squares | Square each side first: 25, 36 and 81.
 ```
 
 ```item PY2M3
