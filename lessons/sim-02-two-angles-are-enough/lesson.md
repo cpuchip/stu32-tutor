@@ -5,7 +5,7 @@ modes: STU
 modes_reason: it uses ALG, which lets you type a calculation the way it is written, and only STU mode has ALG
 # record, algebraic entry is STU mode's alone (firmware 029), and RPN is offered in STU mode too
 entries: alg rpn
-requires: calc-setup calc-shift-keys calc-soft-keys calc-first-calculation proportion proportion-or-not corresponding-angles vertical-angles triangle-sum congruent not-enough triangle-area same-base-same-height equilateral angle-at-the-edge long-side similar scale-factor map-scale
+requires: calc-setup calc-shift-keys calc-soft-keys calc-first-calculation proportion proportion-or-not corresponding-angles vertical-angles triangle-sum congruent three-sides not-enough triangle-area same-base-same-height equilateral angle-at-the-edge long-side similar scale-factor map-scale
 status: draft prose (accuracy: lessons/ACCEPTED; not yet read by Michael; Gullhaven and its names are stand-ins, lore/WORLD.md)
 setup: BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4
 display: FIX 4
@@ -116,6 +116,8 @@ Lay the small one into the corner B instead. Then the side at AB and the third s
 
 If two angles of a triangle are equal to two angles of another, the triangles are similar.
 
+It works the other way round too. Say every side of a triangle has been divided by the same number, and that gave a small one. Make AD in the large triangle as long as the small one's side there, and draw DE parallel to BC. The triangle ADE has the angles of the large one, so its sides are those of the large one, all divided by one number. It is the same number, because AD fits. So ADE and the small triangle have the same three sides, and three sides fix a triangle ([Three facts fix a triangle](lesson:tri-02)). So the small one has the angles of the large one.
+
 That is true only for triangles. A square and a long rectangle have all four angles equal, and they are not similar.
 
 ## The tower
@@ -134,7 +136,7 @@ Stick and tower both make a right angle with the ground. And the sun is so far a
 
 The screen shows <disp v="B01">36.0000</disp>, so the tower is 36 metres high. Its shadow is 46 metres longer than the stick's, but the tower is only 34.5 metres higher.
 
-You can't stand below the top of a tower. So measure the shadow from the wall, and add half of the tower's width. Whoever forgets that gets a tower that is too low.
+You can't stand below the top of a tower. So measure the shadow from the wall, and add half of the tower's width. That is right when the shadow falls straight away from the wall, so wait until it does. Whoever forgets that gets a tower that is too low.
 
 ```why
 ask: The tower's shadow is 46 metres longer than the stick's. Why isn't the tower 46 metres higher than the stick?
@@ -154,7 +156,7 @@ slip: SI2T2B | the ratio upside down | The stick is shorter than its shadow, so 
 
 ## Across the water
 
-How wide is a river, if you can't cross it? Stand at A, straight opposite a post P on the far bank. Walk along the bank, put a stake in at B, and walk on to C. Then turn away from the water at a right angle, and walk until the stake and the post stand in one line. That is D:
+How wide is a river, if you can't cross it? Stand at A, straight opposite a post P on the far bank. Walk straight along the bank, put a stake in at B, and walk on to C. Then turn away from the water at a right angle, and walk until the stake and the post stand in one line. That is D:
 
 ```widget W03 over-water
 ab: 24
