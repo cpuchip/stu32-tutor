@@ -250,7 +250,7 @@ cut-slide | control | step | number 0 2 | the step; with one strip it ends at 1
 # misses the base, the base's line is carried on, dotted. It stands after the reason, never as evidence.
 slide-top | param | kind | one-of parallelogram triangle | the figure
 slide-top | param | base | number 1 12 | the base, a whole number
-slide-top | param | height | number 1 10 | the height, a whole number
+slide-top | param | height | number 1 10 | the height, a whole number; with move: on 3 or more, so that its number has room
 slide-top | param | top | number -5 10 | how far the top corner (a parallelogram's left one) stands to the right of the base's left end; below 0 to the left
 slide-top | param | copy | one-of off on | on: a copy of the triangle, turned half round about the middle of its right side, lies against it, tinted differently
 slide-top | param | marks | one-of numbers names | numbers: base and height by their lengths; names: b and h, and no number

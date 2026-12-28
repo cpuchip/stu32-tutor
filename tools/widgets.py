@@ -1024,6 +1024,8 @@ def top_rule(params, shows, ctx=None):
         out.append("copy: on is a triangle's")
     if params.get("move") == "on" and (names_only(params) or params.get("copy") == "on"):
         out.append("move: on takes marks: numbers and copy: off")
+    if params.get("move") == "on" and height < 3:
+        out.append(f"height: {height} is too low for its number: the picture is as wide as all places of the top together, so move: on takes a height of 3 or more")
     if names_only(params):
         return out + no_shows(shows)
     return out + _exact(shows, {"area": half_text(Fraction(base * height, 2 if tri else 1))})
@@ -2845,10 +2847,11 @@ def selftest():
             ("the first doubling with 12 sides", first.replace("sides: 6", "sides: 12"), "takes sides: 6"),
         ]
     if "slide-top" in widgets:
-        greens += [top, twins, top.replace("top: 2", "top: -3"), top.replace("kind: triangle", "kind: parallelogram").replace("22.5", "45")]
+        greens += [top, twins, top.replace("height: 5", "height: 3").replace("22.5", "13.5"), top.replace("top: 2", "top: -3"), top.replace("kind: triangle", "kind: parallelogram").replace("22.5", "45")]
         plants += [
             ("a triangle's area with the half forgotten", top.replace("| 22.5", "| 45"), "shows area '45', but it shows '22.5'"),
             ("a parallelogram with a turned copy", top.replace("kind: triangle", "kind: parallelogram").replace("copy: off", "copy: on").replace("move: on", "move: off").replace("22.5", "45"), "is a triangle's"),
+            ("a moving top on a figure too low for its number", top.replace("height: 5", "height: 2").replace("22.5", "9"), "move: on takes a height of 3 or more"),
             ("a turned copy that moves", top.replace("copy: off", "copy: on"), "copy: off"),
             ("a names-only figure on a base that prints its area", twins.replace("move: off\n", "move: off\nshows: area | 22.5\n"), "marks: names prints no number"),
         ]
