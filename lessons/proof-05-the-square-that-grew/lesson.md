@@ -196,6 +196,7 @@ prompt: Look at the eight steps of Pythagoras' proof. Which is the first one tha
 topics: pythagoras-steps
 answer: type
 calculator: no
+working: none
 slip: PF5T4A | the congruent triangles | Step 2 only needs two sides and the angle between them.
 slip: PF5T4B | the square in the middle | Step 5 uses the angles too, but takes them from the step before it.
 slip: PF5T4C | the two pairs | Step 6 needs it too. Is there an earlier one?
@@ -265,6 +266,7 @@ operands: 11, 1, 2, 3
 topics: not-always
 answer: type
 calculator: no
+working: none
 slip: CPG9A1 | one too far | That one doesn't give a prime either. But does the $n$ before it?
 slip: CPG9A2 | the number, not the $n$ | That is what you get. Which $n$ did you put in?
 ```
@@ -285,6 +287,7 @@ operands: 1, 2, 3, 4, 5
 topics: circular-reason
 answer: type
 calculator: no
+working: none
 slip: CPG9C1 | the alternate angles | AB and CD are parallel, so this step is right.
 slip: CPG9C2 | the last one | It would be right if everything in it were known. Which step does it take the equal sides from?
 ```

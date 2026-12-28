@@ -1,25 +1,25 @@
 # circ-01 Round and across (geometry unit 5): ID@alg is the expression line (the result is ANS, N=; %LINE= the line as the
 # core writes it), ID@rpn the stack. Written by docs/evidence/geometry-unit-5.py, which works each value out by hand.
-A01@alg | OM: a radius of 1 and half a side | MODE33 FIX4 SQRT 1 - 0.5 * 0.5 ENTER | N=0.866 %LINE=SQRT(1-0.5×0.5)
-A01@rpn | OM: a radius of 1 and half a side | MODE33 FIX4 1 ENTER 0.5 ENTER 0.5 * - SQRT | X=0.866
-A02@alg | MP: what is left of the radius | MODE33 FIX4 SQRT 1 - 0.5 * 0.5 ENTER 1 - LASTx ENTER | N=0.134 %LINE=1-ANS
-A02@rpn | MP: what is left of the radius | MODE33 FIX4 1 ENTER 0.5 ENTER 0.5 * - SQRT 1 - CHS | X=0.134
-A03@alg | a side of the 12 | MODE33 FIX4 SQRT 1 - 0.5 * 0.5 ENTER 1 - LASTx ENTER SQRT 0.5 * 0.5 + LASTx * LASTx ENTER | N=0.5176 %LINE=SQRT(0.5×0.5+ANS×ANS)
-A03@rpn | a side of the 12 | MODE33 FIX4 1 ENTER 0.5 ENTER 0.5 * - SQRT 1 - CHS ENTER * 0.5 ENTER 0.5 * + SQRT | X=0.5176
-A04@alg | 6 sides of the 12 | MODE33 FIX4 SQRT 1 - 0.5 * 0.5 ENTER 1 - LASTx ENTER SQRT 0.5 * 0.5 + LASTx * LASTx ENTER * 6 ENTER | N=3.1058 %LINE=ANS×6
-A04@rpn | 6 sides of the 12 | MODE33 FIX4 1 ENTER 0.5 ENTER 0.5 * - SQRT 1 - CHS ENTER * 0.5 ENTER 0.5 * + SQRT 6 * | X=3.1058
-B01@alg | the rope: 8 across | MODE33 FIX4 PI * 8 ENTER | N=25.1327 %LINE=π×8
-B01@rpn | the rope: 8 across | MODE33 FIX4 PI 8 * | X=25.1327
-C01@alg | the tree: 44 round | MODE33 FIX4 44 / PI ENTER | N=14.0056 %LINE=44÷π
-C01@rpn | the tree: 44 round | MODE33 FIX4 44 PI / | X=14.0056
-D01@alg | the wheel: 100 over 0.7 pi | MODE33 FIX4 100 / () PI * 0.7 > ENTER | N=45.4728 %LINE=100÷(π×0.7)
-D01@rpn | the wheel: 100 over 0.7 pi | MODE33 FIX4 100 PI 0.7 * / | X=45.4728
-E01@alg | exercise 1: 1.2 across | MODE33 FIX4 PI * 1.2 ENTER | N=3.7699 %LINE=π×1.2
-E01@rpn | exercise 1: 1.2 across | MODE33 FIX4 PI 1.2 * | X=3.7699
-E02@alg | exercise 2: 22 over 7 | MODE33 FIX4 22 / 7 ENTER | N=3.1429 %LINE=22÷7
-E02@rpn | exercise 2: 22 over 7 | MODE33 FIX4 22 ENTER 7 / | X=3.1429
-E03@alg | exercise 3: 2 pi | MODE33 FIX4 2 * PI ENTER | N=6.2832 %LINE=2×π
-E03@rpn | exercise 3: 2 pi | MODE33 FIX4 2 PI * | X=6.2832
+A01@alg | OM: a radius of 1 and half a side | MODE33 FIX4 SQRT 1 - 0.5 * 0.5 ENTER | N#0.8660254037844386467637231707529362,1E-20 %LINE=SQRT(1-0.5×0.5)
+A01@rpn | OM: a radius of 1 and half a side | MODE33 FIX4 1 ENTER 0.5 ENTER 0.5 * - SQRT | X#0.8660254037844386467637231707529362,1E-20
+A02@alg | MP: what is left of the radius | MODE33 FIX4 SQRT 1 - 0.5 * 0.5 ENTER 1 - LASTX ENTER | N#0.1339745962155613532362768292470638,1E-20 %LINE=1-ANS
+A02@rpn | MP: what is left of the radius | MODE33 FIX4 1 ENTER 0.5 ENTER 0.5 * - SQRT 1 - CHS | X#0.1339745962155613532362768292470638,1E-20
+A03@alg | a side of the 12 | MODE33 FIX4 SQRT 1 - 0.5 * 0.5 ENTER 1 - LASTX ENTER SQRT 0.5 * 0.5 + LASTX * LASTX ENTER | N#0.5176380902050415246977976752480967,1E-20 %LINE=SQRT(0.5×0.5+ANS×ANS)
+A03@rpn | a side of the 12 | MODE33 FIX4 1 ENTER 0.5 ENTER 0.5 * - SQRT 1 - CHS ENTER * 0.5 ENTER 0.5 * + SQRT | X#0.5176380902050415246977976752480967,1E-20
+A04@alg | 6 sides of the 12 | MODE33 FIX4 SQRT 1 - 0.5 * 0.5 ENTER 1 - LASTX ENTER SQRT 0.5 * 0.5 + LASTX * LASTX ENTER * 6 ENTER | N#3.105828541230249148186786051488580,1E-20 %LINE=ANS×6
+A04@rpn | 6 sides of the 12 | MODE33 FIX4 1 ENTER 0.5 ENTER 0.5 * - SQRT 1 - CHS ENTER * 0.5 ENTER 0.5 * + SQRT 6 * | X#3.105828541230249148186786051488580,1E-20
+B01@alg | the rope: 8 across | MODE33 FIX4 PI * 8 ENTER | N#25.13274122871834590770114706623602,1E-20 %LINE=π×8
+B01@rpn | the rope: 8 across | MODE33 FIX4 PI 8 * | X#25.13274122871834590770114706623602,1E-20
+C01@alg | the tree: 44 round | MODE33 FIX4 44 / PI ENTER | N#14.00563499208678954766177117678126,1E-20 %LINE=44÷π
+C01@rpn | the tree: 44 round | MODE33 FIX4 44 PI / | X#14.00563499208678954766177117678126,1E-20
+D01@alg | the wheel: 100 over 0.7 pi | MODE33 FIX4 100 / () PI * 0.7 > ENTER | N#45.47284088339866736253821810643267,1E-20 %LINE=100÷(π×0.7)
+D01@rpn | the wheel: 100 over 0.7 pi | MODE33 FIX4 100 PI 0.7 * / | X#45.47284088339866736253821810643267,1E-20
+E01@alg | exercise 1: 1.2 across | MODE33 FIX4 PI * 1.2 ENTER | N#3.769911184307751886155172059935403,1E-20 %LINE=π×1.2
+E01@rpn | exercise 1: 1.2 across | MODE33 FIX4 PI 1.2 * | X#3.769911184307751886155172059935403,1E-20
+E02@alg | exercise 2: 22 over 7 | MODE33 FIX4 22 / 7 ENTER | N#3.142857142857142857142857142857143,1E-20 %LINE=22÷7
+E02@rpn | exercise 2: 22 over 7 | MODE33 FIX4 22 ENTER 7 / | X#3.142857142857142857142857142857143,1E-20
+E03@alg | exercise 3: 2 pi | MODE33 FIX4 2 * PI ENTER | N#6.283185307179586476925286766559006,1E-20 %LINE=2×π
+E03@rpn | exercise 3: 2 pi | MODE33 FIX4 2 PI * | X#6.283185307179586476925286766559006,1E-20
 # Items: each answer typed, its working, and the slips'.
 CI1F1@alg | from before: 9 and 40, typed | MODE33 FIX4 41 ENTER | N=41 %LINE=41
 CI1F1@rpn | from before: 9 and 40, typed | MODE33 FIX4 41 ENTER | X=41

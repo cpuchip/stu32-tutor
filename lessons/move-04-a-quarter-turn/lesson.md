@@ -26,6 +26,7 @@ operands: 3, 7
 topics: fold
 answer: type
 calculator: no
+working: none
 slip: MV4F1A | folded over the y axis | That fold changes the first number. The x axis runs level, so up becomes down.
 ```
 
@@ -89,6 +90,7 @@ topics: quarter-turn
 twin: A01
 answer: type
 calculator: no
+working: none
 slip: MV4T1A | turned to the right | Up becomes left, if you turn to the left.
 slip: MV4T1B | a half turn | That is two quarter turns. After one, the two numbers have changed places.
 ```

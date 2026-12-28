@@ -169,6 +169,7 @@ operands: 5, 8, 0, 0
 topics: quarter-turn
 answer: type
 calculator: no
+working: none
 slip: PF1M1A | turned to the right | Up becomes left, if you turn to the left.
 slip: PF1M1B | a half turn | That is two quarter turns. After one, the two numbers have changed places.
 ```

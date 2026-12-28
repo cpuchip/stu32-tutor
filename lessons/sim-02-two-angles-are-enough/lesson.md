@@ -272,6 +272,7 @@ prompt: Two squares, two rectangles, two equilateral triangles, two right triang
 topics: two-angles
 answer: type
 calculator: no
+working: none
 slip: SI2M4A | the rectangles counted too | All angles of two rectangles are equal. But that is enough only for triangles. Think of a square and a long plank.
 slip: SI2M4B | all four | Two right triangles have only the right angle for certain. They need one more equal angle. And a square is a rectangle too, but not every rectangle is similar to it.
 ```

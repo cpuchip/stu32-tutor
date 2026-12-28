@@ -86,6 +86,7 @@ topics: steps-and-reasons
 twin: A01
 answer: type
 calculator: no
+working: none
 slip: PF2T1A | the straight line | Step 4 is right for every straight line through C that stays outside the triangle. Which reason needs parallel lines?
 slip: PF2T1B | the last step | Step 5 goes wrong too, but only because an earlier one did.
 slip: PF2T1C | the line itself | That step is the one they changed. Which later step says something about angles that is only true for a parallel?
@@ -204,6 +205,7 @@ prompt: Look at the five steps about the angles at A and B. One step already use
 topics: circular-reason
 answer: type
 calculator: no
+working: none
 slip: PF2T4A | the fourth | Step 4 would be right if everything in it were known. Which step does it take the angle from?
 slip: PF2T4B | the second | M is the middle, so that is known.
 slip: PF2T4C | the last one | That is the sentence to be shown. Where has it stood before?

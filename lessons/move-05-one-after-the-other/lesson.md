@@ -36,6 +36,7 @@ operands: 7, 4, 0, 0
 topics: quarter-turn
 answer: type
 calculator: no
+working: none
 slip: MV5F2A | turned to the right | Up becomes left, if you turn to the left.
 slip: MV5F2B | a half turn | That is two quarter turns. After one, the two numbers have changed places.
 ```
@@ -305,6 +306,7 @@ operands: 9, 6, 0, 0
 topics: quarter-turn
 answer: type
 calculator: no
+working: none
 slip: CPG8G1 | turned to the right | Up becomes left, if you turn to the left.
 slip: CPG8G2 | a half turn | That is two quarter turns. After one, the two numbers have changed places.
 ```

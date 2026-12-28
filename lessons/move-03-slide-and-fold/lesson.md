@@ -170,6 +170,7 @@ topics: fold-swap
 twin: C01
 answer: type
 calculator: no
+working: none
 slip: MV3T3A | the minus sign lost | The two numbers change places, and each keeps its sign.
 slip: MV3T3B | folded over the y axis | That fold only changes a sign. Here the two numbers change places.
 ```

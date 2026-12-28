@@ -175,6 +175,7 @@ twin: B01
 topics: long-side root-between
 answer: type
 calculator: no
+working: none
 slip: PY1T2A | the sides added | The rule adds the squares of the sides, $25 + 49$, and then asks for the root.
 slip: PY1T2B | the root forgotten | That is the area of the square on the hypotenuse. Which whole number, times itself, comes closest to it?
 ```

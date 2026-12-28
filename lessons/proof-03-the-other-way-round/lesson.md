@@ -171,6 +171,7 @@ operands: 0, 5
 topics: claim-turned
 answer: type
 calculator: no
+working: none
 slip: PF3T3A | the numbers or the crossing taken as right | Can 15 be divided by 5? Must two equal angles always lie opposite each other at a crossing?
 slip: PF3T3B | all three | Look for a counterexample to each. Begin with the numbers that can be divided by 5.
 slip: PF3T3C | none | Draw a triangle with two equal angles. What do you see about its sides?

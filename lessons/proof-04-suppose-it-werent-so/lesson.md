@@ -193,6 +193,7 @@ operands: 12, 12
 topics: the-opposite
 answer: type
 calculator: no
+working: none
 slip: PF4T4A | none is red | That would say much more. How many balls are enough to make the first sentence wrong?
 slip: PF4T4B | not one is meant | Then all could still be red. How many do you need to show that it's wrong?
 ```

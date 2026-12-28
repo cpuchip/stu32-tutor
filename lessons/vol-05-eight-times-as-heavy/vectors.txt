@@ -2,16 +2,16 @@
 # core writes it), ID@rpn the stack. Written by docs/evidence/geometry-unit-7.py, which works each value out by hand.
 A01@alg | the gull: 0.4 by 3.375 | MODE33 FIX4 0.4 * 1.5 * 1.5 * 1.5 ENTER | N=1.35 %LINE=0.4×1.5×1.5×1.5
 A01@rpn | the gull: 0.4 by 3.375 | MODE33 FIX4 0.4 ENTER 1.5 * 1.5 * 1.5 * | X=1.35
-B01@alg | 1.26 three times | MODE33 FIX4 1.26 * 1.26 * 1.26 ENTER | N=2.0004 %LINE=1.26×1.26×1.26
-B01@rpn | 1.26 three times | MODE33 FIX4 1.26 ENTER 1.26 * 1.26 * | X=2.0004
+B01@alg | 1.26 three times | MODE33 FIX4 1.26 * 1.26 * 1.26 ENTER | N=2.000376 %LINE=1.26×1.26×1.26
+B01@rpn | 1.26 three times | MODE33 FIX4 1.26 ENTER 1.26 * 1.26 * | X=2.000376
 C01@alg | an eighth of 120 | MODE33 FIX4 120 * 0.5 * 0.5 * 0.5 ENTER | N=15 %LINE=120×0.5×0.5×0.5
 C01@rpn | an eighth of 120 | MODE33 FIX4 120 ENTER 0.5 * 0.5 * 0.5 * | X=15
 D01@alg | the broken ice | MODE33 FIX4 8 * 6 * 4 * 4 ENTER | N=768 %LINE=8×6×4×4
 D01@rpn | the broken ice | MODE33 FIX4 8 ENTER 6 * 4 * 4 * | X=768
 E01@alg | exercise 1: 160 over 8000 | MODE33 FIX4 160 / 20 / 20 / 20 ENTER | N=0.02 %LINE=160÷20÷20÷20
 E01@rpn | exercise 1: 160 over 8000 | MODE33 FIX4 160 ENTER 20 / 20 / 20 / | X=0.02
-E02@alg | exercise 2: the orange | MODE33 FIX4 1.25 * 1.25 * 1.25 ENTER | N=1.9531 %LINE=1.25×1.25×1.25
-E02@rpn | exercise 2: the orange | MODE33 FIX4 1.25 ENTER 1.25 * 1.25 * | X=1.9531
+E02@alg | exercise 2: the orange | MODE33 FIX4 1.25 * 1.25 * 1.25 ENTER | N=1.953125 %LINE=1.25×1.25×1.25
+E02@rpn | exercise 2: the orange | MODE33 FIX4 1.25 ENTER 1.25 * 1.25 * | X=1.953125
 # Items: each answer typed, its working, and the slips'.
 VO5F1@alg | from before: 25 by 3, typed | MODE33 FIX4 75 ENTER | N=75 %LINE=75
 VO5F1@rpn | from before: 25 by 3, typed | MODE33 FIX4 75 ENTER | X=75

@@ -45,6 +45,8 @@ PF4T2B@alg | slip: 180 less both | MODE33 FIX4 43 ENTER | N=43 %LINE=43
 PF4T2B@rpn | slip: 180 less both | MODE33 FIX4 43 ENTER | X=43
 PF4T3@alg | twin of B01: 2,325 divided by 11, typed | MODE33 FIX4 4 ENTER | N=4 %LINE=4
 PF4T3@rpn | twin of B01: 2,325 divided by 11, typed | MODE33 FIX4 4 ENTER | X=4
+PF4T3W@alg | its working: 2325 less 211 elevens | MODE33 FIX4 2325 - 11 * 211 ENTER | N=4 %LINE=2325-11×211
+PF4T3W@rpn | its working: 2325 less 211 elevens | MODE33 FIX4 2325 ENTER 11 ENTER 211 * - | X=4
 PF4T3A@alg | slip: nothing | MODE33 FIX4 0 ENTER | N=0 %LINE=0
 PF4T3A@rpn | slip: nothing | MODE33 FIX4 0 ENTER | X=0
 PF4T3B@alg | slip: as in the example | MODE33 FIX4 1 ENTER | N=1 %LINE=1

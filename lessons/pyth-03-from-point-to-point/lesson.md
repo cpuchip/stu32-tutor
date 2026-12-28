@@ -151,6 +151,7 @@ twin: C01
 topics: point-distance root-between
 answer: type
 calculator: no
+working: none
 slip: PY3T3A | across and up added | That is the way along the grid. The straight way is the hypotenuse.
 slip: PY3T3B | the larger one | That is the larger one. $12 × 12$ is already 144.
 ```
@@ -280,6 +281,7 @@ operands: 6, 7, 9, 29, 20, 21, 10, 10, 14
 topics: right-angle-test
 answer: type
 calculator: no
+working: none
 slip: CPG3D1 | one that only looks right | Work out all three. $10^{2} + 10^{2}$ is 200, and $14^{2}$ is 196.
 slip: CPG3D2 | none found | Work out all three, each time with the longest side alone, wherever it stands. Try the squares of 20 and 21.
 ```
@@ -309,6 +311,7 @@ prompt: The short sides of a right triangle are 8 and 9 centimetres. The length 
 topics: root-length root-between
 answer: type
 calculator: no
+working: none
 slip: CPG3G1 | the larger one | That is the larger one. $13 × 13$ is already 169.
 slip: CPG3G2 | the sides added | The rule adds the squares of the sides, $64 + 81$.
 ```

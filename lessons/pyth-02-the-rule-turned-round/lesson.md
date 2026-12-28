@@ -158,6 +158,7 @@ twin: B02
 topics: right-angle-test
 answer: type
 calculator: no
+working: none
 slip: PY2T2A | one that looks right | Work out all three. $7^{2} + 8^{2}$ is 113, and $11^{2}$ is 121.
 slip: PY2T2B | one missed | Work out all three, each time with the longest side alone. It doesn't have to be the last one named.
 ```

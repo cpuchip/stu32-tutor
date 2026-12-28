@@ -137,6 +137,8 @@ CPG9F2@alg | slip: 180 less both | MODE33 FIX4 23 ENTER | N=23 %LINE=23
 CPG9F2@rpn | slip: 180 less both | MODE33 FIX4 23 ENTER | X=23
 CPG9G@alg | checkpoint: 223 divided by 7, typed | MODE33 FIX4 6 ENTER | N=6 %LINE=6
 CPG9G@rpn | checkpoint: 223 divided by 7, typed | MODE33 FIX4 6 ENTER | X=6
+CPG9GW@alg | its working: 223 less 31 sevens | MODE33 FIX4 223 - 7 * 31 ENTER | N=6 %LINE=223-7×31
+CPG9GW@rpn | its working: 223 less 31 sevens | MODE33 FIX4 223 ENTER 7 ENTER 31 * - | X=6
 CPG9G1@alg | slip: nothing | MODE33 FIX4 0 ENTER | N=0 %LINE=0
 CPG9G1@rpn | slip: nothing | MODE33 FIX4 0 ENTER | X=0
 CPG9G2@alg | slip: all of it | MODE33 FIX4 13 ENTER | N=13 %LINE=13

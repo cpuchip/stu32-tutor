@@ -175,6 +175,7 @@ topics: paper-sizes
 twin: D01
 answer: type
 calculator: no
+working: none
 slip: SI3T4A | an eighth of the area | After three folds the area is an eighth, but the sides aren't. How many folds make them half as long?
 slip: SI3T4C | one fold for every eighth | Two folds make the sides half as long. How often do you have to halve them until they are an eighth?
 slip: SI3T4B | the small sheets counted | That is how many of the small sheets fit into the large one. Every fold doubles that number.

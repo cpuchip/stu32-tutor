@@ -1,21 +1,21 @@
 # circ-03 A part of a circle (geometry unit 5): ID@alg is the expression line (the result is ANS, N=; %LINE= the line as the
 # core writes it), ID@rpn the stack. Written by docs/evidence/geometry-unit-5.py, which works each value out by hand.
-A01@alg | the arc: a fifth of 20 pi | MODE33 FIX4 72 / 360 * 2 * PI * 10 ENTER | N=12.5664 %LINE=72÷360×2×π×10
-A01@rpn | the arc: a fifth of 20 pi | MODE33 FIX4 72 ENTER 360 / 2 * PI * 10 * | X=12.5664
-B01@alg | the red light: a ninth of 81 pi | MODE33 FIX4 40 / 360 * PI * 9 * 9 ENTER | N=28.2743 %LINE=40÷360×π×9×9
-B01@rpn | the red light: a ninth of 81 pi | MODE33 FIX4 40 ENTER 360 / PI * 9 * 9 * | X=28.2743
+A01@alg | the arc: a fifth of 20 pi | MODE33 FIX4 72 / 360 * 2 * PI * 10 ENTER | N#12.56637061435917295385057353311801,1E-20 %LINE=72÷360×2×π×10
+A01@rpn | the arc: a fifth of 20 pi | MODE33 FIX4 72 ENTER 360 / 2 * PI * 10 * | X#12.56637061435917295385057353311801,1E-20
+B01@alg | the red light: a ninth of 81 pi | MODE33 FIX4 40 / 360 * PI * 9 * 9 ENTER | N#28.27433388230813914616379044951553,1E-20 %LINE=40÷360×π×9×9
+B01@rpn | the red light: a ninth of 81 pi | MODE33 FIX4 40 ENTER 360 / PI * 9 * 9 * | X#28.27433388230813914616379044951553,1E-20
 B02@alg | half of 5 by 8 | MODE33 FIX4 5 * 8 / 2 ENTER | N=20 %LINE=5×8÷2
 B02@rpn | half of 5 by 8 | MODE33 FIX4 5 ENTER 8 * 2 / | X=20
-C01@alg | the angle: 5 of 20 pi | MODE33 FIX4 360 * 5 / () 2 * PI * 10 > ENTER | N=28.6479 %LINE=360×5÷(2×π×10)
-C01@rpn | the angle: 5 of 20 pi | MODE33 FIX4 360 ENTER 5 * 2 PI * 10 * / | X=28.6479
+C01@alg | the angle: 5 of 20 pi | MODE33 FIX4 360 * 5 / () 2 * PI * 10 > ENTER | N#28.64788975654116043839907740705259,1E-20 %LINE=360×5÷(2×π×10)
+C01@rpn | the angle: 5 of 20 pi | MODE33 FIX4 360 ENTER 5 * 2 PI * 10 * / | X#28.64788975654116043839907740705259,1E-20
 D01@alg | the Earth: 50 times 800 | MODE33 FIX4 360 / 7.2 * 800 ENTER | N=40000 %LINE=360÷7.2×800
 D01@rpn | the Earth: 50 times 800 | MODE33 FIX4 360 ENTER 7.2 / 800 * | X=40000
-E01@alg | exercise 1: 10 pi | MODE33 FIX4 150 / 360 * 2 * PI * 12 ENTER | N=31.4159 %LINE=150÷360×2×π×12
-E01@rpn | exercise 1: 10 pi | MODE33 FIX4 150 ENTER 360 / 2 * PI * 12 * | X=31.4159
-E02@alg | exercise 2: an eighth of 225 pi | MODE33 FIX4 PI * 15 * 15 / 8 ENTER | N=88.3573 %LINE=π×15×15÷8
-E02@rpn | exercise 2: an eighth of 225 pi | MODE33 FIX4 PI 15 * 15 * 8 / | X=88.3573
-E03@alg | exercise 3: 40,000 over 360 | MODE33 FIX4 40000 / 360 ENTER | N=111.1111 %LINE=40000÷360
-E03@rpn | exercise 3: 40,000 over 360 | MODE33 FIX4 40000 ENTER 360 / | X=111.1111
+E01@alg | exercise 1: 10 pi | MODE33 FIX4 150 / 360 * 2 * PI * 12 ENTER | N#31.41592653589793238462643383279503,1E-20 %LINE=150÷360×2×π×12
+E01@rpn | exercise 1: 10 pi | MODE33 FIX4 150 ENTER 360 / 2 * PI * 12 * | X#31.41592653589793238462643383279503,1E-20
+E02@alg | exercise 2: an eighth of 225 pi | MODE33 FIX4 PI * 15 * 15 / 8 ENTER | N#88.35729338221293483176184515473602,1E-20 %LINE=π×15×15÷8
+E02@rpn | exercise 2: an eighth of 225 pi | MODE33 FIX4 PI 15 * 15 * 8 / | X#88.35729338221293483176184515473602,1E-20
+E03@alg | exercise 3: 40,000 over 360 | MODE33 FIX4 40000 / 360 ENTER | N#111.1111111111111111111111111111111,1E-20 %LINE=40000÷360
+E03@rpn | exercise 3: 40,000 over 360 | MODE33 FIX4 40000 ENTER 360 / | X#111.1111111111111111111111111111111,1E-20
 # Items: each answer typed, its working, and the slips'.
 CI3F1@alg | from before: radius 7, times pi, typed | MODE33 FIX4 49 ENTER | N=49 %LINE=49
 CI3F1@rpn | from before: radius 7, times pi, typed | MODE33 FIX4 49 ENTER | X=49

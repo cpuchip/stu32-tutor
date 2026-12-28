@@ -6,12 +6,12 @@ B01@alg | the red patch: three quarters | MODE33 FIX4 3 * 0.5 * 0.5 ENTER | N=0.
 B01@rpn | the red patch: three quarters | MODE33 FIX4 3 ENTER 0.5 * 0.5 * | X=0.75
 C01@alg | the bed: 1.5 times 4 | MODE33 FIX4 4 * SQRT 45 / 20 ENTER | N=6 %LINE=4×SQRT(45÷20)
 C01@rpn | the bed: 1.5 times 4 | MODE33 FIX4 45 ENTER 20 / SQRT 4 * | X=6
-D01@alg | the sheet: 29.7 over 21 | MODE33 FIX4 29.7 / 21 ENTER | N=1.4143 %LINE=29.7÷21
-D01@rpn | the sheet: 29.7 over 21 | MODE33 FIX4 29.7 ENTER 21 / | X=1.4143
+D01@alg | the sheet: 29.7 over 21 | MODE33 FIX4 29.7 / 21 ENTER | N#1.414285714285714285714285714285714,1E-20 %LINE=29.7÷21
+D01@rpn | the sheet: 29.7 over 21 | MODE33 FIX4 29.7 ENTER 21 / | X#1.414285714285714285714285714285714,1E-20
 E02@alg | exercise 2: 12 over 16 | MODE33 FIX4 12 / 4 / 4 ENTER | N=0.75 %LINE=12÷4÷4
 E02@rpn | exercise 2: 12 over 16 | MODE33 FIX4 12 ENTER 4 / 4 / | X=0.75
-E03@alg | exercise 3: ten times the root of 2 | MODE33 FIX4 10 * SQRT 2 ENTER | N=14.1421 %LINE=10×SQRT(2)
-E03@rpn | exercise 3: ten times the root of 2 | MODE33 FIX4 2 SQRT 10 * | X=14.1421
+E03@alg | exercise 3: ten times the root of 2 | MODE33 FIX4 10 * SQRT 2 ENTER | N#14.14213562373095048801688724209698,1E-20 %LINE=10×SQRT(2)
+E03@rpn | exercise 3: ten times the root of 2 | MODE33 FIX4 2 SQRT 10 * | X#14.14213562373095048801688724209698,1E-20
 # Items: each answer typed, its working, and the slips'.
 SI3F1@alg | from before: the root of 196, typed | MODE33 FIX4 14 ENTER | N=14 %LINE=14
 SI3F1@rpn | from before: the root of 196, typed | MODE33 FIX4 14 ENTER | X=14
