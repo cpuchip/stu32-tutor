@@ -1,23 +1,23 @@
 # circ-02 How large is a circle? (geometry unit 5): ID@alg is the expression line (the result is ANS, N=; %LINE= the line as the
 # core writes it), ID@rpn the stack. Written by docs/evidence/geometry-unit-5.py, which works each value out by hand.
-A01@alg | the grass: radius 5 | MODE33 FIX4 GOLD π * 5 * 5 ENTER | N=78.5398 %LINE=GOLDπ×5×5
-A01@rpn | the grass: radius 5 | MODE33 FIX4 GOLD π 5 * 5 * | X=78.5398
-B01@alg | one pizza of 30 | MODE33 FIX4 GOLD π * 15 * 15 ENTER | N=706.8583 %LINE=GOLDπ×15×15
-B01@rpn | one pizza of 30 | MODE33 FIX4 GOLD π 15 * 15 * | X=706.8583
-B02@alg | two of 20 | MODE33 FIX4 2 * GOLD π * 10 * 10 ENTER | N=628.3185 %LINE=2×GOLDπ×10×10
-B02@rpn | two of 20 | MODE33 FIX4 2 GOLD π * 10 * 10 * | X=628.3185
-C01@alg | the path: 16 pi | MODE33 FIX4 GOLD π * () 5 * 5 - 3 * 3 > ENTER | N=50.2655 %LINE=GOLDπ×(5×5-3×3)
-C01@rpn | the path: 16 pi | MODE33 FIX4 5 ENTER 5 * 3 ENTER 3 * - GOLD π * | X=50.2655
-D01@alg | the rope for 50 | MODE33 FIX4 SQRT 50 / GOLD π ENTER | N=3.9894 %LINE=SQRT(50÷GOLDπ)
-D01@rpn | the rope for 50 | MODE33 FIX4 50 GOLD π / SQRT | X=3.9894
-E01@alg | exercise 1: radius 0.6 | MODE33 FIX4 GOLD π * 0.6 * 0.6 ENTER | N=1.131 %LINE=GOLDπ×0.6×0.6
-E01@rpn | exercise 1: radius 0.6 | MODE33 FIX4 GOLD π 0.6 * 0.6 * | X=1.131
-E02@alg | exercise 2: the radius | MODE33 FIX4 20 / () 2 * GOLD π > ENTER | N=3.1831 %LINE=20÷(2×GOLDπ)
-E02@rpn | exercise 2: the radius | MODE33 FIX4 20 ENTER 2 GOLD π * / | X=3.1831
-E03@alg | exercise 2: the area | MODE33 FIX4 20 / () 2 * GOLD π > ENTER GOLD π * GOLD LASTx * GOLD LASTx ENTER | N=31.831 %LINE=GOLDπ×GOLDLASTx×GOLDLASTx
-E03@rpn | exercise 2: the area | MODE33 FIX4 20 ENTER 2 GOLD π * / ENTER * GOLD π * | X=31.831
-E04@alg | exercise 3: half of 2.25 pi | MODE33 FIX4 GOLD π * 1.5 * 1.5 / 2 ENTER | N=3.5343 %LINE=GOLDπ×1.5×1.5÷2
-E04@rpn | exercise 3: half of 2.25 pi | MODE33 FIX4 GOLD π 1.5 * 1.5 * 2 / | X=3.5343
+A01@alg | the grass: radius 5 | MODE33 FIX4 PI * 5 * 5 ENTER | N=78.5398 %LINE=π×5×5
+A01@rpn | the grass: radius 5 | MODE33 FIX4 PI 5 * 5 * | X=78.5398
+B01@alg | one pizza of 30 | MODE33 FIX4 PI * 15 * 15 ENTER | N=706.8583 %LINE=π×15×15
+B01@rpn | one pizza of 30 | MODE33 FIX4 PI 15 * 15 * | X=706.8583
+B02@alg | two of 20 | MODE33 FIX4 2 * PI * 10 * 10 ENTER | N=628.3185 %LINE=2×π×10×10
+B02@rpn | two of 20 | MODE33 FIX4 2 PI * 10 * 10 * | X=628.3185
+C01@alg | the path: 16 pi | MODE33 FIX4 PI * () 5 * 5 - 3 * 3 > ENTER | N=50.2655 %LINE=π×(5×5-3×3)
+C01@rpn | the path: 16 pi | MODE33 FIX4 5 ENTER 5 * 3 ENTER 3 * - PI * | X=50.2655
+D01@alg | the rope for 50 | MODE33 FIX4 SQRT 50 / PI ENTER | N=3.9894 %LINE=SQRT(50÷π)
+D01@rpn | the rope for 50 | MODE33 FIX4 50 PI / SQRT | X=3.9894
+E01@alg | exercise 1: radius 0.6 | MODE33 FIX4 PI * 0.6 * 0.6 ENTER | N=1.131 %LINE=π×0.6×0.6
+E01@rpn | exercise 1: radius 0.6 | MODE33 FIX4 PI 0.6 * 0.6 * | X=1.131
+E02@alg | exercise 2: the radius | MODE33 FIX4 20 / () 2 * PI > ENTER | N=3.1831 %LINE=20÷(2×π)
+E02@rpn | exercise 2: the radius | MODE33 FIX4 20 ENTER 2 PI * / | X=3.1831
+E03@alg | exercise 2: the area | MODE33 FIX4 20 / () 2 * PI > ENTER PI * LASTx * LASTx ENTER | N=31.831 %LINE=π×ANS×ANS
+E03@rpn | exercise 2: the area | MODE33 FIX4 20 ENTER 2 PI * / ENTER * PI * | X=31.831
+E04@alg | exercise 3: half of 2.25 pi | MODE33 FIX4 PI * 1.5 * 1.5 / 2 ENTER | N=3.5343 %LINE=π×1.5×1.5÷2
+E04@rpn | exercise 3: half of 2.25 pi | MODE33 FIX4 PI 1.5 * 1.5 * 2 / | X=3.5343
 # Items: each answer typed, its working, and the slips'.
 CI2F1@alg | from before: radius 11, times pi, typed | MODE33 FIX4 22 ENTER | N=22 %LINE=22
 CI2F1@rpn | from before: radius 11, times pi, typed | MODE33 FIX4 22 ENTER | X=22

@@ -2,18 +2,18 @@
 # core writes it), ID@rpn the stack. Written by docs/evidence/geometry-unit-7.py, which works each value out by hand.
 A01@alg | the parcel: twice 1200, 1000 and 750 | MODE33 FIX4 2 * () 40 * 30 + 40 * 25 + 30 * 25 ENTER | N=5900 %LINE=2×(40×30+40×25+30×25)
 A01@rpn | the parcel: twice 1200, 1000 and 750 | MODE33 FIX4 40 ENTER 30 * 40 ENTER 25 * + 30 ENTER 25 * + 2 * | X=5900
-B01@alg | the label | MODE33 FIX4 2 * GOLD π * 3.7 * 10.8 ENTER | N=251.0761 %LINE=2×GOLDπ×3.7×10.8
-B01@rpn | the label | MODE33 FIX4 2 GOLD π * 3.7 * 10.8 * | X=251.0761
-C01@alg | the tin with lid and floor | MODE33 FIX4 2 * GOLD π * 3.7 * () 10.8 + 3.7 ENTER | N=337.0929 %LINE=2×GOLDπ×3.7×(10.8+3.7)
-C01@rpn | the tin with lid and floor | MODE33 FIX4 10.8 ENTER 3.7 + 2 * GOLD π * 3.7 * | X=337.0929
-D01@alg | the tin's volume | MODE33 FIX4 GOLD π * 3.7 * 3.7 * 10.8 ENTER | N=464.4908 %LINE=GOLDπ×3.7×3.7×10.8
-D01@rpn | the tin's volume | MODE33 FIX4 GOLD π 3.7 * 3.7 * 10.8 * | X=464.4908
-E02@alg | exercise 2: the hose | MODE33 FIX4 GOLD π * 0.6 * 0.6 * 2000 ENTER | N=2261.9467 %LINE=GOLDπ×0.6×0.6×2000
-E02@rpn | exercise 2: the hose | MODE33 FIX4 GOLD π 0.6 * 0.6 * 2000 * | X=2261.9467
-E03@alg | exercise 3: the wide tube | MODE33 FIX4 15 * 15 / GOLD π * 20 ENTER | N=1432.3945 %LINE=15×15÷GOLDπ×20
-E03@rpn | exercise 3: the wide tube | MODE33 FIX4 15 ENTER 15 * GOLD π / 20 * | X=1432.3945
-E04@alg | exercise 3: the tall tube | MODE33 FIX4 10 * 10 / GOLD π * 30 ENTER | N=954.9297 %LINE=10×10÷GOLDπ×30
-E04@rpn | exercise 3: the tall tube | MODE33 FIX4 10 ENTER 10 * GOLD π / 30 * | X=954.9297
+B01@alg | the label | MODE33 FIX4 2 * PI * 3.7 * 10.8 ENTER | N=251.0761 %LINE=2×π×3.7×10.8
+B01@rpn | the label | MODE33 FIX4 2 PI * 3.7 * 10.8 * | X=251.0761
+C01@alg | the tin with lid and floor | MODE33 FIX4 2 * PI * 3.7 * () 10.8 + 3.7 ENTER | N=337.0929 %LINE=2×π×3.7×(10.8+3.7)
+C01@rpn | the tin with lid and floor | MODE33 FIX4 10.8 ENTER 3.7 + 2 * PI * 3.7 * | X=337.0929
+D01@alg | the tin's volume | MODE33 FIX4 PI * 3.7 * 3.7 * 10.8 ENTER | N=464.4908 %LINE=π×3.7×3.7×10.8
+D01@rpn | the tin's volume | MODE33 FIX4 PI 3.7 * 3.7 * 10.8 * | X=464.4908
+E02@alg | exercise 2: the hose | MODE33 FIX4 PI * 0.6 * 0.6 * 2000 ENTER | N=2261.9467 %LINE=π×0.6×0.6×2000
+E02@rpn | exercise 2: the hose | MODE33 FIX4 PI 0.6 * 0.6 * 2000 * | X=2261.9467
+E03@alg | exercise 3: the wide tube | MODE33 FIX4 15 * 15 / PI * 20 ENTER | N=1432.3945 %LINE=15×15÷π×20
+E03@rpn | exercise 3: the wide tube | MODE33 FIX4 15 ENTER 15 * PI / 20 * | X=1432.3945
+E04@alg | exercise 3: the tall tube | MODE33 FIX4 10 * 10 / PI * 30 ENTER | N=954.9297 %LINE=10×10÷π×30
+E04@rpn | exercise 3: the tall tube | MODE33 FIX4 10 ENTER 10 * PI / 30 * | X=954.9297
 # Items: each answer typed, its working, and the slips'.
 VO2F1@alg | from before: twice 8, typed | MODE33 FIX4 16 ENTER | N=16 %LINE=16
 VO2F1@rpn | from before: twice 8, typed | MODE33 FIX4 16 ENTER | X=16
