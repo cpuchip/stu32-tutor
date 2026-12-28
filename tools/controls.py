@@ -1360,6 +1360,8 @@ CONTROLS_FOR["inv-01-zero-one-and-undoing"] = [
      "C01: printed keys and vector disagree in STU rpn mode"),
 ]
 CONTROLS_FOR["root-01-numbers-that-are-not-fractions"] = [
+    ("a key name the runner doesn't know", "vectors.txt", "B01@alg | the root of 20, by isqrt | MODE33 FIX4 SQRT 20", "B01@alg | the root of 20, by isqrt | MODE33 FIX4 GOLD SQRT 20", {},
+     "B01@alg: 'GOLD' is no key token"),
     ("the kept number quoted as exactly 2", "lesson.md", '<disp v="C03">1.99996164<', '<disp v="C03">2<', {}, "D-C03: the prose shows '2'"),
     ("the root keyed as a half", "lesson.md", "```keys B01 entry=rpn\n20 √x\n", "```keys B01 entry=rpn\n20 ENTER 2 ÷\n", {},
      "B01: printed keys and vector disagree in STU rpn mode"),

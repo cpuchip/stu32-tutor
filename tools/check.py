@@ -117,6 +117,29 @@ def parse_items(view):
     return out
 
 
+def key_words(core):
+    """The key tokens made of letters only that the core's vectors runner names (its tables' quoted names)."""
+    with open(f"{core}/tests/vectors.c", encoding="utf-8") as f:
+        return set(re.findall(r'"([A-Za-z]+)"', f.read()))
+
+
+def before_the_core(vectors, items, words, pending):
+    """What a run on the core would only say after minutes, and what a file's first unknown token hides behind it (geometry's
+    vectors, 2026-12-28: 25 lessons red at their first run): a key token of letters that the runner doesn't know, and a
+    computed typed answer with no working in any entry."""
+    out = []
+    for vid, (_, _, keys, *_), *_ in vectors:
+        for tok in dict.fromkeys(keys.split()):
+            if tok.isalpha() and tok not in words:
+                out.append(f"{vid}: '{tok}' is no key token of the core's vectors runner")
+    ids = {v[0].split("@")[0] for v in vectors}
+    for iid, _, fields, _, _ in items:
+        if fields.get("answer") == "type" and fields.get("working") != "none" and iid + "W" not in ids and not pending:
+            out.append(f"item {iid}: a computed answer needs its working, vector {iid}W, made by the core "
+                       f"(or working: none, for a count or a concept)")
+    return out
+
+
 def answer_of(parts, result):
     """A vector's answer, as an item judges it: ("exact", value) from its last result= expectation, or
     ("within", center, tol) from result#c,t; None when it has neither."""
@@ -1914,6 +1937,8 @@ class Lesson:
             mode_view(body, mode, problems, entry)
             vectors_for_mode(vectors, mode, problems, entry)
         for p in dict.fromkeys(problems):
+            self.bad(p)
+        for p in before_the_core(vectors, parse_items(body), key_words(self.core), meta.get("id") in WORKING_PENDING):
             self.bad(p)
         if self.fail:
             return
