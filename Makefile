@@ -16,6 +16,7 @@ PLACEMENT ?= $(wildcard placement/*/)
 .PHONY: check controls tools clean
 check: tools
 	$(PYTHON) tools/graph.py
+	$(PYTHON) tools/controls.py --applies
 	$(PYTHON) tools/accepted.py --ids --rev .
 	$(PYTHON) tools/check.py --core $(CORE_DIR) $(LESSONS) $(PLACEMENT)
 	$(PYTHON) tools/judge_check.py --core $(CORE_DIR)
@@ -26,6 +27,7 @@ check: tools
 # Proves the checker can fail: one planted fault at a time, each must turn it red for its own reason.
 # Every lesson and placement folder is run, so a new one cannot be skipped: controls.py fails one with none.
 controls: tools
+	$(PYTHON) tools/controls.py --applies
 	$(PYTHON) tools/graph.py --selftest
 	$(PYTHON) tools/accepted.py --selftest
 	$(PYTHON) tools/calc_lint.py --selftest

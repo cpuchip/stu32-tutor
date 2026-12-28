@@ -1728,7 +1728,48 @@ def run_check(core, lesson, env):
     return r.returncode, r.stdout + r.stderr
 
 
+def not_applied(folder, planted, greens):
+    """The planted faults and harmless changes that don't find their one place in the folder's files, without a core and in a moment. A lesson's text moves on, and a fault
+    that no longer applies turns `make controls` red only when its folder's turn comes (the placement test, 2026-12-28: after 23 minutes)."""
+    out = []
+    for name, fn, old, new in [c[:4] for c in planted] + [g[:4] for g in greens]:
+        texts = {}
+        for efn, eold, enew in fn if isinstance(fn, list) else ([(fn, old, new)] if fn else []):
+            if efn not in texts:
+                with open(os.path.join(folder, efn), encoding="utf-8") as f:
+                    texts[efn] = f.read()
+            if texts[efn].count(eold) != 1:
+                out.append(f"{folder}: '{name}' did not apply to {efn} ({texts[efn].count(eold)} matches)")
+                break
+            texts[efn] = texts[efn].replace(eold, enew)
+    return out
+
+
+def applies():
+    """--applies: every folder in lessons/ and placement/ has controls, and every one of them applies; and this check can fail."""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    bad, count = [], 0
+    folders = [os.path.join(root, k, d) for k in ("lessons", "placement") for d in sorted(os.listdir(os.path.join(root, k))) if os.path.isdir(os.path.join(root, k, d))]
+    for d in folders:
+        name = os.path.basename(d)
+        planted = CONTROLS if name == "rpn-01-the-stack" else CONTROLS_FOR.get(name)
+        greens = GREENS if name == "rpn-01-the-stack" else GREENS_FOR.get(name, [])
+        if not planted:
+            bad.append(f"no controls are defined for {name}")
+            continue
+        count += len(planted) + len(greens)
+        bad += not_applied(d, planted, greens)
+    for b in bad:
+        print(f"FAIL {b.replace(root + os.sep, '')}")
+    gone = not_applied(folders[0], [("a line that isn't there", "lesson.md", "no lesson has this line\n", "", {}, "")], [])
+    print(f"{'ok  ' if len(gone) == 1 else 'FAIL'} a fault whose line is gone is named")
+    print(f"{count} planted faults and harmless changes in {len(folders)} folders: {len(bad)} don't apply")
+    return 1 if bad or len(gone) != 1 else 0
+
+
 def main():
+    if sys.argv[1:] == ["--applies"]:
+        return applies()
     ap = argparse.ArgumentParser()
     ap.add_argument("--core", required=True)
     ap.add_argument("lesson")
