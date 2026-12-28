@@ -49,7 +49,7 @@ BLUE MODE {mode} BLUE MODE {entry} GOLD DISP FIX 4
 
 ## Times, or plus?
 
-Here is a small rectangle, and a larger one in the same corner. The dashed line is the diagonal of the small one, carried on. Change the amount, and switch between "times" and "plus":
+Here is a small rectangle, and a larger one in the same corner. The dashed line is the diagonal of the small one, carried on. Change the amount, and switch between "multiplied" and "added to":
 
 ```widget W01 enlarge
 wide: 2

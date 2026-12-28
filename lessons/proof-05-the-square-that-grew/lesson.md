@@ -135,7 +135,7 @@ ask: You can see that the pieces fit. Why isn't that enough?
 because: Slopes of 0.375 and 0.4 look the same to the eye. It can't tell such a small bend from a straight line. The numbers can. And that an edge is straight has to be shown, not seen.
 ```
 
-The upper pieces make the same bend, turned round. Between the two bends lies a long thin gap from corner to corner. You can't see it, because it's hardly wider than a pencil line. But the four pieces are 64 little squares, as before, and the rectangle is 65. So the gap has an area of exactly 1.
+The upper pieces make the same bend, turned round. Between the two bends lies a long thin gap from corner to corner. You hardly see it, because it's no wider than a pencil line. But the four pieces are 64 little squares, as before, and the rectangle is 65. So the gap has an area of exactly 1.
 
 ```widget W02 grown-square
 laid: rectangle
