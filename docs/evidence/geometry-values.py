@@ -1,5 +1,6 @@
 """The geometry lessons' vectors (units 2 to 9), each worked out here from its own keys and its own line with 60 digits, never with the core:
-every X=, N=, X# and N# must be this value, an = exactly and a # within its tolerance. Run from the repository's root:
+every X=, N=, X# and N# must be this value, an = exactly, or for a value of 34 digits to its
+last few digits (the core rounds at each step), and a # within its tolerance. Run from the repository's root:
 python -I docs/evidence/geometry-values.py [--want]  (--want prints what a rounded = should say instead)
 """
 import re
@@ -83,7 +84,7 @@ for lid in dirs:
             m = re.match(r"[XN](=|#)([-\d.]+)(?:,(\S+))?", exp)
             n += 1
             getcontext().prec = 34; full = +got; getcontext().prec = 60
-            ok = D(m[2]) in (got, full) if m[1] == "=" else abs(got - D(m[2])) <= D(m[3])
+            ok = (got == D(m[2]) or len(m[2]) > 30 and abs(full - D(m[2])) <= abs(full) * D("2E-33")) if m[1] == "=" else abs(got - D(m[2])) <= D(m[3])
             line = re.search(r"%LINE=(\S+)", exp)
             if line and shown is not None and line[1] != shown:
                 ok = False; print(f"{lid} {vid}: the line is {line[1]}, worked here {shown}")
