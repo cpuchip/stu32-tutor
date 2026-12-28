@@ -1461,7 +1461,7 @@ CONTROLS_FOR["pyth-03-from-point-to-point"] = [
 CONTROLS_FOR["area-01-how-many-squares"] = [
     ("the corner added to the deck", "lesson.md", "```keys B01 entry=alg\n12 × 9 − 5 × 4 ENTER\n", "```keys B01 entry=alg\n12 × 9 + 5 × 4 ENTER\n", {}, "B01: printed keys and vector disagree in STU alg mode"),
     ("the halves along the edges left out", "lesson.md", '<disp v="A01">8.7500<', '<disp v="A01">6.2500<', {}, "D-A01: the prose shows '6.2500'"),
-    ("the deck's outline crossing itself", "lesson.md", ". 12 0, . 12 5, . 7 5, . 7 9", ". 12 5, . 12 0, . 7 5, . 7 9", {}, "two of its sides meet away from their corners"),
+    ("the deck's outline crossing itself", "lesson.md", ". 12 0, . 12 5, . 7 5, . 7 9, . 0 9\nlabels: dots\njoin: on\ndrag", ". 12 5, . 12 0, . 7 5, . 7 9, . 0 9\nlabels: dots\njoin: on\ndrag", {}, "two of its sides meet away from their corners"),
 ]
 CONTROLS_FOR["area-02-cut-and-slide"] = [
     ("the triangle's half forgotten", "lesson.md", "```keys C01 entry=alg\n9 × 5 ÷ 2 ENTER\n", "```keys C01 entry=alg\n9 × 5 ENTER\n", {}, "C01: printed keys and vector disagree in STU alg mode"),
