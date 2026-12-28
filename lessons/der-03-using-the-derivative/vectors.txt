@@ -50,6 +50,6 @@ DR3M3A | slip: f(4) | MODE33 FIX4 4 SQ | X=16
 DR3M4 | mixed review: 4 × 2.5, typed | MODE33 FIX4 10 | X=10
 DR3M4W | its working | MODE33 FIX4 4 ENTER 2.5 * | X=10
 DR3M4A | slip: d(2.5) | MODE33 FIX4 2.5 SQ 2 * | X=12.5
-# The checkpoint's working (abacus #6439): K01 and K02 made by the core; K03 is a worked item already.
+# The checkpoint's working (abacus #6439): K01 and K05 made by the core; K03 is a worked item already.
 K01W | K01's working: 3 × 2² − 2 | MODE33 FIX4 2 SQ 3 * 2 - | X=10
 K05W | K05's working: t = √(50 ÷ 2), then 4t | MODE33 FIX4 50 ENTER 2 / SQRT 4 * | X=20

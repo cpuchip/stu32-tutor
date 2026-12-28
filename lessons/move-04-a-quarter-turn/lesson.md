@@ -260,8 +260,8 @@ slip: MV4T4B | only the sign | With 1 across it goes 5 up. After the turn it's 5
 ## Mixed review
 
 ```item MV4M1
-prompt: The shore is the x axis. How long is the shortest way from $(0, 8)$ to the shore and on to $(21, 12)$?
-operands: 0, 8, 21, 12
+prompt: The shore is the x axis. How long is the shortest way from $(0, 9)$ to the shore and on to $(21, 11)$?
+operands: 0, 9, 21, 11
 topics: shortest-way
 answer: type
 calculator: no
