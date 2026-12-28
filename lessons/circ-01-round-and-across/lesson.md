@@ -271,7 +271,7 @@ slip: CI1T3B | the way across doubled | 0.6 is the whole way across already. Don
    22 ENTER 7 ÷
    ```
 
-   The screen shows <disp v="E02" e="alg">3.1429</disp><disp v="E02" e="rpn">≈3.1429</disp>. Rounded to four decimals, π is 3.1416. The first two decimals are right, and the third is wrong. It is the $3 \frac{1}{7}$ of Archimedes, and he knew that it is a little too large.
+   The screen shows <disp v="E02" e="alg">3.1429</disp><disp v="E02" e="rpn">≈3.1429</disp>. Rounded to four decimals, π is 3.1416. The first two decimals on the screen are right, and the third is wrong. It is the $3 \frac{1}{7}$ of Archimedes, and he knew that it is a little too large.
 
 3. The radius grows by 1 metre, so the diameter grows by 2, and the way round by 2 times π:
 
