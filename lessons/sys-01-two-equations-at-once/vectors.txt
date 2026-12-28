@@ -32,8 +32,8 @@ SY1M1A | slip: 2 × 4 + 1 | MODE33 FIX4 2 ENTER 4 * 1 + | X=9
 SY1M2 | mixed review: (18 − 6) ÷ (2 + 1), typed | MODE33 FIX4 4 | X=4
 SY1M2W | its working | MODE33 FIX4 18 ENTER 6 - 2 ENTER 1 + / | X=4
 SY1M2A | slip: 18 − 6 ÷ 2 + 1 | MODE33 FIX4 18 ENTER 6 ENTER 2 / - 1 + | X=16
-SY1M3 | mixed review: x from x + y = 9 and x − y = 3, typed | MODE33 FIX4 6 | X=6
-SY1M3W | its working | MODE33 FIX4 9 ENTER 3 + 2 / | X=6
-SY1M3A | slip: forgot to halve | MODE33 FIX4 9 ENTER 3 + | X=12
+SY1M5 | mixed review: x from x + y = 11 and x − y = 3, typed | MODE33 FIX4 7 | X=7
+SY1M5W | its working | MODE33 FIX4 11 ENTER 3 + 2 / | X=7
+SY1M5A | slip: forgot to halve | MODE33 FIX4 11 ENTER 3 + | X=14
 SY1M4 | mixed review: the slope of y = 4x − 3, read, typed | MODE33 FIX4 4 | X=4
 SY1M4A | slip: the intercept | MODE33 FIX4 3 CHS | X=-3

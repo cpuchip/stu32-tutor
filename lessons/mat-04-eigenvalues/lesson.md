@@ -344,11 +344,12 @@ working: none
 slip: MA4M3A | lost the minus | $i$ is the number whose square is −1.
 ```
 
-```item MA4M4
-prompt: $x + y = 2$ and $x − y = 6$. What is $x$?
-operands: 2, 6
+```item MA4M5
+prompt: $x + y = 3$ and $x − y = 13$. What is $x$?
+operands: 3, 13
 topics: elimination
 answer: type
 calculator: no
-slip: MA4M4A | stopped at 2x | Adding the equations gives $2x = 8$.
+was: MA4M4
+slip: MA4M5A | stopped at 2x | Adding the equations gives $2x = 16$.
 ```

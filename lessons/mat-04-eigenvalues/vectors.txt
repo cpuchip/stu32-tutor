@@ -41,6 +41,6 @@ MA4M2W | its working | MODE33 FIX2 6 ENTER 1 + 5 - | X=2
 MA4M2A | slip: the diagonal's product | MODE33 FIX2 6 ENTER 1 * 5 / | X=1.2
 MA4M3 | mixed review: i squared, typed | MODE33 FIX2 1 CHS | X=-1
 MA4M3A | slip: lost the minus | MODE33 FIX2 1 | X=1
-MA4M4 | mixed review: x + y = 2, x - y = 6, x typed | MODE33 FIX2 4 | X=4
-MA4M4W | its working | MODE33 FIX2 2 ENTER 6 + 2 / | X=4
-MA4M4A | slip: stopped at 2x | MODE33 FIX2 2 ENTER 6 + | X=8
+MA4M5 | mixed review: x + y = 3, x - y = 13, x typed | MODE33 FIX2 8 | X=8
+MA4M5W | its working | MODE33 FIX2 3 ENTER 13 + 2 / | X=8
+MA4M5A | slip: stopped at 2x | MODE33 FIX2 3 ENTER 13 + | X=16

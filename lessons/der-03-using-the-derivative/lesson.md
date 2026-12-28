@@ -319,13 +319,15 @@ slip: K01A | the −2x term dropped | Every term has a derivative: $−2x$ gives
 slip: K01B | f(2), not f′(2) | That is the height at 2. Take the derivative first, then put in 2.
 ```
 
-```item K02
-prompt: The ball from lim-02 has gone $d(t) = 2t^{2}$ metres after $t$ seconds. How fast is it going when it has rolled 32 metres?
+```item K05
+prompt: The ball from lim-02 has gone $d(t) = 2t^{2}$ metres after $t$ seconds. How fast is it going when it has rolled 50 metres?
 topics: derivative-function
 answer: type
 calculator: no
-slip: K02A | d′ of the distance | $d'$ takes a time. First find when it has rolled 32 metres.
-slip: K02B | the time, not the speed | That is when. Now find $d'$ at that time.
+was: K02
+slip: K05A | d′ of the distance | $d'$ takes a time. First find when it has rolled 50 metres.
+slip: K05B | the time, not the speed | That is when. Now find $d'$ at that time.
+slip: K05C | the square of the time | $2t^{2} = 50$ gives $t^{2} = 25$. That's not the time yet.
 ```
 
 ```item K03

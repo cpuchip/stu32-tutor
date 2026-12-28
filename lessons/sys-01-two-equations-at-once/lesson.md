@@ -264,13 +264,14 @@ calculator: no
 slip: SY1M2A | divided only the 6 | The brackets come first: $12 ÷ 3$.
 ```
 
-```item SY1M3
-prompt: Add $x + y = 9$ and $x − y = 3$ to eliminate $y$. What is $x$?
-operands: 9, 3
+```item SY1M5
+prompt: Add $x + y = 11$ and $x − y = 3$ to eliminate $y$. What is $x$?
+operands: 11, 3
 topics: elimination
 answer: type
 calculator: no
-slip: SY1M3A | forgot to halve | Adding gives $2x = 12$, so $x$ is $12 ÷ 2$.
+was: SY1M3
+slip: SY1M5A | forgot to halve | Adding gives $2x = 14$, so $x$ is $14 ÷ 2$.
 ```
 
 ```item SY1M4
