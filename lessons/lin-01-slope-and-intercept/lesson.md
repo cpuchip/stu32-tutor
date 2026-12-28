@@ -289,12 +289,13 @@ would need every $y$ as its output.
 
 ## Mixed review
 
-```item LN1M1
-prompt: What is the slope of the line through (1, 2) and (4, 11)?
+```item LN1M5
+prompt: What is the slope of the line through (3, 4) and (7, 40)?
 topics: slope
 answer: type
 calculator: no
-slip: LN1M1A | the points in different orders | Take the points in the same order, top and bottom: $(11 − 2) ÷ (4 − 1)$.
+was: LN1M1
+slip: LN1M5A | the points in different orders | Take the points in the same order, top and bottom: $(40 − 4) ÷ (7 − 3)$.
 ```
 
 ```item LN1M2

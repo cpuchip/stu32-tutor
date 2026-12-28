@@ -282,14 +282,15 @@ slip: LM2M4A | 0 ÷ 0 read as 0 | Top and bottom are both 0 at 1, so look nearby
 
 Questions on the whole unit.
 
-```item CP10A
-prompt: What is the average rate of change of $x^{2}$ from $x = 2$ to $x = 4$?
-operands: 2, 2, 4
+```item CP10C
+prompt: What is the average rate of change of $x^{3}$ from $x = 2$ to $x = 4$?
+operands: 3, 2, 4
 topics: average-rate
 answer: type
 calculator: no
-slip: CP10A1 | forgot to divide | Divide the change in $x^{2}$ by the change in $x$, $4 − 2$.
-slip: CP10A2 | divided by 4 | The change in $x$ is $4 − 2 = 2$, not 4.
+was: CP10A
+slip: CP10C1 | forgot to divide | Divide the change in $x^{3}$ by the change in $x$, $4 − 2$.
+slip: CP10C2 | divided by 4 | The change in $x$ is $4 − 2 = 2$, not 4.
 ```
 
 ```item CP10B

@@ -127,7 +127,7 @@ for vid, v in (("MA4F1", 3), ("MA4F1W", F(5 + 1, 2)), ("MA4F1A", 2),
                ("MA4M1", F(10, 2)), ("MA4M1W", F(10, 2)), ("MA4M1A", 10),
                ("MA4M2", 6 + 1 - 5), ("MA4M2W", 6 + 1 - 5), ("MA4M2A", F(6, 5)),
                ("MA4M3", -1), ("MA4M3A", 1),
-               ("MA4M4", F(2 + 6, 2)), ("MA4M4W", F(2 + 6, 2)), ("MA4M4A", 2 + 6)):
+               ("MA4M5", F(3 + 13, 2)), ("MA4M5W", F(3 + 13, 2)), ("MA4M5A", 3 + 13)):
     rows.append((vid, f"X={num(v)}"))
 for vid, want in rows:
     print(f"{vid} | {want}")

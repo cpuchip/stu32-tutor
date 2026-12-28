@@ -763,7 +763,7 @@ CONTROLS_FOR["lim-01-approaching-a-limit"] = [
 ]
 CONTROLS_FOR["lim-02-rates-of-change"] = [
     # A legend read as maths, left plain (abacus #7445): CP10A's own first form.
-    ("a maths x² left plain", "lesson.md", "rate of change of $x^{2}$ from", "rate of change of x² from", {},
+    ("a maths x² left plain", "lesson.md", "The averages of $x^{2}$ from", "The averages of x² from", {},
      "a plain x² that is not a recorded key"),
     ("program D without taking away d(1)", "lesson.md", "GOLD LBL D STO H 1 + GOLD x² 2 × 2 − RCL H ÷ BLUE RTN",
      "GOLD LBL D STO H 1 + GOLD x² 2 × RCL H ÷ BLUE RTN", {}, "P01A: printed keys and vector disagree in 33s mode"),
@@ -1093,14 +1093,14 @@ CONTROLS_FOR["der-03-using-the-derivative"] = [
     # Items (decision 67): the checkpoint's rules.
     ("a slip that is the answer itself", "lesson.md", "slip: K01A | the −2x term dropped", "slip: K01 | the −2x term dropped", {},
      "item K01: slip K01 (the −2x term dropped) gives the answer itself"),
-    ("a slip that names no vector", "lesson.md", "slip: K02B |", "slip: K02Z |", {},
-     "item K02: slip K02Z names no vector"),
+    ("a slip that names no vector", "lesson.md", "slip: K05B |", "slip: K05Z |", {},
+     "item K05: slip K05Z names no vector"),
     ("a worked item's keys that make another number", "lesson.md", "keys: 3 ENTER GOLD x² x↔y 6 × − 10 +",
      "keys: 3 ENTER GOLD x² x↔y 6 × + 10 +", {}, "item K03: its keys and vector disagree"),
     ("a worked item with no working", "lesson.md", "keys: 3 ENTER GOLD x² x↔y 6 × − 10 +\n", "", {},
      "item K03: answer: work needs the working"),
-    ("an item with no answer: line", "lesson.md", "answer: type\ncalculator: no\nslip: K02A", "calculator: no\nslip: K02A", {},
-     "item K02: no answer:"),
+    ("an item with no answer: line", "lesson.md", "answer: type\ncalculator: no\nwas: K02", "calculator: no\nwas: K02", {},
+     "item K05: no answer:"),
     ("an item's answer quoted before it asks", "lesson.md", "## Checkpoint\n", "## Checkpoint\n\nX shows <disp v=\"K01\">10.0000</disp>.\n", {},
      "item K01: K01 is shown before the item asks it"),
 ]
