@@ -824,6 +824,39 @@ def walk(name, params, controls, states_fn=None, never=None):
     return out
 
 
+def states_json(states):
+    """--states as text. A drawing may be worked out in Fractions, and JSON has no such number: it goes out as a decimal one. Anything else JSON can't carry is refused."""
+    import json
+
+    def plain(x):
+        if isinstance(x, Fraction):
+            return float(x)
+        raise TypeError(f"{type(x).__name__} in a widget's states: JSON can't carry it")
+    return json.dumps(states, ensure_ascii=False, indent=1, default=plain)
+
+
+def states_selftest():
+    """--states runs to its end over every fence in lessons/, as primer's checks call it (primer #36963: a Fraction in one figure stopped it for all)."""
+    import json
+    import subprocess
+    run = subprocess.run([sys.executable, os.path.abspath(__file__), "--states"], capture_output=True, text=True, encoding="utf-8")
+    try:
+        n = len(json.loads(run.stdout)) if run.returncode == 0 else 0
+    except ValueError:
+        n = 0
+    ok = n > 0 and n == len(export_states())
+    print(f"{'ok  ' if ok else 'FAIL'} --states runs to its end: {n} fences" + ("" if ok else f", exit {run.returncode}: {run.stderr.strip().splitlines()[-1:]}"))
+    hit = json.loads(states_json([{"at": Fraction(7, 2)}])) == [{"at": 3.5}]
+    print(f"{'ok  ' if hit else 'FAIL'} a Fraction in a drawing goes out as a number")
+    try:
+        states_json([{"at": {1, 2}}])
+        red = False
+    except TypeError:
+        red = True
+    print(f"{'ok  ' if red else 'FAIL'} a drawing with something JSON can't carry is refused")
+    return ok and hit and red
+
+
 def export_states(root=ROOT):
     """--states: every fence in lessons/ whose controls apply, with every state they reach, its readouts and its
     drawing's facts, for primer's probe (A222)."""
@@ -1513,7 +1546,7 @@ def walk_selftest(widgets):
         print(f"{'ok  ' if hit else 'FAIL'} {desc}" + (f"\n       -> {hit[0]}" if hit else f": {got[:2]}"))
         red += bool(hit)
     print(f"{red}/{len(walks)} control walks red as planted")
-    return ok and red == len(walks)
+    return states_selftest() and ok and red == len(walks)
 
 
 if __name__ == "__main__":
@@ -1525,6 +1558,6 @@ if __name__ == "__main__":
     if "--states" in sys.argv:
         import json
         sys.stdout.reconfigure(encoding="utf-8")
-        print(json.dumps(export_states(), ensure_ascii=False, indent=1))
+        print(states_json(export_states()))
         sys.exit(0)
     sys.exit(0 if "--selftest" in sys.argv and selftest() else 1 if "--selftest" in sys.argv else 0)
