@@ -4,12 +4,12 @@ A01@alg | the football | MODE33 FIX4 4 / 3 * PI * 11 * 11 * 11 ENTER | N=5575.27
 A01@rpn | the football | MODE33 FIX4 4 ENTER 3 / PI * 11 * 11 * 11 * | X=5575.279762570686400525037790860024
 B01@alg | the buoy's skin | MODE33 FIX4 4 * PI * 0.6 * 0.6 ENTER | N=4.523893421169302263386206471922484 %LINE=4×π×0.6×0.6
 B01@rpn | the buoy's skin | MODE33 FIX4 4 PI * 0.6 * 0.6 * | X=4.523893421169302263386206471922484
-C01@alg | two thirds of the cylinder round the football | MODE33 FIX4 2 / 3 * PI * 11 * 11 * 22 ENTER | N=5575.279762570686400525037790860024 %LINE=2÷3×π×11×11×22
-C01@rpn | two thirds of the cylinder round the football | MODE33 FIX4 2 ENTER 3 / PI * 11 * 11 * 22 * | X=5575.279762570686400525037790860024
-E01@alg | exercise 1: the bowl | MODE33 FIX4 2 / 3 * PI * 12 * 12 * 12 ENTER | N=3619.114736935441810708965177537987 %LINE=2÷3×π×12×12×12
-E01@rpn | exercise 1: the bowl | MODE33 FIX4 2 ENTER 3 / PI * 12 * 12 * 12 * | X=3619.114736935441810708965177537987
-E03@alg | exercise 3: the Earth | MODE33 FIX4 4 * PI * 6371 * 6371 ENTER | N=510064471.9097882752537043473533617 %LINE=4×π×6371×6371
-E03@rpn | exercise 3: the Earth | MODE33 FIX4 4 PI * 6371 * 6371 * | X=510064471.9097882752537043473533617
+C01@alg | two thirds of the cylinder round the football | MODE33 FIX4 2 / 3 * PI * 11 * 11 * 22 ENTER | N=5575.279762570686400525037790860023 %LINE=2÷3×π×11×11×22
+C01@rpn | two thirds of the cylinder round the football | MODE33 FIX4 2 ENTER 3 / PI * 11 * 11 * 22 * | X=5575.279762570686400525037790860023
+E01@alg | exercise 1: the bowl | MODE33 FIX4 2 / 3 * PI * 12 * 12 * 12 ENTER | N=3619.114736935441810708965177537986 %LINE=2÷3×π×12×12×12
+E01@rpn | exercise 1: the bowl | MODE33 FIX4 2 ENTER 3 / PI * 12 * 12 * 12 * | X=3619.114736935441810708965177537986
+E03@alg | exercise 3: the Earth | MODE33 FIX4 4 * PI * 6371 * 6371 ENTER | N=510064471.9097882752537043473533616 %LINE=4×π×6371×6371
+E03@rpn | exercise 3: the Earth | MODE33 FIX4 4 PI * 6371 * 6371 * | X=510064471.9097882752537043473533616
 # Items: each answer typed, its working, and the slips'.
 VO4F1@alg | from before: 100 less 36, typed | MODE33 FIX4 64 ENTER | N=64 %LINE=64
 VO4F1@rpn | from before: 100 less 36, typed | MODE33 FIX4 64 ENTER | X=64
